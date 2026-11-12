@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#11120f">
+  <meta name="description" content="Sketch a beat from a mood, set the tempo, and shape the groove in your browser.">
+  <title>AI Beat Maker — Sketch a groove</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#top" aria-label="Beatmaker home"><span class="brand-mark">a</span><span>beat<span class="brand-light">maker</span></span></a>
+    <nav><a class="nav-active" href="#studio">Studio</a><a href="#how">How it works</a></nav>
+    <div class="top-actions"><span class="beta-label"><i></i> BROWSER PREVIEW</span><button class="avatar" aria-label="Account">G</button></div>
+  </header>
+
+  <main id="top">
+    <section class="intro" id="studio">
+      <div class="eyebrow"><span class="eyebrow-line"></span> YOUR IDEA, IN RHYTHM</div>
+      <h1>Find the <em>groove.</em></h1>
+      <p>Start with a feeling. Shape it into a beat.</p>
+    </section>
+
+    <section class="studio-card" aria-label="Beat sketch studio">
+      <div class="studio-heading"><div><span class="section-index">01</span><h2>Set the direction</h2></div><span class="local-badge">LOCAL SKETCH MODE</span></div>
+      <label class="field-label" for="prompt">Beat idea <span style="font:9px 'DM Mono',monospace;letter-spacing:0;color:#77796e;margin-left:6px">used as the sketch title in this preview</span></label>
+      <div class="prompt-wrap"><span class="prompt-spark">✳</span><textarea id="prompt" maxlength="180" rows="2" placeholder="A dusty late-night groove with warm drums…"></textarea><span id="char-count" class="char-count">0 / 180</span></div>
+      <div class="quick-prompts"><span>TRY</span><button data-prompt="A laid-back, dusty boom bap groove">dusty boom bap</button><button data-prompt="A bright, bouncy dance groove">bright & bouncy</button><button data-prompt="A moody, spacious late-night rhythm">late-night mood</button></div>
+
+      <div class="control-row">
+        <div class="control-block"><span class="field-label">Style</span><div class="select-wrap"><select id="genre" aria-label="Style"><option value="hiphop">Hip-hop</option><option value="trap">Trap</option><option value="lofi">Lo-fi</option><option value="house">House</option><option value="afro">Afrobeat</option></select><span>⌄</span></div></div>
+        <div class="control-block"><span class="field-label">Energy</span><div class="energy-options" role="group" aria-label="Energy"><button class="energy active" data-energy="chill">Chill</button><button class="energy" data-energy="steady">Steady</button><button class="energy" data-energy="high">High</button></div></div>
+        <div class="control-block tempo-block"><label class="field-label" for="tempo">Tempo <strong><span id="tempo-value">92</span> <small>BPM</small></strong></label><input id="tempo" type="range" min="60" max="160" value="92"><div class="range-labels"><span>60</span><span>160</span></div></div>
+      </div>
+
+      <div class="generate-row"><p><span class="pulse-dot"></span> Build a 1-bar rhythm from style and energy</p><button id="generate" class="generate-button"><span>✳</span> Generate a beat <kbd>↵</kbd></button></div>
+    </section>
+
+    <section class="result-card" aria-label="Beat pattern editor">
+      <div class="result-top"><div><span class="section-index">02</span><h2>Your beat sketch</h2></div><div class="result-actions"><span id="beat-name" class="beat-name">UNTITLED GROOVE</span><button id="play" class="play-button" aria-label="Play beat"><span id="play-icon">▶</span><span id="play-label">Play</span></button></div></div>
+      <div class="pattern-head"><span>INSTRUMENT</span><div class="step-count"><span>1</span><span>2</span><span>3</span><span>4</span></div><span class="bar-label">1 BAR · 16 STEPS</span></div>
+      <div id="sequencer" class="sequencer"></div>
+      <div class="result-foot"><span><i class="legend-kick"></i> Kick <i class="legend-snare"></i> Snare <i class="legend-hat"></i> Hat</span><button id="clear" class="text-button">Clear pattern <span>↗</span></button></div>
+    </section>
+
+    <p class="prototype-note"><span>ⓘ</span> Prototype preview: rhythm patterns are built locally from style and energy controls; drum sounds are synthesized in your browser. AI pattern generation and audio downloads are not connected yet.</p>
+
+    <section class="how" id="how"><div><span class="eyebrow">A SIMPLE START</span><h2>From a spark to a starting point.</h2></div><p>Pick a direction, generate a rhythm, then tap the grid to make it yours. A quick sketch for the next idea in your head.</p></section>
+  </main>
+  <footer><span>© 2026 Beatmaker Studio</span><span>Made for the first spark.</span></footer>
+</body>
+</html>
