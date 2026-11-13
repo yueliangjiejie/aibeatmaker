@@ -50,7 +50,8 @@ MVP 明确不做：
 - [x] 删除不需要的 `*.aibeatmaker.org/*` 通配子域路由；仅保留根域名生产绑定（用户截图确认）
 - [ ] SERP 复核：ai beat maker 当前前 10 的站、是否出 AI Overview、luna music 现状
 - [ ] 复核词量与 SEO KD（课堂记录约 5000/月、KD 55；广告竞争度不能代替 SEO KD）
-- [ ] 域名接入 CF，建 GSC / CF Analytics
+- [x] 域名接入 Cloudflare，GSC 域名资源已添加且 sitemap 提交成功
+- [ ] 配置 Cloudflare Web Analytics
 
 ## 4. Phase 1 — MVP 上线
 
@@ -65,7 +66,7 @@ MVP 明确不做：
 - [x] 配置并部署 robots.txt、单 URL sitemap、canonical 与基础 Open Graph 标签
 - [x] 部署后核验：主页/爬虫 UA 200，robots.txt 200 且含 Sitemap，sitemap.xml 200 并且首页 URL 200；`www` 未配置，canonical 固定到 apex
 - [x] 部署后复跑 search-visibility-launch-audit；Google、Bing、百度、Yandex、OpenAI Search、Perplexity 等 14 种 UA 均可达
-- [x] 用 Wrangler 将本仓库 Worker Static Assets 部署到 `aibeatmaker`（生产版本 `cbf8a4f6-c698-4437-979f-5a7171704cfb`；GitHub Builds 是否连接仍待核实）
+- [x] 将 GitHub Workers Builds 接到现有 Worker；构建命令 `bash build.sh`，部署命令 `npx wrangler deploy`，main 自动部署成功
 
 验收：陌生用户可 搜到 → 生成 → 编辑 → 试听 → 导出带水印 WAV；支付沙箱走通；GSC 已验证站点并成功提交 sitemap，首页抓取/索引状态可观测。是否进入索引单独跟踪，不作为提交动作的同义词。
 
@@ -101,8 +102,8 @@ MVP 明确不做：
 - ✅ 6 轨 32 步编辑器已完成首版：kick / snare / clap / closed hat / open hat / 808 bass；支持本地合成试听和风格预设
 - ⚠️ 当前"生成"为本地随机（Math.random），上线前必须替换为真 AI
 - 域名 aibeatmaker.org：已购、zone 已激活，根域名已绑定 Worker `aibeatmaker` 生产环境；通配子域路由已删除。用户于 2026-11-13 确认首页可打开。
-- Worker 是当前生产托管目标。仓库新增 Worker Static Assets 配置和构建脚本；本地代码已部署，GitHub 自动部署是否连接仍待核实。
-- 2026-11-13 UTC：Worker `aibeatmaker` 已部署版本 `cbf8a4f6-c698-4437-979f-5a7171704cfb`，包含首页、6 轨 32 步编辑器、robots.txt、sitemap.xml 和基础 canonical/OG 标签。
+- Worker 是当前生产托管目标。仓库按 Worker Static Assets 配置，并通过 Cloudflare Workers Builds 连接 GitHub。
+- 2026-11-13 UTC：Worker `aibeatmaker` 已部署版本 `af084d4f-dd5b-47e1-812f-bea3c41f0fa3`，包含首页、6 轨 32 步编辑器、robots.txt、sitemap.xml 和基础 canonical/OG 标签。GitHub Workers Builds 已修正构建命令并成功部署同一提交。
 - GSC `sc-domain:aibeatmaker.org`：2026-11-13 已提交 `https://aibeatmaker.org/sitemap.xml`，界面状态“成功”，已发现 1 个网页；此状态不代表该 URL 已编入 Google 索引。
 
 ## 9. 数据与对外声明审计记录（2026-11-13）
@@ -120,6 +121,7 @@ MVP 明确不做：
 - GSC `sc-domain:aibeatmaker.org` 已接受 sitemap，列表状态“成功”，发现 1 个网页；这不等于首页已被编入索引。
 - 用户提供的 Spaceship 与 Cloudflare 截图显示 nameserver 值一致（`keira.ns.cloudflare.com`、`max.ns.cloudflare.com`）；Cloudflare Overview 后续显示域名受保护，zone 激活已确认。早期 DNS 记录页曾为空；后续 Cloudflare DNS 截图出现根域 Worker 记录。
 - 用户提供的部署链接指向 Cloudflare Worker `aibeatmaker` 的 production build；截图确认根域名绑定已生效、通配子域路由已删除，DNS 面板出现 Worker 记录。
-- GitHub 自动部署是否连接尚未核实；本次通过本地 Wrangler CLI 发布。`www.aibeatmaker.org` 未配置 DNS，检查请求无法建立 TLS 连接；canonical 固定到根域名。站长验证 token 尚未提供，因此不能判断其他搜索平台验证状态。
+- GitHub Workers Builds 已接入 `yueliangjiejie/aibeatmaker` 的 `main`；因原构建命令为空、`dist/` 未生成导致首次构建失败。已将构建命令设为 `bash build.sh`，重试后成功，Worker 版本为 `af084d4f-dd5b-47e1-812f-bea3c41f0fa3`。
+- `www.aibeatmaker.org` 未配置 DNS，检查请求无法建立 TLS 连接；canonical 固定到根域名。站长验证 token 尚未提供，因此不能判断其他搜索平台验证状态。
 - 一个补充核查请求遇到 TLS handshake timeout，但其他独立首页/爬虫请求和 sitemap 逐 URL 检查均成功。
 - 浏览器能打开与搜索引擎收录是不同状态；本次仅验证爬虫 UA 能收到主页，不表示已进入索引。
