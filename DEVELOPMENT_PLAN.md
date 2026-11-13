@@ -13,6 +13,10 @@
   - 某站：3月建、9月起量到 2万/月，半年起步后指数增长；内页一堆、外链发很多（列为外链重点参考对象）
   - music.ai：24年上线，40万流量/月，多语言（俄语区是验证过的第二市场），$20 档，月入 8万刀～将近 10万刀
   - 关键词打法站（24年）：6万流量/月 × 1% 转化 × $19.9 ≈ 月入万刀
+- 新增产品案例（2026-11-13 直接检查公开页面；只记录可见功能，不推断其流量、营收或留存）：
+  - [Dopeloop Beat Maker](https://dopeloop.ai/beat-maker/)：浏览器编辑器有 16 步鼓机、7 类打击乐轨道（Hat / Ride / OpHat / Perc / Clap / Snare / Kick）、velocity 编辑、note FX 编辑、清空 pattern、新建 beat、样本入口、BPM 控件（当前显示 120，可每次调 10 BPM）、Swing 和 PO/Volca Sync 控件；页面提供 Save 与 Download 按钮。本次只核对控件存在，没有执行保存/下载，也未确认这些控件背后的持久化、音频格式或样本授权。
+  - [Berklee PULSE Free Online Beat Maker](https://pulse.berklee.edu/?id=4&lesson=480)：官方页面介绍可自定义 samples、drum kits、tempo、time signature、swing、velocity，并可加入 bass、chords、melody 等乐器，导出 MIDI 或 WAV；定位还强调在浏览器中进行节奏、和声、编曲练习。页面描述已核对，未完成编辑器内各项导出流程实测。
+  - 对本项目的启发：下一轮功能验收重点核对节奏控制与教学/操作指引，以及轨道选择、velocity/音符效果、节拍参数和可下载导出。Berklee 所述自适应和弦/旋律与 Dopeloop 的样本/同步控制属于更深一层能力，先按 MVP 范围评估，不直接照搬。
 - 变现参照：锚定定价——$99 锚吓退 → $19.9 成交
 
 ## 1. 产品定义（MVP）
@@ -20,7 +24,7 @@
 一句话：输入一句话 → AI 生成鼓组 pattern（可编辑）→ 浏览器试听 → 导出 WAV。
 
 范围：
-- 6 轨：kick / snare / clap / closed hat / open hat / 808 bass（现有 3 轨上扩展）
+- 8 轨本地合成器：kick / snare / clap / closed hat / open hat / percussion / ride / 808 bass；不宣称内置授权采样包
 - 2 小节 · 32 步 + swing
 - 真实 AI：LLM 生成 pattern JSON（prompt → 各轨 pattern + BPM + swing + 风格标签），Cloudflare Worker 代理，同 prompt 缓存
 - 导出：OfflineAudioContext 渲染 WAV 下载。**付费墙设在这里**：免费带水印，付费无水印 + 高码率
@@ -56,10 +60,13 @@ MVP 明确不做：
 ## 4. Phase 1 — MVP 上线
 
 - [ ] 将本地随机 pattern 原型替换为真实 LLM 生成；Worker/API 接通前，页面继续明确标注当前能力范围
-- [x] 6 轨 + 2 小节可编辑 step sequencer（本地合成音色）
-- [ ] Swing 控制与播放调度
-- [ ] WAV 导出（OfflineAudioContext）+ 水印逻辑
-- [ ] 分享 URL（pattern 编码）
+- [x] 8 轨 + 2 小节可编辑 step sequencer；音色下拉可试听，Shift-click 重音提高力度
+- [x] BPM 手动/预设控制与 Swing 播放调度
+- [x] MIDI 导出：按乐器分轨、保留速度与 swing 时间
+- [x] WAV 导出：OfflineAudioContext 渲染当前本地合成音色，下载 44.1 kHz/16-bit mono PCM
+- [x] 分享 URL（pattern、速度、Swing、音色编码）
+- [x] 本地保存与载入、清空、撤销/重做、键盘提示
+- [ ] WAV 水印与付费下载：暂不启用；需先完成支付、许可边界和付费链路验证
 - [ ] 定价页（$99/年 与 $19.9 作为待验证价格假设）+ 支付：评估 Lemon Squeezy 或 Paddle；上线前核实当前地区准入、费用、税务处理与退款要求
 - [ ] 商业发布前准备 Privacy / Terms / 退款 / 联系方式；这些页面本身不保证搜索收录，支付服务商准入与要求另行核实
 - [x] On-page SEO 首轮：每页独立 title / H1 / meta description / canonical / Open Graph；FAQ 内容与页面一致（暂未添加结构化数据）
@@ -68,14 +75,14 @@ MVP 明确不做：
 - [x] 部署后复跑 search-visibility-launch-audit；Google、Bing、百度、Yandex、OpenAI Search、Perplexity 等 14 种 UA 均可达
 - [x] 将 GitHub Workers Builds 接到现有 Worker；构建命令 `bash build.sh`，部署命令 `npx wrangler deploy`，main 自动部署成功
 
-验收：陌生用户可 搜到 → 生成 → 编辑 → 试听 → 导出带水印 WAV；支付沙箱走通；GSC 已验证站点并成功提交 sitemap，首页抓取/索引状态可观测。是否进入索引单独跟踪，不作为提交动作的同义词。
+验收：陌生用户可 搜到 → 生成本地节奏草稿 → 编辑 → 试听 → 导出 MIDI/WAV；正式收费需另行通过支付沙箱、授权范围和下载权益验收。GSC 已验证站点并成功提交 sitemap，首页抓取/索引状态可观测。是否进入索引单独跟踪，不作为提交动作的同义词。
 
 ## 5. Phase 2 — SEO 内页矩阵（优先级：越垂越先做）
 
 首批内容页已实现（待生产部署与 GSC 重新读取）：
 - [x] 首页补风格页内链、使用说明与 FAQ；明确 prompt、AI 与音频导出的当前能力边界
 - [x] `/trap-beat-maker/`、`/lofi-beat-maker/`、`/hip-hop-beat-maker/`、`/house-beat-maker/`、`/afrobeat-beat-maker/`：静态 HTML、独立 title/description/canonical、独立指南内容、FAQ 与回到对应风格预设的链接
-- [x] sitemap 扩展到首页 + 5 个风格页；构建时生成可直接抓取的 HTML
+- [x] sitemap 包含首页、5 个风格页和 `/blog/how-to-make-beats-online/` 教程；构建时生成可直接抓取的 HTML
 
 后续再按真实需求扩展 Genre 内页：/drill-beat-maker…（每页需有独立功能或实质内容，不以批量生成页面数量作为目标）
 2. /bpm-finder（tap tempo + 上传检测）、/key-finder（Web Audio 频谱分析）——无需音乐生成 API；开发、托管和分析仍有成本
@@ -104,7 +111,7 @@ MVP 明确不做：
 
 ## 8. 当前状态
 
-- ✅ 6 轨 32 步编辑器已完成首版：kick / snare / clap / closed hat / open hat / 808 bass；支持本地合成试听和风格预设
+- ✅ 8 轨 32 步编辑器：kick / snare / clap / closed hat / open hat / percussion / ride / 808 bass；支持风格/能量节奏模板、4 组本地合成音色套装、场景命名 BPM 快选、Swing、重音、音色试听、每轨音量/Mute/Solo、撤销/重做、本地保存、分享链接、MIDI 与 WAV 导出
 - ⚠️ 当前"生成"为本地随机（Math.random），上线前必须替换为真 AI
 - 域名 aibeatmaker.org：已购、zone 已激活，根域名已绑定 Worker `aibeatmaker` 生产环境；通配子域路由已删除。用户于 2026-11-13 确认首页可打开。
 - Worker 是当前生产托管目标。仓库按 Worker Static Assets 配置，并通过 Cloudflare Workers Builds 连接 GitHub。
@@ -117,7 +124,7 @@ MVP 明确不做：
 - 课堂搜索量/KD、案例流量与收入、域名在售判断：来源是课堂记录；目前没有随项目保存的原始导出、第三方报表或可复查时间窗口。保留课堂数字，但不得对外表述为已核实数据或本项目预测。
 - 可复核的公开参考：Builders HQ 报告其 2025-10 至 2026-09 全球 Google Ads Keyword Planner 数据中，`ai beat maker` 月均 6.6K，2026-09 为 5.4K；该来源说明数字为 Google Ads 搜索量估算，广告竞争度不是 SEO KD。链接：https://buildershq.net/keywords/ai-beat-maker 。仅作方向对照，非 Google 官方页面。
 - 域名：Spaceship 截图显示 `aibeatmaker.com` 已注册、`.org` 当时可作为建议项；用户随后确认已购买 `aibeatmaker.org`。后续截图显示 Spaceship nameservers 为 `keira.ns.cloudflare.com` 与 `max.ns.cloudflare.com`，和 Cloudflare zone 指定值一致；Cloudflare Overview 现显示域名受保护，确认 zone 激活。早期 DNS 面板曾为 0/200 条记录；之后根域名已绑定 Worker，用户确认首页可打开。
-- 产品能力：当前原型是基于风格预设和随机密度的本地 2 小节 pattern 草稿 + Web Audio 合成试听；prompt 只用于结果标题，不控制 pattern。未接 AI 服务、WAV 导出、账号或支付。UI 已补充此边界。
+- 产品能力：当前是基于风格与能量模板的本地 2 小节 pattern 草稿 + Web Audio 合成试听；prompt 只用于结果标题，不控制 pattern。支持 MIDI/WAV 导出；尚未接 AI 服务、账号或支付。UI 明示该边界，合成音色不等于已授权采样素材。
 - 授权：尚未完成法律/服务条款核验，当前不作商用许可承诺。
 
 ## 10. 搜索可见性审计记录（2026-11-13）
@@ -131,3 +138,25 @@ MVP 明确不做：
 - `www.aibeatmaker.org` 未配置 DNS，检查请求无法建立 TLS 连接；canonical 固定到根域名。站长验证 token 尚未提供，因此不能判断其他搜索平台验证状态。
 - 一个补充核查请求遇到 TLS handshake timeout，但其他独立首页/爬虫请求和 sitemap 逐 URL 检查均成功。
 - 浏览器能打开与搜索引擎收录是不同状态；本次仅验证爬虫 UA 能收到主页，不表示已进入索引。
+
+## 11. 竞品功能落实状态（2026-11-13，本地工作区）
+
+- [x] 节奏：BPM 数字输入、滑杆和带风格提示的常用速率预设；Swing 0–50%，影响实时播放、WAV 与 MIDI 时间。
+- [x] 轨道与力度：8 条本地合成音色轨道；4 组套装和逐轨选音色试听，每轨有音量、Mute、Solo；Shift-click 切换重音并改变播放/MIDI velocity。
+- [x] 模板与编辑：5 种风格 × 3 档能量的确定性双小节起始 pattern；网格点击/拖动、清空、撤销/重做、快捷键帮助。
+- [x] 保存与分享：本机 localStorage 保存/载入；链接分享 pattern、音色、速度和 Swing。
+- [x] 下载：MIDI 按轨导出；WAV 从 OfflineAudioContext 渲染当前浏览器合成的声音。
+- [ ] 下一步验收：在桌面与窄屏浏览器实际操作一遍生成、试听、重音、保存/载入、分享链接、MIDI/WAV 下载，检查页面溢出和文件可读性。本地截图工具本轮未能启动，当前只完成构建与语法检查。
+- 暂不纳入：授权采样库、单音符 FX 编辑、外部硬件同步、可变拍号、自动和弦/旋律及真实 AI 生成。音源授权、功能复杂度或模型/服务配置未核实前，不把控件做成空壳或声称已支持。
+- WAV 目前是浏览器合成音色的免费预览导出；未接付费墙、商用许可承诺、账号或支付。
+
+## 12. 首页关键词与首屏布局（2026-11-13）
+
+- [x] 首页主意图聚合：`make a beat`、`beat maker online` / `online beat maker`、`create beats`、`free beat maker`、`beat generator`、`make beats online`。首页 Title、H1、描述、工具标题、说明和 FAQ 分工承接，避免把所有变体堆在一个段落。
+- [x] `beat maker free` / `beatmaker free` 和 `DJ beat maker online free no sign up` 放入 FAQ；答案明确免费、免注册，但说明本产品是鼓点编辑器而非 DJ 混音台。
+- [x] 工具控制区紧跟短 Hero；`#studio` 锚点直接指向工具，移除不控制生成结果的文本 prompt，减少首屏高度与能力误解。
+- [x] 新增教程 `/blog/how-to-make-beats-online/`，覆盖 BPM、Swing、两小节编辑、试听、保存、分享及 MIDI/WAV 的实际用法，并加入 sitemap。
+- [ ] 复查提供截图中的搜索量/KD：截图未显示数据工具、地区与采集日期，这些数值仅作为用户提供的选词线索，不作已验证市场指标。
+- [x] `bash build.sh` 已生成首页、教程静态页及包含教程 URL 的 sitemap。
+- [ ] 做桌面与窄屏首屏实机检查；部署后再检查新 sitemap URL 和 GSC 处理状态。搜索展示、收录与排名不因关键词写入而保证。
+- 不扩展到样本库、插件下载或品牌词页：当前产品没有对应资源或插件功能；避免把不能满足的下载意图引到首页。

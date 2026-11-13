@@ -1,185 +1,541 @@
 const stepsPerBar = 16;
 const stepCount = stepsPerBar * 2;
 const tracks = [
-  { id: 'kick', label: 'KICK', pattern: [0, 10, 16, 24] },
-  { id: 'snare', label: 'SNARE', pattern: [4, 12, 20, 28] },
-  { id: 'clap', label: 'CLAP', pattern: [12, 28] },
-  { id: 'closed-hat', label: 'CLOSED HAT', pattern: [0, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 22, 24, 26, 28, 30] },
-  { id: 'open-hat', label: 'OPEN HAT', pattern: [6, 14, 22, 30] },
-  { id: 'bass', label: '808 BASS', pattern: [0, 10, 16, 24] }
+  { id: 'kick', label: 'KICK', note: 36, sound: 'Studio Kick', sounds: ['Studio Kick', 'Deep Kick', 'Tight Kick'], pattern: [0, 10, 16, 24], accents: [], volume: 80, muted: false, solo: false },
+  { id: 'snare', label: 'SNARE', note: 38, sound: 'Dry Snare', sounds: ['Dry Snare', 'Bright Snare', 'Soft Snare'], pattern: [4, 12, 20, 28], accents: [], volume: 80, muted: false, solo: false },
+  { id: 'clap', label: 'CLAP', note: 39, sound: 'Studio Clap', sounds: ['Studio Clap', 'Wide Clap', 'Finger Snap'], pattern: [12, 28], accents: [], volume: 80, muted: false, solo: false },
+  { id: 'closed-hat', label: 'CLOSED HAT', note: 42, sound: 'Closed Hat', sounds: ['Closed Hat', 'Shaker', 'Tambourine'], pattern: [0, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 22, 24, 26, 28, 30], accents: [], volume: 80, muted: false, solo: false },
+  { id: 'open-hat', label: 'OPEN HAT', note: 46, sound: 'Open Hat', sounds: ['Open Hat', 'Ride', 'Crash'], pattern: [6, 14, 22, 30], accents: [], volume: 80, muted: false, solo: false },
+  { id: 'perc', label: 'PERC', note: 60, sound: 'Wood Block', sounds: ['Wood Block', 'Low Tom', 'Rim Click'], pattern: [7, 15, 23, 31], accents: [], volume: 80, muted: false, solo: false },
+  { id: 'ride', label: 'RIDE', note: 51, sound: 'Ride Bell', sounds: ['Ride Bell', 'Soft Ride', 'Crash'], pattern: [], accents: [], volume: 80, muted: false, solo: false },
+  { id: 'bass', label: '808 BASS', note: 35, sound: 'Sub 808', sounds: ['Sub 808', 'Sine Bass', 'Grit Bass'], pattern: [0, 10, 16, 24], accents: [], volume: 80, muted: false, solo: false }
 ];
+const soundKits = {
+  studio: ['Studio Kick', 'Dry Snare', 'Studio Clap', 'Closed Hat', 'Open Hat', 'Wood Block', 'Ride Bell', 'Sub 808'],
+  dusty: ['Deep Kick', 'Soft Snare', 'Finger Snap', 'Shaker', 'Ride', 'Low Tom', 'Soft Ride', 'Sine Bass'],
+  bright: ['Tight Kick', 'Bright Snare', 'Wide Clap', 'Tambourine', 'Crash', 'Rim Click', 'Ride Bell', 'Grit Bass'],
+  808: ['Deep Kick', 'Dry Snare', 'Wide Clap', 'Closed Hat', 'Open Hat', 'Rim Click', 'Ride Bell', 'Grit Bass']
+};
 
 const sequencer = document.querySelector('#sequencer');
 const tempoInput = document.querySelector('#tempo');
-const tempoValue = document.querySelector('#tempo-value');
-const promptInput = document.querySelector('#prompt');
+const tempoNumber = document.querySelector('#tempo-number');
+const tempoPreset = document.querySelector('#tempo-preset');
+const swingInput = document.querySelector('#swing');
+const swingValue = document.querySelector('#swing-value');
 const genreInput = document.querySelector('#genre');
+const kitPreset = document.querySelector('#kit-preset');
+const titleInput = document.querySelector('#beat-title');
+const savedBeats = document.querySelector('#saved-beats');
+const undoButton = document.querySelector('#undo');
+const redoButton = document.querySelector('#redo');
+const helpDialog = document.querySelector('#help-dialog');
 let audioContext;
 let timer;
 let currentStep = 0;
 let isPlaying = false;
 let energy = 'chill';
+let swing = 0;
+let history = [];
+let future = [];
+let selectedTrack = 0;
+let painting = false;
+let paintValue = false;
+let lastPainted = '';
 
 const requestedStyle = new URLSearchParams(location.search).get('style');
 if ([...genreInput.options].some(option => option.value === requestedStyle)) genreInput.value = requestedStyle;
+const sharedBeat = new URLSearchParams(location.search).get('beat');
+if (sharedBeat) {
+  try {
+    const bytes = Uint8Array.from(atob(sharedBeat), char => char.charCodeAt(0));
+    applyState(JSON.parse(new TextDecoder().decode(bytes)));
+  } catch { showStatus('This shared beat link could not be opened.'); }
+}
+
+function captureState() {
+  return {
+    title: titleInput.value, tempo: Number(tempoInput.value), swing, genre: genreInput.value, energy,
+    tracks: tracks.map(track => ({ id: track.id, sound: track.sound, pattern: [...track.pattern], accents: [...track.accents], volume: track.volume, muted: track.muted, solo: track.solo }))
+  };
+}
+
+function pushHistory() {
+  history.push(captureState());
+  if (history.length > 50) history.shift();
+  future = [];
+  updateHistoryButtons();
+}
+
+function applyState(state) {
+  if (!state || typeof state !== 'object' || !Array.isArray(state.tracks)) throw new Error('Invalid beat');
+  tracks.forEach(track => { track.pattern = []; track.accents = []; track.sound = track.sounds[0]; track.volume = 80; track.muted = false; track.solo = false; });
+  for (const saved of state.tracks) {
+    if (!saved || typeof saved !== 'object') continue;
+    const track = tracks.find(item => item.id === saved.id);
+    if (!track || !Array.isArray(saved.pattern)) continue;
+    track.pattern = saved.pattern.filter(step => Number.isInteger(step) && step >= 0 && step < stepCount);
+    track.accents = (Array.isArray(saved.accents) ? saved.accents : []).filter(step => track.pattern.includes(step));
+    if (track.sounds.includes(saved.sound)) track.sound = saved.sound;
+    if (Number.isFinite(saved.volume)) track.volume = Math.min(100, Math.max(0, saved.volume));
+    track.muted = saved.muted === true; track.solo = saved.solo === true;
+  }
+  if (Number.isFinite(Number(state.tempo))) setTempo(state.tempo);
+  setSwing(state.swing ?? 0);
+  if ([...genreInput.options].some(option => option.value === state.genre)) genreInput.value = state.genre;
+  if (['chill', 'steady', 'high'].includes(state.energy)) setEnergy(state.energy);
+  if (typeof state.title === 'string' && state.title) titleInput.value = state.title.slice(0, 48);
+  kitPreset.value = Object.entries(soundKits).find(([, voices]) => tracks.every((track, index) => track.sound === voices[index]))?.[0] || 'custom';
+  renderGrid();
+}
+
+function updateHistoryButtons() {
+  undoButton.disabled = history.length === 0;
+  redoButton.disabled = future.length === 0;
+}
+
+function undo() {
+  if (!history.length) return;
+  future.push(captureState());
+  applyState(history.pop());
+  updateHistoryButtons();
+  showStatus('Change undone.');
+}
+
+function redo() {
+  if (!future.length) return;
+  history.push(captureState());
+  applyState(future.pop());
+  updateHistoryButtons();
+  showStatus('Change restored.');
+}
 
 function renderGrid() {
   sequencer.replaceChildren();
-  for (const track of tracks) {
+  tracks.forEach((track, index) => {
     const row = document.createElement('div');
-    row.className = 'track-row';
+    row.className = `track-row${index === selectedTrack ? ' track-selected' : ''}${track.muted ? ' track-muted' : ''}${track.solo ? ' track-solo' : ''}`;
     row.dataset.track = track.id;
-    const name = document.createElement('div');
-    name.className = 'track-name';
+    const head = document.createElement('div'); head.className = 'track-head';
+    const name = document.createElement('div'); name.className = 'track-name';
     name.innerHTML = `<i class="track-dot"></i>${track.label}`;
+    const trackActions = document.createElement('div'); trackActions.className = 'track-actions';
+    [['M', 'muted', 'Mute'], ['S', 'solo', 'Solo']].forEach(([label, property, title]) => {
+      const button = document.createElement('button'); button.type = 'button'; button.className = `track-toggle${track[property] ? ' active' : ''}`;
+      button.textContent = label; button.title = `${title} ${track.label}`; button.setAttribute('aria-label', button.title); button.setAttribute('aria-pressed', track[property]);
+      button.addEventListener('click', () => { pushHistory(); track[property] = !track[property]; renderGrid(); showStatus(`${track.label} ${track[property] ? (property === 'muted' ? 'muted' : 'soloed') : (property === 'muted' ? 'unmuted' : 'solo off')}.`); });
+      trackActions.append(button);
+    });
+    head.append(name, trackActions);
+    const sound = document.createElement('select');
+    sound.className = 'track-sound';
+    sound.setAttribute('aria-label', `${track.label} sound, select to preview`);
+    track.sounds.forEach(label => {
+      const option = document.createElement('option'); option.value = label; option.textContent = label; option.selected = track.sound === label; sound.append(option);
+    });
+    sound.addEventListener('change', async () => {
+      pushHistory(); track.sound = sound.value; kitPreset.value = 'custom';
+      audioContext ||= new AudioContext(); await audioContext.resume();
+      playSound(audioContext, track, audioContext.currentTime, track.volume / 100);
+      showStatus(`${track.sound} preview.`);
+    });
+    const mix = document.createElement('label'); mix.className = 'track-mix'; mix.title = `${track.label} level ${track.volume}%`;
+    const level = document.createElement('input'); level.type = 'range'; level.min = 0; level.max = 100; level.value = track.volume;
+    level.setAttribute('aria-label', `${track.label} volume`);
+    level.addEventListener('pointerdown', pushHistory);
+    level.addEventListener('input', () => { track.volume = Number(level.value); mix.title = `${track.label} level ${track.volume}%`; });
+    level.addEventListener('keydown', event => { if (['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) pushHistory(); });
+    level.addEventListener('change', () => showStatus(`${track.label} level ${track.volume}%.`));
+    mix.append(level);
     const steps = document.createElement('div');
     steps.className = 'steps';
     for (let i = 0; i < stepCount; i++) {
       const step = document.createElement('button');
-      step.className = `step${track.pattern.includes(i) ? ' on' : ''}`;
-      step.setAttribute('aria-label', `${track.label}, step ${i + 1}`);
+      step.className = `step${track.pattern.includes(i) ? ' on' : ''}${track.accents.includes(i) ? ' accented' : ''}`;
+      step.dataset.step = i;
+      step.setAttribute('aria-label', `${track.label}, step ${i + 1}${track.accents.includes(i) ? ', accented' : ''}`);
       step.setAttribute('aria-pressed', track.pattern.includes(i));
-      step.addEventListener('click', () => {
-        track.pattern = track.pattern.includes(i) ? track.pattern.filter(n => n !== i) : [...track.pattern, i].sort((a, b) => a - b);
-        step.classList.toggle('on');
-        step.setAttribute('aria-pressed', step.classList.contains('on'));
-      });
       steps.append(step);
     }
-    row.append(name, steps);
+    row.append(head, sound, mix, steps);
     sequencer.append(row);
-  }
+  });
 }
 
-function noiseBuffer(duration) {
-  const buffer = audioContext.createBuffer(1, audioContext.sampleRate * duration, audioContext.sampleRate);
+function noiseBuffer(context, duration) {
+  const buffer = context.createBuffer(1, context.sampleRate * duration, context.sampleRate);
   const data = buffer.getChannelData(0);
   for (let i = 0; i < data.length; i++) data[i] = Math.random() * 2 - 1;
   return buffer;
 }
 
-function playKick(now) {
-  const osc = audioContext.createOscillator();
-  const gain = audioContext.createGain();
-  osc.frequency.setValueAtTime(145, now);
-  osc.frequency.exponentialRampToValueAtTime(42, now + 0.12);
-  gain.gain.setValueAtTime(0.75, now);
+function playKick(context, now, track, velocity = 1) {
+  const osc = context.createOscillator();
+  const gain = context.createGain();
+  const deep = track.sound === 'Deep Kick';
+  osc.frequency.setValueAtTime(deep ? 115 : track.sound === 'Tight Kick' ? 175 : 145, now);
+  osc.frequency.exponentialRampToValueAtTime(deep ? 35 : 42, now + 0.12);
+  gain.gain.setValueAtTime(0.75 * velocity, now);
   gain.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
-  osc.connect(gain).connect(audioContext.destination);
-  osc.start(now); osc.stop(now + 0.19);
+  osc.connect(gain).connect(context.destination); osc.start(now); osc.stop(now + 0.19);
 }
 
-function playNoise(now, { duration, frequency, gainValue, type = 'highpass', bursts = 1 }) {
+function playNoise(context, now, { duration, frequency, gainValue, type = 'highpass', bursts = 1 }) {
   for (let burst = 0; burst < bursts; burst++) {
     const start = now + burst * 0.018;
-    const source = audioContext.createBufferSource();
-    const filter = audioContext.createBiquadFilter();
-    const gain = audioContext.createGain();
-    source.buffer = noiseBuffer(duration);
-    filter.type = type;
-    filter.frequency.value = frequency;
-    gain.gain.setValueAtTime(gainValue, start);
-    gain.gain.exponentialRampToValueAtTime(0.001, start + duration);
-    source.connect(filter).connect(gain).connect(audioContext.destination);
-    source.start(start);
+    const source = context.createBufferSource();
+    const filter = context.createBiquadFilter();
+    const gain = context.createGain();
+    source.buffer = noiseBuffer(context, duration); filter.type = type; filter.frequency.value = frequency;
+    gain.gain.setValueAtTime(gainValue, start); gain.gain.exponentialRampToValueAtTime(0.001, start + duration);
+    source.connect(filter).connect(gain).connect(context.destination); source.start(start);
   }
 }
 
-function playSound(trackId) {
-  const now = audioContext.currentTime;
-  if (trackId === 'kick') return playKick(now);
-  if (trackId === 'snare') return playNoise(now, { duration: 0.12, frequency: 1000, gainValue: 0.28 });
-  if (trackId === 'clap') return playNoise(now, { duration: 0.1, frequency: 1400, gainValue: 0.14, bursts: 3 });
-  if (trackId === 'closed-hat') return playNoise(now, { duration: 0.035, frequency: 7500, gainValue: 0.08 });
-  if (trackId === 'open-hat') return playNoise(now, { duration: 0.16, frequency: 6500, gainValue: 0.1 });
-
-  const osc = audioContext.createOscillator();
-  const gain = audioContext.createGain();
-  osc.type = 'sine';
-  osc.frequency.setValueAtTime(70, now);
-  osc.frequency.exponentialRampToValueAtTime(42, now + 0.22);
-  gain.gain.setValueAtTime(0.32, now);
-  gain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
-  osc.connect(gain).connect(audioContext.destination);
-  osc.start(now); osc.stop(now + 0.29);
+function playSound(context, track, now, velocity = 1) {
+  if (track.id === 'kick') return playKick(context, now, track, velocity);
+  if (track.id === 'snare') return playNoise(context, now, { duration: 0.12, frequency: track.sound === 'Bright Snare' ? 1800 : track.sound === 'Soft Snare' ? 650 : 1000, gainValue: 0.28 * velocity });
+  if (track.id === 'clap') return playNoise(context, now, { duration: 0.1, frequency: track.sound === 'Finger Snap' ? 2600 : 1400, gainValue: 0.14 * velocity, bursts: track.sound === 'Wide Clap' ? 5 : 3 });
+  if (track.id === 'closed-hat') return playNoise(context, now, { duration: 0.055, frequency: track.sound === 'Shaker' ? 4200 : track.sound === 'Tambourine' ? 6000 : 7500, gainValue: 0.08 * velocity, bursts: track.sound === 'Shaker' ? 2 : 1 });
+  if (track.id === 'open-hat') return playNoise(context, now, { duration: track.sound === 'Crash' ? 0.32 : 0.16, frequency: track.sound === 'Ride' ? 5200 : 6500, gainValue: 0.1 * velocity });
+  if (track.id === 'perc') {
+    const settings = track.sound === 'Low Tom' ? { frequency: 180, duration: 0.16, type: 'lowpass' } : track.sound === 'Rim Click' ? { frequency: 2400, duration: 0.045 } : { frequency: 1250, duration: 0.07, type: 'bandpass' };
+    return playNoise(context, now, { ...settings, gainValue: 0.16 * velocity });
+  }
+  if (track.id === 'ride') return playNoise(context, now, { duration: track.sound === 'Crash' ? 0.32 : 0.2, frequency: track.sound === 'Soft Ride' ? 4800 : 7200, gainValue: 0.075 * velocity });
+  const osc = context.createOscillator(); const gain = context.createGain();
+  osc.type = track.sound === 'Grit Bass' ? 'sawtooth' : 'sine';
+  osc.frequency.setValueAtTime(track.sound === 'Sine Bass' ? 90 : 70, now); osc.frequency.exponentialRampToValueAtTime(42, now + 0.22);
+  gain.gain.setValueAtTime(0.32 * velocity, now); gain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+  osc.connect(gain).connect(context.destination); osc.start(now); osc.stop(now + 0.29);
 }
 
 function tick() {
-  const rows = [...sequencer.querySelectorAll('.track-row')];
-  rows.forEach((row, index) => {
-    const step = row.querySelectorAll('.step')[currentStep];
-    step.classList.add('playing');
-    setTimeout(() => step.classList.remove('playing'), 90);
-    if (tracks[index].pattern.includes(currentStep)) playSound(tracks[index].id);
+  const playedStep = currentStep;
+  tracks.forEach(track => {
+    const row = sequencer.querySelector(`[data-track="${track.id}"]`);
+    const step = row?.querySelectorAll('.step')[currentStep];
+    if (!step) return;
+    step.classList.add('playing'); setTimeout(() => step.classList.remove('playing'), 90);
+    if (track.pattern.includes(currentStep) && trackAudible(track)) playSound(audioContext, track, audioContext.currentTime, (track.accents.includes(currentStep) ? 1 : 0.72) * track.volume / 100);
   });
   currentStep = (currentStep + 1) % stepCount;
+  return playedStep;
 }
 
-function stepDuration() {
-  return 60000 / Number(tempoInput.value) / 4;
+function stepDuration(step = currentStep) {
+  const base = 60000 / Number(tempoInput.value) / 4;
+  return base * (step % 2 ? 1 - swing / 100 : 1 + swing / 100);
+}
+
+function scheduleStep() {
+  if (!isPlaying) return;
+  const playedStep = tick();
+  timer = setTimeout(scheduleStep, stepDuration(playedStep));
 }
 
 async function togglePlayback() {
   if (isPlaying) {
-    clearInterval(timer); timer = undefined; isPlaying = false;
-    document.querySelector('#play-icon').textContent = '▶';
-    document.querySelector('#play-label').textContent = 'Play';
-    return;
+    clearTimeout(timer); timer = undefined; isPlaying = false;
+    document.querySelector('#play-icon').textContent = '▶'; document.querySelector('#play-label').textContent = 'Play'; return;
   }
-  audioContext ||= new AudioContext();
-  await audioContext.resume();
-  isPlaying = true;
-  document.querySelector('#play-icon').textContent = 'Ⅱ';
-  document.querySelector('#play-label').textContent = 'Pause';
-  tick();
-  timer = setInterval(tick, stepDuration());
+  audioContext ||= new AudioContext(); await audioContext.resume(); isPlaying = true;
+  document.querySelector('#play-icon').textContent = 'Ⅱ'; document.querySelector('#play-label').textContent = 'Pause'; scheduleStep();
+}
+
+function setTempo(value) {
+  const tempo = Math.min(160, Math.max(60, Math.round(Number(value) || 92)));
+  tempoInput.value = tempo; tempoNumber.value = tempo;
+  if (isPlaying) { clearTimeout(timer); timer = setTimeout(scheduleStep, stepDuration((currentStep + stepCount - 1) % stepCount)); }
+}
+
+function setSwing(value) {
+  swing = Math.min(50, Math.max(0, Math.round(Number(value) || 0)));
+  swingInput.value = swing;
+  swingValue.textContent = `${swing}%`;
+  if (isPlaying) { clearTimeout(timer); timer = setTimeout(scheduleStep, stepDuration((currentStep + stepCount - 1) % stepCount)); }
+}
+
+function setEnergy(value) {
+  energy = value;
+  document.querySelector('.energy.active')?.classList.remove('active');
+  document.querySelector(`.energy[data-energy="${value}"]`)?.classList.add('active');
 }
 
 function generatePattern() {
-  const genre = document.querySelector('#genre').value;
+  pushHistory();
+  const genre = genreInput.value;
   const base = {
-    hiphop: { kick: [0, 7, 10], snare: [4, 12], clap: [12], 'closed-hat': [0, 2, 4, 6, 8, 10, 12, 14], 'open-hat': [6, 14], bass: [0, 10] },
-    trap: { kick: [0, 6, 10, 14], snare: [4, 12], clap: [12], 'closed-hat': [0, 2, 3, 4, 6, 8, 10, 11, 12, 14], 'open-hat': [6, 14], bass: [0, 10, 14] },
-    lofi: { kick: [0, 10], snare: [4, 12], clap: [], 'closed-hat': [0, 3, 4, 7, 8, 11, 12, 15], 'open-hat': [14], bass: [0, 10] },
-    house: { kick: [0, 4, 8, 12], snare: [4, 12], clap: [4, 12], 'closed-hat': [2, 6, 10, 14], 'open-hat': [6, 14], bass: [0, 8] },
-    afro: { kick: [0, 5, 8, 11], snare: [4, 12], clap: [12], 'closed-hat': [0, 2, 4, 6, 8, 10, 12, 14], 'open-hat': [6, 14], bass: [0, 8, 11] }
+    hiphop: { kick: [0, 7, 10], snare: [4, 12], clap: [12], 'closed-hat': [0, 2, 4, 6, 8, 10, 12, 14], 'open-hat': [6, 14], perc: [7, 15], ride: [], bass: [0, 10] },
+    trap: { kick: [0, 6, 10, 14], snare: [4, 12], clap: [12], 'closed-hat': [0, 2, 3, 4, 6, 8, 10, 11, 12, 14], 'open-hat': [6, 14], perc: [7, 15], ride: [], bass: [0, 10, 14] },
+    lofi: { kick: [0, 10], snare: [4, 12], clap: [], 'closed-hat': [0, 3, 4, 7, 8, 11, 12, 15], 'open-hat': [14], perc: [7], ride: [14], bass: [0, 10] },
+    house: { kick: [0, 4, 8, 12], snare: [4, 12], clap: [4, 12], 'closed-hat': [2, 6, 10, 14], 'open-hat': [6, 14], perc: [], ride: [2, 6, 10, 14], bass: [0, 8] },
+    afro: { kick: [0, 5, 8, 11], snare: [4, 12], clap: [12], 'closed-hat': [0, 2, 4, 6, 8, 10, 12, 14], 'open-hat': [6, 14], perc: [3, 7, 11, 15], ride: [], bass: [0, 8, 11] }
   }[genre];
-  const density = energy === 'high' ? 0.88 : energy === 'steady' ? 0.55 : 0.25;
   tracks.forEach(track => {
-    const firstBar = [...base[track.id]];
-    const secondBar = firstBar.map(step => step + stepsPerBar);
+    const firstBar = [...base[track.id]], secondBar = firstBar.map(step => step + stepsPerBar);
     if (track.id === 'kick' && genre !== 'house') secondBar.push(22);
     if (track.id === 'closed-hat' && energy === 'high') secondBar.push(19, 27);
-    track.pattern = [...firstBar, ...secondBar];
-    for (let step = 0; step < stepCount; step++) {
-      const chance = density * (track.id.includes('hat') ? 0.28 : 0.12);
-      if (!track.pattern.includes(step) && Math.random() < chance) track.pattern.push(step);
-    }
-    track.pattern.sort((a, b) => a - b);
+    if (track.id === 'perc' && energy === 'high') secondBar.push(19, 27);
+    track.pattern = [...firstBar, ...secondBar]; track.accents = [];
+    if (energy === 'steady' && track.id.includes('hat')) track.pattern.push(1, 9, 17, 25);
+    if (energy === 'high' && track.id.includes('hat')) track.pattern.push(1, 3, 9, 11, 17, 21, 25, 29);
+    track.pattern = [...new Set(track.pattern)].sort((a, b) => a - b);
   });
+  if (!titleInput.value || titleInput.value === 'Untitled groove') {
+    titleInput.value = `${genreInput.selectedOptions[0].text} groove`;
+  }
   renderGrid();
-  const mood = promptInput.value.trim().split(/\s+/).slice(0, 3).join(' ').toUpperCase();
-  document.querySelector('#beat-name').textContent = mood || `${genre.toUpperCase()} GROOVE`;
+  showStatus(`${genreInput.selectedOptions[0].text} ${energy} pattern ready.`);
 }
 
-tempoInput.addEventListener('input', () => {
-  tempoValue.textContent = tempoInput.value;
-  if (isPlaying) { clearInterval(timer); timer = setInterval(tick, stepDuration()); }
-});
-promptInput.addEventListener('input', () => { document.querySelector('#char-count').textContent = `${promptInput.value.length} / 180`; });
-document.querySelectorAll('.quick-prompts button').forEach(button => button.addEventListener('click', () => {
-  promptInput.value = button.dataset.prompt;
-  promptInput.dispatchEvent(new Event('input'));
-}));
-document.querySelectorAll('.energy').forEach(button => button.addEventListener('click', () => {
-  document.querySelector('.energy.active').classList.remove('active');
-  button.classList.add('active'); energy = button.dataset.energy;
-}));
+function trackAudible(track) {
+  const soloed = tracks.some(item => item.solo);
+  return track.volume > 0 && !track.muted && (!soloed || track.solo);
+}
+
+function clearBeat() {
+  pushHistory(); tracks.forEach(track => { track.pattern = []; track.accents = []; });
+  renderGrid(); showStatus('Beat cleared. Undo to restore it.');
+}
+
+function setStep(track, stepNumber, enabled) {
+  if (lastPainted === `${track.id}:${stepNumber}`) return;
+  lastPainted = `${track.id}:${stepNumber}`;
+  const exists = track.pattern.includes(stepNumber);
+  if (exists === enabled) return;
+  track.pattern = enabled ? [...track.pattern, stepNumber].sort((a, b) => a - b) : track.pattern.filter(step => step !== stepNumber);
+  if (!enabled) track.accents = track.accents.filter(step => step !== stepNumber);
+  const button = sequencer.querySelector(`[data-track="${track.id}"] [data-step="${stepNumber}"]`);
+  button.classList.toggle('on', enabled); button.setAttribute('aria-pressed', enabled);
+  button.setAttribute('aria-label', `${track.label}, step ${stepNumber + 1}${track.accents.includes(stepNumber) ? ', accented' : ''}`);
+}
+
+function handleStepPointer(event) {
+  const button = event.target.closest('.step');
+  if (!button) return;
+  const track = tracks.find(item => item.id === button.closest('.track-row').dataset.track);
+  const stepNumber = Number(button.dataset.step);
+  if (event.type === 'pointerdown') {
+    event.preventDefault(); pushHistory(); lastPainted = '';
+    if (event.shiftKey && track.pattern.includes(stepNumber)) {
+      track.accents = track.accents.includes(stepNumber) ? track.accents.filter(step => step !== stepNumber) : [...track.accents, stepNumber];
+      button.classList.toggle('accented', track.accents.includes(stepNumber));
+      button.setAttribute('aria-label', `${track.label}, step ${stepNumber + 1}${track.accents.includes(stepNumber) ? ', accented' : ''}`);
+      return;
+    }
+    paintValue = !track.pattern.includes(stepNumber); painting = true; setStep(track, stepNumber, paintValue);
+  } else if (painting) setStep(track, stepNumber, paintValue);
+}
+
+function handleStepKeyboard(event) {
+  if (event.detail !== 0) return;
+  const button = event.target.closest('.step');
+  if (!button) return;
+  const track = tracks.find(item => item.id === button.closest('.track-row').dataset.track);
+  const stepNumber = Number(button.dataset.step);
+  pushHistory();
+  if (event.shiftKey && track.pattern.includes(stepNumber)) {
+    track.accents = track.accents.includes(stepNumber) ? track.accents.filter(step => step !== stepNumber) : [...track.accents, stepNumber];
+    button.classList.toggle('accented', track.accents.includes(stepNumber));
+    button.setAttribute('aria-label', `${track.label}, step ${stepNumber + 1}${track.accents.includes(stepNumber) ? ', accented' : ''}`);
+    return;
+  }
+  setStep(track, stepNumber, !track.pattern.includes(stepNumber));
+}
+
+function serializeShare() {
+  const bytes = new TextEncoder().encode(JSON.stringify(captureState()));
+  let binary = ''; bytes.forEach(byte => binary += String.fromCharCode(byte));
+  return btoa(binary);
+}
+
+function saveBeat() {
+  const beat = captureState();
+  beat.id = `${Date.now()}`;
+  const library = readSavedBeats();
+  library.unshift(beat);
+  try {
+    localStorage.setItem('aibeatmaker-beats', JSON.stringify(library.slice(0, 30)));
+    refreshSavedBeats(); savedBeats.value = beat.id; showStatus('Saved in this browser.');
+  } catch { showStatus('Could not save this beat in browser storage.'); }
+}
+
+function readSavedBeats() {
+  try {
+    const saved = JSON.parse(localStorage.getItem('aibeatmaker-beats') || '[]');
+    return Array.isArray(saved) ? saved.filter(beat => beat && typeof beat.id === 'string' && Array.isArray(beat.tracks)) : [];
+  } catch { return []; }
+}
+
+function refreshSavedBeats() {
+  const selected = savedBeats.value;
+  const library = readSavedBeats();
+  savedBeats.replaceChildren(new Option('Saved beats', ''));
+  library.forEach(beat => {
+    const title = typeof beat.title === 'string' && beat.title ? beat.title : 'Untitled groove';
+    const tempo = Number.isFinite(Number(beat.tempo)) ? Number(beat.tempo) : 92;
+    savedBeats.add(new Option(`${title} · ${tempo} BPM`, beat.id));
+  });
+  if (library.some(beat => beat.id === selected)) savedBeats.value = selected;
+}
+
+function downloadMidi() {
+  const vlq = value => { let buffer = value & 0x7f; const bytes = []; while ((value >>= 7)) { buffer <<= 8; buffer |= ((value & 0x7f) | 0x80); } while (true) { bytes.push(buffer & 0xff); if (buffer & 0x80) buffer >>= 8; else break; } return bytes; };
+  const writeText = value => [...new TextEncoder().encode(value)];
+  const tempo = Math.round(60000000 / Number(tempoInput.value));
+  const stepTick = step => Math.floor(step / 2) * 240 + (step % 2 ? Math.round(120 * (1 + swing / 100)) : 0);
+  const chunk = (id, data) => [...writeText(id), (data.length >>> 24) & 255, (data.length >>> 16) & 255, (data.length >>> 8) & 255, data.length & 255, ...data];
+  const trackChunk = events => {
+    events.sort((a, b) => a.tick - b.tick || a.order - b.order);
+    let previous = 0; const data = [];
+    for (const event of events) { data.push(...vlq(event.tick - previous), ...event.bytes); previous = event.tick; }
+    data.push(...vlq(Math.max(0, 3840 - previous)), 0xff, 0x2f, 0);
+    return chunk('MTrk', data);
+  };
+  const conductor = [
+    { tick: 0, order: 0, bytes: [0xff, 0x51, 3, (tempo >> 16) & 255, (tempo >> 8) & 255, tempo & 255] },
+    { tick: 0, order: 1, bytes: [0xff, 0x58, 4, 4, 2, 24, 8] }
+  ];
+  const chunks = [trackChunk(conductor)];
+  tracks.forEach(track => {
+    const name = writeText(track.label);
+    const events = [{ tick: 0, order: -1, bytes: [0xff, 0x03, ...vlq(name.length), ...name] }];
+    const channel = track.id === 'bass' ? 0 : 9;
+    track.pattern.forEach(step => {
+      const start = stepTick(step);
+      const next = step === stepCount - 1 ? 3840 : stepTick(step + 1);
+      if (!trackAudible(track)) return;
+      const velocity = Math.round((track.accents.includes(step) ? 122 : 82) * track.volume / 100);
+      events.push({ tick: start, order: 1, bytes: [0x90 + channel, track.note, velocity] });
+      events.push({ tick: Math.min(start + 80, next - 1), order: 0, bytes: [0x80 + channel, track.note, 0] });
+    });
+    chunks.push(trackChunk(events));
+  });
+  const file = new Uint8Array([...chunk('MThd', [0, 1, 0, chunks.length, 1, 0xe0]), ...chunks.flat()]);
+  const url = URL.createObjectURL(new Blob([file], { type: 'audio/midi' }));
+  downloadUrl(url, '.mid');
+  showStatus('MIDI downloaded.');
+}
+
+function safeFilename(extension) {
+  const name = titleInput.value.trim().normalize('NFKD').replace(/[^a-z0-9]+/gi, '-').replace(/^-|-$/g, '').toLowerCase() || 'beat';
+  return `${name}${extension}`;
+}
+
+function downloadUrl(url, extension) {
+  const anchor = document.createElement('a');
+  anchor.href = url; anchor.download = safeFilename(extension); anchor.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+function encodeWav(samples, sampleRate) {
+  const bytesPerSample = 2;
+  const dataSize = samples.length * bytesPerSample;
+  const buffer = new ArrayBuffer(44 + dataSize);
+  const view = new DataView(buffer);
+  const write = (offset, value) => [...value].forEach((char, index) => view.setUint8(offset + index, char.charCodeAt(0)));
+  write(0, 'RIFF'); view.setUint32(4, 36 + dataSize, true); write(8, 'WAVE');
+  write(12, 'fmt '); view.setUint32(16, 16, true); view.setUint16(20, 1, true);
+  view.setUint16(22, 1, true); view.setUint32(24, sampleRate, true); view.setUint32(28, sampleRate * bytesPerSample, true);
+  view.setUint16(32, bytesPerSample, true); view.setUint16(34, 16, true); write(36, 'data'); view.setUint32(40, dataSize, true);
+  let peak = 0;
+  for (const sample of samples) peak = Math.max(peak, Math.abs(sample));
+  const gain = peak > 0.94 ? 0.94 / peak : 1;
+  for (let index = 0; index < samples.length; index++) {
+    const sample = Math.max(-1, Math.min(1, samples[index] * gain));
+    view.setInt16(44 + index * bytesPerSample, sample < 0 ? sample * 0x8000 : sample * 0x7fff, true);
+  }
+  return new Blob([buffer], { type: 'audio/wav' });
+}
+
+async function downloadWav() {
+  const button = document.querySelector('#download-wav');
+  button.disabled = true;
+  showStatus('Rendering WAV…');
+  try {
+    const OfflineContext = window.OfflineAudioContext || window.webkitOfflineAudioContext;
+    if (!OfflineContext) throw new Error('WAV export is not supported in this browser.');
+    const sampleRate = 44100;
+    const duration = (stepCount * 60000 / Number(tempoInput.value) / 4) / 1000 + 1;
+    const context = new OfflineContext(1, Math.ceil(sampleRate * duration), sampleRate);
+    let start = 0;
+    const baseStep = 60000 / Number(tempoInput.value) / 4 / 1000;
+    for (let step = 0; step < stepCount; step++) {
+      for (const track of tracks) {
+        if (track.pattern.includes(step) && trackAudible(track)) playSound(context, track, start, (track.accents.includes(step) ? 1 : 0.72) * track.volume / 100);
+      }
+      start += baseStep * (step % 2 ? 1 - swing / 100 : 1 + swing / 100);
+    }
+    const rendered = await context.startRendering();
+    const url = URL.createObjectURL(encodeWav(rendered.getChannelData(0), sampleRate));
+    downloadUrl(url, '.wav');
+    showStatus('WAV downloaded.');
+  } catch (error) {
+    showStatus(error.message || 'Could not render WAV.');
+  } finally {
+    button.disabled = false;
+  }
+}
+
+function showStatus(message) {
+  const status = document.querySelector('#status-message'); status.textContent = message;
+  clearTimeout(showStatus.timer); showStatus.timer = setTimeout(() => status.textContent = '', 3500);
+}
+
+function selectTrack(delta) {
+  selectedTrack = (selectedTrack + delta + tracks.length) % tracks.length; renderGrid();
+  sequencer.querySelector(`[data-track="${tracks[selectedTrack].id}"] .step`)?.focus();
+}
+
+function setEnergyFromButton(button) { setEnergy(button.dataset.energy); }
+
+function applySoundKit(name) {
+  const voices = soundKits[name];
+  if (!voices) return;
+  pushHistory();
+  tracks.forEach((track, index) => { track.sound = voices[index]; });
+  renderGrid(); showStatus(`${kitPreset.selectedOptions[0].text} synth kit selected.`);
+}
+
+tempoInput.addEventListener('input', () => { tempoPreset.value = ''; setTempo(tempoInput.value); });
+tempoNumber.addEventListener('change', () => { tempoPreset.value = ''; setTempo(tempoNumber.value); });
+tempoPreset.addEventListener('change', () => { if (tempoPreset.value) { setTempo(tempoPreset.value); showStatus(`${tempoPreset.selectedOptions[0].text} selected.`); } });
+swingInput.addEventListener('input', () => setSwing(swingInput.value));
+document.querySelectorAll('.energy').forEach(button => button.addEventListener('click', () => setEnergyFromButton(button)));
+kitPreset.addEventListener('change', () => applySoundKit(kitPreset.value));
 document.querySelector('#generate').addEventListener('click', generatePattern);
 document.querySelector('#play').addEventListener('click', togglePlayback);
-document.querySelector('#clear').addEventListener('click', () => { tracks.forEach(track => track.pattern = []); renderGrid(); });
+document.querySelector('#clear').addEventListener('click', clearBeat);
+document.querySelector('#save-beat').addEventListener('click', saveBeat);
+document.querySelector('#download-midi').addEventListener('click', downloadMidi);
+document.querySelector('#download-wav').addEventListener('click', downloadWav);
+document.querySelector('#share-beat').addEventListener('click', async () => {
+  const url = new URL(location.href); url.searchParams.delete('style'); url.searchParams.set('beat', serializeShare());
+  try { await navigator.clipboard.writeText(url.href); showStatus('Share link copied.'); }
+  catch { window.history.replaceState(null, '', url); showStatus('Share link is ready in the address bar.'); }
+});
+document.querySelector('#help').addEventListener('click', () => helpDialog.showModal());
+document.querySelector('#undo').addEventListener('click', undo);
+document.querySelector('#redo').addEventListener('click', redo);
+savedBeats.addEventListener('change', () => {
+  const beat = readSavedBeats().find(item => item.id === savedBeats.value);
+  if (beat) { pushHistory(); applyState(beat); showStatus('Beat loaded.'); }
+});
+sequencer.addEventListener('pointerdown', handleStepPointer);
+sequencer.addEventListener('pointerenter', handleStepPointer, true);
+sequencer.addEventListener('click', handleStepKeyboard);
+document.addEventListener('pointerup', () => { painting = false; lastPainted = ''; });
 document.addEventListener('keydown', event => {
-  if (event.key === 'Enter' && (event.metaKey || event.ctrlKey)) generatePattern();
+  const typing = ['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement?.tagName);
+  const interactive = event.target.closest('button, a, input, textarea, select, [contenteditable="true"]');
+  if (event.code === 'Space' && !interactive) { event.preventDefault(); togglePlayback(); }
+  if (event.key === '?' && !typing && !helpDialog.open) helpDialog.showModal();
+  if (!typing && (event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'z') { event.preventDefault(); event.shiftKey ? redo() : undo(); }
+  if (event.key === 'Enter' && (event.metaKey || event.ctrlKey) && !typing) generatePattern();
+  if (!typing && event.key === 'ArrowDown') { event.preventDefault(); selectTrack(1); }
+  if (!typing && event.key === 'ArrowUp') { event.preventDefault(); selectTrack(-1); }
+  if (!typing && event.key === 'Delete' && (!interactive || event.target.closest('.step'))) clearBeat();
 });
 
-renderGrid();
+refreshSavedBeats(); renderGrid(); updateHistoryButtons();
