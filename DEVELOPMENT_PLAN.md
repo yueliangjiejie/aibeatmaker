@@ -37,7 +37,7 @@ MVP 明确不做：
 
 - 前端：现有单页原型升级（vanilla JS + Web Audio），保持轻量
 - AI 后端：Cloudflare Worker + 便宜 LLM（GLM / Claude Haiku 级）→ JSON schema 约束输出；限流 + 每日成本上限
-- 部署：Cloudflare Pages（主站）+ Workers（/api/generate）
+- 部署：Cloudflare Worker Static Assets（主站）+ 同 Worker 的 `/api/generate`
 - 统计：CF Web Analytics + Worker 侧事件计数（生成/导出/付费点击）
 - 域名：aibeatmaker.org
 
@@ -46,7 +46,8 @@ MVP 明确不做：
 - [x] 域名 aibeatmaker.org 已购买并已添加到 Cloudflare（用户于 2026-11-13 确认/截图）
 - [x] 在 Spaceship 设置 Cloudflare nameservers（截图显示 `keira.ns.cloudflare.com`、`max.ns.cloudflare.com`，与 Cloudflare 分配值一致）
 - [x] Cloudflare 已显示域名受保护（用户截图确认 zone 已激活）
-- [ ] 添加站点 DNS 记录并连接 Pages 部署；此前 DNS 记录页显示 0/200，尚未证明源站已接入
+- [x] 将根域名 `aibeatmaker.org` 绑定到已部署的 Worker `aibeatmaker`（Cloudflare 截图显示类型为「生产」）
+- [x] 删除不需要的 `*.aibeatmaker.org/*` 通配子域路由；仅保留根域名生产绑定（用户截图确认）
 - [ ] SERP 复核：ai beat maker 当前前 10 的站、是否出 AI Overview、luna music 现状
 - [ ] 复核词量与 SEO KD（课堂记录约 5000/月、KD 55；广告竞争度不能代替 SEO KD）
 - [ ] 域名接入 CF，建 GSC / CF Analytics
@@ -54,15 +55,17 @@ MVP 明确不做：
 ## 4. Phase 1 — MVP 上线
 
 - [ ] 将本地随机 pattern 原型替换为真实 LLM 生成；Worker/API 接通前，页面继续明确标注当前能力范围
-- [ ] 6 轨 + swing + 2 小节
+- [x] 6 轨 + 2 小节可编辑 step sequencer（本地合成音色）
+- [ ] Swing 控制与播放调度
 - [ ] WAV 导出（OfflineAudioContext）+ 水印逻辑
 - [ ] 分享 URL（pattern 编码）
 - [ ] 定价页（$99/年 与 $19.9 作为待验证价格假设）+ 支付：评估 Lemon Squeezy 或 Paddle；上线前核实当前地区准入、费用、税务处理与退款要求
 - [ ] 商业发布前准备 Privacy / Terms / 退款 / 联系方式；这些页面本身不保证搜索收录，支付服务商准入与要求另行核实
 - [ ] On-page SEO：title / H1 / FAQ schema / canonical / OG title-description-image
-- [ ] Technical SEO：确认正式域名后配置 robots.txt 与单 URL sitemap；验证 HTTPS、www/non-www 收敛及页面返回 200
-- [ ] 部署后按 search-visibility-launch-audit 跑 robots、爬虫 UA 可达性、head/noindex/canonical、sitemap 逐 URL 和内链检查；修复后复跑并保存状态码证据
-- [ ] 部署 CF Pages + 自定义域名 + HTTPS
+- [x] 配置并部署 robots.txt、单 URL sitemap、canonical 与基础 Open Graph 标签
+- [x] 部署后核验：主页/爬虫 UA 200，robots.txt 200 且含 Sitemap，sitemap.xml 200 并且首页 URL 200；`www` 未配置，canonical 固定到 apex
+- [x] 部署后复跑 search-visibility-launch-audit；Google、Bing、百度、Yandex、OpenAI Search、Perplexity 等 14 种 UA 均可达
+- [x] 用 Wrangler 将本仓库 Worker Static Assets 部署到 `aibeatmaker`（生产版本 `cbf8a4f6-c698-4437-979f-5a7171704cfb`；GitHub Builds 是否连接仍待核实）
 
 验收：陌生用户可 搜到 → 生成 → 编辑 → 试听 → 导出带水印 WAV；支付沙箱走通；GSC 已验证站点并成功提交 sitemap，首页抓取/索引状态可观测。是否进入索引单独跟踪，不作为提交动作的同义词。
 
@@ -95,24 +98,28 @@ MVP 明确不做：
 
 ## 8. 当前状态
 
-- ✅ 阶段 0 原型已完成（index.html / styles.css / app.js）：3 轨 16 步、Web Audio 本地合成、风格预设
+- ✅ 6 轨 32 步编辑器已完成首版：kick / snare / clap / closed hat / open hat / 808 bass；支持本地合成试听和风格预设
 - ⚠️ 当前"生成"为本地随机（Math.random），上线前必须替换为真 AI
-- 域名 aibeatmaker.org：已购，Spaceship nameservers 与 Cloudflare 分配值一致，Cloudflare Overview 已显示域名受保护/zone 激活；DNS 记录和站点源站仍未接入
+- 域名 aibeatmaker.org：已购、zone 已激活，根域名已绑定 Worker `aibeatmaker` 生产环境；通配子域路由已删除。用户于 2026-11-13 确认首页可打开。
+- Worker 是当前生产托管目标。仓库新增 Worker Static Assets 配置和构建脚本；本地代码已部署，GitHub 自动部署是否连接仍待核实。
+- 2026-11-13 UTC：Worker `aibeatmaker` 已部署版本 `cbf8a4f6-c698-4437-979f-5a7171704cfb`，包含首页、6 轨 32 步编辑器、robots.txt、sitemap.xml 和基础 canonical/OG 标签。
+- GSC `sc-domain:aibeatmaker.org`：2026-11-13 已提交 `https://aibeatmaker.org/sitemap.xml`，界面状态“成功”，已发现 1 个网页；此状态不代表该 URL 已编入 Google 索引。
 
 ## 9. 数据与对外声明审计记录（2026-11-13）
 
 - 课堂搜索量/KD、案例流量与收入、域名在售判断：来源是课堂记录；目前没有随项目保存的原始导出、第三方报表或可复查时间窗口。保留课堂数字，但不得对外表述为已核实数据或本项目预测。
 - 可复核的公开参考：Builders HQ 报告其 2025-10 至 2026-09 全球 Google Ads Keyword Planner 数据中，`ai beat maker` 月均 6.6K，2026-09 为 5.4K；该来源说明数字为 Google Ads 搜索量估算，广告竞争度不是 SEO KD。链接：https://buildershq.net/keywords/ai-beat-maker 。仅作方向对照，非 Google 官方页面。
-- 域名：Spaceship 截图显示 `aibeatmaker.com` 已注册、`.org` 当时可作为建议项；用户随后确认已购买 `aibeatmaker.org`。后续截图显示 Spaceship nameservers 为 `keira.ns.cloudflare.com` 与 `max.ns.cloudflare.com`，和 Cloudflare zone 指定值一致；Cloudflare Overview 现显示域名受保护，确认 zone 激活。此前 DNS 面板 0/200 条记录，站点源站仍未接入。
-- 产品能力：当前原型是基于风格预设和随机密度的本地 pattern 草稿 + Web Audio 合成试听；prompt 只用于结果标题，不控制 pattern。未接 AI 服务、WAV 导出、账号或支付。UI 已补充此边界。
+- 域名：Spaceship 截图显示 `aibeatmaker.com` 已注册、`.org` 当时可作为建议项；用户随后确认已购买 `aibeatmaker.org`。后续截图显示 Spaceship nameservers 为 `keira.ns.cloudflare.com` 与 `max.ns.cloudflare.com`，和 Cloudflare zone 指定值一致；Cloudflare Overview 现显示域名受保护，确认 zone 激活。早期 DNS 面板曾为 0/200 条记录；之后根域名已绑定 Worker，用户确认首页可打开。
+- 产品能力：当前原型是基于风格预设和随机密度的本地 2 小节 pattern 草稿 + Web Audio 合成试听；prompt 只用于结果标题，不控制 pattern。未接 AI 服务、WAV 导出、账号或支付。UI 已补充此边界。
 - 授权：尚未完成法律/服务条款核验，当前不作商用许可承诺。
 
 ## 10. 搜索可见性审计记录（2026-11-13）
 
-- 阶段：域名已购，注册商 nameservers 与 Cloudflare 指定值一致，Cloudflare Overview 显示 zone 已激活/域名受保护；DNS 记录此前为 0/200，项目仍只有本地静态原型，未发现部署配置。不能对线上 robots、CDN 边缘爬虫访问、验证文件状态码、sitemap URL 活性或部署漂移作结论。
-- 当前 `index.html` 有 title 与 meta description；未设置 canonical、OG/Twitter 分享元信息或社交图片。正式域名尚未确认，因此这些绝对 URL 类字段暂不写入。
-- 项目没有 `robots.txt`、`sitemap.xml`、站长平台验证 token 或子页面路由；发布单页 MVP 前需根据最终域名补齐 robots/sitemap/canonical，并验证搜索爬虫实际收到的响应。
-- 用户提供的 Spaceship 与 Cloudflare 截图显示 nameserver 值一致（`keira.ns.cloudflare.com`、`max.ns.cloudflare.com`）；Cloudflare Overview 后续显示域名受保护，zone 激活已确认。DNS 记录此前 0/200，站点源站未接入。
-- Cloudflare Overview 中“自动同步 robots.txt”开关显示开启；尚未读取到线上 robots.txt 的实际响应和规则。只在部署后依据实际响应检查是否存在托管注入及对 Googlebot/Bingbot 的影响，不根据开关状态单独推断阻拦。
-- 本次外部读取主页和 `/robots.txt` 均失败，未取得 HTTP 状态码/响应正文；这不是 404/403 的证据，不能判断具体失败层。项目仍须等源站部署后执行爬虫可达性和 sitemap 巡检。
-- 下一次线上验收必须保存 HTTP 状态码、响应正文/关键 head 字段和 sitemap 每条 URL 的巡检结果；浏览器能打开不等于爬虫已可达，更不等于已进入索引。
+- 部署前基线：2026-11-13 首页 `200`，Cloudflare 自动提供的 `/robots.txt` 为 `200` 但没有 Sitemap 行；`/sitemap.xml` 为 `404`。已部署自有静态文件修复。
+- 部署后核验：主页、`robots.txt`、`sitemap.xml` 返回 `200`；robots 允许抓取并列出 sitemap，sitemap 内首页 URL 返回 `200`。Google、Bing、百度、Yandex、OpenAI Search、Perplexity 等 14 种 UA 获取首页均为 `200`，未见挑战页。内链审计无死链。
+- GSC `sc-domain:aibeatmaker.org` 已接受 sitemap，列表状态“成功”，发现 1 个网页；这不等于首页已被编入索引。
+- 用户提供的 Spaceship 与 Cloudflare 截图显示 nameserver 值一致（`keira.ns.cloudflare.com`、`max.ns.cloudflare.com`）；Cloudflare Overview 后续显示域名受保护，zone 激活已确认。早期 DNS 记录页曾为空；后续 Cloudflare DNS 截图出现根域 Worker 记录。
+- 用户提供的部署链接指向 Cloudflare Worker `aibeatmaker` 的 production build；截图确认根域名绑定已生效、通配子域路由已删除，DNS 面板出现 Worker 记录。
+- GitHub 自动部署是否连接尚未核实；本次通过本地 Wrangler CLI 发布。`www.aibeatmaker.org` 未配置 DNS，检查请求无法建立 TLS 连接；canonical 固定到根域名。站长验证 token 尚未提供，因此不能判断其他搜索平台验证状态。
+- 一个补充核查请求遇到 TLS handshake timeout，但其他独立首页/爬虫请求和 sitemap 逐 URL 检查均成功。
+- 浏览器能打开与搜索引擎收录是不同状态；本次仅验证爬虫 UA 能收到主页，不表示已进入索引。
