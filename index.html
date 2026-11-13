@@ -4,15 +4,15 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#11120f">
-  <meta name="description" content="Sketch a beat from a mood, set the tempo, and shape the groove in your browser.">
+  <meta name="description" content="Sketch and edit a two-bar drum beat in your browser. Choose a style, set the tempo, and shape kick, snare, hats, clap, and bass patterns.">
   <link rel="canonical" href="https://aibeatmaker.org/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Beatmaker">
-  <meta property="og:title" content="AI Beat Maker — Sketch a groove">
-  <meta property="og:description" content="Sketch a beat from a mood, set the tempo, and shape the groove in your browser.">
+  <meta property="og:title" content="AI Beat Maker Preview — Sketch a groove">
+  <meta property="og:description" content="Sketch and edit a two-bar drum beat in your browser with style presets and a step sequencer.">
   <meta property="og:url" content="https://aibeatmaker.org/">
   <meta name="twitter:card" content="summary">
-  <title>AI Beat Maker — Sketch a groove</title>
+  <title>AI Beat Maker Preview — Edit Drum Patterns Online</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
@@ -22,15 +22,15 @@
 <body>
   <header class="topbar">
     <a class="brand" href="#top" aria-label="Beatmaker home"><span class="brand-mark">a</span><span>beat<span class="brand-light">maker</span></span></a>
-    <nav><a class="nav-active" href="#studio">Studio</a><a href="#how">How it works</a></nav>
+    <nav><a class="nav-active" href="#studio">Studio</a><a href="#how">How it works</a><a href="#beat-guides">Beat guides</a></nav>
     <div class="top-actions"><span class="beta-label"><i></i> BROWSER PREVIEW</span><button class="avatar" aria-label="Account">G</button></div>
   </header>
 
   <main id="top">
     <section class="intro" id="studio">
       <div class="eyebrow"><span class="eyebrow-line"></span> YOUR IDEA, IN RHYTHM</div>
-      <h1>Find the <em>groove.</em></h1>
-      <p>Start with a feeling. Shape it into a beat.</p>
+      <h1>Sketch a beat. <em>Shape the groove.</em></h1>
+      <p>A browser-based drum pattern sketchpad with genre presets and an editable step sequencer.</p>
     </section>
 
     <section class="studio-card" aria-label="Beat sketch studio">
@@ -57,9 +57,27 @@
       <div class="result-foot"><span><i class="legend-kick"></i> Kick <i class="legend-snare"></i> Snare <i class="legend-clap"></i> Clap <i class="legend-hat"></i> Hats <i class="legend-bass"></i> 808</span><button id="clear" class="text-button">Clear pattern <span>↗</span></button></div>
     </section>
 
-    <p class="prototype-note"><span>ⓘ</span> Prototype preview: rhythm patterns are built locally from style and energy controls; drum sounds are synthesized in your browser. AI pattern generation and audio downloads are not connected yet.</p>
+    <p class="prototype-note"><span>ⓘ</span> Prototype preview: patterns are created locally from style and energy presets, not from the text prompt. Sounds are synthesized in your browser. AI pattern generation and audio downloads are not connected yet.</p>
 
     <section class="how" id="how"><div><span class="eyebrow">A SIMPLE START</span><h2>From a spark to a starting point.</h2></div><p>Pick a direction, generate a rhythm, then tap the grid to make it yours. A quick sketch for the next idea in your head.</p></section>
+
+    <section class="beat-guides" id="beat-guides" aria-labelledby="guides-title">
+      <div class="guide-heading"><span class="eyebrow">BUILD A GROOVE</span><h2 id="guides-title">Beat maker guides by style</h2><p>Start from a genre preset, then change the steps until the rhythm fits your track.</p></div>
+      <div class="guide-links">
+        <a href="/trap-beat-maker/"><strong>Trap beat maker</strong><span>Start with 808 bass, syncopated kicks, and space for hi-hat rolls.</span><i>Open guide →</i></a>
+        <a href="/lofi-beat-maker/"><strong>Lo-fi beat maker</strong><span>Build a relaxed loop with a sparse kick, steady backbeat, and softer hats.</span><i>Open guide →</i></a>
+        <a href="/hip-hop-beat-maker/"><strong>Hip-hop beat maker</strong><span>Shape a backbeat first, then add kick variations and a bass pulse.</span><i>Open guide →</i></a>
+        <a href="/house-beat-maker/"><strong>House beat maker</strong><span>Use a four-on-the-floor kick as a clear starting point for the groove.</span><i>Open guide →</i></a>
+        <a href="/afrobeat-beat-maker/"><strong>Afrobeat beat maker</strong><span>Explore a syncopated starting pattern and edit its accents by ear.</span><i>Open guide →</i></a>
+      </div>
+    </section>
+
+    <section class="faq" aria-labelledby="faq-title">
+      <h2 id="faq-title">About this beat maker</h2>
+      <details><summary>Does this prototype use AI to generate beats?</summary><p>Not yet. The current Generate button makes a local pattern from the selected style and energy. The text prompt is used as a sketch title and does not control the rhythm.</p></details>
+      <details><summary>Can I download the beat as audio?</summary><p>Audio export is not available in this prototype. You can play and edit the synthesized drum pattern in your browser.</p></details>
+      <details><summary>How do I make a beat in the step sequencer?</summary><p>Choose a style and energy, set the tempo, and generate a starting pattern. Click any grid cell to turn a drum hit on or off, then press Play to listen.</p></details>
+    </section>
   </main>
   <footer><span>© 2026 Beatmaker Studio</span><span>Made for the first spark.</span></footer>
 </body>
