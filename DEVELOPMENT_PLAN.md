@@ -62,7 +62,7 @@ MVP 明确不做：
 - [ ] 分享 URL（pattern 编码）
 - [ ] 定价页（$99/年 与 $19.9 作为待验证价格假设）+ 支付：评估 Lemon Squeezy 或 Paddle；上线前核实当前地区准入、费用、税务处理与退款要求
 - [ ] 商业发布前准备 Privacy / Terms / 退款 / 联系方式；这些页面本身不保证搜索收录，支付服务商准入与要求另行核实
-- [ ] On-page SEO：title / H1 / FAQ schema / canonical / OG title-description-image
+- [x] On-page SEO 首轮：每页独立 title / H1 / meta description / canonical / Open Graph；FAQ 内容与页面一致（暂未添加结构化数据）
 - [x] 配置并部署 robots.txt、单 URL sitemap、canonical 与基础 Open Graph 标签
 - [x] 部署后核验：主页/爬虫 UA 200，robots.txt 200 且含 Sitemap，sitemap.xml 200 并且首页 URL 200；`www` 未配置，canonical 固定到 apex
 - [x] 部署后复跑 search-visibility-launch-audit；Google、Bing、百度、Yandex、OpenAI Search、Perplexity 等 14 种 UA 均可达
@@ -72,7 +72,12 @@ MVP 明确不做：
 
 ## 5. Phase 2 — SEO 内页矩阵（优先级：越垂越先做）
 
-1. Genre 程序化内页：/trap-beat-maker、/lofi-beat-maker、/hip-hop-beat-maker、/house-beat-maker、/drill-beat-maker、/afrobeat-beat-maker…（每页需有独立功能或实质内容，不以批量生成页面数量作为目标）
+首批内容页已实现（待生产部署与 GSC 重新读取）：
+- [x] 首页补风格页内链、使用说明与 FAQ；明确 prompt、AI 与音频导出的当前能力边界
+- [x] `/trap-beat-maker/`、`/lofi-beat-maker/`、`/hip-hop-beat-maker/`、`/house-beat-maker/`、`/afrobeat-beat-maker/`：静态 HTML、独立 title/description/canonical、独立指南内容、FAQ 与回到对应风格预设的链接
+- [x] sitemap 扩展到首页 + 5 个风格页；构建时生成可直接抓取的 HTML
+
+后续再按真实需求扩展 Genre 内页：/drill-beat-maker…（每页需有独立功能或实质内容，不以批量生成页面数量作为目标）
 2. /bpm-finder（tap tempo + 上传检测）、/key-finder（Web Audio 频谱分析）——无需音乐生成 API；开发、托管和分析仍有成本
 3. /rap-lyrics-generator（复用同一个 LLM Worker；课堂记录约 8000 搜索/月，来源与口径待核验）
 4. /mashup-maker（= remix 但竞争更小）、/ai-rap-generator —— 数据起来后做
@@ -105,6 +110,7 @@ MVP 明确不做：
 - Worker 是当前生产托管目标。仓库按 Worker Static Assets 配置，并通过 Cloudflare Workers Builds 连接 GitHub。
 - 2026-11-13 UTC：Worker `aibeatmaker` 已部署版本 `af084d4f-dd5b-47e1-812f-bea3c41f0fa3`，包含首页、6 轨 32 步编辑器、robots.txt、sitemap.xml 和基础 canonical/OG 标签。GitHub Workers Builds 已修正构建命令并成功部署同一提交。
 - GSC `sc-domain:aibeatmaker.org`：2026-11-13 已提交 `https://aibeatmaker.org/sitemap.xml`，界面状态“成功”，已发现 1 个网页；此状态不代表该 URL 已编入 Google 索引。
+- SEO 内容首轮已在本地完成：首页 + 5 个风格指南页，sitemap 列出 6 个 URL；需随下一次生产部署并在 GSC 重新提交同一 sitemap URL，观察 Google 后续读取与索引状态。
 
 ## 9. 数据与对外声明审计记录（2026-11-13）
 

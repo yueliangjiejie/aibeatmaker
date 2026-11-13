@@ -13,11 +13,15 @@ const sequencer = document.querySelector('#sequencer');
 const tempoInput = document.querySelector('#tempo');
 const tempoValue = document.querySelector('#tempo-value');
 const promptInput = document.querySelector('#prompt');
+const genreInput = document.querySelector('#genre');
 let audioContext;
 let timer;
 let currentStep = 0;
 let isPlaying = false;
 let energy = 'chill';
+
+const requestedStyle = new URLSearchParams(location.search).get('style');
+if ([...genreInput.options].some(option => option.value === requestedStyle)) genreInput.value = requestedStyle;
 
 function renderGrid() {
   sequencer.replaceChildren();
