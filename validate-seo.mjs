@@ -1,0 +1,61 @@
+import assert from 'node:assert/strict';
+import { readdir, readFile } from 'node:fs/promises';
+import { join, relative, sep } from 'node:path';
+
+const outDir = process.argv[2] ?? 'dist';
+const base = 'https://aibeatmaker.org';
+
+async function htmlFiles(directory) {
+  const entries = await readdir(directory, { withFileTypes: true });
+  const files = await Promise.all(entries.map(entry => {
+    const path = join(directory, entry.name);
+    return entry.isDirectory() ? htmlFiles(path) : entry.name.endsWith('.html') ? [path] : [];
+  }));
+  return files.flat();
+}
+
+const files = await htmlFiles(outDir);
+assert.ok(files.length > 0, 'No HTML pages found in build output');
+const pages = new Map();
+
+for (const file of files) {
+  const html = await readFile(file, 'utf8');
+  const rel = relative(outDir, file).split(sep).join('/');
+  const urlPath = rel === 'index.html' ? '/' : `/${rel.replace(/index\.html$/, '')}`;
+  const canonical = `${base}${urlPath}`;
+  const title = html.match(/<title>([^<]+)<\/title>/)?.[1];
+  const description = html.match(/<meta\s+name="description"\s+content="([^"]+)"\s*\/?\s*>/i)?.[1];
+  const canonicalTag = html.match(/<link\s+rel="canonical"\s+href="([^"]+)"\s*\/?\s*>/i)?.[1];
+  const scripts = [...html.matchAll(/<script\s+type="application\/ld\+json">([\s\S]*?)<\/script>/gi)];
+  assert.ok(title?.trim(), `${urlPath}: missing title`);
+  assert.ok(description?.trim(), `${urlPath}: missing meta description`);
+  assert.equal(canonicalTag, canonical, `${urlPath}: canonical must match its public URL`);
+  assert.equal(scripts.length, 1, `${urlPath}: expected one JSON-LD graph`);
+  const jsonLd = JSON.parse(scripts[0][1]);
+  const graph = jsonLd['@graph'] ?? [jsonLd];
+
+  if (urlPath === '/') {
+    assert.ok(graph.some(node => node['@type'] === 'WebSite' && node.url === canonical), 'Homepage: missing WebSite JSON-LD');
+  } else {
+    assert.ok(graph.some(node => node['@type'] === 'Article' && node.mainEntityOfPage === canonical), `${urlPath}: missing Article JSON-LD`);
+    const crumbs = graph.find(node => node['@type'] === 'BreadcrumbList')?.itemListElement;
+    assert.ok(crumbs?.length, `${urlPath}: missing BreadcrumbList JSON-LD`);
+    const crumbNav = html.match(/<nav class="breadcrumbs" aria-label="Breadcrumb">([\s\S]*?)<\/nav>/)?.[1];
+    assert.ok(crumbNav, `${urlPath}: missing visible breadcrumb`);
+    const visibleCrumbs = [...crumbNav.matchAll(/<a\s+href="([^"]+)"[^>]*>([^<]+)<\/a>|<span[^>]*>([^<]+)<\/span>/g)]
+      .map(match => ({ url: match[1] ? new URL(match[1], base).href : null, name: (match[2] ?? match[3]).trim() }))
+      .filter(crumb => crumb.name !== '›');
+    assert.equal(visibleCrumbs.length, crumbs.length, `${urlPath}: visible and structured breadcrumbs differ in length`);
+    for (const [index, crumb] of crumbs.entries()) {
+      assert.equal(visibleCrumbs[index].name, crumb.name, `${urlPath}: breadcrumb label mismatch at position ${index + 1}`);
+      if (visibleCrumbs[index].url) assert.equal(visibleCrumbs[index].url, crumb.item, `${urlPath}: breadcrumb URL mismatch at position ${index + 1}`);
+    }
+  }
+  pages.set(canonical, { path: urlPath, title, description, type: urlPath === '/' ? 'WebSite' : 'Article' });
+}
+
+const sitemap = await readFile(join(outDir, 'sitemap.xml'), 'utf8');
+const sitemapUrls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => match[1]);
+assert.equal(new Set(sitemapUrls).size, sitemapUrls.length, 'Sitemap contains duplicate URLs');
+assert.deepEqual([...sitemapUrls].sort(), [...pages.keys()].sort(), 'Sitemap URLs must exactly match the HTML page inventory');
+console.log(`SEO validation passed: ${pages.size} pages (title, description, canonical, page type, JSON-LD, sitemap).`);

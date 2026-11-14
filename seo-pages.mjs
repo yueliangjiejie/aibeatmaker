@@ -60,12 +60,19 @@ const pages = [
 ];
 
 const escapeHtml = value => value.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
+const safeJson = value => JSON.stringify(value).replaceAll('<', '\\u003c');
 const outDir = process.argv[2] ?? 'dist';
 
 for (const page of pages) {
   const canonical = `https://aibeatmaker.org/${page.slug}/`;
   const sections = page.sections.map(([heading, body]) => `<section><h2>${escapeHtml(heading)}</h2><p>${escapeHtml(body)}</p></section>`).join('\n');
   const faq = page.faq.map(([question, answer]) => `<details><summary>${escapeHtml(question)}</summary><p>${escapeHtml(answer)}</p></details>`).join('\n');
+  const breadcrumbs = [{ name: 'Home', item: 'https://aibeatmaker.org/' }, { name: `${page.name} beat maker`, item: canonical }];
+  const structuredData = { '@context': 'https://schema.org', '@graph': [
+    { '@type': 'Article', headline: page.title, description: page.description, mainEntityOfPage: canonical, author: { '@type': 'Organization', name: 'Beatmaker Studio', url: 'https://aibeatmaker.org/' }, publisher: { '@type': 'Organization', name: 'Beatmaker Studio', url: 'https://aibeatmaker.org/' }, dateModified: '2026-11-14', inLanguage: 'en' },
+    { '@type': 'BreadcrumbList', itemListElement: breadcrumbs.map((item, index) => ({ '@type': 'ListItem', position: index + 1, name: item.name, item: item.item })) }
+  ] };
+  const breadcrumbNav = `<nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">›</span><span aria-current="page">${escapeHtml(page.name)} beat maker</span></nav>`;
   const html = `<!doctype html>
 <html lang="en">
 <head>
@@ -80,6 +87,7 @@ for (const page of pages) {
   <meta property="og:description" content="${escapeHtml(page.description)}">
   <meta property="og:url" content="${canonical}">
   <title>${escapeHtml(page.title)} | Beatmaker</title>
+  <script type="application/ld+json">${safeJson(structuredData)}</script>
   <script defer data-domain="aibeatmaker.org" src="https://plausible.shipsolo.io/js/script.js"></script>
   <link rel="stylesheet" href="/styles.css">
   <link rel="stylesheet" href="/content.css">
@@ -87,13 +95,14 @@ for (const page of pages) {
 <body>
   <header class="topbar"><a class="brand" href="/" aria-label="Beatmaker home"><span class="brand-mark">a</span><span>beat<span class="brand-light">maker</span></span></a><nav><a href="/">Studio</a><a class="nav-active" href="#guide">${escapeHtml(page.name)} guide</a></nav><div class="top-actions"><span class="beta-label"><i></i> BROWSER PREVIEW</span></div></header>
   <main class="content-main" id="guide">
-    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>›</span><span>${escapeHtml(page.name)} beat maker</span></nav>
+    ${breadcrumbNav}
     <header class="content-hero"><span class="eyebrow">BEAT MAKER GUIDE</span><h1>${escapeHtml(page.name)} beat maker: <em>start with a pattern</em></h1><p>${escapeHtml(page.lead)}</p><a class="generate-button content-cta" href="/?style=${encodeURIComponent(page.style)}#studio">Open the ${escapeHtml(page.name)} preset <span aria-hidden="true">→</span></a></header>
     <div class="content-body">
       ${sections}
       <section class="guide-tip"><h2>Try this edit</h2><p>${escapeHtml(page.tip)}</p></section>
       <section><h2>How to use the beat sketchpad</h2><ol><li>Open the ${escapeHtml(page.name)} preset from this page.</li><li>Choose an energy, set the tempo, and adjust swing if you want a looser pulse.</li><li>Select <strong>Generate a beat</strong> to create a local pattern from the preset.</li><li>Click grid cells to turn hits on or off, Shift-click a hit to accent it, then press <strong>Play</strong> to listen.</li><li>Download the synthesized sound as WAV or the note pattern as MIDI.</li></ol></section>
       <section class="guide-note"><h2>Prototype limits</h2><p>This is a browser-based pattern sketch, not an AI audio generator. The beat name does not determine the rhythm. Sounds are synthesized locally; MIDI and WAV export are available. The editor does not load licensed sample recordings, generate chords, or compose a complete song.</p></section>
+      <section class="guide-meta"><p><strong>Maintained by Beatmaker Studio</strong> · Updated November 14, 2026</p><p>This guide describes the controls and locally generated patterns in the browser tool. Genre presets are starting points, not comprehensive definitions of a musical tradition.</p><p>Related guides: ${pages.filter(item => item.slug !== page.slug).map(item => `<a href="/${item.slug}/">${escapeHtml(item.name)} beat maker</a>`).join(' · ')} · <a href="/blog/how-to-make-beats-online/">Beginner beat-making guide</a></p></section>
       <section class="faq"><h2>Frequently asked questions</h2>${faq}</section>
     </div>
     <p class="back-link"><a href="/">← Back to the beat maker studio</a></p>
