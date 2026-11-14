@@ -31,6 +31,7 @@ const undoButton = document.querySelector('#undo');
 const redoButton = document.querySelector('#redo');
 const helpDialog = document.querySelector('#help-dialog');
 let audioContext;
+const audioOutputs = new WeakMap();
 let timer;
 let currentStep = 0;
 let isPlaying = false;
@@ -169,15 +170,43 @@ function noiseBuffer(context, duration) {
   return buffer;
 }
 
-function playKick(context, now, track, velocity = 1) {
+function getAudioOutput(context) {
+  if (audioOutputs.has(context)) return audioOutputs.get(context);
+  const compressor = context.createDynamicsCompressor();
+  compressor.threshold.value = -12;
+  compressor.knee.value = 18;
+  compressor.ratio.value = 4;
+  compressor.attack.value = 0.003;
+  compressor.release.value = 0.22;
+  const output = context.createGain();
+  output.gain.value = 0.86;
+  compressor.connect(output).connect(context.destination);
+  audioOutputs.set(context, compressor);
+  return compressor;
+}
+
+function playTone(context, now, { frequency, endFrequency, duration, gainValue, type = 'sine' }) {
   const osc = context.createOscillator();
   const gain = context.createGain();
+  osc.type = type;
+  osc.frequency.setValueAtTime(frequency, now);
+  osc.frequency.exponentialRampToValueAtTime(endFrequency, now + duration);
+  gain.gain.setValueAtTime(gainValue, now);
+  gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+  osc.connect(gain).connect(getAudioOutput(context)); osc.start(now); osc.stop(now + duration + 0.01);
+}
+
+function playKick(context, now, track, velocity = 1) {
   const deep = track.sound === 'Deep Kick';
-  osc.frequency.setValueAtTime(deep ? 115 : track.sound === 'Tight Kick' ? 175 : 145, now);
-  osc.frequency.exponentialRampToValueAtTime(deep ? 35 : 42, now + 0.12);
-  gain.gain.setValueAtTime(0.75 * velocity, now);
-  gain.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
-  osc.connect(gain).connect(context.destination); osc.start(now); osc.stop(now + 0.19);
+  const tight = track.sound === 'Tight Kick';
+  playTone(context, now, { frequency: deep ? 105 : tight ? 175 : 145, endFrequency: deep ? 32 : tight ? 48 : 40, duration: tight ? 0.09 : 0.15, gainValue: 0.72 * velocity });
+  playTone(context, now, { frequency: tight ? 2100 : 1450, endFrequency: tight ? 900 : 700, duration: 0.012, gainValue: (tight ? 0.12 : 0.075) * velocity, type: 'triangle' });
+}
+
+function playSnare(context, now, track, velocity = 1) {
+  const body = track.sound === 'Soft Snare' ? 145 : track.sound === 'Bright Snare' ? 210 : 175;
+  playTone(context, now, { frequency: body, endFrequency: body * 0.72, duration: 0.095, gainValue: 0.12 * velocity, type: 'triangle' });
+  playNoise(context, now, { duration: 0.12, frequency: track.sound === 'Bright Snare' ? 2200 : track.sound === 'Soft Snare' ? 850 : 1300, gainValue: (track.sound === 'Soft Snare' ? 0.18 : 0.26) * velocity });
 }
 
 function playNoise(context, now, { duration, frequency, gainValue, type = 'highpass', bursts = 1 }) {
@@ -188,13 +217,13 @@ function playNoise(context, now, { duration, frequency, gainValue, type = 'highp
     const gain = context.createGain();
     source.buffer = noiseBuffer(context, duration); filter.type = type; filter.frequency.value = frequency;
     gain.gain.setValueAtTime(gainValue, start); gain.gain.exponentialRampToValueAtTime(0.001, start + duration);
-    source.connect(filter).connect(gain).connect(context.destination); source.start(start);
+    source.connect(filter).connect(gain).connect(getAudioOutput(context)); source.start(start);
   }
 }
 
 function playSound(context, track, now, velocity = 1) {
   if (track.id === 'kick') return playKick(context, now, track, velocity);
-  if (track.id === 'snare') return playNoise(context, now, { duration: 0.12, frequency: track.sound === 'Bright Snare' ? 1800 : track.sound === 'Soft Snare' ? 650 : 1000, gainValue: 0.28 * velocity });
+  if (track.id === 'snare') return playSnare(context, now, track, velocity);
   if (track.id === 'clap') return playNoise(context, now, { duration: 0.1, frequency: track.sound === 'Finger Snap' ? 2600 : 1400, gainValue: 0.14 * velocity, bursts: track.sound === 'Wide Clap' ? 5 : 3 });
   if (track.id === 'closed-hat') return playNoise(context, now, { duration: 0.055, frequency: track.sound === 'Shaker' ? 4200 : track.sound === 'Tambourine' ? 6000 : 7500, gainValue: 0.08 * velocity, bursts: track.sound === 'Shaker' ? 2 : 1 });
   if (track.id === 'open-hat') return playNoise(context, now, { duration: track.sound === 'Crash' ? 0.32 : 0.16, frequency: track.sound === 'Ride' ? 5200 : 6500, gainValue: 0.1 * velocity });
@@ -207,7 +236,7 @@ function playSound(context, track, now, velocity = 1) {
   osc.type = track.sound === 'Grit Bass' ? 'sawtooth' : 'sine';
   osc.frequency.setValueAtTime(track.sound === 'Sine Bass' ? 90 : 70, now); osc.frequency.exponentialRampToValueAtTime(42, now + 0.22);
   gain.gain.setValueAtTime(0.32 * velocity, now); gain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
-  osc.connect(gain).connect(context.destination); osc.start(now); osc.stop(now + 0.29);
+  osc.connect(gain).connect(getAudioOutput(context)); osc.start(now); osc.stop(now + 0.29);
 }
 
 function tick() {
@@ -277,7 +306,12 @@ function generatePattern() {
     if (track.id === 'kick' && genre !== 'house') secondBar.push(22);
     if (track.id === 'closed-hat' && energy === 'high') secondBar.push(19, 27);
     if (track.id === 'perc' && energy === 'high') secondBar.push(19, 27);
-    track.pattern = [...firstBar, ...secondBar]; track.accents = [];
+    track.pattern = [...firstBar, ...secondBar];
+    const accentSteps = {
+      kick: [0], snare: [4, 12], clap: [12], 'closed-hat': [0, 8],
+      'open-hat': [6, 14], perc: [7, 15], ride: [2, 10], bass: [0]
+    }[track.id];
+    track.accents = track.pattern.filter(step => accentSteps.includes(step % stepsPerBar));
     if (energy === 'steady' && track.id.includes('hat')) track.pattern.push(1, 9, 17, 25);
     if (energy === 'high' && track.id.includes('hat')) track.pattern.push(1, 3, 9, 11, 17, 21, 25, 29);
     track.pattern = [...new Set(track.pattern)].sort((a, b) => a - b);
