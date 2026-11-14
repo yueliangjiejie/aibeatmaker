@@ -119,7 +119,7 @@ MVP 明确不做：
 ## 8. 当前状态
 
 - ✅ 8 轨 32 步编辑器：kick / snare / clap / closed hat / open hat / percussion / ride / 808 bass；支持风格/能量节奏模板、4 组本地合成音色套装、场景命名 BPM 快选、Swing、重音、音色试听、每轨音量/Mute/Solo、撤销/重做、本地保存、分享链接、MIDI 与 WAV 导出
-- ✅ 声音反馈与动态：新增/切换节拍即时试听；预设自动标出重音；播放与 WAV 共用压缩输出总线，Kick/Snare 增加合成瞬态/主体层；这是合成音色的混音改进，不等同真实采样或专业音源质量
+- ✅ 声音反馈与动态：新增/切换节拍即时试听；预设自动标出重音；播放与 WAV 共用压缩输出总线，Kick/Snare 增加合成瞬态/主体层，808 增加小扬声器可辨识的二次谐波；这是合成音色的混音改进，不等同真实采样或专业音源质量
 - ℹ️ 当前"生成"从风格/能量模板生成本地节奏草稿；AI 音乐生成属于长期目标，不是当前上线阻塞项
 - 域名 aibeatmaker.org：已购、zone 已激活，根域名已绑定 Worker `aibeatmaker` 生产环境；通配子域路由已删除。用户于 2026-11-13 确认首页可打开。
 - Worker 是当前生产托管目标。仓库按 Worker Static Assets 配置，并通过 Cloudflare Workers Builds 连接 GitHub。

@@ -209,6 +209,16 @@ function playSnare(context, now, track, velocity = 1) {
   playNoise(context, now, { duration: 0.12, frequency: track.sound === 'Bright Snare' ? 2200 : track.sound === 'Soft Snare' ? 850 : 1300, gainValue: (track.sound === 'Soft Snare' ? 0.18 : 0.26) * velocity });
 }
 
+function playBass(context, now, track, velocity = 1) {
+  const sub = track.sound === 'Sub 808';
+  const sine = track.sound === 'Sine Bass';
+  const fundamental = sub ? 62 : sine ? 92 : 82;
+  const endFrequency = sub ? 42 : 48;
+  playTone(context, now, { frequency: fundamental, endFrequency, duration: 0.24, gainValue: 0.34 * velocity, type: sine ? 'sine' : 'triangle' });
+  // A quiet second harmonic keeps the bass line audible on small speakers while the sub stays intact.
+  playTone(context, now, { frequency: fundamental * 2, endFrequency: endFrequency * 2, duration: 0.2, gainValue: 0.14 * velocity, type: track.sound === 'Grit Bass' ? 'sawtooth' : 'triangle' });
+}
+
 function playNoise(context, now, { duration, frequency, gainValue, type = 'highpass', bursts = 1 }) {
   for (let burst = 0; burst < bursts; burst++) {
     const start = now + burst * 0.018;
@@ -232,11 +242,7 @@ function playSound(context, track, now, velocity = 1) {
     return playNoise(context, now, { ...settings, gainValue: 0.16 * velocity });
   }
   if (track.id === 'ride') return playNoise(context, now, { duration: track.sound === 'Crash' ? 0.32 : 0.2, frequency: track.sound === 'Soft Ride' ? 4800 : 7200, gainValue: 0.075 * velocity });
-  const osc = context.createOscillator(); const gain = context.createGain();
-  osc.type = track.sound === 'Grit Bass' ? 'sawtooth' : 'sine';
-  osc.frequency.setValueAtTime(track.sound === 'Sine Bass' ? 90 : 70, now); osc.frequency.exponentialRampToValueAtTime(42, now + 0.22);
-  gain.gain.setValueAtTime(0.32 * velocity, now); gain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
-  osc.connect(gain).connect(getAudioOutput(context)); osc.start(now); osc.stop(now + 0.29);
+  if (track.id === 'bass') return playBass(context, now, track, velocity);
 }
 
 function tick() {
