@@ -303,12 +303,27 @@ function setStep(track, stepNumber, enabled) {
   if (lastPainted === `${track.id}:${stepNumber}`) return;
   lastPainted = `${track.id}:${stepNumber}`;
   const exists = track.pattern.includes(stepNumber);
-  if (exists === enabled) return;
+  if (exists === enabled) return false;
   track.pattern = enabled ? [...track.pattern, stepNumber].sort((a, b) => a - b) : track.pattern.filter(step => step !== stepNumber);
   if (!enabled) track.accents = track.accents.filter(step => step !== stepNumber);
   const button = sequencer.querySelector(`[data-track="${track.id}"] [data-step="${stepNumber}"]`);
   button.classList.toggle('on', enabled); button.setAttribute('aria-pressed', enabled);
   button.setAttribute('aria-label', `${track.label}, step ${stepNumber + 1}${track.accents.includes(stepNumber) ? ', accented' : ''}`);
+  if (enabled) previewStep(track, stepNumber);
+  return true;
+}
+
+async function previewStep(track, stepNumber) {
+  if (!trackAudible(track)) return;
+  try {
+    audioContext ||= new (window.AudioContext || window.webkitAudioContext)();
+    await audioContext.resume();
+    const velocity = (track.accents.includes(stepNumber) ? 1 : 0.72) * track.volume / 100;
+    playSound(audioContext, track, audioContext.currentTime, velocity);
+    showStatus(`${track.label} preview.`);
+  } catch {
+    showStatus('Audio preview is unavailable in this browser.');
+  }
 }
 
 function handleStepPointer(event) {
@@ -322,6 +337,7 @@ function handleStepPointer(event) {
       track.accents = track.accents.includes(stepNumber) ? track.accents.filter(step => step !== stepNumber) : [...track.accents, stepNumber];
       button.classList.toggle('accented', track.accents.includes(stepNumber));
       button.setAttribute('aria-label', `${track.label}, step ${stepNumber + 1}${track.accents.includes(stepNumber) ? ', accented' : ''}`);
+      previewStep(track, stepNumber);
       return;
     }
     paintValue = !track.pattern.includes(stepNumber); painting = true; setStep(track, stepNumber, paintValue);
@@ -339,6 +355,7 @@ function handleStepKeyboard(event) {
     track.accents = track.accents.includes(stepNumber) ? track.accents.filter(step => step !== stepNumber) : [...track.accents, stepNumber];
     button.classList.toggle('accented', track.accents.includes(stepNumber));
     button.setAttribute('aria-label', `${track.label}, step ${stepNumber + 1}${track.accents.includes(stepNumber) ? ', accented' : ''}`);
+    previewStep(track, stepNumber);
     return;
   }
   setStep(track, stepNumber, !track.pattern.includes(stepNumber));
