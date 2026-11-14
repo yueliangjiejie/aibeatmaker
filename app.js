@@ -16,6 +16,23 @@ const soundKits = {
   bright: ['Tight Kick', 'Bright Snare', 'Wide Clap', 'Tambourine', 'Crash', 'Rim Click', 'Ride Bell', 'Grit Bass'],
   808: ['Deep Kick', 'Dry Snare', 'Wide Clap', 'Closed Hat', 'Open Hat', 'Rim Click', 'Ride Bell', 'Grit Bass']
 };
+const beatTemplates = [
+  { id: 'pocket-drifter', genre: 'hiphop', bpm: 88, energy: 'chill', swing: 10, kit: 'dusty', title: 'Pocket Drifter', changes: { kick: { remove: [7, 23], add: [14, 30] }, 'closed-hat': { remove: [6, 14, 22, 30], add: [3, 11, 19, 27] } } },
+  { id: 'dusty-backbeat', genre: 'hiphop', bpm: 82, energy: 'chill', swing: 18, kit: 'dusty', title: 'Dusty Backbeat', changes: { kick: { remove: [10, 26], add: [6, 22] }, clap: { remove: [12, 28] }, perc: { add: [3, 19] } } },
+  { id: 'late-night-loop', genre: 'hiphop', bpm: 94, energy: 'steady', swing: 4, kit: 'studio', title: 'Late Night Loop', changes: { kick: { add: [14, 30] }, 'open-hat': { add: [30] }, bass: { add: [22] } } },
+  { id: 'half-time-808', genre: 'trap', bpm: 140, energy: 'steady', swing: 0, kit: '808', title: 'Half-Time 808', changes: { snare: { remove: [4, 20], add: [12, 28] }, clap: { remove: [12, 28] }, kick: { remove: [14, 30] }, bass: { add: [22] } } },
+  { id: 'minimal-bounce', genre: 'trap', bpm: 132, energy: 'chill', swing: 4, kit: '808', title: 'Minimal Bounce', changes: { kick: { remove: [6, 14, 22, 30], add: [8, 24] }, 'closed-hat': { remove: [3, 11, 19, 27], add: [15, 31] } } },
+  { id: 'hat-roll-study', genre: 'trap', bpm: 148, energy: 'high', swing: 0, kit: 'bright', title: 'Hat Roll Study', changes: { 'closed-hat': { add: [5, 7, 13, 15, 21, 23, 29, 31] }, kick: { add: [13, 29] } } },
+  { id: 'rain-window', genre: 'lofi', bpm: 76, energy: 'chill', swing: 15, kit: 'dusty', title: 'Rain Window', changes: { 'closed-hat': { remove: [3, 7, 11, 15, 19, 23, 27, 31] }, 'open-hat': { add: [30] }, perc: { add: [23] } } },
+  { id: 'tape-loop', genre: 'lofi', bpm: 84, energy: 'chill', swing: 12, kit: 'dusty', title: 'Tape Loop', changes: { kick: { add: [14, 30] }, 'closed-hat': { add: [7, 23] }, ride: { remove: [14, 30] } } },
+  { id: 'soft-crate', genre: 'lofi', bpm: 90, energy: 'steady', swing: 8, kit: 'studio', title: 'Soft Crate', changes: { snare: { remove: [20, 28] }, kick: { add: [6, 22] }, perc: { add: [15, 31] } } },
+  { id: 'four-on-floor', genre: 'house', bpm: 124, energy: 'steady', swing: 0, kit: 'bright', title: 'Four on the Floor', changes: { 'closed-hat': { add: [0, 8, 16, 24] }, bass: { add: [4, 12, 20, 28] } } },
+  { id: 'deep-pulse', genre: 'house', bpm: 120, energy: 'chill', swing: 4, kit: 'dusty', title: 'Deep Pulse', changes: { 'closed-hat': { add: [6, 14, 22, 30] }, clap: { remove: [4, 20] }, ride: { remove: [2, 6, 10, 14, 18, 22, 26, 30] } } },
+  { id: 'late-club', genre: 'house', bpm: 128, energy: 'high', swing: 0, kit: 'bright', title: 'Late Club', changes: { ride: { add: [0, 4, 8, 12, 16, 20, 24, 28] }, 'open-hat': { add: [2, 10, 18, 26] } } },
+  { id: 'cross-rhythm', genre: 'afro', bpm: 102, energy: 'steady', swing: 8, kit: 'studio', title: 'Cross Rhythm', changes: { kick: { add: [14, 30] }, perc: { add: [5, 21] }, bass: { add: [11, 27] } } },
+  { id: 'open-pocket', genre: 'afro', bpm: 108, energy: 'steady', swing: 4, kit: 'bright', title: 'Open Pocket', changes: { 'closed-hat': { remove: [6, 14, 22, 30] }, perc: { add: [1, 9, 17, 25] }, snare: { remove: [20] } } },
+  { id: 'soft-bounce', genre: 'afro', bpm: 96, energy: 'chill', swing: 12, kit: 'dusty', title: 'Soft Bounce', changes: { kick: { remove: [11, 27] }, bass: { remove: [8, 24], add: [5, 21] }, perc: { remove: [11, 27], add: [15, 31] } } }
+];
 
 const sequencer = document.querySelector('#sequencer');
 const tempoInput = document.querySelector('#tempo');
@@ -136,6 +153,7 @@ function renderGrid() {
     });
     sound.addEventListener('change', async () => {
       pushHistory(); track.sound = sound.value; kitPreset.value = 'custom';
+      clearTemplateSelection();
       audioContext ||= new AudioContext(); await audioContext.resume();
       playSound(audioContext, track, audioContext.currentTime, track.volume / 100);
       showStatus(`${track.sound} preview.`);
@@ -281,6 +299,7 @@ async function togglePlayback() {
 function setTempo(value) {
   const tempo = Math.min(160, Math.max(60, Math.round(Number(value) || 92)));
   tempoInput.value = tempo; tempoNumber.value = tempo;
+  clearTemplateSelection();
   if (isPlaying) { clearTimeout(timer); timer = setTimeout(scheduleStep, stepDuration((currentStep + stepCount - 1) % stepCount)); }
 }
 
@@ -288,6 +307,7 @@ function setSwing(value) {
   swing = Math.min(50, Math.max(0, Math.round(Number(value) || 0)));
   swingInput.value = swing;
   swingValue.textContent = `${swing}%`;
+  clearTemplateSelection();
   if (isPlaying) { clearTimeout(timer); timer = setTimeout(scheduleStep, stepDuration((currentStep + stepCount - 1) % stepCount)); }
 }
 
@@ -295,10 +315,19 @@ function setEnergy(value) {
   energy = value;
   document.querySelector('.energy.active')?.classList.remove('active');
   document.querySelector(`.energy[data-energy="${value}"]`)?.classList.add('active');
+  clearTemplateSelection();
 }
 
-function generatePattern() {
-  pushHistory();
+function clearTemplateSelection() {
+  document.querySelectorAll('.preset-load.selected').forEach(button => {
+    button.classList.remove('selected');
+    button.setAttribute('aria-pressed', 'false');
+  });
+}
+
+function generatePattern({ record = true, announce = true } = {}) {
+  if (record) pushHistory();
+  if (announce) clearTemplateSelection();
   const genre = genreInput.value;
   const base = {
     hiphop: { kick: [0, 7, 10], snare: [4, 12], clap: [12], 'closed-hat': [0, 2, 4, 6, 8, 10, 12, 14], 'open-hat': [6, 14], perc: [7, 15], ride: [], bass: [0, 10] },
@@ -326,7 +355,44 @@ function generatePattern() {
     titleInput.value = `${genreInput.selectedOptions[0].text} groove`;
   }
   renderGrid();
-  showStatus(`${genreInput.selectedOptions[0].text} ${energy} pattern ready.`);
+  if (announce) showStatus(`${genreInput.selectedOptions[0].text} ${energy} pattern ready. Press Play to hear it.`);
+}
+
+async function loadBeatTemplate(id) {
+  const template = beatTemplates.find(item => item.id === id);
+  if (!template) return;
+  if (isPlaying) await togglePlayback();
+  pushHistory();
+  genreInput.value = template.genre;
+  setEnergy(template.energy);
+  setTempo(template.bpm);
+  tempoPreset.value = '';
+  setSwing(template.swing);
+  titleInput.value = template.title;
+  tracks.forEach((track, index) => {
+    track.sound = soundKits[template.kit][index];
+    track.muted = false;
+    track.solo = false;
+  });
+  kitPreset.value = template.kit;
+  generatePattern({ record: false, announce: false });
+  for (const [trackId, edits] of Object.entries(template.changes)) {
+    const track = tracks.find(item => item.id === trackId);
+    track.pattern = [...new Set(track.pattern.filter(step => !edits.remove?.includes(step)).concat(edits.add ?? []))].sort((a, b) => a - b);
+  }
+  renderGrid();
+  currentStep = 0;
+  document.querySelectorAll('.preset-load').forEach(button => {
+    const active = button.dataset.template === template.id;
+    button.classList.toggle('selected', active);
+    button.setAttribute('aria-pressed', String(active));
+  });
+  try {
+    await togglePlayback();
+    showStatus(`${template.title} loaded and playing. Edit any step or press Pause.`);
+  } catch {
+    showStatus(`${template.title} loaded. Press Play to preview the beat.`);
+  }
 }
 
 function trackAudible(track) {
@@ -344,6 +410,7 @@ function setStep(track, stepNumber, enabled) {
   lastPainted = `${track.id}:${stepNumber}`;
   const exists = track.pattern.includes(stepNumber);
   if (exists === enabled) return false;
+  clearTemplateSelection();
   track.pattern = enabled ? [...track.pattern, stepNumber].sort((a, b) => a - b) : track.pattern.filter(step => step !== stepNumber);
   if (!enabled) track.accents = track.accents.filter(step => step !== stepNumber);
   const button = sequencer.querySelector(`[data-track="${track.id}"] [data-step="${stepNumber}"]`);
@@ -551,6 +618,7 @@ function applySoundKit(name) {
   const voices = soundKits[name];
   if (!voices) return;
   pushHistory();
+  clearTemplateSelection();
   tracks.forEach((track, index) => { track.sound = voices[index]; });
   renderGrid(); showStatus(`${kitPreset.selectedOptions[0].text} synth kit selected.`);
 }
@@ -562,6 +630,10 @@ swingInput.addEventListener('input', () => setSwing(swingInput.value));
 document.querySelectorAll('.energy').forEach(button => button.addEventListener('click', () => setEnergyFromButton(button)));
 kitPreset.addEventListener('change', () => applySoundKit(kitPreset.value));
 document.querySelector('#generate').addEventListener('click', generatePattern);
+document.querySelectorAll('.preset-load').forEach(button => {
+  button.setAttribute('aria-pressed', 'false');
+  button.addEventListener('click', () => loadBeatTemplate(button.dataset.template));
+});
 document.querySelector('#play').addEventListener('click', togglePlayback);
 document.querySelector('#clear').addEventListener('click', clearBeat);
 document.querySelector('#save-beat').addEventListener('click', saveBeat);

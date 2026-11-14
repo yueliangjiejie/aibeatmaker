@@ -36,6 +36,11 @@ for (const file of files) {
 
   if (urlPath === '/') {
     assert.ok(graph.some(node => node['@type'] === 'WebSite' && node.url === canonical), 'Homepage: missing WebSite JSON-LD');
+    assert.ok(graph.some(node => node['@type'] === 'WebApplication' && node.url === canonical), 'Homepage: missing WebApplication JSON-LD');
+    assert.match(title, /free online beat maker/i, 'Homepage title must identify the online beat maker');
+    const templateIds = [...html.matchAll(/class="preset-load"[^>]*data-template="([^"]+)"/g)].map(match => match[1]);
+    assert.equal(templateIds.length, 15, 'Homepage: expected 15 visible beat templates');
+    assert.equal(new Set(templateIds).size, templateIds.length, 'Homepage: beat template IDs must be unique');
   } else {
     assert.ok(graph.some(node => node['@type'] === 'Article' && node.mainEntityOfPage === canonical), `${urlPath}: missing Article JSON-LD`);
     const crumbs = graph.find(node => node['@type'] === 'BreadcrumbList')?.itemListElement;

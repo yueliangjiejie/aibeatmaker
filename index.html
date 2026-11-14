@@ -4,27 +4,27 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#11120f">
-  <meta name="description" content="Make a beat online with this free beat maker. Create beats from rhythm presets, edit your drum pattern, and export MIDI or browser-synthesized WAV with no sign-up.">
+  <meta name="description" content="Make beats online with 15 free, editable rhythm templates. Create a two-bar drum loop, adjust BPM and swing, and export MIDI or browser-synth WAV—no sign-up.">
   <link rel="canonical" href="https://aibeatmaker.org/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Beatmaker">
-  <meta property="og:title" content="Make a Beat Online Free | Beatmaker Studio">
-  <meta property="og:description" content="Create beats with a free online beat maker. Set BPM and swing, edit your pattern, and export WAV or MIDI without signing up.">
+  <meta property="og:title" content="Free Online Beat Maker | Make Beats & Create Beats">
+  <meta property="og:description" content="Make beats online with 15 free, editable rhythm templates. Create a two-bar drum loop, adjust BPM and swing, and export MIDI or browser-synth WAV—no sign-up.">
   <meta property="og:url" content="https://aibeatmaker.org/">
   <meta name="twitter:card" content="summary">
-  <title>Make a Beat Online Free | Beat Maker Studio</title>
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Beatmaker Studio","url":"https://aibeatmaker.org/","inLanguage":"en"}</script>
+  <title>Free Online Beat Maker | Make Beats &amp; Create Beats</title>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"Beatmaker Studio","url":"https://aibeatmaker.org/","inLanguage":"en"},{"@type":"WebApplication","name":"Free Online Beat Maker","applicationCategory":"MultimediaApplication","operatingSystem":"Any","url":"https://aibeatmaker.org/","description":"Create editable two-bar drum patterns from 15 local rhythm templates, adjust tempo and swing, and export MIDI or browser-synthesized WAV.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"browserRequirements":"A modern browser with Web Audio API support."}]}</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=2026-11-13-visual-3">
+  <link rel="stylesheet" href="styles.css?v=2026-11-14-template-library-1">
   <script defer data-domain="aibeatmaker.org" src="https://plausible.shipsolo.io/js/script.js"></script>
   <script src="app.js" defer></script>
 </head>
 <body>
   <header class="topbar">
     <a class="brand" href="#top" aria-label="Beatmaker home"><span class="brand-mark">a</span><span>beat<span class="brand-light">maker</span></span></a>
-    <nav><a class="nav-active" href="#studio">Studio</a><a href="#how">How to make beats</a><a href="#beat-guides">Beat guides</a></nav>
+    <nav><a class="nav-active" href="#studio">Studio</a><a href="#beat-templates">Beat templates</a><a href="#how">How to make beats</a><a href="#beat-guides">Beat guides</a></nav>
     <div class="top-actions"><span class="beta-label"><i></i> FREE · NO SIGN-UP</span></div>
   </header>
 
@@ -47,12 +47,13 @@
         <div class="control-block swing-block"><label class="field-label" for="swing">Swing <strong><span id="swing-value">0%</span></strong></label><input id="swing" type="range" min="0" max="50" value="0"><div class="range-labels"><span>Straight</span><span>Loose</span></div></div>
       </div>
 
-      <div class="generate-row"><p><span class="pulse-dot"></span> Create beats from a style and energy preset. This local beat generator does not use AI.</p><button id="generate" class="generate-button"><span>✳</span> Generate a beat <kbd>↵</kbd></button></div>
+      <div class="generate-row"><p><span class="pulse-dot"></span> Build a two-bar rhythm sketch from a style and energy preset. This browser tool does not generate full songs or use an AI model.</p><button id="generate" class="generate-button"><span>✳</span> Build a starter beat <kbd>↵</kbd></button></div>
     </section>
 
     <section class="result-card" aria-label="Beat pattern editor">
-      <div class="result-top"><div><span class="section-index">02</span><h2>Edit your beat</h2></div><div class="result-actions"><button id="undo" class="utility-button" aria-label="Undo (Ctrl+Z)" disabled>Undo</button><button id="redo" class="utility-button" aria-label="Redo (Ctrl+Shift+Z)" disabled>Redo</button><button id="help" class="utility-button" aria-label="Show keyboard shortcuts">? Help</button><button id="play" class="play-button" aria-label="Play beat"><span id="play-icon">▶</span><span id="play-label">Play</span></button></div></div>
-      <div class="beat-toolbar"><label class="saved-beats-wrap"><span class="field-label">My beats · this browser</span><select id="saved-beats"><option value="">Saved beats</option></select></label><button id="save-beat" class="utility-button">Save copy</button><button id="share-beat" class="utility-button">Share</button><button id="download-midi" class="utility-button">Download MIDI</button><button id="download-wav" class="utility-button">Download WAV</button></div>
+      <div class="result-top"><div><span class="section-index">02</span><h2>Edit your beat</h2></div><div class="result-actions"><button id="undo" class="utility-button" aria-label="Undo (Ctrl+Z)" disabled>Undo</button><button id="redo" class="utility-button" aria-label="Redo (Ctrl+Shift+Z)" disabled>Redo</button><button id="help" class="utility-button" aria-label="Show keyboard shortcuts">? How to edit</button><button id="play" class="play-button" aria-label="Play beat"><span id="play-icon">▶</span><span id="play-label">Play beat</span></button></div></div>
+      <div class="beat-toolbar"><label class="saved-beats-wrap"><span class="field-label">Saved in this browser</span><select id="saved-beats"><option value="">Choose a saved beat</option></select></label><button id="save-beat" class="utility-button">Save a copy</button><button id="share-beat" class="utility-button">Copy share link</button><button id="download-midi" class="utility-button">Export MIDI</button><button id="download-wav" class="utility-button">Export WAV</button></div>
+      <p class="sequencer-hint">Two bars · 32 steps · Click or drag to add/remove hits · Shift-click to accent. On phones, swipe the grid sideways.</p>
       <div class="pattern-scroll">
         <div class="pattern-head"><span>INSTRUMENT</span><span class="sound-head">VOICE · PREVIEW</span><span class="mix-head">MIX</span><div class="step-count"><span>1</span><span>2</span><span>3</span><span>4</span><span>1</span><span>2</span><span>3</span><span>4</span></div></div>
         <div id="sequencer" class="sequencer"></div>
@@ -60,7 +61,29 @@
       <div class="result-foot"><span><i class="legend-kick"></i> Kick <i class="legend-snare"></i> Snare <i class="legend-clap"></i> Clap <i class="legend-hat"></i> Hats <i class="legend-bass"></i> 808 <i class="legend-perc"></i> Percussion</span><span id="status-message" role="status" aria-live="polite"></span><button id="clear" class="text-button">Clear pattern <span>Del</span></button></div>
     </section>
 
-    <p class="prototype-note"><span>ⓘ</span> Browser preview: beat names are labels; rhythm patterns come from local style and energy presets. Sounds are synthesized in your browser; MIDI and WAV export are available. AI generation is not connected yet.</p>
+    <section class="preset-library" id="beat-templates" aria-labelledby="templates-title">
+      <div class="preset-heading"><div><span class="eyebrow">START FROM A GROOVE</span><h2 id="templates-title">Choose a beat template</h2><p>Pick a rhythm, load it into the editor, and hear it right away. Every template is a two-bar pattern you can change.</p></div><span class="preset-count">15 RHYTHM STARTERS</span></div>
+      <div class="preset-grid">
+        <article class="preset-card"><span class="preset-style">HIP-HOP · 88 BPM</span><h3>Pocket Drifter</h3><p>A relaxed backbeat with a little space between the kick hits.</p><button type="button" class="preset-load" data-template="pocket-drifter">Load &amp; play <span aria-hidden="true">▶</span></button></article>
+        <article class="preset-card"><span class="preset-style">HIP-HOP · 82 BPM</span><h3>Dusty Backbeat</h3><p>Loose hats and a soft, swung head-nod pattern.</p><button type="button" class="preset-load" data-template="dusty-backbeat">Load &amp; play <span aria-hidden="true">▶</span></button></article>
+        <article class="preset-card"><span class="preset-style">HIP-HOP · 94 BPM</span><h3>Late Night Loop</h3><p>A steady snare anchor with a busier second-bar kick.</p><button type="button" class="preset-load" data-template="late-night-loop">Load &amp; play <span aria-hidden="true">▶</span></button></article>
+        <article class="preset-card"><span class="preset-style">TRAP · 140 BPM</span><h3>Half-Time 808</h3><p>Half-time snare placement, low 808 notes, and open space.</p><button type="button" class="preset-load" data-template="half-time-808">Load &amp; play <span aria-hidden="true">▶</span></button></article>
+        <article class="preset-card"><span class="preset-style">TRAP · 132 BPM</span><h3>Minimal Bounce</h3><p>A sparse kick pattern with short hi-hat bursts.</p><button type="button" class="preset-load" data-template="minimal-bounce">Load &amp; play <span aria-hidden="true">▶</span></button></article>
+        <article class="preset-card"><span class="preset-style">TRAP · 148 BPM</span><h3>Hat Roll Study</h3><p>A faster trap sketch with extra hat movement in bar two.</p><button type="button" class="preset-load" data-template="hat-roll-study">Load &amp; play <span aria-hidden="true">▶</span></button></article>
+        <article class="preset-card"><span class="preset-style">LO-FI · 76 BPM</span><h3>Rain Window</h3><p>Soft, sparse drums with a gentle offbeat hat feel.</p><button type="button" class="preset-load" data-template="rain-window">Load &amp; play <span aria-hidden="true">▶</span></button></article>
+        <article class="preset-card"><span class="preset-style">LO-FI · 84 BPM</span><h3>Tape Loop</h3><p>A restrained kick and snare with a small second-bar change.</p><button type="button" class="preset-load" data-template="tape-loop">Load &amp; play <span aria-hidden="true">▶</span></button></article>
+        <article class="preset-card"><span class="preset-style">LO-FI · 90 BPM</span><h3>Soft Crate</h3><p>Light percussion and a few gaps to keep the loop open.</p><button type="button" class="preset-load" data-template="soft-crate">Load &amp; play <span aria-hidden="true">▶</span></button></article>
+        <article class="preset-card"><span class="preset-style">HOUSE · 124 BPM</span><h3>Four on the Floor</h3><p>A straight kick pulse with offbeat hats and a clap backbeat.</p><button type="button" class="preset-load" data-template="four-on-floor">Load &amp; play <span aria-hidden="true">▶</span></button></article>
+        <article class="preset-card"><span class="preset-style">HOUSE · 120 BPM</span><h3>Deep Pulse</h3><p>A steadier, softer house sketch with room around the hats.</p><button type="button" class="preset-load" data-template="deep-pulse">Load &amp; play <span aria-hidden="true">▶</span></button></article>
+        <article class="preset-card"><span class="preset-style">HOUSE · 128 BPM</span><h3>Late Club</h3><p>A brighter four-on-the-floor pattern with extra ride accents.</p><button type="button" class="preset-load" data-template="late-club">Load &amp; play <span aria-hidden="true">▶</span></button></article>
+        <article class="preset-card"><span class="preset-style">AFROBEAT · 102 BPM</span><h3>Cross Rhythm</h3><p>A syncopated starting point with space to move the accents.</p><button type="button" class="preset-load" data-template="cross-rhythm">Load &amp; play <span aria-hidden="true">▶</span></button></article>
+        <article class="preset-card"><span class="preset-style">AFROBEAT · 108 BPM</span><h3>Open Pocket</h3><p>A lighter percussion-led groove with a changing second bar.</p><button type="button" class="preset-load" data-template="open-pocket">Load &amp; play <span aria-hidden="true">▶</span></button></article>
+        <article class="preset-card"><span class="preset-style">AFROBEAT · 96 BPM</span><h3>Soft Bounce</h3><p>A relaxed syncopated loop with a simple bass pulse.</p><button type="button" class="preset-load" data-template="soft-bounce">Load &amp; play <span aria-hidden="true">▶</span></button></article>
+      </div>
+      <p class="preset-disclosure">These are original rhythm patterns played with simple browser-synthesized sounds. They are editable sketches, not sampled sound packs or complete songs.</p>
+    </section>
+
+    <p class="prototype-note"><span>ⓘ</span> Browser preview: templates are editable rhythm patterns, not full songs. Sounds are synthesized in your browser; MIDI and WAV export are available. This tool does not use an AI music model.</p>
 
     <section class="how" id="how"><div><span class="eyebrow">A SIMPLE START</span><h2>How to make beats online</h2></div><div><p>Choose a style, set BPM and swing, generate a starting pattern, then click or drag steps to shape the groove. Save it in this browser or export MIDI/WAV.</p><a class="tutorial-link" href="/blog/how-to-make-beats-online/">Read the beginner beat-making guide →</a></div></section>
 
@@ -82,7 +105,7 @@
       <details><summary>Is this an AI beat generator?</summary><p>No. The Generate button uses a local pattern preset based on the selected style and energy. The beat name is only a label and does not control the rhythm.</p></details>
       <details><summary>Can I download the beat?</summary><p>Download the pattern as MIDI or the browser-synthesized audio as WAV. The sounds are generated in your browser and are not licensed sample recordings.</p></details>
       <details><summary>Does the MIDI file include the browser sounds?</summary><p>No. MIDI stores the notes, tempo, swing timing, and track names. Use the WAV export if you want to hear this browser preview’s synthesized sounds in another app.</p></details>
-      <details><summary>How do I make a beat in the step sequencer?</summary><p>Choose a style and energy, set the tempo and swing, and generate a starting pattern. Click or drag across the grid to add or remove hits; Shift-click a hit to accent it. Use Play to listen, Save beat to keep it in this browser, or download MIDI or WAV.</p></details>
+      <details><summary>How do I make a beat in the step sequencer?</summary><p>Choose one of the 15 beat templates or select a style and energy to build a starting pattern. Click or drag across the grid to add or remove hits; Shift-click a hit to accent it. Use Play beat to listen, Save a copy to keep it in this browser, or export MIDI or WAV.</p></details>
     </section>
   </main>
   <dialog id="help-dialog" class="help-dialog"><form method="dialog"><button class="dialog-close" aria-label="Close help">×</button><span class="eyebrow">QUICK CONTROLS</span><h2>Make the beat yours.</h2><ul><li><kbd>Space</kbd><span>Play or pause</span></li><li><kbd>Click / Space / Enter</kbd><span>Toggle a step</span></li><li><kbd>Click + drag</kbd><span>Paint or erase steps</span></li><li><kbd>Shift + click / Shift + Enter</kbd><span>Accent a step</span></li><li><kbd>M / S buttons</kbd><span>Mute or solo a track</span></li><li><kbd>Track fader</kbd><span>Set instrument level</span></li><li><kbd>↑ / ↓</kbd><span>Select a track</span></li><li><kbd>⌘/Ctrl + Z</kbd><span>Undo</span></li><li><kbd>⌘/Ctrl + Shift + Z</kbd><span>Redo</span></li><li><kbd>Delete</kbd><span>Clear the pattern (undo to restore)</span></li></ul></form></dialog>
