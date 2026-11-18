@@ -3,7 +3,8 @@ set -euo pipefail
 
 rm -rf dist
 mkdir -p dist
-cp index.html styles.css content.css app.js robots.txt sitemap.xml dist/
-cp -R blog dist/
+cp index.html styles.css content.css app.js robots.txt sitemap.xml og.png dist/
+cp -R about contact privacy terms dist/
 node seo-pages.mjs dist
+node blog-pages.mjs dist
 node validate-seo.mjs dist

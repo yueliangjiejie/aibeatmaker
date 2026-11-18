@@ -8,6 +8,6 @@ Static prototype for an AI beat making product. The current preview builds a loc
 - Deploy the existing Worker: `bash build.sh && npx wrangler deploy`
 - Worker name: `aibeatmaker` (must match the existing Cloudflare Worker)
 
-The build script copies public site files and the hand-written beginner tutorial into `dist/`, including `robots.txt` and `sitemap.xml`, and generates static HTML for the five genre guides from `seo-pages.mjs`. Planning documents stay in the repository and are not deployed. The Worker serves those files as static assets; the root custom domain remains configured in Cloudflare.
+The build script copies public site files, `og.png`, and the trust pages (about/contact/privacy/terms) into `dist/`, including `robots.txt` and `sitemap.xml`, and generates static HTML from two generators: the landing pages (five genre guides plus 808/drum-machine/beat-generator) from `seo-pages.mjs`, and the blog posts plus `/blog/` index from `blog-pages.mjs`. Planning documents stay in the repository and are not deployed. The Worker serves those files as static assets; the root custom domain remains configured in Cloudflare.
 
 See [DEVELOPMENT_PLAN.md](DEVELOPMENT_PLAN.md) for product scope, audit notes, and launch checklist.

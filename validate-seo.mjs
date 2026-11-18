@@ -4,6 +4,9 @@ import { join, relative, sep } from 'node:path';
 
 const outDir = process.argv[2] ?? 'dist';
 const base = 'https://aibeatmaker.org';
+const ogImage = 'https://aibeatmaker.org/og.png';
+// Utility pages carry WebPage JSON-LD; all other non-home pages must be Articles.
+const utilityPaths = new Set(['/blog/', '/privacy/', '/terms/', '/about/', '/contact/']);
 
 async function htmlFiles(directory) {
   const entries = await readdir(directory, { withFileTypes: true });
@@ -31,18 +34,13 @@ for (const file of files) {
   assert.ok(description?.trim(), `${urlPath}: missing meta description`);
   assert.equal(canonicalTag, canonical, `${urlPath}: canonical must match its public URL`);
   assert.equal(scripts.length, 1, `${urlPath}: expected one JSON-LD graph`);
+  assert.ok(html.match(new RegExp(`<meta\\s+property="og:image"\\s+content="${ogImage.replace(/\//g, '\\/')}"`, 'i')), `${urlPath}: missing og:image`);
+  assert.ok(html.match(/<meta\s+name="twitter:image"\s+content="[^"]+"/i), `${urlPath}: missing twitter:image`);
+  assert.ok(html.includes('plausible.shipsolo.io/js/script.js'), `${urlPath}: missing Plausible analytics script`);
   const jsonLd = JSON.parse(scripts[0][1]);
   const graph = jsonLd['@graph'] ?? [jsonLd];
 
-  if (urlPath === '/') {
-    assert.ok(graph.some(node => node['@type'] === 'WebSite' && node.url === canonical), 'Homepage: missing WebSite JSON-LD');
-    assert.ok(graph.some(node => node['@type'] === 'WebApplication' && node.url === canonical), 'Homepage: missing WebApplication JSON-LD');
-    assert.match(title, /free online beat maker/i, 'Homepage title must identify the online beat maker');
-    const templateIds = [...html.matchAll(/class="preset-load"[^>]*data-template="([^"]+)"/g)].map(match => match[1]);
-    assert.equal(templateIds.length, 15, 'Homepage: expected 15 visible beat templates');
-    assert.equal(new Set(templateIds).size, templateIds.length, 'Homepage: beat template IDs must be unique');
-  } else {
-    assert.ok(graph.some(node => node['@type'] === 'Article' && node.mainEntityOfPage === canonical), `${urlPath}: missing Article JSON-LD`);
+  const assertBreadcrumbs = () => {
     const crumbs = graph.find(node => node['@type'] === 'BreadcrumbList')?.itemListElement;
     assert.ok(crumbs?.length, `${urlPath}: missing BreadcrumbList JSON-LD`);
     const crumbNav = html.match(/<nav class="breadcrumbs" aria-label="Breadcrumb">([\s\S]*?)<\/nav>/)?.[1];
@@ -55,12 +53,36 @@ for (const file of files) {
       assert.equal(visibleCrumbs[index].name, crumb.name, `${urlPath}: breadcrumb label mismatch at position ${index + 1}`);
       if (visibleCrumbs[index].url) assert.equal(visibleCrumbs[index].url, crumb.item, `${urlPath}: breadcrumb URL mismatch at position ${index + 1}`);
     }
+  };
+
+  if (urlPath === '/') {
+    assert.ok(graph.some(node => node['@type'] === 'WebSite' && node.url === canonical), 'Homepage: missing WebSite JSON-LD');
+    assert.ok(graph.some(node => node['@type'] === 'WebApplication' && node.url === canonical), 'Homepage: missing WebApplication JSON-LD');
+    assert.ok(graph.some(node => node['@type'] === 'FAQPage'), 'Homepage: missing FAQPage JSON-LD');
+    assert.match(title, /free online beat maker/i, 'Homepage title must identify the online beat maker');
+    const templateIds = [...html.matchAll(/class="preset-load"[^>]*data-template="([^"]+)"/g)].map(match => match[1]);
+    assert.equal(templateIds.length, 15, 'Homepage: expected 15 visible beat templates');
+    assert.equal(new Set(templateIds).size, templateIds.length, 'Homepage: beat template IDs must be unique');
+  } else if (utilityPaths.has(urlPath)) {
+    assert.ok(graph.some(node => node['@type'] === 'WebPage' && node.url === canonical), `${urlPath}: missing WebPage JSON-LD`);
+    assertBreadcrumbs();
+  } else {
+    assert.ok(graph.some(node => node['@type'] === 'Article' && node.mainEntityOfPage === canonical), `${urlPath}: missing Article JSON-LD`);
+    assertBreadcrumbs();
+    // Landing pages (everything outside /blog/) ship a FAQ block with structured data.
+    if (!urlPath.startsWith('/blog/')) assert.ok(graph.some(node => node['@type'] === 'FAQPage'), `${urlPath}: missing FAQPage JSON-LD`);
   }
-  pages.set(canonical, { path: urlPath, title, description, type: urlPath === '/' ? 'WebSite' : 'Article' });
+  pages.set(canonical, { path: urlPath, title, description, type: urlPath === '/' ? 'WebSite' : utilityPaths.has(urlPath) ? 'WebPage' : 'Article' });
 }
 
 const sitemap = await readFile(join(outDir, 'sitemap.xml'), 'utf8');
-const sitemapUrls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => match[1]);
+const sitemapEntries = [...sitemap.matchAll(/<url>([\s\S]*?)<\/url>/g)];
+const sitemapUrls = sitemapEntries.map(entry => entry[1].match(/<loc>([^<]+)<\/loc>/)?.[1]);
 assert.equal(new Set(sitemapUrls).size, sitemapUrls.length, 'Sitemap contains duplicate URLs');
+assert.ok(sitemapUrls.every(url => url), 'Sitemap contains a <url> block without <loc>');
+for (const entry of sitemapEntries) {
+  const loc = entry[1].match(/<loc>([^<]+)<\/loc>/)?.[1];
+  assert.match(entry[1], /<lastmod>\d{4}-\d{2}-\d{2}<\/lastmod>/, `Sitemap: ${loc} missing lastmod`);
+}
 assert.deepEqual([...sitemapUrls].sort(), [...pages.keys()].sort(), 'Sitemap URLs must exactly match the HTML page inventory');
-console.log(`SEO validation passed: ${pages.size} pages (title, description, canonical, page type, JSON-LD, sitemap).`);
+console.log(`SEO validation passed: ${pages.size} pages (title, description, canonical, page type, JSON-LD, FAQ schema, og:image, analytics, sitemap lastmod).`);

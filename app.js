@@ -607,6 +607,11 @@ function showStatus(message) {
   clearTimeout(showStatus.timer); showStatus.timer = setTimeout(() => status.textContent = '', 3500);
 }
 
+// Aggregate conversion events (self-hosted Plausible, no cookies). Guarded so the tool still works when the script is blocked.
+function trackEvent(name) {
+  if (typeof plausible === 'function') plausible(name);
+}
+
 function selectTrack(delta) {
   selectedTrack = (selectedTrack + delta + tracks.length) % tracks.length; renderGrid();
   sequencer.querySelector(`[data-track="${tracks[selectedTrack].id}"] .step`)?.focus();
@@ -629,17 +634,18 @@ tempoPreset.addEventListener('change', () => { if (tempoPreset.value) { setTempo
 swingInput.addEventListener('input', () => setSwing(swingInput.value));
 document.querySelectorAll('.energy').forEach(button => button.addEventListener('click', () => setEnergyFromButton(button)));
 kitPreset.addEventListener('change', () => applySoundKit(kitPreset.value));
-document.querySelector('#generate').addEventListener('click', generatePattern);
+document.querySelector('#generate').addEventListener('click', () => { generatePattern(); trackEvent('Generate Beat'); });
 document.querySelectorAll('.preset-load').forEach(button => {
   button.setAttribute('aria-pressed', 'false');
-  button.addEventListener('click', () => loadBeatTemplate(button.dataset.template));
+  button.addEventListener('click', () => { loadBeatTemplate(button.dataset.template); trackEvent('Load Template'); });
 });
 document.querySelector('#play').addEventListener('click', togglePlayback);
 document.querySelector('#clear').addEventListener('click', clearBeat);
 document.querySelector('#save-beat').addEventListener('click', saveBeat);
-document.querySelector('#download-midi').addEventListener('click', downloadMidi);
-document.querySelector('#download-wav').addEventListener('click', downloadWav);
+document.querySelector('#download-midi').addEventListener('click', () => { downloadMidi(); trackEvent('Export MIDI'); });
+document.querySelector('#download-wav').addEventListener('click', () => { downloadWav(); trackEvent('Export WAV'); });
 document.querySelector('#share-beat').addEventListener('click', async () => {
+  trackEvent('Copy Share Link');
   const url = new URL(location.href); url.searchParams.delete('style'); url.searchParams.set('beat', serializeShare());
   try { await navigator.clipboard.writeText(url.href); showStatus('Share link copied.'); }
   catch { window.history.replaceState(null, '', url); showStatus('Share link is ready in the address bar.'); }

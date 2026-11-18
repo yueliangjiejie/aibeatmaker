@@ -187,3 +187,23 @@ MVP 明确不做：
 - 尚未验证：用户是否认可现有合成音色与模板的听感质量。本次浏览器操作确认模板可触发播放、808 pattern 有步点，但没有评定实际混音听感或目标用户的主观质量。
 - 暂缓：真实 AI 音频与分轨先按 Phase 3 评估；人声、配音、视频配乐/音效归入后期候选阶段。授权采样库单独核验来源与许可；不以 Splice 的素材规模作当前承诺。
 - 后续需求链：记录反馈来源与原话 → 区分用户目标和当前能力差距 → 写清本阶段承诺/不承诺项 → 形成可验收任务 → 用真实流程验证 → 将未验证的听感、授权或搜索效果留在开放项中。
+
+## 14. 内容矩阵与增长基线（2026-11-19）
+
+- 背景：对标同学作品 ailyricschanger.com（用户提供的约 993 UV/月）：其打法为 4 个专项工具落地页 + 6 篇痛点博客 + 完整合规页 + 工具目录外链。本项目此前 7 页、1 篇博客，用户报告近 7 天 39 访客。本轮完成代码侧可落地项；外链与索引申请属运营动作，见下方清单。
+- 本轮改动（站点 7 → 20 页，全部通过 `bash build.sh` 的 SEO 门禁）：
+  - 新落地页 3 个：`/808-beat-maker/`、`/online-drum-machine/`、`/beat-generator/`。由 seo-pages.mjs 扩展生成，每页独立文案与 FAQ，CTA 深链回 `#studio`。
+  - 博客新增 5 篇 + `/blog/` 索引页：how-to-make-a-trap-beat、808-patterns-for-beginners、how-to-make-lofi-drums、best-free-online-beat-makers（诚实对比，含竞品与他站工具）、ai-beat-makers-what-they-can-do（以诚实解释承接主词 `ai beat maker`，明确本工具非 AI）。
+  - 博客迁移到 blog-pages.mjs 生成器；旧教程 `how-to-make-beats-online` 正文内容保留，补上此前漏埋的 Plausible 脚本（该页统计缺口修复）。
+  - 信任页 4 个：`/privacy/`、`/terms/`、`/about/`、`/contact/`。contact 以公开 GitHub Issues 为渠道，不设置未开通的邮箱承诺。
+  - 技术 SEO：新增代码生成的 `og.png`（1200×630）并全站输出 og:image / twitter:image；首页新增 FAQPage 结构化数据与 "Is this an AI beat maker?" FAQ（诚实回答，含指向 AI 解释页的内链）；sitemap 扩至 20 URL 并补 lastmod。
+  - 转化事件：Generate Beat / Load Template / Export MIDI / Export WAV / Copy Share Link，经 `plausible()` 调用并带 `typeof` 保护，脚本被拦截时工具不受影响。
+  - validate-seo.mjs 新增断言：每页 og:image、twitter:image、Plausible 脚本；首页与落地页 FAQPage；信任页与 blog 索引允许 WebPage 类型（其余非首页仍须 Article）；sitemap 每条 URL 含 lastmod。
+- 本轮验收：`bash build.sh` 全绿（20 页）；`node --check app.js` 通过；本地静态服务抽查 19 个 URL + og.png 全部 200；全站内链无死链；Chrome 无头截图检查博客索引页、808 落地页与首页 footer 渲染正常。
+- 运营清单（需用户自行执行，代码侧无法代做）：
+  - [ ] GSC 重新提交 sitemap；对新增 URL 逐个用网址检查（URL Inspection）请求编入索引。
+  - [ ] Bing Webmaster Tools 添加站点并提交 sitemap。
+  - [ ] 工具目录提交：AlternativeTo（为 aibeatmaker 建词条）、ToolPilot、Twelve Tools 等免费目录（竞品可见同类反链）。
+  - [ ] 社区：r/WeAreTheMusicMakers 每周反馈帖、r/beatmaking 等（遵守各版规则，以工具反馈形式参与，不发硬广）。
+  - [ ] 约 2 周后复查：GSC 覆盖率/展现数据、Plausible 各新页流量与导出事件，据此决定下一批页面方向。
+- 诚实边界：页面数量只扩大关键词承接面，不保证收录、排名或流量；竞品 993 UV 含站龄与外链积累，且为用户提供的数据，不构成本站预期。主词 `ai beat maker` 由解释页与 FAQ 诚实承接，不违反"不假称 AI"红线。

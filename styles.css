@@ -130,3 +130,5 @@ body{background:var(--bg)}
 .sequencer-hint{margin:0 0 7px;color:#92949a;font:9px/1.4 var(--mono)}
 @media(max-width:900px){.guide-links{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:520px){.guide-links{grid-template-columns:repeat(2,minmax(0,1fr))}.guide-links a{padding:9px}.guide-links strong{font-size:11px}}
+
+.footer-nav{display:flex;gap:16px;align-items:center}.footer-nav a{color:#8b8d81;text-decoration:none}.footer-nav a:hover{color:var(--ink)}@media(max-width:640px){footer{flex-wrap:wrap;gap:10px}}
