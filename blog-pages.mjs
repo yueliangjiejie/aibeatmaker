@@ -313,6 +313,8 @@ const postHtml = post => {
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#11120f">
+  <link rel="icon" type="image/png" sizes="64x64" href="/favicon.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <meta name="description" content="${escapeHtml(post.description)}">
   <link rel="canonical" href="${canonical}">
   <meta property="og:type" content="article">
@@ -375,6 +377,8 @@ const indexHtml = `<!doctype html>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#11120f">
+  <link rel="icon" type="image/png" sizes="64x64" href="/favicon.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <meta name="description" content="Beat making guides and tutorials: trap and 808 walkthroughs, lo-fi drum patterns, honest free-tool roundups, and what AI beat makers can actually do.">
   <link rel="canonical" href="${canonical}">
   <meta property="og:type" content="website">

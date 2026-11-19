@@ -1,5 +1,20 @@
+// Static asset passthrough with baseline security headers.
+// CSP allows only own-origin assets, the self-hosted Plausible script/beacon,
+// and Google Fonts; everything else (frames, forms, plugins) is denied.
+const securityHeaders = {
+  'content-security-policy': "default-src 'none'; script-src 'self' https://plausible.shipsolo.io; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src https://plausible.shipsolo.io; base-uri 'none'; form-action 'none'; frame-ancestors 'none'",
+  'x-content-type-options': 'nosniff',
+  'referrer-policy': 'strict-origin-when-cross-origin',
+  'x-frame-options': 'DENY',
+  'strict-transport-security': 'max-age=31536000',
+  'permissions-policy': 'camera=(), microphone=(), geolocation=(), payment=(), usb=()'
+};
+
 export default {
-  fetch(request, env) {
-    return env.ASSETS.fetch(request);
+  async fetch(request, env) {
+    const response = await env.ASSETS.fetch(request);
+    const headers = new Headers(response.headers);
+    for (const [name, value] of Object.entries(securityHeaders)) headers.set(name, value);
+    return new Response(response.body, { status: response.status, statusText: response.statusText, headers });
   }
 };

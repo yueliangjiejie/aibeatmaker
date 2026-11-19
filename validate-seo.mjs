@@ -37,6 +37,8 @@ for (const file of files) {
   assert.ok(html.match(new RegExp(`<meta\\s+property="og:image"\\s+content="${ogImage.replace(/\//g, '\\/')}"`, 'i')), `${urlPath}: missing og:image`);
   assert.ok(html.match(/<meta\s+name="twitter:image"\s+content="[^"]+"/i), `${urlPath}: missing twitter:image`);
   assert.ok(html.includes('plausible.shipsolo.io/js/script.js'), `${urlPath}: missing Plausible analytics script`);
+  assert.ok(html.match(/<link\s+rel="icon"\s+type="image\/png"[^>]*href="\/favicon\.png"/i), `${urlPath}: missing favicon link`);
+  assert.ok(html.includes('href="/apple-touch-icon.png"'), `${urlPath}: missing apple-touch-icon link`);
   const jsonLd = JSON.parse(scripts[0][1]);
   const graph = jsonLd['@graph'] ?? [jsonLd];
 
