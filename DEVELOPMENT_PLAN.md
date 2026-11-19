@@ -207,3 +207,15 @@ MVP 明确不做：
   - [ ] 社区：r/WeAreTheMusicMakers 每周反馈帖、r/beatmaking 等（遵守各版规则，以工具反馈形式参与，不发硬广）。
   - [ ] 约 2 周后复查：GSC 覆盖率/展现数据、Plausible 各新页流量与导出事件，据此决定下一批页面方向。
 - 诚实边界：页面数量只扩大关键词承接面，不保证收录、排名或流量；竞品 993 UV 含站龄与外链积累，且为用户提供的数据，不构成本站预期。主词 `ai beat maker` 由解释页与 FAQ 诚实承接，不违反"不假称 AI"红线。
+
+## 15. 深度审计与安全基线加固（2026-11-19，第二轮）
+
+- 审计记录：Mimosa 深度扫描 `scan-2026-11-18T18-09-22.983Z-6e6f64323436`（depth deep，静态分析，无运行时执行），2 个 MEDIUM，均为同一污点链：`app.js:524/537` "trackChunk 是 mongo-sort-injection 入口"（URL 输入 → trackChunk）。
+- 人工研判与处置：数据流真实（`?beat=` 分享参数 → `applyState()` → 轨道 pattern → MIDI 导出），但 sink 分类不成立——`trackChunk` 是客户端 MIDI 二进制打包函数，`events.sort()` 为 JS 数组排序；本项目无数据库与可信边界外的服务端。`applyState` 对全部输入做白名单校验（轨 ID 匹配硬编码表、步数过滤 0–31 且整数、音色仅接受固定词表、音量夹取 0–100、标题截断 48 字符且仅经 `input.value` 赋值）。判定误报，不改代码。注意：扫描自述调用图覆盖不完整，本结论限于已复核路径，不等于全项目无其他风险。
+- 人工补充复核：全站无内联事件/内联样式/内联脚本；无 `eval`/`new Function`/`window.open`；`refreshSavedBeats` 以 `Option` 文本渲染 localStorage 标题（安全）；唯一 `innerHTML`（app.js:139）仅接收硬编码轨名。
+- 加固落地：
+  - `src/index.js`：全部响应追加安全头——CSP（default-src 'none'；仅放行自身、plausible.shipsolo.io 脚本与上报、Cloudflare Web Analytics 信标、Google Fonts）、`X-Content-Type-Options: nosniff`、`Referrer-Policy: strict-origin-when-cross-origin`、`X-Frame-Options: DENY`、`Strict-Transport-Security: max-age=31536000`、`Permissions-Policy` 收敛摄像头/麦克风/定位/支付/USB。
+  - `wrangler.jsonc` 增加 `run_worker_first: true`：否则静态资产 200 响应由资产层直出、不经过 Worker，安全头只对 404 生效（wrangler dev 已复现此行为并验证修复）。
+  - CSP 两次实测修正：本地无头 Chrome 加载首页零违规、截图与加固前逐字节一致；生产首次核验发现 Cloudflare 边缘自动注入 Web Analytics 信标（仅生产出现，本地不可复现），已将其域名加入 script-src/connect-src 后重新部署。
+- 品牌与资源补缺：favicon.png（64×64）与 apple-touch-icon.png（180×180），品牌 lime 方块样式；全站 `<link>` 注入（含两个生成器与 4 个信任页），validate-seo.mjs 增加两条断言，build.sh 拷贝进 dist。
+- 生产验证（2026-11-19，部署 commit 1669465 后）：首页/信任页 200 且带全套安全头；og.png、favicon、apple-touch-icon、/blog/、三个新落地页、AI 解释文全部 200；生产 sitemap 20 URL；旧博客页 Plausible 脚本已在生产 HTML 中；CSP 下生产渲染无控制台违规。
