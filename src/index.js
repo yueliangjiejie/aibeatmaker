@@ -13,6 +13,12 @@ const securityHeaders = {
 
 export default {
   async fetch(request, env) {
+    // Merge the plain-http duplicates Search Console discovered into the https origin.
+    const url = new URL(request.url);
+    if (url.protocol === 'http:') {
+      url.protocol = 'https:';
+      return Response.redirect(url.href, 301);
+    }
     const response = await env.ASSETS.fetch(request);
     const headers = new Headers(response.headers);
     for (const [name, value] of Object.entries(securityHeaders)) headers.set(name, value);
