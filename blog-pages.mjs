@@ -288,6 +288,57 @@ const posts = [
       ['Is this site an AI beat maker?', 'No. It is a template-based browser sequencer. The domain reflects where the project started; the tool keeps every decision in your hands.'],
       ['Can I use AI-generated beats commercially?', 'It depends entirely on the tool and plan — some allow it, some restrict it, and training-data litigation is unresolved. Read the output-rights section of the terms.']
     ]
+  },
+  {
+    slug: 'what-bpm-should-your-beat-be',
+    title: 'What BPM Should Your Beat Be? A Tempo Guide by Style',
+    description: 'A practical tempo guide for beat makers: common BPM ranges for hip-hop, trap, drill, lo-fi, house, reggaeton and afrobeat, and how to choose by ear instead of by habit.',
+    eyebrow: 'TEMPO GUIDE',
+    h1Lead: 'What BPM should your beat be?',
+    h1Em: 'a guide by style',
+    intro: 'Tempo is the first arrangement decision you make, and most styles only work inside a range. Here are the common ranges per genre, why they differ, and how to stop guessing — including the quick presets built into this tool.',
+    cta: { href: '/#studio', label: 'Try a tempo on the grid' },
+    updated: 'November 20, 2026', updatedIso: '2026-11-20',
+    crumb: 'What BPM should your beat be',
+    body: `
+      <section>
+        <h2>Why ranges, not exact numbers</h2>
+        <p>Ask five producers what BPM trap is and you will get five answers around the same neighbourhood. Genres live in tempo ranges because the feel of a pattern depends on how fast its details repeat. A hi-hat roll at 130 BPM and the same roll at 150 BPM are different musical statements. Pick from the range, then adjust by ear.</p>
+      </section>
+      <section>
+        <h2>The ranges by style</h2>
+        <ul>
+          <li><strong>Hip-hop (boom bap and modern):</strong> 80–95 BPM. Head-nod territory; the <a href="/hip-hop-beat-maker/">hip-hop preset</a> starts near 92.</li>
+          <li><strong>Lo-fi:</strong> 70–90 BPM. Relaxed by design — see the <a href="/lofi-beat-maker/">lo-fi guide</a>.</li>
+          <li><strong>Trap:</strong> 130–150 BPM with a half-time feel, so it reads slower than it counts. The <a href="/trap-beat-maker/">trap guide</a> uses 140.</li>
+          <li><strong>Drill:</strong> 138–145 BPM, the <a href="/drill-beat-maker/">drill preset</a> sits at 142.</li>
+          <li><strong>House:</strong> 120–128 BPM, four-on-the-floor; the <a href="/house-beat-maker/">house guide</a> explains why the kick locks to the tempo.</li>
+          <li><strong>Reggaeton:</strong> 88–100 BPM — the dembow shell needs that window; the <a href="/reggaeton-beat-maker/">reggaeton guide</a> starts at 96.</li>
+          <li><strong>Afrobeat-influenced:</strong> 95–110 BPM, covered in the <a href="/afrobeat-beat-maker/">afrobeat guide</a>.</li>
+        </ul>
+      </section>
+      <section>
+        <h2>Choose by ear, not by number</h2>
+        <p>Set a tempo from the range, load a preset, and play the loop for thirty seconds. Then nudge the BPM five points either way and play it again. The wrong tempo makes a correct pattern feel tired or frantic; the right one makes the same pattern feel inevitable. That comparison costs a minute and beats any chart.</p>
+      </section>
+      <section>
+        <h2>Half-time, the great illusion</h2>
+        <p>Trap and drill count fast but feel slow because the snare fires once per bar instead of twice. A 140 BPM drill beat with a half-time snare feels closer to 70 BPM in the body. When a genre feels "slow but the hats are fast", you are hearing half-time — and importing a pattern across styles without changing this relationship is why imports often feel wrong.</p>
+      </section>
+      <section>
+        <h2>Practical checks</h2>
+        <p>If your 808 muddies the kick, slow down before you change sounds — sub bass needs time between hits. If your hats sound like a drum roll at your chosen tempo, either raise the tempo or thin the row. And if you plan to rap or sing over it, hum the idea at the tempo before you build the beat; vocals are the cheapest tempo test there is.</p>
+      </section>
+      <section class="guide-note">
+        <h2>Where to try them</h2>
+        <p>The beat maker on this site has tempo presets for every range above (plus an <a href="/808-beat-maker/">808-focused starting point</a> and a <a href="/keyboard-drum-machine/">keyboard drum machine</a> for jamming at any tempo). Type any value from 60 to 160, or use the slider, and swing is one control away.</p>
+      </section>`,
+    metaNote: 'Method and sources: the tempo ranges are widely used production conventions summarized in plain terms, not genre history; preset BPM values match the shipped browser tool.',
+    faq: [
+      ['What BPM should a beginner start at?', 'Around 90 BPM. It is slow enough to hear every step you place and fast enough to feel like a groove. Move outward from there.'],
+      ['Can two genres share a BPM?', 'Yes — tempo alone does not define a style. The pattern, the swing, and the sound choices do. That is why the same BPM can host very different beats.'],
+      ['Does swing change the effective tempo?', 'No. Swing shifts the timing of alternating steps for feel; the BPM and the underlying grid stay the same.']
+    ]
   }
 ];
 

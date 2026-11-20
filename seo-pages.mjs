@@ -92,6 +92,42 @@ const pages = [
       ['What this generator is — and is not', 'This is a template-based beat generator: it selects local rhythm presets by style and energy. It does not run an AI model, does not generate melodies or full songs, and the beat name is only a label. When the sketch is right, export MIDI to continue in a DAW or WAV to keep the browser sound.']
     ], tip: 'Generate a pattern, then change exactly one thing — one kick step, five BPM, a little swing — and play it again. Small, single edits teach you more about groove than rewriting the whole grid.',
     faq: [['Is this an AI beat generator?', 'No. It combines local style and energy presets in your browser. No AI model is connected, and no text prompt controls the rhythm.'], ['Is the beat generator free to use?', 'Yes. It is free, runs in your browser, and needs no account. Export MIDI or WAV of what you build.']]
+  },
+  {
+    slug: 'drill-beat-maker', style: 'drill', crumb: 'Drill beat maker', h1Suffix: 'an off-kilter starting point',
+    title: 'Drill Beat Maker Online — Sketch an Off-Kilter Groove',
+    description: 'Sketch a drill-influenced beat in your browser. Half-time snare, syncopated kick, and an 808 row that shadows it on a two-bar grid. Free, no sign-up.',
+    lead: 'Build a drill sketch from a preset that already has the genre’s signatures: one late snare, a kick that lands off the strong beats, and an 808 row locked to it.',
+    sections: [
+      ['Start from the drill preset', 'Choose Drill in the style menu and set the tempo near 142 BPM using the tempo presets. The generated pattern carries the drill feel in miniature: the snare lands once late in the bar, the kick sits on and around the strong beats, and the 808 row repeats the kick’s moves.'],
+      ['Give the 808 its slides — later', 'Drill 808s glide between notes, and this editor plays one synthesized bass tone, so it cannot slide. What you can practice here is placement: which kick hits the bass follows, and where it stops to breathe. Export the pattern as MIDI and assign a real sliding 808 instrument in your DAW.'],
+      ['Keep the hats skippy', 'Drill hats are busy but not uniform. After generating, thin the closed-hat row, then add two or three hits on neighbouring steps for a skip. Raising the energy setting adds more hat movement automatically if you want a busier starting point.']
+    ], tip: 'Mute everything except kick and snare and listen to just those two rows. If the skeleton still feels like drill, the rest is decoration; if it does not, move one kick hit before touching anything else.',
+    faq: [['What BPM is a drill beat?', 'Most drill sits between roughly 138 and 145 BPM. The tempo presets include a Drill option at 142 BPM.'], ['Does this make the sliding 808 sound?', 'No. The 808 row is a single synthesized tone with no pitch glide. Sketch the rhythm here, then export MIDI and use a sliding 808 instrument in your DAW.']]
+  },
+  {
+    slug: 'reggaeton-beat-maker', style: 'reggaeton', crumb: 'Reggaeton beat maker', h1Suffix: 'start from the dembow shell',
+    title: 'Reggaeton Beat Maker Online — Start From the Dembow Pattern',
+    description: 'Make a reggaeton beat in your browser. The preset loads the classic dembow rhythm — steady kick, syncopated snare shell — on a two-bar grid you can edit.',
+    lead: 'The dembow rhythm is the backbone of reggaeton: a steady kick with that unmistakable syncopated snare shell. Load it, hear it, then move it around the grid until it is yours.',
+    sections: [
+      ['Hear the shell first', 'Choose Reggaeton in the style menu, set the tempo near 96 BPM (the Dembow preset in the tempo menu), and press Play. The kick marks a steady pulse while the snare plays the syncopated dembow figure around it — the pattern the whole genre is built on.'],
+      ['Move the snare, keep the feel', 'Try shifting one snare hit a step earlier or later and listen. The dembow shell is sturdy: small moves keep the feel, big moves break it. This is the fastest way to learn what the rhythm actually is — by feeling where it stops being itself.'],
+      ['Build around it', 'Once the shell feels right, add percussion on the off-steps, keep hats sparse, and let the 808 row shadow the kick like the preset does. Two bars are enough: most reggaeton grooves repeat with tiny variations, and the second bar is where you put yours.']
+    ], tip: 'Solo the snare row and clap along with it until you can predict the next hit. Then unsolo everything — you will hear the whole pattern differently once the shell is in your body.',
+    faq: [['What is the dembow pattern?', 'It is the syncopated snare-and-kick rhythm at the core of reggaeton. This tool loads it as the Reggaeton preset so you can hear and edit it directly on the grid.'], ['What BPM is reggaeton?', 'Most reggaeton sits between roughly 88 and 100 BPM. The tempo presets include a Dembow option at 96 BPM.']]
+  },
+  {
+    slug: 'keyboard-drum-machine', style: 'hiphop', crumb: 'Keyboard drum machine', h1Suffix: 'your keys are the pads', ctaLabel: 'Open the drum machine', ctaHref: '/#studio',
+    title: 'Keyboard Drum Machine — Play Drums With Number Keys',
+    description: 'Play a drum machine with your computer keyboard: number keys 1–8 trigger kick, snare, clap, hats, percussion and 808 live in your browser. Free, no sign-up.',
+    lead: 'Number keys 1 to 8 are your pads. Each key triggers one of the eight synthesized voices instantly — jam a groove, then paint the steps you just found onto the grid.',
+    sections: [
+      ['Eight keys, eight voices', 'Open the beat maker and press 1 through 8. The keys follow the track order in the grid: 1 is the kick, 2 the snare, 3 the clap, 4 and 5 the closed and open hats, 6 and 7 the percussion and ride, and 8 the 808 bass. Each hit respects the track’s volume and mute settings, so your mixer moves apply while you play.'],
+      ['From jamming to a pattern', 'Play a rhythm with the keys until something feels good, then click the same rhythm into the grid step by step. Keys for the feel, grid for the precision — that loop is how a lot of drum programming actually gets done. Holding a key repeats the hit like a roll.'],
+      ['Keys and shortcuts together', 'Space starts and stops the loop, so you can jam over your own playback. The keys only trigger sounds while you are not typing in a text field, and they never conflict with undo, redo, or the arrow-key track selection — see the keyboard map under the How to edit button.']
+    ], tip: 'Set the style to Drill or Reggaeton, press Play, and jam answer phrases with the number keys over the loop. Playing against a steady pattern trains timing faster than playing alone.',
+    faq: [['Do the keys work while the beat is playing?', 'Yes. Press Space to start the loop, then play along with number keys 1–8 on top of it.'], ['Which key plays which drum?', 'The keys follow the grid order: 1 kick, 2 snare, 3 clap, 4 closed hat, 5 open hat, 6 percussion, 7 ride, 8 808 bass. The map is also listed in the help dialog.']]
   }
 ];
 
@@ -99,8 +135,8 @@ const escapeHtml = value => value.replaceAll('&', '&amp;').replaceAll('<', '&lt;
 const safeJson = value => JSON.stringify(value).replaceAll('<', '\\u003c');
 const outDir = process.argv[2] ?? 'dist';
 
-const updated = 'November 19, 2026';
-const updatedIso = '2026-11-19';
+const updated = 'November 20, 2026';
+const updatedIso = '2026-11-20';
 const ogImage = 'https://aibeatmaker.org/og.png';
 const footerNav = '<nav class="footer-nav" aria-label="Site"><a href="/about/">About</a><a href="/blog/">Blog</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/contact/">Contact</a></nav>';
 

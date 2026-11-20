@@ -219,3 +219,16 @@ MVP 明确不做：
   - CSP 两次实测修正：本地无头 Chrome 加载首页零违规、截图与加固前逐字节一致；生产首次核验发现 Cloudflare 边缘自动注入 Web Analytics 信标（仅生产出现，本地不可复现），已将其域名加入 script-src/connect-src 后重新部署。
 - 品牌与资源补缺：favicon.png（64×64）与 apple-touch-icon.png（180×180），品牌 lime 方块样式；全站 `<link>` 注入（含两个生成器与 4 个信任页），validate-seo.mjs 增加两条断言，build.sh 拷贝进 dist。
 - 生产验证（2026-11-19，部署 commit 1669465 后）：首页/信任页 200 且带全套安全头；og.png、favicon、apple-touch-icon、/blog/、三个新落地页、AI 解释文全部 200；生产 sitemap 20 URL；旧博客页 Plausible 脚本已在生产 HTML 中；CSP 下生产渲染无控制台违规。
+
+## 16. GSC 首批数据、协议规范化与第二批内页（2026-11-20）
+
+- GSC 首批效果数据（2026-11-19，24 小时窗口，用户提供截图）：4 个查询共 8 次展示、0 点击——`make a beat`、`create your own beat`、`beatmaker trap`、`online beat maker keyboard`。页面维度：`/` 4 次、`/blog/how-to-make-beats-online/` 2 次、`/trap-beat-maker/` 1 次、`http://aibeatmaker.org/` 1 次；国家：美国 6、意大利 1、英国 1；设备：桌面 6、移动 2。解读：首页主意图词与教程页已开始获得展示，说明选词方向正确；0 点击符合新站排名爬坡预期，不构成调整依据。
+- ShipSolo 30 天：43 访客全部直达 `/`；国家分布美国 17、中国 7、新加坡 4、加拿大 3、英 2、法 2、比利时 1、巴西 1。其中中国访问可能含开发者自访，不计为市场信号。
+- 发现并修复：`http://aibeatmaker.org/` 返回 200 不跳转（GSC 网页报告中 http 版作为独立 URL 出现的根因）。Worker 增加 http→https 301（commit 279edd3），生产已验证。此前第 14 节"GSC 备用网页通知无需处理"的结论据此修正：参数变体仍无需处理，协议混用需要且已处理。待办：Cloudflare 面板开启 Always Use HTTPS 作为双保险。
+- 多语言决策：暂缓。依据：30 天 43 访客样本过小，英语国家占 60%+，非英语信号在噪声范围。触发条件（满足其一再评估）：GSC 28 天非英语国家展示占比 >15% 且总展示 >1000；或某个非英语查询词反复出现。届时优先级：西语 > 法语。与 §7"内页矩阵按真实用户任务逐步扩展"一致。
+- 第二批内页（20 → 24 页），全部由真实信号或既有矩阵逻辑驱动：
+  - 键盘打鼓功能（app.js）：数字键 1–8 实时触发八轨合成音色，遵循音轨音量/静音设置，含轨道闪烁反馈；帮助对话框与网格提示同步更新。依据：GSC 真实查询 `online beat maker keyboard`。
+  - `/keyboard-drum-machine/` 落地页承接该查询；首页新增对应 FAQ（可见与 FAQPage schema 同步）。
+  - 风格矩阵第 6/7 项：Drill（约 142 BPM、半时值军鼓、错位 kick）与 Reggaeton（约 96 BPM、dembow 军鼓壳 + 四分 kick），新增风格 preset、菜单项、tempo 预设（Drill 142 / Dembow 96）与两个落地页。竞品（BeatCraft、Sonura 等）已验证这些词存在真实需求。
+  - `/blog/what-bpm-should-your-beat-be/`：各风格 BPM 区间指南，内链全部 8 个风格页与键盘页，作为内链枢纽。
+- 本轮验收：构建门禁 24 页全绿；本地浏览器实测——按键路径触发 snare/808 声音与闪烁（真实冒泡 keydown 形态）；Drill 生成结果 kick [0,7,10,16,22,23,26]、snare [8,24]；Reggaeton kick 四分 [0,4,8,12,…]、dembow snare [3,6,11,14,19,22,27,30]，与设计一致；风格菜单含 drill/reggaeton；生成标题 "Drill groove" 正确。

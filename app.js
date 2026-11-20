@@ -332,13 +332,15 @@ function generatePattern({ record = true, announce = true } = {}) {
   const base = {
     hiphop: { kick: [0, 7, 10], snare: [4, 12], clap: [12], 'closed-hat': [0, 2, 4, 6, 8, 10, 12, 14], 'open-hat': [6, 14], perc: [7, 15], ride: [], bass: [0, 10] },
     trap: { kick: [0, 6, 10, 14], snare: [4, 12], clap: [12], 'closed-hat': [0, 2, 3, 4, 6, 8, 10, 11, 12, 14], 'open-hat': [6, 14], perc: [7, 15], ride: [], bass: [0, 10, 14] },
+    drill: { kick: [0, 7, 10], snare: [8], clap: [8], 'closed-hat': [0, 2, 4, 6, 8, 10, 12, 14], 'open-hat': [6, 14], perc: [11, 15], ride: [], bass: [0, 7, 10] },
     lofi: { kick: [0, 10], snare: [4, 12], clap: [], 'closed-hat': [0, 3, 4, 7, 8, 11, 12, 15], 'open-hat': [14], perc: [7], ride: [14], bass: [0, 10] },
     house: { kick: [0, 4, 8, 12], snare: [4, 12], clap: [4, 12], 'closed-hat': [2, 6, 10, 14], 'open-hat': [6, 14], perc: [], ride: [2, 6, 10, 14], bass: [0, 8] },
+    reggaeton: { kick: [0, 4, 8, 12], snare: [3, 6, 11, 14], clap: [14], 'closed-hat': [2, 6, 10, 14], 'open-hat': [6], perc: [5, 13], ride: [], bass: [0, 3, 8, 11] },
     afro: { kick: [0, 5, 8, 11], snare: [4, 12], clap: [12], 'closed-hat': [0, 2, 4, 6, 8, 10, 12, 14], 'open-hat': [6, 14], perc: [3, 7, 11, 15], ride: [], bass: [0, 8, 11] }
   }[genre];
   tracks.forEach(track => {
     const firstBar = [...base[track.id]], secondBar = firstBar.map(step => step + stepsPerBar);
-    if (track.id === 'kick' && genre !== 'house') secondBar.push(22);
+    if (track.id === 'kick' && !['house', 'reggaeton'].includes(genre)) secondBar.push(22);
     if (track.id === 'closed-hat' && energy === 'high') secondBar.push(19, 27);
     if (track.id === 'perc' && energy === 'high') secondBar.push(19, 27);
     track.pattern = [...firstBar, ...secondBar];
@@ -430,6 +432,26 @@ async function previewStep(track, stepNumber) {
     showStatus(`${track.label} preview.`);
   } catch {
     showStatus('Audio preview is unavailable in this browser.');
+  }
+}
+
+// Keyboard drums: number keys 1-8 trigger the eight synthesized voices live.
+const drumKeys = { 1: 'kick', 2: 'snare', 3: 'clap', 4: 'closed-hat', 5: 'open-hat', 6: 'perc', 7: 'ride', 8: 'bass' };
+
+async function playTrackNow(trackId) {
+  const track = tracks.find(item => item.id === trackId);
+  if (!track || !trackAudible(track)) return;
+  try {
+    audioContext ||= new (window.AudioContext || window.webkitAudioContext)();
+    await audioContext.resume();
+    playSound(audioContext, track, audioContext.currentTime, Math.max(track.volume / 100, 0.4));
+  } catch {
+    showStatus('Audio is unavailable in this browser.');
+  }
+  const row = sequencer.querySelector(`[data-track="${trackId}"]`);
+  if (row) {
+    row.classList.add('track-flash');
+    setTimeout(() => row.classList.remove('track-flash'), 140);
   }
 }
 
@@ -664,6 +686,7 @@ document.addEventListener('pointerup', () => { painting = false; lastPainted = '
 document.addEventListener('keydown', event => {
   const typing = ['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement?.tagName);
   const interactive = event.target.closest('button, a, input, textarea, select, [contenteditable="true"]');
+  if (!typing && !event.metaKey && !event.ctrlKey && !event.altKey && drumKeys[event.key]) { playTrackNow(drumKeys[event.key]); return; }
   if (event.code === 'Space' && !interactive) { event.preventDefault(); togglePlayback(); }
   if (event.key === '?' && !typing && !helpDialog.open) helpDialog.showModal();
   if (!typing && (event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'z') { event.preventDefault(); event.shiftKey ? redo() : undo(); }
