@@ -4,8 +4,8 @@
   "main": "./src/index.js",
   "compatibility_date": "2026-11-12",
   "routes": [
-    { "pattern": "aibeatmaker.org/*" },
-    { "pattern": "www.aibeatmaker.org/*" }
+    { "pattern": "aibeatmaker.org/*", "zone_name": "aibeatmaker.org" },
+    { "pattern": "www.aibeatmaker.org/*", "zone_name": "aibeatmaker.org" }
   ],
   "assets": {
     "directory": "./dist",
