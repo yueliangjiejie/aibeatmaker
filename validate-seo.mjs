@@ -6,7 +6,7 @@ const outDir = process.argv[2] ?? 'dist';
 const base = 'https://aibeatmaker.org';
 const ogImage = 'https://aibeatmaker.org/og.png';
 // Utility pages carry WebPage JSON-LD; all other non-home pages must be Articles.
-const utilityPaths = new Set(['/blog/', '/privacy/', '/terms/', '/about/', '/contact/']);
+const utilityPaths = new Set(['/blog/', '/privacy/', '/terms/', '/about/', '/contact/', '/404.html']);
 
 async function htmlFiles(directory) {
   const entries = await readdir(directory, { withFileTypes: true });
@@ -74,7 +74,11 @@ for (const file of files) {
     // Landing pages (everything outside /blog/) ship a FAQ block with structured data.
     if (!urlPath.startsWith('/blog/')) assert.ok(graph.some(node => node['@type'] === 'FAQPage'), `${urlPath}: missing FAQPage JSON-LD`);
   }
-  pages.set(canonical, { path: urlPath, title, description, type: urlPath === '/' ? 'WebSite' : utilityPaths.has(urlPath) ? 'WebPage' : 'Article' });
+  // The friendly 404 page is served for dead links but is not an indexable URL:
+  // validate it head/markdown but keep it out of the sitemap-vs-pages reconciliation.
+  if (urlPath !== '/404.html') {
+    pages.set(canonical, { path: urlPath, title, description, type: urlPath === '/' ? 'WebSite' : utilityPaths.has(urlPath) ? 'WebPage' : 'Article' });
+  }
 }
 
 const sitemap = await readFile(join(outDir, 'sitemap.xml'), 'utf8');

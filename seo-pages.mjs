@@ -163,6 +163,7 @@ for (const page of pages) {
   <meta name="description" content="${escapeHtml(page.description)}">
   <meta name="theme-color" content="#11120f">
   <link rel="icon" type="image/png" sizes="64x64" href="/favicon.png">
+  <link rel="alternate icon" href="/favicon.ico">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="canonical" href="${canonical}">
   <meta property="og:type" content="article">
@@ -171,12 +172,16 @@ for (const page of pages) {
   <meta property="og:description" content="${escapeHtml(page.description)}">
   <meta property="og:url" content="${canonical}">
   <meta property="og:image" content="${ogImage}">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="aibeatmaker.org — free online beat maker">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="${ogImage}">
   <title>${escapeHtml(page.title)} | Beatmaker</title>
   <script type="application/ld+json">${safeJson(structuredData)}</script>
   <script defer data-domain="aibeatmaker.org" src="https://plausible.shipsolo.io/js/script.js"></script>
   <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/fonts.css">
   <link rel="stylesheet" href="/content.css">
 </head>
 <body>

@@ -503,7 +503,7 @@ function saveBeat() {
   library.unshift(beat);
   try {
     localStorage.setItem('aibeatmaker-beats', JSON.stringify(library.slice(0, 30)));
-    refreshSavedBeats(); savedBeats.value = beat.id; showStatus('Saved in this browser.');
+    refreshSavedBeats(); savedBeats.value = beat.id; trackEvent('Save Beat'); showStatus('Saved in this browser.');
   } catch { showStatus('Could not save this beat in browser storage.'); }
 }
 
@@ -643,7 +643,10 @@ function setEnergyFromButton(button) { setEnergy(button.dataset.energy); }
 
 function applySoundKit(name) {
   const voices = soundKits[name];
-  if (!voices) return;
+  if (!voices) {
+    if (name === 'custom') showStatus('Custom kit: set each track sound with its own selector.');
+    return;
+  }
   pushHistory();
   clearTemplateSelection();
   tracks.forEach((track, index) => { track.sound = voices[index]; });

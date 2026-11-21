@@ -3,8 +3,10 @@ set -euo pipefail
 
 rm -rf dist
 mkdir -p dist
-cp index.html styles.css content.css app.js robots.txt sitemap.xml og.png favicon.png apple-touch-icon.png dist/
+cp index.html styles.css content.css fonts.css app.js robots.txt sitemap.xml og.png favicon.png favicon.ico apple-touch-icon.png 404.html dist/
+cp -R assets dist/
 cp -R about contact privacy terms dist/
 node seo-pages.mjs dist
 node blog-pages.mjs dist
+bash hash-assets.sh dist
 node validate-seo.mjs dist
