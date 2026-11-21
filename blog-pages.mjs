@@ -339,6 +339,388 @@ const posts = [
       ['Can two genres share a BPM?', 'Yes — tempo alone does not define a style. The pattern, the swing, and the sound choices do. That is why the same BPM can host very different beats.'],
       ['Does swing change the effective tempo?', 'No. Swing shifts the timing of alternating steps for feel; the BPM and the underlying grid stay the same.']
     ]
+  },
+  {
+    slug: 'hi-hat-rolls-tutorial',
+    title: 'How to Make Hi-Hat Rolls — Trap Hi-Hat Patterns',
+    description: 'Learn how to program hi-hat rolls in a trap beat: which steps to fill, closed versus open hats, swing, and how to edit 16th-note runs on a 32-step grid.',
+    eyebrow: 'TRAP DRUM PATTERNS',
+    h1Lead: 'How to make hi-hat rolls:',
+    h1Em: 'fill the space without the mud',
+    intro: 'Hi-hat rolls are the busiest lane in a trap pattern, and the easiest place to overdo it. A roll is not sixteenth notes played everywhere — it is a short burst of consecutive hat hits placed where the pattern has been sitting still. This tutorial shows where the roll goes, which hat to use, and how to edit it on a two-bar grid.',
+    cta: { href: '/trap-beat-maker/', label: 'Open the trap beat maker' },
+    updated: 'November 20, 2026', updatedIso: '2026-11-20',
+    crumb: 'Hi-hat rolls tutorial',
+    body: `
+      <section>
+        <h2>1. What a hi-hat roll is</h2>
+        <p>A hi-hat roll is a run of consecutive hat hits on neighbouring steps — usually four to eight sixteenth notes — played inside a pattern that is otherwise sparse. In the studio’s Trap preset the hats run fairly straight, and the roll is the contrast: a quick fill of motion that makes the next bar feel like a release.</p>
+      </section>
+      <section>
+        <h2>2. Put the roll in the second bar</h2>
+        <p>The classic placement is the last beat of bar two: four closed-hat hits on steps 26, 27, 28, 29, or a longer run ending on step 31, the last step before the loop. The <strong>Hat Roll Study</strong> template works the same way — open the template library and look at where it adds extra closed-hat steps in bar two: that cluster is the roll, and everything around it stays sparse so it reads.</p>
+      </section>
+      <section>
+        <h2>3. Closed hats carry the roll, open hats answer it</h2>
+        <p>Use closed hats for the roll itself. They are short, so the fast notes stay legible. Open hats are too long for sixteenth-note runs — one open hat fills the space of four closed ones. Keep open hats for single accents at the end of a phrase, like the space around step 30 or 31, so the loop breathes.</p>
+      </section>
+      <section>
+        <h2>4. Edit the roll on the grid, not by ear alone</h2>
+        <p>Click or drag to add the closed-hat hits one by one, then drag to remove any that feel crowded. On phones, swipe the grid sideways to reach the second bar. Select the closed-hat sound in the track row to preview it first — each voice has its own length and brightness — and use Shift-click on a hit to accent the last note of the run, which gives the roll a shape instead of a flat wall of hats.</p>
+      </section>
+      <section>
+        <h2>5. Keep the rest of the pattern honest</h2>
+        <p>A roll only works if bar one stays laid back. If the whole loop is busy, the fill has nothing to cut through. After adding the roll, mute the hat row for a moment and make sure the kick and snare still carry the groove on their own.</p>
+      </section>`,
+    metaNote: 'Method and sources: the hat-placement claims come from the tool’s shipped Trap presets and the Hat Roll Study template; general production practice is described as common knowledge. Every template name and step reference was checked against the browser app.',
+    faq: [
+      ['How many hits should a hi-hat roll have?', 'Four to eight closed-hat hits is the practical range on this grid. Four reads as a fill, six to eight reads as a roll. More than that and the run stops being an event and becomes a wall of hats.'],
+      ['Should hi-hat rolls have swing?', 'Usually no. Trap rolls are played straight so the fast notes stay even. If the rest of your pattern swings heavily, a slight swing on the roll can blend it in — the studio swing control applies to the whole loop, so trust your ears.'],
+      ['Why does my roll sound muddy in the browser?', 'The browser preview synthesizes one sound per hat voice and repeats it. If too many closed-hat hits land on adjacent steps, shorten the run or drop the fader on the closed-hat track until the kick and snare read cleanly through it.']
+    ]
+  },
+  {
+    slug: 'what-is-swing-in-music',
+    title: 'What Is Swing in Music? Swing Explained for Beat Makers',
+    description: 'Swing turns straight 16ths into a long-short lilt. Learn what swing does to a drum pattern, how much to use, and how to hear it on a step grid.',
+    eyebrow: 'BEAT MAKER CONCEPTS',
+    h1Lead: 'What is swing in music:',
+    h1Em: 'a push and pull you can hear, not measure',
+    intro: 'Swing is the oldest timing trick in drumming: play two alternating notes slightly uneven and the whole pattern starts to breathe. On a drum machine it is usually a single slider. This page explains what the slider is actually doing, how much to use, and how to hear it on a grid without music theory.',
+    cta: { href: '/#studio', label: 'Open the beat maker' },
+    updated: 'November 20, 2026', updatedIso: '2026-11-20',
+    crumb: 'What is swing in music',
+    body: `
+      <section>
+        <h2>1. Straight versus swung sixteenths</h2>
+        <p>In straight timing, six notes... the two sixteenth notes inside a beat take equal time: one, two, three, four as evenly as the grid allows. Swing stretches the first of each pair and squeezes the second, so the same four notes become a lilt — da-GUM, da-GUM — closer to a triplet feel. Nothing changes except the timing of alternating steps.</p>
+      </section>
+      <section>
+        <h2>2. What the swing slider does on the grid</h2>
+        <p>The Swing control in the studio ranges from 0 to 50 percent. At zero every second sixteenth note lands exactly on its step. Drag toward 50 and every second step is delayed by up to half a step — the whole pattern leans back at once. You do not edit individual steps; the slider performs the swing on top of whatever pattern is loaded.</p>
+      </section>
+      <section>
+        <h2>3. How much swing is musical</h2>
+        <p>A useful starting ladder: 5 to 10 percent is a subtle humanizing nudge that most tempo presets can carry; 12 to 18 percent is classic hip-hop and lo-fi territory — the Dusty Backbeat template runs 18 percent; past 25 percent the loop starts to sound drunk on purpose. House and drill normally sit at or near zero, because their drive comes from straight, even repetition.</p>
+      </section>
+      <section>
+        <h2>4. The fastest way to hear it</h2>
+        <p>Load a backbeat template at zero swing, press Play, then raise the slider slowly while the loop runs. The kick and snare do not move; only the hats and any ghost notes lean. The reverse test is just as useful: take a swung template you like, drag swing to zero, and hear how mechanical it sounds. That difference in two seconds is the entire concept of swing.</p>
+      </section>
+      <section>
+        <h2>5. Swing is feel, not math</h2>
+        <p>There is no universally correct value — genre, tempo, and the drummer’s head all move the number. Use the ladder above to get close, then let your ears decide. If you cannot stop nodding, the swing is right.</p>
+      </section>`,
+    metaNote: 'Method and sources: the swing control’s behaviour (0–50 percent, delaying alternating steps) was verified against the shipped browser tool; the percentage ladder reflects common production practice. Template references were checked against the library.',
+    faq: [
+      ['Is swing the same as a shuffle?', 'They are cousins. A shuffle is a fixed triplet-based rhythm, usually applied to an entire groove or a solo. Swing is more general: any uneven long-short treatment of alternating notes, in any genre, at any amount.'],
+      ['Does swing only affect the drums?', 'No. Swing re-times any notes placed on the grid — hats, claps, percussion, and bass. On the studio grid it applies to the whole pattern at once, which is exactly why it changes the feel without changing the notes.']
+    ]
+  },
+  {
+    slug: 'half-time-drums-explained',
+    title: 'What Is Half-Time in Drums? Snare Placement Explained',
+    description: 'Half-time moves the snare from beats two and four to beat three. See how it changes a beat, where it shows up in trap and drill, and how to build it on a grid.',
+    eyebrow: 'BEAT MAKER CONCEPTS',
+    h1Lead: 'What is half-time in drums:',
+    h1Em: 'the snare that lands on three',
+    intro: 'Half-time is the single most useful rhythm concept in modern beat making, and it is one move: the snare that normally fires on beats two and four moves to beat three. That is the whole trick. This page shows what that one move does to the feel, where it lives in trap and drill, and how to build it step by step on a grid.',
+    cta: { href: '/trap-beat-maker/', label: 'Open the trap beat maker' },
+    updated: 'November 20, 2026', updatedIso: '2026-11-20',
+    crumb: 'Half-time drums explained',
+    body: `
+      <section>
+        <h2>1. The one-move rule</h2>
+        <p>On a normal backbeat, the snare lands on beats two and four — steps 4 and 12 of a 16-step bar. Half-time simply removes the beat-two hit, so the snare plays only on step 12, beat three. Everything else can stay the same, and yet the bar instantly feels twice as relaxed.</p>
+      </section>
+      <section>
+        <h2>2. Why it feels half as fast</h2>
+        <p>Your body tracks the snare. When the snare stops marking beats one, two, three, four and instead marks one and three, the pattern’s pulse drops to half speed without the BPM changing at all. That is why a 140 BPM trap beat feels like a 70 BPM groove to move to — the tempo counter says one thing and the snare says another.</p>
+      </section>
+      <section>
+        <h2>3. Where half-time lives in trap and drill</h2>
+        <p>Half-time is the default feel of trap and drill: one snare hit per bar, late, with the kick and 808 carrying the bar’s tension and the hi-hats doing all the fast work. Open the Half-Time 808 template in the studio — it runs 140 BPM with that single late snare per bar, and the space around it is the entire point: the snare has nothing around it, so when it lands, it lands.</p>
+      </section>
+      <section>
+        <h2>4. Building it on a grid, step by step</h2>
+        <p>Start from the drill or trap preset and look at the snare row. Click the step-4 hits to remove them so only step 12 remains. Shift-click the remaining hit to accent it. Then play the loop: if the bar now feels like it is leaning back, the half-time move worked. Add a ghost snare on the next step if you want a pickup into the loop point at step 32.</p>
+      </section>
+      <section>
+        <h2>5. The common mistake</h2>
+        <p>Half-time does not mean half the drums. A half-time beat with no hats and no kick movement is not half-time — it is empty. Keep the hats running straight and let only the snare move. That contrast between busy hats and a distant snare is the sound everyone recognizes.</p>
+      </section>`,
+    metaNote: 'Method and sources: the placement logic (steps 4 and 12 in a straight bar, step 12 for half-time) reflects the tool’s own pattern presets; the perceptual explanation is standard production common knowledge. Template BPM and placements were checked against the app.',
+    faq: [
+      ['Is half-time the same as half tempo?', 'No. Half tempo means the whole beat slows to half speed with everything halved — kick, snare, hats. Half-time keeps the tempo and the kicks but moves only the snare to beat three. Same relaxed feel, completely different construction.'],
+      ['Does drill always use a half-time snare?', 'Almost always. Drill’s sliding 808 bass and off-kilter feel lean on one snare per bar. Some drill tracks add a ghost or a second-bar variation, but the late single snare is the foundation to learn first.']
+    ]
+  },
+  {
+    slug: 'dembow-rhythm-explained',
+    title: 'Dembow Rhythm Explained — The Reggaeton Beat Pattern',
+    description: 'Dembow is the two-bar loop under reggaeton. Break down its kick, snare, and percussion placement, then edit the pattern in a browser sequencer.',
+    eyebrow: 'LATIN RHYTHM PATTERNS',
+    h1Lead: 'Dembow rhythm explained:',
+    h1Em: 'the loop behind reggaeton',
+    intro: 'Almost every reggaeton beat you have heard in the last two decades is built on the same two-bar skeleton: a steady kick, a syncopated snare, and a percussion part that never quite sits still. That skeleton is dembow. This page names the parts on a step grid, then shows how to edit it until it is yours.',
+    cta: { href: '/reggaeton-beat-maker/', label: 'Open the reggaeton beat maker' },
+    updated: 'November 20, 2026', updatedIso: '2026-11-20',
+    crumb: 'Dembow rhythm explained',
+    body: `
+      <section>
+        <h2>1. What dembow is</h2>
+        <p>Dembow is a rhythm, not a song structure: a repeating loop built from three lanes — kick, snare, and percussion. The kick plants the four-on-the-floor pulse, the snare answers in syncopation, and the percussion talks back between them. Countless songs have used this exact shell with different sounds and it still reads as reggaeton.</p>
+      </section>
+      <section>
+        <h2>2. The pattern in steps</h2>
+        <p>The studio’s Reggaeton preset is a clean reference. On the 32-step grid, the kick hits on steps 0, 4, 8, and 12 — the four beats. The snare plays on steps 3, 6, 11, and 14: early, syncopated, and deliberately off the kick’s pulse. The percussion row fills the gaps on steps 5 and 13. Nothing overlaps by accident; every part owns its pocket.</p>
+      </section>
+      <section>
+        <h2>3. Why it moves</h2>
+        <p>The snare placement is the whole secret. A straight backbeat on 4 and 12 feels settled; snare hits on 3, 6, 11, and 14 push against the kick instead of leaning on it, and the percussion on 5 and 13 lands in the cracks between them. Your ear hears conflict and bounce at the same time — that tension is the genre’s signature.</p>
+      </section>
+      <section>
+        <h2>4. Editing it on the grid</h2>
+        <p>Load the Reggaeton preset and mute the percussion row first. Listen to the kick and snare alone — that is the dembow skeleton. Then unmute and drag the percussion fader down until it sits under the snare instead of fighting it. Move one snare hit by a single step and play again; the loop instantly reads less like dembow, which teaches you exactly how load-bearing those syncopated steps are.</p>
+      </section>
+      <section>
+        <h2>5. Make it yours without breaking it</h2>
+        <p>Variations that keep the dembow feel: move the second-bar percussion to hit on step 17, trail an open hat after the last snare hit on step 14, or thin the kick to steps 0 and 8 for a more laid-back loop. What you should not touch early is the snare pocket — that is the identity.</p>
+      </section>`,
+    metaNote: 'Method and sources: the step placements cited are the shipped Reggaeton preset’s values, verified in the browser tool; the description of the loop’s role in the genre is production common knowledge. No claims about the genre’s history or culture are made here.',
+    faq: [
+      ['Is dembow the same thing as reggaeton?', 'No. Reggaeton is the genre; dembow is the rhythm its early tracks were built on. Today reggaeton producers use many rhythms, but the dembow shell is the reference point most people mean when they say a beat sounds like reggaeton.'],
+      ['What tempo is dembow usually at?', 'The shell reads best between 88 and 100 BPM in 4/4. The studio’s Reggaeton starting point runs 96 BPM. Slower and the syncopation drags; much faster and the kick starts to blur into the percussion.']
+    ]
+  },
+  {
+    slug: 'make-a-beat-bounce',
+    title: 'How to Make a Beat Bounce — 5 Pattern Moves',
+    description: 'Bounce comes from placement, not plugins. Five concrete pattern moves — kick-snare spacing, offbeat hats, syncopation, rest, and accents — to wake up a loop.',
+    eyebrow: 'PATTERN CRAFT',
+    h1Lead: 'How to make a beat bounce:',
+    h1Em: 'placement over plugins',
+    intro: 'When a beat does not bounce, the instinct is to add sounds. The fix is almost never sounds — it is placement. Five moves, all editable on a two-bar grid, will wake up almost any pattern: space the kick and snare, move the hats, syncopate, rest, and accent like a drummer.',
+    cta: { href: '/hip-hop-beat-maker/', label: 'Open the hip-hop beat maker' },
+    updated: 'November 20, 2026', updatedIso: '2026-11-20',
+    crumb: 'Make a beat bounce',
+    body: `
+      <section>
+        <h2>1. Give every kick and snare its own air</h2>
+        <p>The first cause of a flat loop is collision: a kick and a snare on the same step fight for the same millisecond and both lose. Scan the grid and nudge anything that shares a step — move the kick a step earlier or later until each hit has its own slot. Bounce starts as spacing.</p>
+      </section>
+      <section>
+        <h2>2. Move the hats onto the offbeats</h2>
+        <p>Hats on the exact kicks are doubling, not groove. Shift the hat row toward the cracks — steps 2, 6, 10, 14 — and the loop suddenly swings even with the swing control at zero. The closed-hat row is the cheapest bounce upgrade there is: move it, listen, keep what feels alive.</p>
+      </section>
+      <section>
+        <h2>3. Push one kick early</h2>
+        <p>A perfectly on-the-beat kick is stable; a kick a step early is alive. Pick one spot per two bars — try step 6 for the snare-heavy feel, or step 14 to ease into the loop point — and drag the kick hit one step forward. One syncopated kick per loop reads as groove; five reads as a mistake, so start with one.</p>
+      </section>
+      <section>
+        <h2>4. Program the rest on purpose</h2>
+        <p>Bounce is contrast between busy and empty. After a busy second bar, leave the whole hat row empty for the first beat of bar one. The silence makes the next hit land harder. Program the rest like you program the hits — it is a decision, not an absence.</p>
+      </section>
+      <section>
+        <h2>5. Accent like a drummer</h2>
+        <p>Drummers play every hit at a slightly different volume, and the accents are what make a groove feel played instead of pasted. On the grid, Shift-click your key hits — the main kick, the backbeat snare, the first hat of a run — to mark them accented. The loop keeps the same notes but suddenly has dynamics, and dynamics are bounce.</p>
+      </section>`,
+    metaNote: 'Method and sources: every move described was checked against the studio’s editing controls — drag to paint steps, Shift-click for accents, per-track faders for dynamics. The placements are common production practice, not claims about any specific track.',
+    faq: [
+      ['Can bounce be added after the pattern is saved?', 'Yes — and it usually is. Bounce comes from moving and spacing existing hits, which is exactly what undo and the grid are for. Load the saved beat, move two or three hits, and compare with Play.'],
+      ['Does bounce need faster hats?', 'Not necessarily. Often the fix is fewer hat hits in better cracks, or one early kick, not more notes. If adding notes is your first instinct, subtract two and listen again before adding anything.']
+    ]
+  },
+  {
+    slug: 'boom-bap-drum-pattern',
+    title: 'Boom Bap Drum Pattern — Kicks, Snare, and Swing',
+    description: 'The boom bap pattern: sparse swung kicks, a straight backbeat, and choked hats. Adjust the classic head-nod groove on a two-bar hip-hop grid.',
+    eyebrow: 'HIP-HOP PATTERNS',
+    h1Lead: 'The boom bap drum pattern:',
+    h1Em: 'swung, sparse, and backbeat-proud',
+    intro: 'Boom bap is the sound of hip-hop’s golden era: a kick that steps slightly out of line, a snare that lands exactly on two and four, and hats with just enough swing to sound human. It is one of the easiest classic grooves to build on a step grid, and this page maps it step by step.',
+    cta: { href: '/hip-hop-beat-maker/', label: 'Open the hip-hop beat maker' },
+    updated: 'November 20, 2026', updatedIso: '2026-11-20',
+    crumb: 'Boom bap drum pattern',
+    body: `
+      <section>
+        <h2>1. The backbeat is sacred</h2>
+        <p>The defining rule of boom bap is the snare: it plays the backbeat, on beats two and four, every bar, with attitude but without decoration. On the 32-step grid those are steps 4 and 12. Many later styles hide or thin the snare; boom bap does the opposite — the snare is the loudest thing in the room.</p>
+      </section>
+      <section>
+        <h2>2. Sparse, slightly-late kicks</h2>
+        <p>Where 808-influenced music crowds the kick, boom bap keeps it sparse: two or three per two bars, often on or near the downbeats, frequently with one kicked slightly late for charm. The studio’s Hip-hop preset uses kicks on steps 0, 7, and 10 — listen for how step 7 pushes against the grid instead of sitting on it. That push is boom bap’s swing cousin.</p>
+      </section>
+      <section>
+        <h2>3. Swing the hats, keep them choked</h2>
+        <p>Hats in boom bap are short, lightly swung, and not too busy. The Dusty Backbeat template runs 18 percent swing — the entire pattern leans at once without touching a single step. The Pocket Drifter template at 10 percent is closer to a modern head-nod. Pick a template, A/B its swing against zero, and keep the one where time feels elastic rather than lazy.</p>
+      </section>
+      <section>
+        <h2>4. The two templates worth studying</h2>
+        <p>Load Dusty Backbeat at 82 BPM and count where the kick sits against the snare — it is a masterclass in space. Then load Pocket Drifter at 88 BPM and notice what changed: longer hat runs, kicks at the same steps but different spaces. Recreate the feel by moving no more than three hits. If you can, program a boom bap loop from a blank grid in under ten minutes, then compare.</p>
+      </section>
+      <section>
+        <h2>5. What boom bap is not</h2>
+        <p>No half-time snare, no triplet hat rolls, no wall of open hats. Boom bap’s power is restraint: one loud snare, a swung hat row, and kicks with personality. If your loop starts feeling busy, the groove is gone even if the notes are right.</p>
+      </section>`,
+    metaNote: 'Method and sources: the kick steps, backbeat rule, and template swing values come from the studio’s shipped Hip-hop patterns and templates; historical characterizations are production common knowledge, not genre scholarship.',
+    faq: [
+      ['Is boom bap the same as hip-hop?', 'Hip-hop is the culture and the genre; boom bap is the drum sound associated with its late-80s to mid-90s New York era. Every boom bap beat is hip-hop, but modern hip-hop drums usually leave the boom bap template behind.'],
+      ['What tempo is boom bap usually in?', 'The pocket is roughly 80 to 96 BPM. The templates sit at 82 and 88 for a reason — at that speed the swung hats have room to breathe. Above 100 BPM the same pattern starts to read as modern trap.']
+    ]
+  },
+  {
+    slug: 'afrobeat-percussion-patterns',
+    title: 'Afrobeat Percussion Patterns — Syncopation That Carries',
+    description: 'The afrobeat groove lives in the percussion track. Learn how syncopated percussion and moving accents build the feel, then edit one on a grid.',
+    eyebrow: 'AFROBEAT PATTERNS',
+    h1Lead: 'Afrobeat percussion patterns:',
+    h1Em: 'syncopation carries the whole song',
+    intro: 'In afrobeat, the percussion track is not decoration — it is the engine. The kick lays the foundation and the guitar or keys carry the melody, but the syncopated percussion is what makes your head move. This page shows how that pattern is built and how to edit it on a 32-step grid.',
+    cta: { href: '/afrobeat-beat-maker/', label: 'Open the afrobeat beat maker' },
+    updated: 'November 20, 2026', updatedIso: '2026-11-20',
+    crumb: 'Afrobeat percussion patterns',
+    body: `
+      <section>
+        <h2>1. The percussion lane is the identity</h2>
+        <p>Strip an afrobeat track down and the percussion is often the most active row in the pattern: a shaker or conga-like voice playing short, accented hits in places the kick never goes. The studio’s Afrobeat preset gives the percussion track steps 3, 7, 11, and 15 — every backbeat’s upbeat — while the kick visits 0, 5, 8, and 11.</p>
+      </section>
+      <section>
+        <h2>2. Syncopation is placement, not speed</h2>
+        <p>Syncopation sounds complex but is simple to design: put a hit where the groove expects silence. Steps 3, 7, 11, and 15 sit between the kicks on 0, 5, 8, and 11, so the percussion is never asking for the same space twice. The gaps between kick and percussion are what make the loop breathe.</p>
+      </section>
+      <section>
+        <h2>3. Two templates that demonstrate it</h2>
+        <p>Cross Rhythm at 102 BPM leads with the percussion: listen to how the shaker row sets up every call from the kick. Open Pocket at 108 BPM is the lighter, percussion-led version — the kick drops to a steadier pulse while the percussion carries the second bar’s change. Mute the percussion track on each and hear how much of the groove disappears.</p>
+      </section>
+      <section>
+        <h2>4. Edit accents like a percussionist</h2>
+        <p>Real percussion parts breathe: not every hit is the same volume. On the grid, Shift-click the percussion hits to mark accents — the first hit of a run and the hit right before a kick entry are the two highest-value places to start. Drag the row one step at a time and listen; moving a single accent from step 11 to step 12 turns a straight feel into a swung one.</p>
+      </section>
+      <section>
+        <h2>5. Keep it playable</h2>
+        <p>The best afrobeat loops feel busy but are entirely playable: every percussion hit is a hit a human hand could play. If a row needs more than one cluster of four consecutive steps to feel interesting, thin it. The groove survives subtraction far better than addition.</p>
+      </section>`,
+    metaNote: 'Method and sources: step placements come from the studio’s shipped Afrobeat preset and its Cross Rhythm and Open Pocket templates, verified in the browser tool. Descriptions of syncopation practice reflect common percussion knowledge.',
+    faq: [
+      ['What is the difference between the perc and ride tracks?', 'They are two percussion voices with different characters: perc is a short, dry shaker-like sound; ride is a longer, pinging metallic hit. In afrobeat styles the perc track usually does the syncopated work while ride adds colour.'],
+      ['How much percussion is too much?', 'When the kick gets hard to hear, it is too much. Mute the percussion for a bar and confirm the kick and snare still carry the groove on their own — in afrobeat, as everywhere, the foundation must stand without the ornaments.']
+    ]
+  },
+  {
+    slug: 'four-on-the-floor-beat',
+    title: 'What Is Four on the Floor? The House Beat Explained',
+    description: 'Four on the floor is a kick on every beat. Learn the pattern, where claps and offbeat hats sit in house, and how it anchors the groove.',
+    eyebrow: 'HOUSE PATTERNS',
+    h1Lead: 'What is four on the floor:',
+    h1Em: 'a kick on every beat, never anywhere else',
+    intro: 'Four on the floor is the most disciplined rhythm in popular music: a kick drum on beats one, two, three, and four, with everything else orbiting it. It powers house, it powered disco before it, and it is the first pattern every producer should be able to build without thinking. This page maps it on a grid.',
+    cta: { href: '/house-beat-maker/', label: 'Open the house beat maker' },
+    updated: 'November 20, 2026', updatedIso: '2026-11-20',
+    crumb: 'Four on the floor beat',
+    body: `
+      <section>
+        <h2>1. The rule</h2>
+        <p>A kick on every beat — steps 0, 4, 8, and 12 of each 16-step bar — with the swing control parked at zero. The discipline is the point: the kick never syncopates, never plays a fill, never steps out of line. Its steadiness is what lets everything else move.</p>
+      </section>
+      <section>
+        <h2>2. What happens around it</h2>
+        <p>Once the kick is locked, the other lanes earn their space. Hats typically move to the offbeats — steps 2, 6, 10, 14 — so they sit in the kick’s gaps instead of doubling it. Claps land on beats two and four, answering the kick like a second voice. The studio’s House preset follows exactly this map: kicks on every beat, claps on 4 and 12, hats on the offbeats 2, 6, 10, and 14, with the bass on steps 0 and 8.</p>
+      </section>
+      <section>
+        <h2>3. Why it feels so steady</h2>
+        <p>Steven Pinker called the attraction of a regular beat "boredom on a treadmill" — but in house the tread is the pleasure. Because the kick carries no information besides I-am-here, your body locks on within a bar, and then any tiny variation — a hat dropout, a clap layer, a bass note on the expected offbeat — reads clearly because the grid is so clean.</p>
+      </section>
+      <section>
+        <h2>4. Build it on the grid</h2>
+        <p>Start from the House preset at 124 BPM. Confirm the four kicks land on 0, 4, 8, 12, then look at the hats: move any hat that shares a step with a kick onto the offbeat. Add the clap on 4 and 12 with a click. Play it, then drag the hats one step forward and one step back in turn — both versions will teach you more about groove than an hour of knob twiddling.</p>
+      </section>
+      <section>
+        <h2>5. Where four-on-the-floor is not</h2>
+        <p>The same kick pattern becomes something else in other genres: in reggaeton the kicks are joined by syncopated snares; in trap the kick goes sparse and the snare goes half-time; in hip-hop the kick syncopates and the whole grid relaxes with swing. Hearing the same four steps mean four different things is the moment rhythm starts to click.</p>
+      </section>`,
+    metaNote: 'Method and sources: the house preset’s step placements (kicks, claps, offbeat hats, bass) are from the shipped browser tool. Descriptions of the genre’s feel are production common knowledge; no claims about specific records are made.',
+    faq: [
+      ['Does four on the floor mean the kick always sounds the same?', 'The pattern is fixed, the sound is not. Producers layer and EQ different kicks, and vary the tail or velocity around the loop, but the placement — every beat, straight — is what makes it four on the floor.'],
+      ['Can four on the floor have swing?', 'Rarely in house itself. A swung four-on-the-floor is close to broken beat or hip-hop territory. If you want house’s hypnosis, keep swing at zero and let the offbeat hats do the moving.']
+    ]
+  },
+  {
+    slug: '808-slide-tutorial',
+    title: 'How to Slide an 808 — Glides, Pitch, and MIDI',
+    description: 'An 808 slide is a pitch glide between bass notes. Learn how slides work, why a step grid cannot draw them, and how to add them after MIDI export.',
+    eyebrow: '808 BASS TECHNIQUE',
+    h1Lead: 'How to slide an 808:',
+    h1Em: 'pitch glides, from paper to DAW',
+    intro: 'The slide is the 808’s personality: the bass note does not just start, it glides into the next one. You hear it on almost every modern trap and R&B record and feel it as a siren-like pull between chords. This page explains what a slide is, why a step grid cannot show it, and how to add it to your beats with MIDI export.',
+    cta: { href: '/808-beat-maker/', label: 'Open the 808 beat maker' },
+    updated: 'November 20, 2026', updatedIso: '2026-11-20',
+    crumb: '808 slide tutorial',
+    body: `
+      <section>
+        <h2>1. What a slide actually is</h2>
+        <p>A slide — also called a glide or portamento — is the pitch of a bass note bending continuously from one pitch to the next instead of jumping instantly. A hard cut from C to F# reads as two notes; a slide reads as one gesture that visits both. It is an articulation, not a new note.</p>
+      </section>
+      <section>
+        <h2>2. Why the step grid cannot draw it</h2>
+        <p>A 32-step sequencer stores on/off per step plus maybe an accent — there is no column for "bend over the next 60 milliseconds". The studio’s grid, like all step sequencers, is about rhythm placement: which steps the 808 plays, how long, and how loud. Pitch motion lives a layer up, in the instrument. That is why the honest workflow is: place the rhythm in the browser, slide it in the DAW.</p>
+      </section>
+      <section>
+        <h2>3. Place the 808 where the slide starts</h2>
+        <p>Load the Half-Time 808 template. Notice the bass row sits low and sparse — the space around each hit is what makes a slide read, because the ear has time to hear the glide begin and end. Drag the 808 fader down until the low end feels tight, and keep every bass hit aligned with a kick hit; slides work best when the rhythm underneath is rock solid.</p>
+      </section>
+      <section>
+        <h2>4. Export MIDI and add the slide in your DAW</h2>
+        <p>Click Export MIDI and open the file in any DAW. Assign an 808 instrument to the bass track — most samplers and synth basses have a glide or portamento control. Set the glide time short (30 to 80 ms) for trap-style sneers and longer (150 ms or more) for R&B-style siren sweeps. Move the notes to follow your chord roots, as the 808-patterns guide suggests, and nudge note starts a few milliseconds late for a lazier feel.</p>
+      </section>
+      <section>
+        <h2>5. Slide taste</h2>
+        <p>Three habits separate tasteful slides from soup: slide into the note that matters, not every note; keep the glide shorter than the space between notes; and let the kick land exactly on the beat while the bass slides around it. The rhythm you placed in the browser is the chassis — the slide is just the upholstery.</p>
+      </section>`,
+    metaNote: 'Method and sources: the tool’s grid and MIDI export behaviour were verified against the browser app (rhythm placement and velocity are exported; pitch data is not). The slide techniques described are production common knowledge.',
+    faq: [
+      ['Can I make an 808 slide inside the browser tool?', 'Not as a pitch bend — the grid has no pitch column. What you can do in the browser is place the 808 rhythm perfectly (lengths, accents, and kick alignment), then export MIDI and add the glide in your DAW.'],
+      ['What glide time should I start with?', 'For trap, start around 50 ms and adjust by ear. For R&B and slower feels, 120 to 200 ms reads better. Whatever you choose, if you can still hear the two notes as separate events, the slide is too short; if it sounds like a siren at a funeral, it is too long.']
+    ]
+  },
+  {
+    slug: 'snare-rolls-tutorial',
+    title: 'Snare Roll Tutorial — Trap Rolls and Ghost Notes',
+    description: 'A snare roll turns one hit into a build. Learn to place consecutive hits before the backbeat, add ghost notes, and roll into the loop point.',
+    eyebrow: 'TRAP DRUM PATTERNS',
+    h1Lead: 'Snare roll tutorial:',
+    h1Em: 'consecutive hits, one bar apart',
+    intro: 'The snare roll is the fill that tells you a bar is about to turn: a run of consecutive snare hits that replaces the backbeat for a moment and builds into the next section. It is easier to program than it sounds, and ghost notes are what separate a convincing one from a flurry of noise. This tutorial walks through both.',
+    cta: { href: '/drill-beat-maker/', label: 'Open the drill beat maker' },
+    updated: 'November 20, 2026', updatedIso: '2026-11-20',
+    crumb: 'Snare rolls tutorial',
+    body: `
+      <section>
+        <h2>1. What a snare roll replaces</h2>
+        <p>In a backbeat pattern the snare lands on steps 4 and 12. A roll borrows those slots and the steps around them, replacing the two hits with a run: four to eight consecutive snare hits climbing toward the next downbeat. Because the run occupies the same grid space as the backbeat, the pattern never loses its anchor — the roll is the snare, briefly played as a staircase instead of a bell.</p>
+      </section>
+      <section>
+        <h2>2. The classic placements</h2>
+        <p>Three moves cover most rolls: put four hits on steps 12, 13, 14, 15 to roll into the loop point at step 32; place a run across the bar line — steps 26, 27, 28, 29, 30, 31 — to build into the next two bars; or drop a short roll at steps 8 to 11 of a single bar as a mid-phrase lift. In the studio, the Trap energy settings add extra hat movement in the second bar; the snare row follows the same logic one row down.</p>
+      </section>
+      <section>
+        <h2>3. Ghost notes under the roll</h2>
+        <p>A roll with every hit at full volume is noise; a roll with ghost notes is music. Ghost notes are quiet snare hits around the accents. In the studio, select the snare track and drop its fader on the hits that should sit back — steps 12 and 14 at full volume, 13 and 15 down around 40 percent. The accents punch through, the in-betweens blur into the roll, and the whole run gains a human swing.</p>
+      </section>
+      <section>
+        <h2>4. Roll into the loop, not out of it</h2>
+        <p>The most common placement mistake is ending the roll on the loop point itself. The roll should land on step 32 with the accent and let the loop restart — the hit at the restart is the destination, not the last note of the climb. Program it, press Play, and listen for the moment the run turns into the downbeat: if there is a gap, the roll ended early.</p>
+      </section>
+      <section>
+        <h2>5. Restraint check</h2>
+        <p>One roll per loop is a statement; two is a habit; every bar is a stutter. Use the roll on the second bar of a two-bar phrase or only before a notable change. If you want proof of how much a single well-placed roll can lift a loop, run the Hat Roll Study template, move its second-bar hat cluster onto the snare row one step at a time, and compare the weight of the two versions.</p>
+      </section>`,
+    metaNote: 'Method and sources: roll placements, fader-based ghost-note workflow, and the Trap energy behaviour were checked against the shipped browser tool. The phrasing advice reflects common trap and drill production practice.',
+    faq: [
+      ['What is a ghost note?', 'A quiet snare hit played between the accented hits. Ghost notes are what make a roll or a groove feel performed: they fill the space at lower volume so the accents read as accents.'],
+      ['Should snare rolls swing?', 'Usually straight in trap and drill — the energy comes from speed, not timing. If your pattern already swings hard, leave the roll straight so the fast notes stay even against the swung hats behind them.'],
+      ['How is a snare roll different from a hat roll?', 'Only the voice and the role. A hat roll is continuous motion in a busy lane; a snare roll replaces the pattern’s anchor and therefore carries more drama. Same grid technique, different weight.']
+    ]
   }
 ];
 
@@ -365,21 +747,27 @@ const postHtml = post => {
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#11120f">
   <link rel="icon" type="image/png" sizes="64x64" href="/favicon.png">
+  <link rel="alternate icon" href="/favicon.ico">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <meta name="description" content="${escapeHtml(post.description)}">
   <link rel="canonical" href="${canonical}">
+  <link rel="alternate" type="application/rss+xml" title="Beatmaker Blog" href="/feed.xml">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Beatmaker">
   <meta property="og:title" content="${escapeHtml(post.title)}">
   <meta property="og:description" content="${escapeHtml(post.description)}">
   <meta property="og:url" content="${canonical}">
   <meta property="og:image" content="${ogImage}">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="aibeatmaker.org — free online beat maker">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="${ogImage}">
   <title>${escapeHtml(post.title)} | Beatmaker</title>
   <script type="application/ld+json">${safeJson(structuredData)}</script>
   <script defer data-domain="aibeatmaker.org" src="https://plausible.shipsolo.io/js/script.js"></script>
   <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/fonts.css">
   <link rel="stylesheet" href="/content.css">
 </head>
 <body>
@@ -429,21 +817,27 @@ const indexHtml = `<!doctype html>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#11120f">
   <link rel="icon" type="image/png" sizes="64x64" href="/favicon.png">
+  <link rel="alternate icon" href="/favicon.ico">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <meta name="description" content="Beat making guides and tutorials: trap and 808 walkthroughs, lo-fi drum patterns, honest free-tool roundups, and what AI beat makers can actually do.">
   <link rel="canonical" href="${canonical}">
+  <link rel="alternate" type="application/rss+xml" title="Beatmaker Blog" href="/feed.xml">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Beatmaker">
   <meta property="og:title" content="Beatmaker Blog — Beat Making Guides and Tutorials">
   <meta property="og:description" content="Beat making guides and tutorials: trap and 808 walkthroughs, lo-fi drum patterns, honest free-tool roundups, and what AI beat makers can actually do.">
   <meta property="og:url" content="${canonical}">
   <meta property="og:image" content="${ogImage}">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="aibeatmaker.org — free online beat maker">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="${ogImage}">
   <title>Beatmaker Blog — Beat Making Guides and Tutorials | Beatmaker</title>
   <script type="application/ld+json">${safeJson(structuredData)}</script>
   <script defer data-domain="aibeatmaker.org" src="https://plausible.shipsolo.io/js/script.js"></script>
   <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/fonts.css">
   <link rel="stylesheet" href="/content.css">
 </head>
 <body>
@@ -466,3 +860,30 @@ const indexHtml = `<!doctype html>
 </html>`;
 await mkdir(join(outDir, 'blog'), { recursive: true });
 await writeFile(join(outDir, 'blog', 'index.html'), indexHtml);
+
+// RSS feed for the blog index.
+const escXml = escapeHtml;
+const feedTitle = 'Beatmaker Blog';
+const feedDescription = 'Beat making guides and tutorials: trap and 808 walkthroughs, lo-fi drum patterns, honest free-tool roundups, and what AI beat makers can actually do.';
+const latestBuild = posts.reduce((max, post) => post.updatedIso > max ? post.updatedIso : max, '');
+const rssItems = posts.map(post => `
+    <item>
+      <title>${escXml(post.title)}</title>
+      <link>https://aibeatmaker.org/blog/${post.slug}/</link>
+      <guid isPermaLink="true">https://aibeatmaker.org/blog/${post.slug}/</guid>
+      <pubDate>${new Date(`${post.updatedIso}T12:00:00Z`).toUTCString()}</pubDate>
+      <description>${escXml(post.description)}</description>
+    </item>`).join('');
+const feedXml = `<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>${escXml(feedTitle)}</title>
+    <link>https://aibeatmaker.org/blog/</link>
+    <description>${escXml(feedDescription)}</description>
+    <language>en</language>
+    <lastBuildDate>${new Date(`${latestBuild}T12:00:00Z`).toUTCString()}</lastBuildDate>
+    <atom:link href="https://aibeatmaker.org/feed.xml" rel="self" type="application/rss+xml" />${rssItems}
+  </channel>
+</rss>
+`;
+await writeFile(join(outDir, 'feed.xml'), feedXml);
