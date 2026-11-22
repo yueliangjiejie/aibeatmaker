@@ -8,5 +8,5 @@ cp -R assets dist/
 cp -R about contact privacy terms dist/
 node seo-pages.mjs dist
 node blog-pages.mjs dist
-bash hash-assets.sh dist
+node hash-assets.mjs dist
 node validate-seo.mjs dist

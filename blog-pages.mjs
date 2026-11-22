@@ -12,15 +12,19 @@ const posts = [
   {
     slug: 'how-to-make-beats-online',
     title: 'How to Make Beats Online — Free Beginner Guide',
-    description: 'Learn how to make beats online with a free browser beat maker. Set BPM and swing, edit a two-bar drum pattern, and export MIDI or WAV without signing up.',
+    description: 'Learn how to make beats online for free with a browser beat maker: set BPM and swing, edit a two-bar drum pattern, and export MIDI or WAV — no sign-up.',
     eyebrow: 'BEGINNER TUTORIAL',
     h1Lead: 'How to make beats online:',
     h1Em: 'a free beginner guide',
     intro: 'You can create a drum beat in a browser without installing a DAW or signing up. This walkthrough uses a free online beat maker to build a short, editable rhythm sketch.',
     cta: { href: '/#studio', label: 'Open the beat maker' },
-    updated: 'November 14, 2026', updatedIso: '2026-11-14',
+    updated: 'November 22, 2026', updatedIso: '2026-11-22',
     crumb: 'How to make beats online',
     body: `
+      <section>
+        <h2>The quick answer: how to make a beat for free</h2>
+        <p>Every step in this guide runs in a free online beat maker, so the short version is this: open the <a href="/#studio">browser studio</a>, pick a style, set a tempo (92 BPM is a safe start), generate a two-bar pattern, click or drag steps until the groove feels right, and export MIDI or WAV. No account, no download, no trial — the browser tab is the studio. What free does not buy you: full songs, melodies, or your own samples. Export the pattern to a DAW when the sketch outgrows two bars.</p>
+      </section>
       <section>
         <h2>1. Choose a starting style</h2>
         <p>Open the beat maker and choose Hip-hop, Trap, Lo-fi, House, or Afrobeat. Set the energy to Chill, Steady, or High. These settings choose a local two-bar rhythm template; the beat name is only a label and does not generate the music.</p>

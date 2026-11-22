@@ -5,3 +5,8 @@ node_modules/
 .wrangler/
 dist/
 .cache/
+
+.mimosa/
+.zcode/
+bead-sounds/
+cat-purr-sounds/
