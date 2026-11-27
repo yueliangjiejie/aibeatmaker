@@ -5,7 +5,7 @@ rm -rf dist
 mkdir -p dist
 cp index.html styles.css content.css fonts.css app.js robots.txt sitemap.xml og.png favicon.png favicon.ico apple-touch-icon.png 404.html dist/
 cp -R assets dist/
-cp -R about contact privacy terms dist/
+cp -R about contact privacy terms pricing dist/
 node seo-pages.mjs dist
 node blog-pages.mjs dist
 node hash-assets.mjs dist

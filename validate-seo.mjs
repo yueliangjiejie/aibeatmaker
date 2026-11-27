@@ -6,7 +6,7 @@ const outDir = process.argv[2] ?? 'dist';
 const base = 'https://aibeatmaker.org';
 const ogImage = 'https://aibeatmaker.org/og.png';
 // Utility pages carry WebPage JSON-LD; all other non-home pages must be Articles.
-const utilityPaths = new Set(['/blog/', '/privacy/', '/terms/', '/about/', '/contact/', '/404.html']);
+const utilityPaths = new Set(['/blog/', '/privacy/', '/terms/', '/about/', '/contact/', '/pricing/', '/404.html']);
 
 async function htmlFiles(directory) {
   const entries = await readdir(directory, { withFileTypes: true });
