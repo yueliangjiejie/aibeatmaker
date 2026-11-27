@@ -100,7 +100,9 @@ async function handleLicenseWebhook(request, env) {
   let event;
   try { event = JSON.parse(raw); } catch { return jsonResponse({ ok: false, error: 'Malformed event body.' }, { status: 400 }); }
   if (event.eventType !== 'order.completed') return jsonResponse({ ok: true, skipped: event.eventType ?? 'unknown' });
-  if (event.mode !== 'prod') return jsonResponse({ ok: false, error: 'Test-mode events are not fulfilled.' }, { status: 401 });
+  // Test-mode events pass the signature check but never fulfill; returning 2xx
+  // lets the dashboard's "Send Test Event" report success during wiring.
+  if (event.mode !== 'prod') return jsonResponse({ ok: true, skipped: 'test-mode' });
   const buyerEmail = String(event.data?.buyerEmail ?? '').trim().toLowerCase();
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(buyerEmail)) return jsonResponse({ ok: false, error: 'Event is missing a usable buyer email.' }, { status: 400 });
   const dedupe = new Request(`https://webhook-dedupe.aibeatmaker.internal/${event.eventType}/${event.eventId}`);
