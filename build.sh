@@ -10,3 +10,4 @@ node seo-pages.mjs dist
 node blog-pages.mjs dist
 node hash-assets.mjs dist
 node validate-seo.mjs dist
+node indexnow.mjs dist
