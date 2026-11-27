@@ -59,8 +59,7 @@ body{background:var(--bg)}
 .result-foot{color:#9a9ca2}
 .help-dialog{background:#191a1d;border-color:#41434a}
 @media(max-width:640px){.topbar{height:58px}.home-main .intro h1{font-size:clamp(32px,9vw,42px);letter-spacing:-1.5px}.home-main .studio-card,.home-main .result-card{padding:16px 14px}.track-row .step{height:22px}}
-/* Keep the sequencer visible sooner, like a music workspace rather than a long marketing hero. */
-.topbar{height:58px}
+/* Keep the sequencer visible sooner, like a music workspace rather than a long marketing hero. */.topbar{height:58px}
 .home-main{padding-top:14px}
 .home-main .intro{margin-bottom:10px}
 .home-main .intro h1{font-size:clamp(30px,3vw,36px);line-height:1.05;letter-spacing:-1.2px;margin:6px 0}
@@ -78,6 +77,12 @@ body{background:var(--bg)}
 .home-main .result-top{margin-bottom:8px}
 .beat-toolbar{padding:8px 10px;margin-bottom:12px}
 @media(min-width:641px){.saved-beats-wrap{flex:0 1 auto;flex-direction:row;align-items:center;gap:8px}.saved-beats-wrap .field-label{white-space:nowrap}.saved-beats-wrap select{width:175px}.beat-toolbar>.utility-button{flex:0 0 auto}}
+/* Pro license UI */
+.pro-chip{display:inline-flex;align-items:center;font:700 9px var(--mono);letter-spacing:1.2px;color:#161906;background:#b6e45a;border-radius:5px;padding:11px 10px;margin-left:auto;white-space:nowrap}
+.license-dialog{text-align:left}.license-dialog p{color:#b6b8ac;font-size:12px;line-height:1.7}.license-dialog .content-cta{margin-top:0}
+#license-key{width:100%;box-sizing:border-box;padding:11px 12px;background:#20211c;border:1px solid #3a3c42;border-radius:6px;color:#e5e6e7;font:12px var(--mono);margin:6px 0 12px}
+#license-key:focus{outline:1px solid #a7d452;border-color:#a7d452}
+#license-status{font:10px var(--mono);color:var(--lime);min-height:14px;margin:10px 0 0}#license-status.error{color:#ff9b7f}
 @media(max-width:640px){.home-main{padding-top:14px}.home-main .intro{margin-bottom:10px}.home-main .intro h1{font-size:clamp(28px,8vw,34px)}.home-main .intro p{font-size:11px}.home-main .studio-card{padding:12px 12px}.home-main .result-card{padding:14px 12px}.saved-beats-wrap{flex-basis:100%}.saved-beats-wrap select{width:100%}}
 .home-main .intro .eyebrow{display:none}
 .home-main .intro h1{font-size:clamp(30px,2.8vw,34px);margin:0 0 4px}

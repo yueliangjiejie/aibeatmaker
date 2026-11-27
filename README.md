@@ -14,4 +14,8 @@ Fonts are self-hosted in `assets/fonts/` (license-friendly Google Fonts woff2, v
 
 After validation, `indexnow.mjs` pushes every sitemap URL to the IndexNow network (Bing et al.) and drops the key self-verification file (`<key>.txt`) into dist; the key itself lives in `indexnow.json`. Push failures never fail a build — they retry on the next deploy.
 
+## Pro licensing
+
+Pricing and comparisons live at `/pricing`. Pro unlocks in the studio: two exclusive synth kits (808 Deluxe, Tape), unlimited saved beats, 24-bit WAV export. The gate is stateless: `app.js` posts the pasted license key to `/api/license/verify` on the Worker, which checks an HMAC signature (`LICENSE_SECRET` secret) over a base64url payload (`{ v, product, keyId, iat }`). Keys look like `AIM1.<payload>.<sig>` and are issued by `license-issuer.mjs` (`node license-issuer.mjs <n>` prints n keys prints n keys; needs `LICENSE_SECRET` in the shell, the same secret set on the Worker via `wrangler secret put LICENSE_SECRET`). Issued keys are delivered by email at checkout; Waffo webhook wiring to auto-issue keys per sale comes when the checkout flow ships.
+
 See [DEVELOPMENT_PLAN.md](DEVELOPMENT_PLAN.md) for product scope, audit notes, and launch checklist.

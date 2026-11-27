@@ -16,6 +16,13 @@ const soundKits = {
   bright: ['Tight Kick', 'Bright Snare', 'Wide Clap', 'Tambourine', 'Crash', 'Rim Click', 'Ride Bell', 'Grit Bass'],
   808: ['Deep Kick', 'Dry Snare', 'Wide Clap', 'Closed Hat', 'Open Hat', 'Rim Click', 'Ride Bell', 'Grit Bass']
 };
+const proKits = {
+  deluxe808: ['Deluxe Kick', 'Power Snare', 'Arena Clap', 'Deluxe Hat', 'Deluxe Open Hat', 'Deluxe Perc', 'Deluxe Ride', 'Deluxe Sub'],
+  tape: ['Tape Kick', 'Tape Snare', 'Tape Clap', 'Tape Hat', 'Tape Open Hat', 'Tape Perc', 'Tape Ride', 'Tape Bass']
+};
+Object.assign(soundKits, proKits);
+const PRO_KITS = new Set(Object.keys(proKits));
+const PRO_VOICES = new Set(Object.values(proKits).flat());
 const beatTemplates = [
   { id: 'pocket-drifter', genre: 'hiphop', bpm: 88, energy: 'chill', swing: 10, kit: 'dusty', title: 'Pocket Drifter', changes: { kick: { remove: [7, 23], add: [14, 30] }, 'closed-hat': { remove: [6, 14, 22, 30], add: [3, 11, 19, 27] } } },
   { id: 'dusty-backbeat', genre: 'hiphop', bpm: 82, energy: 'chill', swing: 18, kit: 'dusty', title: 'Dusty Backbeat', changes: { kick: { remove: [10, 26], add: [6, 22] }, clap: { remove: [12, 28] }, perc: { add: [3, 19] } } },
@@ -152,6 +159,12 @@ function renderGrid() {
       const option = document.createElement('option'); option.value = label; option.textContent = label; option.selected = track.sound === label; sound.append(option);
     });
     sound.addEventListener('change', async () => {
+      if (PRO_VOICES.has(sound.value) && !isPro()) {
+        sound.value = track.sound;
+        showStatus('That voice belongs to a Pro kit — unlock it with a $19 lifetime key.');
+        licenseDialog.showModal();
+        return;
+      }
       pushHistory(); track.sound = sound.value; kitPreset.value = 'custom';
       clearTemplateSelection();
       audioContext ||= new AudioContext(); await audioContext.resume();
@@ -217,24 +230,36 @@ function playTone(context, now, { frequency, endFrequency, duration, gainValue, 
 function playKick(context, now, track, velocity = 1) {
   const deep = track.sound === 'Deep Kick';
   const tight = track.sound === 'Tight Kick';
+  if (track.sound === 'Deluxe Kick') {
+    playTone(context, now, { frequency: 160, endFrequency: 30, duration: 0.14, gainValue: 0.78 * velocity });
+    playTone(context, now, { frequency: 2400, endFrequency: 1200, duration: 0.01, gainValue: 0.1 * velocity, type: 'triangle' });
+    return;
+  }
+  if (track.sound === 'Tape Kick') {
+    playTone(context, now, { frequency: 92, endFrequency: 26, duration: 0.18, gainValue: 0.62 * velocity });
+    playNoise(context, now, { duration: 0.03, frequency: 800, gainValue: 0.05 * velocity, type: 'lowpass' });
+    return;
+  }
   playTone(context, now, { frequency: deep ? 105 : tight ? 175 : 145, endFrequency: deep ? 32 : tight ? 48 : 40, duration: tight ? 0.09 : 0.15, gainValue: 0.72 * velocity });
   playTone(context, now, { frequency: tight ? 2100 : 1450, endFrequency: tight ? 900 : 700, duration: 0.012, gainValue: (tight ? 0.12 : 0.075) * velocity, type: 'triangle' });
 }
 
 function playSnare(context, now, track, velocity = 1) {
-  const body = track.sound === 'Soft Snare' ? 145 : track.sound === 'Bright Snare' ? 210 : 175;
+  const body = { 'Soft Snare': 145, 'Power Snare': 230, 'Tape Snare': 120 }[track.sound] ?? 175;
   playTone(context, now, { frequency: body, endFrequency: body * 0.72, duration: 0.095, gainValue: 0.12 * velocity, type: 'triangle' });
-  playNoise(context, now, { duration: 0.12, frequency: track.sound === 'Bright Snare' ? 2200 : track.sound === 'Soft Snare' ? 850 : 1300, gainValue: (track.sound === 'Soft Snare' ? 0.18 : 0.26) * velocity });
+  playNoise(context, now, { duration: 0.12, frequency: { 'Bright Snare': 2200, 'Power Snare': 2500, 'Tape Snare': 1100 }[track.sound] ?? 1300, gainValue: { 'Soft Snare': 0.18, 'Power Snare': 0.3, 'Tape Snare': 0.16 }[track.sound] ?? 0.26, });
 }
 
 function playBass(context, now, track, velocity = 1) {
   const sub = track.sound === 'Sub 808';
   const sine = track.sound === 'Sine Bass';
-  const fundamental = sub ? 62 : sine ? 92 : 82;
-  const endFrequency = sub ? 42 : 48;
-  playTone(context, now, { frequency: fundamental, endFrequency, duration: 0.24, gainValue: 0.34 * velocity, type: sine ? 'sine' : 'triangle' });
+  const deluxe = track.sound === 'Deluxe Sub';
+  const tape = track.sound === 'Tape Bass';
+  const fundamental = deluxe ? 58 : tape ? 96 : sub ? 62 : sine ? 92 : 82;
+  const endFrequency = deluxe ? 36 : tape ? 40 : sub ? 42 : 48;
+  playTone(context, now, { frequency: fundamental, endFrequency, duration: deluxe ? 0.3 : tape ? 0.26 : 0.24, gainValue: deluxe ? 0.4 : tape ? 0.34 : 0.34, type: sine || tape ? 'sine' : 'triangle' });
   // A quiet second harmonic keeps the bass line audible on small speakers while the sub stays intact.
-  playTone(context, now, { frequency: fundamental * 2, endFrequency: endFrequency * 2, duration: 0.2, gainValue: 0.14 * velocity, type: track.sound === 'Grit Bass' ? 'sawtooth' : 'triangle' });
+  playTone(context, now, { frequency: fundamental * 2, endFrequency: endFrequency * 2, duration: deluxe ? 0.26 : 0.2, gainValue: deluxe ? 0.18 : tape ? 0.08 : 0.14, type: track.sound === 'Grit Bass' || deluxe ? 'sawtooth' : 'triangle' });
 }
 
 function playNoise(context, now, { duration, frequency, gainValue, type = 'highpass', bursts = 1 }) {
@@ -252,14 +277,25 @@ function playNoise(context, now, { duration, frequency, gainValue, type = 'highp
 function playSound(context, track, now, velocity = 1) {
   if (track.id === 'kick') return playKick(context, now, track, velocity);
   if (track.id === 'snare') return playSnare(context, now, track, velocity);
-  if (track.id === 'clap') return playNoise(context, now, { duration: 0.1, frequency: track.sound === 'Finger Snap' ? 2600 : 1400, gainValue: 0.14 * velocity, bursts: track.sound === 'Wide Clap' ? 5 : 3 });
-  if (track.id === 'closed-hat') return playNoise(context, now, { duration: 0.055, frequency: track.sound === 'Shaker' ? 4200 : track.sound === 'Tambourine' ? 6000 : 7500, gainValue: 0.08 * velocity, bursts: track.sound === 'Shaker' ? 2 : 1 });
-  if (track.id === 'open-hat') return playNoise(context, now, { duration: track.sound === 'Crash' ? 0.32 : 0.16, frequency: track.sound === 'Ride' ? 5200 : 6500, gainValue: 0.1 * velocity });
-  if (track.id === 'perc') {
-    const settings = track.sound === 'Low Tom' ? { frequency: 180, duration: 0.16, type: 'lowpass' } : track.sound === 'Rim Click' ? { frequency: 2400, duration: 0.045 } : { frequency: 1250, duration: 0.07, type: 'bandpass' };
-    return playNoise(context, now, { ...settings, gainValue: 0.16 * velocity });
+  if (track.id === 'clap') return playNoise(context, now, { duration: 0.1, frequency: track.sound === 'Finger Snap' ? 2600 : track.sound === 'Arena Clap' ? 1200 : 1400, gainValue: (track.sound === 'Tape Clap' ? 0.11 : 0.14) * velocity, bursts: track.sound === 'Wide Clap' ? 5 : track.sound === 'Arena Clap' ? 6 : 3 });
+  if (track.id === 'closed-hat') {
+    const freq = track.sound === 'Shaker' ? 4200 : track.sound === 'Tambourine' ? 6000 : track.sound === 'Deluxe Hat' ? 8200 : track.sound === 'Tape Hat' ? 4500 : 7500;
+    return playNoise(context, now, { duration: track.sound === 'Tape Hat' ? 0.07 : 0.055, frequency: freq, gainValue: (track.sound === 'Deluxe Hat' ? 0.09 : track.sound === 'Tape Hat' ? 0.06 : 0.08) * velocity, bursts: track.sound === 'Shaker' ? 2 : 1 });
   }
-  if (track.id === 'ride') return playNoise(context, now, { duration: track.sound === 'Crash' ? 0.32 : 0.2, frequency: track.sound === 'Soft Ride' ? 4800 : 7200, gainValue: 0.075 * velocity });
+  if (track.id === 'open-hat') {
+    const freq = track.sound === 'Ride' ? 5200 : 6500;
+    const gain = track.sound === 'Deluxe Open Hat' ? 0.11 : track.sound === 'Crash' ? 0.1 : 0.08;
+    return playNoise(context, now, { duration: track.sound === 'Crash' ? 0.32 : track.sound === 'Tape Open Hat' ? 0.22 : track.sound === 'Deluxe Open Hat' ? 0.18 : 0.16, frequency: track.sound === 'Tape Open Hat' ? 5000 : track.sound === 'Deluxe Open Hat' ? 6800 : freq, gainValue: gain * velocity });
+  }
+  if (track.id === 'perc') {
+    const settings = { 'Low Tom': { frequency: 180, duration: 0.16, type: 'lowpass' }, 'Rim Click': { frequency: 2400, duration: 0.045 }, 'Deluxe Perc': { frequency: 900, duration: 0.09, type: 'bandpass' }, 'Tape Perc': { frequency: 700, duration: 0.12, type: 'lowpass' } };
+    return playNoise(context, now, { ...(settings[track.sound] ?? { frequency: 1250, duration: 0.07, type: 'bandpass' }), gainValue: 0.16 * velocity });
+  }
+  if (track.id === 'ride') {
+    if (track.sound === 'Deluxe Ride') return playNoise(context, now, { duration: 0.22, frequency: 7800, gainValue: 0.08 * velocity });
+    if (track.sound === 'Tape Ride') return playNoise(context, now, { duration: 0.3, frequency: 4200, gainValue: 0.06 * velocity });
+    return playNoise(context, now, { duration: track.sound === 'Crash' ? 0.32 : 0.2, frequency: track.sound === 'Soft Ride' ? 4800 : 7200, gainValue: 0.075 * velocity });
+  }
   if (track.id === 'bass') return playBass(context, now, track, velocity);
 }
 
@@ -500,9 +536,15 @@ function saveBeat() {
   const beat = captureState();
   beat.id = `${Date.now()}`;
   const library = readSavedBeats();
+  const maxSaves = isPro() ? Number.MAX_SAFE_INTEGER : 30;
+  if (library.length >= maxSaves) {
+    showStatus('Free tier stores up to 30 beats — Pro saves without limit.');
+    licenseDialog.showModal();
+    return;
+  }
   library.unshift(beat);
   try {
-    localStorage.setItem('aibeatmaker-beats', JSON.stringify(library.slice(0, 30)));
+    localStorage.setItem('aibeatmaker-beats', JSON.stringify(library.slice(0, maxSaves)));
     refreshSavedBeats(); savedBeats.value = beat.id; trackEvent('Save Beat'); showStatus('Saved in this browser.');
   } catch { showStatus('Could not save this beat in browser storage.'); }
 }
@@ -575,8 +617,9 @@ function downloadUrl(url, extension) {
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
-function encodeWav(samples, sampleRate) {
-  const bytesPerSample = 2;
+function encodeWav(samples, sampleRate, bitsPerSample = 16) {
+  const is24 = bitsPerSample === 24;
+  const bytesPerSample = is24 ? 3 : 2;
   const dataSize = samples.length * bytesPerSample;
   const buffer = new ArrayBuffer(44 + dataSize);
   const view = new DataView(buffer);
@@ -584,13 +627,18 @@ function encodeWav(samples, sampleRate) {
   write(0, 'RIFF'); view.setUint32(4, 36 + dataSize, true); write(8, 'WAVE');
   write(12, 'fmt '); view.setUint32(16, 16, true); view.setUint16(20, 1, true);
   view.setUint16(22, 1, true); view.setUint32(24, sampleRate, true); view.setUint32(28, sampleRate * bytesPerSample, true);
-  view.setUint16(32, bytesPerSample, true); view.setUint16(34, 16, true); write(36, 'data'); view.setUint32(40, dataSize, true);
+  view.setUint16(32, bytesPerSample, true); view.setUint16(34, bitsPerSample, true); write(36, 'data'); view.setUint32(40, dataSize, true);
   let peak = 0;
   for (const sample of samples) peak = Math.max(peak, Math.abs(sample));
   const gain = peak > 0.94 ? 0.94 / peak : 1;
   for (let index = 0; index < samples.length; index++) {
     const sample = Math.max(-1, Math.min(1, samples[index] * gain));
-    view.setInt16(44 + index * bytesPerSample, sample < 0 ? sample * 0x8000 : sample * 0x7fff, true);
+    if (is24) {
+      const val = Math.round(sample * 0x7fffff) & 0xffffff;
+      view.setUint8(44 + index * 3, val & 255); view.setUint8(44 + index * 3 + 1, (val >> 8) & 255); view.setUint8(44 + index * 3 + 2, (val >> 16) & 255);
+    } else {
+      view.setInt16(44 + index * bytesPerSample, sample < 0 ? sample * 0x8000 : sample * 0x7fff, true);
+    }
   }
   return new Blob([buffer], { type: 'audio/wav' });
 }
@@ -614,7 +662,7 @@ async function downloadWav() {
       start += baseStep * (step % 2 ? 1 - swing / 100 : 1 + swing / 100);
     }
     const rendered = await context.startRendering();
-    const url = URL.createObjectURL(encodeWav(rendered.getChannelData(0), sampleRate));
+    const url = URL.createObjectURL(encodeWav(rendered.getChannelData(0), sampleRate, isPro() ? 24 : 16));
     downloadUrl(url, '.wav');
     showStatus('WAV downloaded.');
   } catch (error) {
@@ -658,7 +706,16 @@ tempoNumber.addEventListener('change', () => { tempoPreset.value = ''; setTempo(
 tempoPreset.addEventListener('change', () => { if (tempoPreset.value) { setTempo(tempoPreset.value); showStatus(`${tempoPreset.selectedOptions[0].text} selected.`); } });
 swingInput.addEventListener('input', () => setSwing(swingInput.value));
 document.querySelectorAll('.energy').forEach(button => button.addEventListener('click', () => setEnergyFromButton(button)));
-kitPreset.addEventListener('change', () => applySoundKit(kitPreset.value));
+kitPreset.addEventListener('change', () => {
+  if (PRO_KITS.has(kitPreset.value) && !isPro()) {
+    const freeMatch = Object.entries(soundKits).find(([name, voices]) => !PRO_KITS.has(name) && tracks.every((track, index) => track.sound === voices[index]));
+    kitPreset.value = freeMatch?.[0] || 'custom';
+    showStatus('808 Deluxe and Tape are Pro kits — unlock them with a $19 lifetime key.');
+    licenseDialog.showModal();
+    return;
+  }
+  applySoundKit(kitPreset.value);
+});
 document.querySelector('#generate').addEventListener('click', () => { generatePattern(); trackEvent('Generate Beat'); });
 document.querySelectorAll('.preset-load').forEach(button => {
   button.setAttribute('aria-pressed', 'false');
@@ -698,5 +755,56 @@ document.addEventListener('keydown', event => {
   if (!typing && event.key === 'ArrowUp') { event.preventDefault(); selectTrack(-1); }
   if (!typing && event.key === 'Delete' && (!interactive || event.target.closest('.step'))) clearBeat();
 });
+
+// ---- Pro license (stateless key verified by the Worker at /api/license/verify) ----
+const PRO_KEY = 'aibeatmaker-pro';
+const licenseDialog = document.querySelector('#license-dialog');
+const licenseKeyInput = document.querySelector('#license-key');
+const licenseStatus = document.querySelector('#license-status');
+const unlockButton = document.querySelector('#unlock-pro');
+const proChip = document.querySelector('#pro-chip');
+
+function isPro() { return localStorage.getItem(PRO_KEY) === '1'; }
+function setPro(value) {
+  localStorage.setItem(PRO_KEY, value ? '1' : '0');
+  updateProUI();
+}
+
+function updateProUI() {
+  const pro = isPro();
+  unlockButton.hidden = pro;
+  proChip.hidden = !pro;
+  document.querySelector('#download-wav').textContent = pro ? 'Export WAV · 24-bit' : 'Export WAV';
+}
+
+async function verifyLicense() {
+  const key = licenseKeyInput.value.trim();
+  licenseStatus.classList.remove('error');
+  if (!key) { licenseStatus.textContent = 'Paste the license key from your email first.'; licenseStatus.classList.add('error'); return; }
+  licenseStatus.textContent = 'Verifying with the license server…';
+  try {
+    const response = await fetch('/api/license/verify', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ key }) });
+    const result = await response.json().catch(() => null);
+    if (response.ok && result && result.valid === true) {
+      setPro(true);
+      licenseKeyInput.value = '';
+      licenseStatus.textContent = 'Pro unlocked — everything above is now yours, forever.';
+      trackEvent('Unlock Pro');
+    } else {
+      licenseStatus.textContent = 'That key is not valid. Check the email and try again.';
+      licenseStatus.classList.add('error');
+    }
+  } catch {
+    licenseStatus.textContent = 'Could not reach the license server. Please retry in a moment.';
+    licenseStatus.classList.add('error');
+  }
+}
+
+unlockButton.addEventListener('click', () => licenseDialog.showModal());
+proChip.addEventListener('click', () => licenseDialog.showModal());
+document.querySelector('#verify-license').addEventListener('click', verifyLicense);
+licenseKeyInput.addEventListener('keydown', event => { if (event.key === 'Enter') verifyLicense(); });
+licenseDialog.addEventListener('close', () => { if (!licenseStatus.classList.contains('error')) { licenseStatus.textContent = ''; licenseKeyInput.value = ''; } });
+updateProUI();
 
 refreshSavedBeats(); renderGrid(); updateHistoryButtons();
