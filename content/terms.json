@@ -1,0 +1,51 @@
+{
+  "title": "Terms of Service — Beatmaker",
+  "description": "The terms of using Beatmaker: acceptable use, who owns what you make, kit licences, warranty and liability boundaries, and subscription terms.",
+  "h1": "Terms of service",
+  "heroText": "These terms cover using the beat maker and the kits it ships with. They are written to be read, not skipped.",
+  "ctas": [
+    {
+      "label": "Home",
+      "href": "/",
+      "primary": false
+    },
+    {
+      "label": "Pricing",
+      "href": "/pricing/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "acceptable-use",
+      "title": "Using Beatmaker",
+      "body": "Use the tool to make beats with the kits it provides. Do not disrupt the site or attempt to load samples you do not have the rights to; the tool works from its own licensed kit library, so there is normally nothing to upload."
+    },
+    {
+      "id": "ownership",
+      "title": "Who owns what you make",
+      "body": "The pattern and arrangement you program are yours. The kit sounds are licensed to you under each kit's own terms: the free kits for non-commercial use, Creator's premium kits for commercial release backed by licence certificates. Nothing here transfers ownership of the underlying kit recordings."
+    },
+    {
+      "id": "warranty",
+      "title": "No warranty, limited liability",
+      "body": "The service is offered as is, without warranty of any kind. To the extent the law allows, Beatmaker is not liable for lost projects, lost profits or indirect damages. Keep downloaded copies of any work you care about."
+    },
+    {
+      "id": "subscriptions",
+      "title": "Subscription terms",
+      "body": "Creator bills monthly through Stripe until cancelled. Cancellation and refunds follow the refunds page; certificates already issued stay valid after cancellation."
+    },
+    {
+      "id": "independence",
+      "title": "An independent site",
+      "body": "Beatmaker is an unofficial, independent tool, not affiliated with, endorsed by or sponsored by any sample library, DAW vendor or AI music service named on this site. Other products' names appear only to describe facts about them."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Terms of service",
+    "url": "https://aibeatmaker.org/terms/"
+  }
+}

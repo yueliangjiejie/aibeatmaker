@@ -1,0 +1,139 @@
+{
+  "title": "Beatmaker Pricing — Plans and License",
+  "description": "Make and export beats free in your browser, or subscribe to Creator for premium kits and commercial licence certificates. $9 per month, cancel any time.",
+  "h1": "Beatmaker pricing",
+  "heroText": "Two ways to use this site. Make and export beats free in your browser with no account, or subscribe to Creator when the music you make here starts being released.",
+  "ctas": [
+    {
+      "label": "Start making beats — free",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "Contact",
+      "href": "/contact/",
+      "primary": false
+    },
+    {
+      "label": "Refunds",
+      "href": "/refunds/",
+      "primary": false
+    },
+    {
+      "label": "Privacy",
+      "href": "/privacy/",
+      "primary": false
+    },
+    {
+      "label": "Terms",
+      "href": "/terms/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "plans",
+      "title": "The plans",
+      "body": "Both plans run the same browser beat maker; Creator is for what happens after you export.",
+      "items": [
+        {
+          "title": "Free — $0",
+          "body": "For beginners and anyone who wants to make a beat and take it away: the full step sequencer, 8 royalty-free kits under a non-commercial licence, WAV export and local project saving. No sign-up."
+        },
+        {
+          "title": "Creator — $9 per month · Most popular",
+          "body": "For creators releasing to YouTube, Spotify, or client and label projects: everything in Free, plus 12 premium kits cleared for commercial release and 30 commercial licence certificates every month. New kits land on release day, and your certificates and projects stay yours even after you cancel."
+        }
+      ]
+    },
+    {
+      "id": "compare",
+      "title": "What separates the plans",
+      "body": "The differences, row by row:",
+      "table": {
+        "caption": "Free vs Creator",
+        "columns": [
+          "Free",
+          "Creator"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Monthly price",
+              "$0"
+            ],
+            "status": "working",
+            "recordKey": "price-row",
+            "observedAt": "2026-11-27T15:22:19.021Z"
+          },
+          {
+            "cells": [
+              "Kits",
+              "8 royalty-free kits, non-commercial use"
+            ],
+            "status": "working",
+            "recordKey": "kits-row",
+            "observedAt": "2026-11-27T15:22:19.021Z"
+          },
+          {
+            "cells": [
+              "Commercial licence certificates",
+              "None"
+            ],
+            "status": "working",
+            "recordKey": "certs-row",
+            "observedAt": "2026-11-27T15:22:19.021Z"
+          },
+          {
+            "cells": [
+              "WAV export and project saving",
+              "Included"
+            ],
+            "status": "working",
+            "recordKey": "core-row",
+            "observedAt": "2026-11-27T15:22:19.021Z"
+          },
+          {
+            "cells": [
+              "Kept after cancelling",
+              "Projects and exports"
+            ],
+            "status": "working",
+            "recordKey": "keep-row",
+            "observedAt": "2026-11-27T15:22:19.021Z"
+          }
+        ],
+        "lastCheckedAt": "2026-11-27T15:22:19.021Z"
+      }
+    },
+    {
+      "id": "trust",
+      "title": "Trust",
+      "body": "Secure checkout handled by Stripe. Cancel any time."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I cancel Creator at any time?",
+      "answer": "Yes. Cancel from your Stripe receipt or by writing through the contact form, and the next month's charge never happens. Your plan stays active until the end of the period you have already paid for, and your licence certificates and saved projects remain yours afterwards."
+    },
+    {
+      "question": "How do refunds work?",
+      "answer": "If a charge looks wrong, write through the contact form with the email on your Stripe receipt and it will be reviewed. Cancellation stops future billing; a period already used is looked at case by case. The full policy lives on the refunds page."
+    },
+    {
+      "question": "What does a commercial licence certificate cover?",
+      "answer": "It documents that the kits used in a track are cleared for commercial release: monetised videos, streaming platforms, client and label work. Creator issues up to 30 a month, and every certificate stays valid for its track even after you cancel. Each kit's licence terms are on the terms page."
+    },
+    {
+      "question": "Do I need Creator just to try the tool?",
+      "answer": "No. The free plan is the whole beat maker with no sign-up: grid, kits, swing, WAV export and project saving all work before any payment. Creator only matters once the music starts being released commercially."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Beatmaker pricing",
+    "url": "https://aibeatmaker.org/pricing/"
+  }
+}

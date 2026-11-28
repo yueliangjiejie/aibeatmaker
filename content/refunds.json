@@ -1,0 +1,25 @@
+{
+  "title": "Refund Policy — Beatmaker",
+  "description": "Refund Policy for Beatmaker: data practices, commitments, and how to reach the operator.",
+  "h1": "Refund Policy",
+  "heroText": "This page states the refund policy for Beatmaker. Practices change only after this page is updated.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "subscription-cancellation",
+      "title": "Subscription Cancellation",
+      "body": "Payments are taken by a hosted payment provider; this site never sees or stores card details. You can cancel from the link in your payment receipt, from your customer portal, or by writing through the contact form. Cancellation stops every future charge, and the month already paid stays active until its end date. Licence certificates you have received and projects you have saved remain yours for good."
+    },
+    {
+      "id": "refunds-policy",
+      "title": "Refunds",
+      "body": "If a charge was made in error — a renewal after you meant to cancel, a double charge — write through the contact form with the email on your payment receipt. It will be reviewed and the mistaken charge refunded. A period you used is not refunded automatically, but every request is read and answered."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Refund Policy",
+    "dateModified": "2026-11-28"
+  }
+}

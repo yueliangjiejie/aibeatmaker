@@ -1,0 +1,16 @@
+{
+  "name": "Beatmaker",
+  "short_name": "Beatmaker",
+  "description": "Make a beat in your browser: a kit and step grid are ready on arrival. Tune BPM and swing, export your beat as a WAV, save your project — free, no sign up.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#101a22",
+  "theme_color": "#101a22",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "type": "image/svg+xml",
+      "sizes": "any"
+    }
+  ]
+}
