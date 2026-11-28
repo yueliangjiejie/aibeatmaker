@@ -11,9 +11,19 @@ function normalized(path: string): string {
 
 /** The slim petrol header: wordmark left, grouped links, one action right.
  * A client component so the active link follows the live pathname — no page
- * needs to pass the current path for aria-current to be right. */
-export function SiteHeader({ config, strings }: { config: SiteConfig; strings: UiStrings }) {
-  const pathname = usePathname() ?? "/";
+ * needs to pass the current path for aria-current to be right. `currentPath`
+ * stays accepted as an optional fallback (a caller that already knows its
+ * path may pass it; it is used only where the router gives none). */
+export function SiteHeader({
+  config,
+  strings,
+  currentPath,
+}: {
+  config: SiteConfig;
+  strings: UiStrings;
+  currentPath?: string;
+}) {
+  const pathname = usePathname() ?? currentPath ?? "/";
   const nav = config.nav ?? [];
   const logo = config.brandLogo ?? "/brand/logo.svg";
   const here = normalized(pathname);
