@@ -135,7 +135,7 @@ const pages = [
     eyebrow: 'FREE GUIDE · NO SIGN-UP',
     title: 'How to Make a Beat — Free Guide, No Sign Up',
     description: 'How to make a beat in three steps: pick a style, edit the two-bar grid, export MIDI or WAV. A free browser beat maker — no account, no install.',
-    lead: 'Making a beat is three moves: start from a style preset, edit the two-bar grid until it grooves, and export it. Every step below happens in the free browser studio — no account, no download.',
+    lead: 'Making a beat is three moves: start from a style preset, edit the two-bar grid until it grooves, and export it. Every step below happens in the free online beat maker — no account, no download.',
     sections: [
       ['Step 1 · Pick a starting style', 'Open the studio and choose one of fifteen named templates, or set a style — Hip-hop, Trap, Drill, Lo-fi, House, Reggaeton, Afrobeat — plus an energy level: Chill, Steady, or High. Each combination loads a real two-bar pattern played by eight synthesized voices. Press Play and listen before changing anything; the preset is your reference point.'],
       ['Step 2 · Make it yours on the grid', 'The 32-step grid holds two bars. Click or drag to add and remove hits, Shift-click to accent a hit so it plays louder, and swap any track’s voice from its row menu. Set the tempo between 60 and 160 BPM, add swing to loosen the timing, and lean on undo when an edit goes wrong. Save a copy keeps the beat in this browser; Copy share link packs the whole pattern into a URL.'],
@@ -147,7 +147,7 @@ const pages = [
       ['Do I need to install anything?', 'No. It runs entirely in your browser, including on phones — swipe the grid sideways on small screens and every control, including export, works.'],
       ['Can I use the beat I make in my own song?', 'Yes — the pattern you program is your work, free to use in personal and commercial projects. The licenses page spells out exactly what that covers.']
     ],
-    updated: 'November 28, 2026', updatedIso: '2026-11-28'
+    updated: 'November 29, 2026', updatedIso: '2026-11-29'
   },
   {
     slug: 'drum-patterns', style: 'hiphop', crumb: 'Drum patterns', name: 'drum patterns',
@@ -155,7 +155,7 @@ const pages = [
     eyebrow: 'PATTERN LIBRARY · 15 STARTERS',
     title: 'Drum Patterns — Free Library, Load and Play',
     description: 'Fifteen free two-bar drum patterns to load and play: hip-hop, trap, drill, lo-fi, house, reggaeton and afrobeat starters, each editable on the 32-step grid.',
-    lead: 'A library of two-bar drum patterns you can load in seconds: fifteen named starters across seven styles, every one editable on the grid, with breakdowns for the ones worth studying.',
+    lead: 'A library of two-bar drum patterns for the free online beat maker: fifteen named starters across seven styles, every one editable on the grid, with breakdowns for the ones worth studying.',
     customBody: `
       <section>
         <h2>Load a pattern by style</h2>
@@ -184,7 +184,7 @@ const pages = [
       ['Do the patterns work on a phone?', 'Yes. The grid scrolls sideways on small screens, and every template loads and plays on a mobile browser.'],
       ['Can I edit a pattern after loading it?', 'Every step of it. Loading a template only places hits on the grid; from that moment it behaves exactly like a pattern you built from scratch.']
     ],
-    updated: 'November 28, 2026', updatedIso: '2026-11-28'
+    updated: 'November 29, 2026', updatedIso: '2026-11-29'
   },
   {
     slug: 'license', style: 'hiphop', crumb: 'Licenses', name: 'licenses',
@@ -192,7 +192,7 @@ const pages = [
     eyebrow: 'USAGE RIGHTS',
     title: 'Licenses — What You Can Do With Your Beats',
     description: 'What you can do with beats made in the free browser studio: use them in songs, videos and commercial work, no credit required. Pro licensing explained plainly.',
-    lead: 'Short version: the beats you make here are yours. Use them in songs, videos, and games, commercially or not, with no credit required — the sounds are synthesized in your browser, so there are no samples to clear.',
+    lead: 'Short version: the beats you make with this free beat maker are yours. Use them in songs, videos, and games, commercially or not, with no credit required — the sounds are synthesized in your browser, so there are no samples to clear.',
     sections: [
       ['Your patterns are yours', 'Everything you program on the grid — every hit, accent, tempo and swing choice — is your creative work. Use it in songs, beats for other artists, video soundtracks, games, or anything else, including commercial releases. No attribution to aibeatmaker.org is required; a mention is always appreciated but never a condition.'],
       ['No samples means nothing to clear', 'Every sound in the studio is synthesized locally in your browser. There are no sample-pack recordings behind the voices, so there is no clearance process, no royalty chain, and no paperwork attached to the sounds themselves. Export the pattern as MIDI to trigger your own samples in a DAW — those follow your sample library’s rules, not ours.'],
@@ -205,7 +205,7 @@ const pages = [
       ['Do Pro beats sound different from Free beats?', 'Pro adds unlimited saved slots, 24-bit WAV export quality, and two extra synth kits (808 Deluxe and Tape). The free tool carries the full grid and all standard voices — Pro is convenience and fidelity, not a creativity unlock.'],
       ['What happens to my Pro license after a refund?', 'Per the refund terms, a refunded Pro license is considered void. The free tool keeps working exactly as before, with no loss to anything you made on the free tier.']
     ],
-    updated: 'November 28, 2026', updatedIso: '2026-11-28'
+    updated: 'November 29, 2026', updatedIso: '2026-11-29'
   },
   {
     slug: 'updates', style: 'hiphop', crumb: 'Updates', name: 'updates',
@@ -213,7 +213,7 @@ const pages = [
     eyebrow: 'CHANGELOG',
     title: 'Updates — What’s New on Beatmaker',
     description: 'What has shipped on aibeatmaker.org: the Pro lifetime license, automatic key delivery through Waffo checkout, pattern guides, and the two-bar studio itself.',
-    lead: 'A short, honest changelog: what shipped, when, and who it matters for. Features land on this page when they are live on the site — not before.',
+    lead: 'A short, honest changelog for the free beat maker: what shipped, when, and who it matters for. Features land on this page when they are live on the site — not before.',
     customBody: `
       <section>
         <h2>November 28, 2026 — A reachable support inbox</h2>
@@ -248,7 +248,7 @@ const pages = [
       ['Will updates affect my saved beats?', 'No. Saved beats live in your browser’s local storage and load the same way after every update. If a future change ever affects that, it will be announced here first.'],
       ['Where do I report a bug or request a feature?', 'Email support@aibeatmaker.org or use the contact page — bug reports that include browser and device details get fixed fastest.']
     ],
-    updated: 'November 28, 2026', updatedIso: '2026-11-28'
+    updated: 'November 29, 2026', updatedIso: '2026-11-29'
   }
 ];
 
