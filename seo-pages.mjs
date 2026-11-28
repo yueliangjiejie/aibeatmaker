@@ -128,6 +128,127 @@ const pages = [
       ['Keys and shortcuts together', 'Space starts and stops the loop, so you can jam over your own playback. The keys only trigger sounds while you are not typing in a text field, and they never conflict with undo, redo, or the arrow-key track selection — see the keyboard map under the How to edit button.']
     ], tip: 'Set the style to Drill or Reggaeton, press Play, and jam answer phrases with the number keys over the loop. Playing against a steady pattern trains timing faster than playing alone.',
     faq: [['Do the keys work while the beat is playing?', 'Yes. Press Space to start the loop, then play along with number keys 1–8 on top of it.'], ['Which key plays which drum?', 'The keys follow the grid order: 1 kick, 2 snare, 3 clap, 4 closed hat, 5 open hat, 6 percussion, 7 ride, 8 808 bass. The map is also listed in the help dialog.']]
+  },
+  {
+    slug: 'how-to-make-a-beat', style: 'hiphop', crumb: 'How to make a beat', name: 'beat',
+    h1Suffix: 'free guide, no sign-up', ctaLabel: 'Open the beat maker', ctaHref: '/#studio',
+    eyebrow: 'FREE GUIDE · NO SIGN-UP',
+    title: 'How to Make a Beat — Free Guide, No Sign Up',
+    description: 'How to make a beat in three steps: pick a style, edit the two-bar grid, export MIDI or WAV. A free browser beat maker — no account, no install.',
+    lead: 'Making a beat is three moves: start from a style preset, edit the two-bar grid until it grooves, and export it. Every step below happens in the free browser studio — no account, no download.',
+    sections: [
+      ['Step 1 · Pick a starting style', 'Open the studio and choose one of fifteen named templates, or set a style — Hip-hop, Trap, Drill, Lo-fi, House, Reggaeton, Afrobeat — plus an energy level: Chill, Steady, or High. Each combination loads a real two-bar pattern played by eight synthesized voices. Press Play and listen before changing anything; the preset is your reference point.'],
+      ['Step 2 · Make it yours on the grid', 'The 32-step grid holds two bars. Click or drag to add and remove hits, Shift-click to accent a hit so it plays louder, and swap any track’s voice from its row menu. Set the tempo between 60 and 160 BPM, add swing to loosen the timing, and lean on undo when an edit goes wrong. Save a copy keeps the beat in this browser; Copy share link packs the whole pattern into a URL.'],
+      ['Step 3 · Take it with you', 'When the loop feels finished, export MIDI — one track per instrument, ready for your DAW — or download a WAV of the browser-synthesized sound. That file is yours to use in your own songs, wherever they end up.']
+    ],
+    tip: 'Make one edit at a time — a single kick move, five BPM, a little swing — and listen after each change. Small, single edits are how a preset becomes your beat.',
+    faq: [
+      ['Is it really free with no sign-up?', 'Yes. The full studio is free: all fifteen templates, every editing control, and MIDI/WAV export, with no account. Saved beats stay in your browser storage on your device.'],
+      ['Do I need to install anything?', 'No. It runs entirely in your browser, including on phones — swipe the grid sideways on small screens and every control, including export, works.'],
+      ['Can I use the beat I make in my own song?', 'Yes — the pattern you program is your work, free to use in personal and commercial projects. The licenses page spells out exactly what that covers.']
+    ],
+    updated: 'November 28, 2026', updatedIso: '2026-11-28'
+  },
+  {
+    slug: 'drum-patterns', style: 'hiphop', crumb: 'Drum patterns', name: 'drum patterns',
+    h1Suffix: 'free library, load and play', ctaLabel: 'Open the pattern library', ctaHref: '/#beat-templates',
+    eyebrow: 'PATTERN LIBRARY · 15 STARTERS',
+    title: 'Drum Patterns — Free Library, Load and Play',
+    description: 'Fifteen free two-bar drum patterns to load and play: hip-hop, trap, drill, lo-fi, house, reggaeton and afrobeat starters, each editable on the 32-step grid.',
+    lead: 'A library of two-bar drum patterns you can load in seconds: fifteen named starters across seven styles, every one editable on the grid, with breakdowns for the ones worth studying.',
+    customBody: `
+      <section>
+        <h2>Load a pattern by style</h2>
+        <p>Every starter below is a two-bar pattern on the 32-step grid. Open the template library, press <strong>Load &amp; play</strong>, and the pattern lands on the grid ready to edit.</p>
+        <ul>
+          <li><strong>Hip-hop:</strong> <a href="/#beat-templates">Pocket Drifter</a> (88 BPM) · <a href="/#beat-templates">Dusty Backbeat</a> (82 BPM) · <a href="/#beat-templates">Late Night Loop</a> (94 BPM) — study it in the <a href="/blog/boom-bap-drum-pattern/">boom bap breakdown</a></li>
+          <li><strong>Trap:</strong> <a href="/#beat-templates">Half-Time 808</a> (140 BPM) · <a href="/#beat-templates">Minimal Bounce</a> (132 BPM) · <a href="/#beat-templates">Hat Roll Study</a> (148 BPM) — pattern guides: <a href="/blog/hi-hat-rolls-tutorial/">hat rolls</a> · <a href="/blog/snare-rolls-tutorial/">snare rolls</a> · <a href="/blog/half-time-drums-explained/">half-time</a></li>
+          <li><strong>Drill:</strong> the <a href="/?style=drill#studio">Drill style preset</a> (142 BPM) carries the off-kilter drill shell</li>
+          <li><strong>Lo-fi:</strong> <a href="/#beat-templates">Rain Window</a> (76 BPM) · <a href="/#beat-templates">Tape Loop</a> (84 BPM) · <a href="/#beat-templates">Soft Crate</a> (90 BPM)</li>
+          <li><strong>House:</strong> <a href="/#beat-templates">Four on the Floor</a> (124 BPM) · <a href="/#beat-templates">Deep Pulse</a> (120 BPM) · <a href="/#beat-templates">Late Club</a> (128 BPM) — study it in <a href="/blog/four-on-the-floor-beat/">four-on-the-floor explained</a></li>
+          <li><strong>Reggaeton:</strong> the <a href="/?style=reggaeton#studio">Reggaeton preset</a> (96 BPM) loads the dembow shell — study it in the <a href="/blog/dembow-rhythm-explained/">dembow breakdown</a></li>
+          <li><strong>Afrobeat:</strong> <a href="/#beat-templates">Cross Rhythm</a> (102 BPM) · <a href="/#beat-templates">Open Pocket</a> (108 BPM) · <a href="/#beat-templates">Soft Bounce</a> (96 BPM) — study them in the <a href="/blog/afrobeat-percussion-patterns/">percussion patterns guide</a></li>
+          <li><strong>808 practice:</strong> <a href="/blog/808-patterns-for-beginners/">three 808 placements to drill</a> · <a href="/blog/808-slide-tutorial/">adding slides in your DAW</a></li>
+        </ul>
+      </section>
+      <section>
+        <h2>Wake up any pattern</h2>
+        <p>A loaded template is a starting point, not a finished loop. The moves that change the most with the least editing: shift two or three closed-hat hits onto the offbeats, move one kick a step early, accent the hits a real drummer would lean into, and make the second bar answer the first instead of repeating it. The <a href="/blog/make-a-beat-bounce/">bounce guide</a> walks through each move.</p>
+      </section>
+      <section class="guide-note">
+        <h2>Original, synthesized, editable</h2>
+        <p>These patterns are original arrangements played with browser-synthesized voices — no sample packs, no licensing chains. Whatever you program with them is yours to use; the licenses page spells out the details. Loading a template only places hits on the grid, so nothing about it is locked.</p>
+      </section>`,
+    faq: [
+      ['Are these drum patterns royalty-free?', 'Yes. The patterns are original arrangements played with synthesized sounds — no sample recordings behind them. Whatever you program with them is yours to use, including commercial work.'],
+      ['Do the patterns work on a phone?', 'Yes. The grid scrolls sideways on small screens, and every template loads and plays on a mobile browser.'],
+      ['Can I edit a pattern after loading it?', 'Every step of it. Loading a template only places hits on the grid; from that moment it behaves exactly like a pattern you built from scratch.']
+    ],
+    updated: 'November 28, 2026', updatedIso: '2026-11-28'
+  },
+  {
+    slug: 'license', style: 'hiphop', crumb: 'Licenses', name: 'licenses',
+    h1Suffix: 'what you can do with your beats', ctaLabel: 'Make a beat now', ctaHref: '/#studio',
+    eyebrow: 'USAGE RIGHTS',
+    title: 'Licenses — What You Can Do With Your Beats',
+    description: 'What you can do with beats made in the free browser studio: use them in songs, videos and commercial work, no credit required. Pro licensing explained plainly.',
+    lead: 'Short version: the beats you make here are yours. Use them in songs, videos, and games, commercially or not, with no credit required — the sounds are synthesized in your browser, so there are no samples to clear.',
+    sections: [
+      ['Your patterns are yours', 'Everything you program on the grid — every hit, accent, tempo and swing choice — is your creative work. Use it in songs, beats for other artists, video soundtracks, games, or anything else, including commercial releases. No attribution to aibeatmaker.org is required; a mention is always appreciated but never a condition.'],
+      ['No samples means nothing to clear', 'Every sound in the studio is synthesized locally in your browser. There are no sample-pack recordings behind the voices, so there is no clearance process, no royalty chain, and no paperwork attached to the sounds themselves. Export the pattern as MIDI to trigger your own samples in a DAW — those follow your sample library’s rules, not ours.'],
+      ['The Beatmaker Pro license', 'Pro is a $19 one-time purchase for a lifetime license: unlimited saved beats, 24-bit WAV export, and the exclusive 808 Deluxe and Tape synth kits. A license key unlocks Pro in your browser — no account, no subscription. The pricing page has the full Free-vs-Pro comparison, and the billing section of the terms covers refunds.'],
+      ['What you may not do', 'The tool itself — the site, its code, and the template library as a product — is not yours to resell, redistribute, or rebrand as your own service. Everything about your own musical output is covered above. The formal version of both halves lives in the terms of use.']
+    ],
+    tip: 'Export your finished pattern as MIDI before closing the tab. The file is your work product — it reloads into any DAW, and it documents exactly what you built.',
+    faq: [
+      ['Can I sell beats I make with this tool?', 'Yes. A pattern you program is your creative work — sell it, license it to artists, or use it in client work. What you cannot sell is the tool itself, or a copy of this site presented as your own product.'],
+      ['Do Pro beats sound different from Free beats?', 'Pro adds unlimited saved slots, 24-bit WAV export quality, and two extra synth kits (808 Deluxe and Tape). The free tool carries the full grid and all standard voices — Pro is convenience and fidelity, not a creativity unlock.'],
+      ['What happens to my Pro license after a refund?', 'Per the refund terms, a refunded Pro license is considered void. The free tool keeps working exactly as before, with no loss to anything you made on the free tier.']
+    ],
+    updated: 'November 28, 2026', updatedIso: '2026-11-28'
+  },
+  {
+    slug: 'updates', style: 'hiphop', crumb: 'Updates', name: 'updates',
+    h1Suffix: 'what’s new on Beatmaker', ctaLabel: 'Open the studio', ctaHref: '/#studio',
+    eyebrow: 'CHANGELOG',
+    title: 'Updates — What’s New on Beatmaker',
+    description: 'What has shipped on aibeatmaker.org: the Pro lifetime license, automatic key delivery through Waffo checkout, pattern guides, and the two-bar studio itself.',
+    lead: 'A short, honest changelog: what shipped, when, and who it matters for. Features land on this page when they are live on the site — not before.',
+    customBody: `
+      <section>
+        <h2>November 28, 2026 — A reachable support inbox</h2>
+        <p>Support now runs on a real address: <a href="mailto:support@aibeatmaker.org">support@aibeatmaker.org</a>, linked from every page footer. The <a href="/contact/">contact page</a> was rewritten around it — license delivery, refunds, and data deletion requests all have a clear path now.</p>
+      </section>
+      <section>
+        <h2>November 27, 2026 — Pro, checkout, and automatic key delivery</h2>
+        <p>Beatmaker Pro launched: a <a href="/pricing/">$19 one-time lifetime license</a> with two exclusive synth kits (808 Deluxe and Tape), unlimited saved beats, and 24-bit WAV export — unlocked by pasting a license key, with no account. Purchases run through Waffo as Merchant of Record, and the license key is emailed automatically after checkout. The privacy policy gained a data-rights section; the terms gained billing and refund sections.</p>
+      </section>
+      <section>
+        <h2>November 22, 2026 — A quicker answer for beginners</h2>
+        <p>The <a href="/blog/how-to-make-beats-online/">beginner walkthrough</a> gained a compressed quick-answer section up top, and the homepage now says plainly what it is: a free, easy beat maker with no sign-up.</p>
+      </section>
+      <section>
+        <h2>November 20, 2026 — Ten pattern and rhythm guides</h2>
+        <p>A batch of pattern breakdowns shipped: <a href="/blog/hi-hat-rolls-tutorial/">hi-hat rolls</a>, <a href="/blog/what-is-swing-in-music/">swing</a>, <a href="/blog/half-time-drums-explained/">half-time</a>, <a href="/blog/dembow-rhythm-explained/">dembow</a>, <a href="/blog/make-a-beat-bounce/">bounce</a>, <a href="/blog/boom-bap-drum-pattern/">boom bap</a>, <a href="/blog/afrobeat-percussion-patterns/">afrobeat percussion</a>, <a href="/blog/four-on-the-floor-beat/">four on the floor</a>, <a href="/blog/808-slide-tutorial/">808 slides</a>, and <a href="/blog/snare-rolls-tutorial/">snare rolls</a> — plus a <a href="/blog/what-bpm-should-your-beat-be/">tempo guide by style</a>.</p>
+      </section>
+      <section>
+        <h2>November 19, 2026 — 808 patterns and honest roundups</h2>
+        <p>New guides: <a href="/blog/808-patterns-for-beginners/">808 patterns for beginners</a>, an honest <a href="/blog/best-free-online-beat-makers/">free online beat makers roundup</a>, and <a href="/blog/ai-beat-makers-what-they-can-do/">what AI beat makers can and cannot do</a>.</p>
+      </section>
+      <section>
+        <h2>November 14, 2026 — Fifteen template starters</h2>
+        <p>The template library grew to fifteen named starters across hip-hop, trap, lo-fi, house, and afrobeat — every one editable, with per-track mixing, accents, swing, and keyboard drumming on number keys 1–8.</p>
+      </section>
+      <section>
+        <h2>November 13, 2026 — First public build</h2>
+        <p>The two-bar step sequencer went live: 32 steps, eight synthesized voices, MIDI and WAV export, share links, and saved beats in the browser.</p>
+      </section>`,
+    faq: [
+      ['How often does Beatmaker update?', 'Small fixes land continuously; features ship in batches, roughly weekly at the current pace. This page lists the notable ones with dates.'],
+      ['Will updates affect my saved beats?', 'No. Saved beats live in your browser’s local storage and load the same way after every update. If a future change ever affects that, it will be announced here first.'],
+      ['Where do I report a bug or request a feature?', 'Email support@aibeatmaker.org or use the contact page — bug reports that include browser and device details get fixed fastest.']
+    ],
+    updated: 'November 28, 2026', updatedIso: '2026-11-28'
   }
 ];
 
@@ -146,11 +267,18 @@ for (const page of pages) {
   const h1Suffix = page.h1Suffix ?? 'start with a pattern';
   const ctaHref = page.ctaHref ?? `/?style=${encodeURIComponent(page.style)}#studio`;
   const ctaLabel = page.ctaLabel ?? `Open the ${page.name} preset`;
-  const sections = page.sections.map(([heading, body]) => `<section><h2>${escapeHtml(heading)}</h2><p>${escapeHtml(body)}</p></section>`).join('\n');
+  const pageUpdated = page.updated ?? updated;
+  const pageUpdatedIso = page.updatedIso ?? updatedIso;
+  const standardBody = page.sections ? [
+    ...page.sections.map(([heading, body]) => `<section><h2>${escapeHtml(heading)}</h2><p>${escapeHtml(body)}</p></section>`),
+    `<section class="guide-tip"><h2>Try this edit</h2><p>${escapeHtml(page.tip)}</p></section>`,
+    `<section><h2>How to use the beat sketchpad</h2><ol><li>Open the ${escapeHtml(ctaLabel.replace(/^Open the /, ''))} from this page.</li><li>Choose an energy, set the tempo, and adjust swing if you want a looser pulse.</li><li>Select <strong>Generate a beat</strong> to create a local pattern from the preset.</li><li>Click grid cells to turn hits on or off, Shift-click a hit to accent it, then press <strong>Play</strong> to listen.</li><li>Download the synthesized sound as WAV or the note pattern as MIDI.</li></ol></section>`,
+    `<section class="guide-note"><h2>Prototype limits</h2><p>This is a browser-based pattern sketch, not an AI audio generator. The beat name does not determine the rhythm. Sounds are synthesized locally; MIDI and WAV export are available. The editor does not load licensed sample recordings, generate chords, or compose a complete song.</p></section>`
+  ].join('\n') : '';
   const faq = page.faq.map(([question, answer]) => `<details><summary>${escapeHtml(question)}</summary><p>${escapeHtml(answer)}</p></details>`).join('\n');
   const breadcrumbs = [{ name: 'Home', item: 'https://aibeatmaker.org/' }, { name: crumb, item: canonical }];
   const structuredData = { '@context': 'https://schema.org', '@graph': [
-    { '@type': 'Article', headline: page.title, description: page.description, mainEntityOfPage: canonical, author: { '@type': 'Organization', name: 'Beatmaker Studio', url: 'https://aibeatmaker.org/' }, publisher: { '@type': 'Organization', name: 'Beatmaker Studio', url: 'https://aibeatmaker.org/' }, dateModified: updatedIso, inLanguage: 'en' },
+    { '@type': 'Article', headline: page.title, description: page.description, mainEntityOfPage: canonical, author: { '@type': 'Organization', name: 'Beatmaker Studio', url: 'https://aibeatmaker.org/' }, publisher: { '@type': 'Organization', name: 'Beatmaker Studio', url: 'https://aibeatmaker.org/' }, dateModified: pageUpdatedIso, inLanguage: 'en' },
     { '@type': 'BreadcrumbList', itemListElement: breadcrumbs.map((item, index) => ({ '@type': 'ListItem', position: index + 1, name: item.name, item: item.item })) },
     { '@type': 'FAQPage', mainEntity: page.faq.map(([question, answer]) => ({ '@type': 'Question', name: question, acceptedAnswer: { '@type': 'Answer', text: answer } })) }
   ] };
@@ -188,13 +316,10 @@ for (const page of pages) {
   <header class="topbar"><a class="brand" href="/" aria-label="Beatmaker home"><span class="brand-mark">a</span><span>beat<span class="brand-light">maker</span></span></a><nav><a href="/">Studio</a><a class="nav-active" href="#guide">${escapeHtml(crumb)}</a></nav><div class="top-actions"><span class="beta-label"><i></i> BROWSER PREVIEW</span></div></header>
   <main class="content-main" id="guide">
     ${breadcrumbNav}
-    <header class="content-hero"><span class="eyebrow">BEAT MAKER GUIDE</span><h1>${escapeHtml(crumb)}: <em>${escapeHtml(h1Suffix)}</em></h1><p>${escapeHtml(page.lead)}</p><a class="generate-button content-cta" href="${ctaHref}">${escapeHtml(ctaLabel)} <span aria-hidden="true">→</span></a></header>
+    <header class="content-hero"><span class="eyebrow">${escapeHtml(page.eyebrow ?? 'BEAT MAKER GUIDE')}</span><h1>${escapeHtml(crumb)}: <em>${escapeHtml(h1Suffix)}</em></h1><p>${escapeHtml(page.lead)}</p><a class="generate-button content-cta" href="${ctaHref}">${escapeHtml(ctaLabel)} <span aria-hidden="true">→</span></a></header>
     <div class="content-body">
-      ${sections}
-      <section class="guide-tip"><h2>Try this edit</h2><p>${escapeHtml(page.tip)}</p></section>
-      <section><h2>How to use the beat sketchpad</h2><ol><li>Open the ${escapeHtml(ctaLabel.replace(/^Open the /, ''))} from this page.</li><li>Choose an energy, set the tempo, and adjust swing if you want a looser pulse.</li><li>Select <strong>Generate a beat</strong> to create a local pattern from the preset.</li><li>Click grid cells to turn hits on or off, Shift-click a hit to accent it, then press <strong>Play</strong> to listen.</li><li>Download the synthesized sound as WAV or the note pattern as MIDI.</li></ol></section>
-      <section class="guide-note"><h2>Prototype limits</h2><p>This is a browser-based pattern sketch, not an AI audio generator. The beat name does not determine the rhythm. Sounds are synthesized locally; MIDI and WAV export are available. The editor does not load licensed sample recordings, generate chords, or compose a complete song.</p></section>
-      <section class="guide-meta"><p><strong>Maintained by Beatmaker Studio</strong> · Updated ${updated}</p><p>This guide describes the controls and locally generated patterns in the browser tool. Genre presets are starting points, not comprehensive definitions of a musical tradition.</p><p>Related guides: ${pages.filter(item => item.slug !== page.slug).map(item => `<a href="/${item.slug}/">${escapeHtml(item.crumb ?? `${item.name} beat maker`)}</a>`).join(' · ')} · <a href="/blog/">All guides and tutorials</a></p></section>
+      ${page.customBody ?? standardBody}
+      <section class="guide-meta"><p><strong>Maintained by Beatmaker Studio</strong> · Updated ${pageUpdated}</p><p>This guide describes the controls and locally generated patterns in the browser tool. Genre presets are starting points, not comprehensive definitions of a musical tradition.</p><p>Related guides: ${pages.filter(item => item.slug !== page.slug).map(item => `<a href="/${item.slug}/">${escapeHtml(item.crumb ?? `${item.name} beat maker`)}</a>`).join(' · ')} · <a href="/blog/">All guides and tutorials</a></p></section>
       <section class="faq"><h2>Frequently asked questions</h2>${faq}</section>
     </div>
     <p class="back-link"><a href="/">← Back to the beat maker studio</a></p>
