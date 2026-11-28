@@ -53,6 +53,7 @@
       "table": {
         "caption": "Free vs Creator",
         "columns": [
+          "What you get",
           "Free",
           "Creator"
         ],
@@ -60,7 +61,8 @@
           {
             "cells": [
               "Monthly price",
-              "$0"
+              "$0",
+              "$9 per month"
             ],
             "status": "working",
             "recordKey": "price-row",
@@ -69,7 +71,8 @@
           {
             "cells": [
               "Kits",
-              "8 royalty-free kits, non-commercial use"
+              "8 royalty-free kits, non-commercial use",
+              "20 kits: the 8 free kits plus 12 premium kits, cleared for commercial release"
             ],
             "status": "working",
             "recordKey": "kits-row",
@@ -78,7 +81,8 @@
           {
             "cells": [
               "Commercial licence certificates",
-              "None"
+              "None",
+              "30 per month"
             ],
             "status": "working",
             "recordKey": "certs-row",
@@ -87,6 +91,7 @@
           {
             "cells": [
               "WAV export and project saving",
+              "Included",
               "Included"
             ],
             "status": "working",
@@ -96,14 +101,14 @@
           {
             "cells": [
               "Kept after cancelling",
-              "Projects and exports"
+              "Projects and exports",
+              "Projects, exports and certificates"
             ],
             "status": "working",
             "recordKey": "keep-row",
             "observedAt": "2026-11-27T15:22:19.021Z"
           }
-        ],
-        "lastCheckedAt": "2026-11-27T15:22:19.021Z"
+        ]
       }
     },
     {

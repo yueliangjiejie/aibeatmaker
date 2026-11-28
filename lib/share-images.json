@@ -1,1 +1,8 @@
-{}
+{
+  "/images/hero-pads.jpg": {
+    "src": "/images/derived/share/hero-pads.00279957.1200x630.jpg",
+    "width": 1200,
+    "height": 630,
+    "sha": "00279957acfe08a6774aaf0a76cbcef955f23a228bb261e8795aec28fb7d369c"
+  }
+}
