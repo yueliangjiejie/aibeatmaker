@@ -80,6 +80,23 @@ async function handleLicenseVerify(request, env) {
 // and email it to data.buyerEmail through the send_email binding. Dedup on
 // (eventType, eventId) is best-effort via the Cache API: retries after a
 // successful delivery get a fresh 2xx without a duplicate key.
+// Deliver a transactional email. Resend (RESEND_API_KEY) reaches any
+// recipient — the Workers-plan send_email binding on a free account is
+// restricted to verified destination addresses, so buyers' mailboxes need it.
+async function sendLicenseEmail(env, to, subject, text, html) {
+  if (env?.RESEND_API_KEY) {
+    const response = await fetch('https://api.resend.com/emails', {
+      method: 'POST',
+      headers: { authorization: `Bearer ${env.RESEND_API_KEY}`, 'content-type': 'application/json' },
+      body: JSON.stringify({ from: 'Beatmaker <pro-keys@aibeatmaker.org>', to: [to], subject, text, html })
+    });
+    if (!response.ok) throw new Error(`Resend send failed (${response.status}): ${(await response.text()).slice(0, 200)}`);
+    return 'resend';
+  }
+  await env.EMAIL.send({ to, from: 'pro-keys@aibeatmaker.org', subject, text, html });
+  return 'binding';
+}
+
 async function handleLicenseWebhook(request, env) {
   if (request.method !== 'POST') return jsonResponse({ ok: false, error: 'Webhook accepts POST only.' }, { status: 405 });
   if (!env?.LICENSE_SECRET || !env?.WAFFO_WEBHOOK_PUBLIC_KEY) return jsonResponse({ ok: false, error: 'Fulfillment is not configured yet.' }, { status: 501 });
@@ -119,7 +136,7 @@ async function handleLicenseWebhook(request, env) {
   ].join('\n');
   const html = `<p>Thanks for buying Beatmaker Pro!</p><p>Your lifetime license key:</p><p style="font-family:monospace;font-size:15px;background:#f2f2f2;padding:10px;border-radius:6px">${licenseKey}</p><p>To unlock Pro: open <a href="https://aibeatmaker.org">aibeatmaker.org</a>, click <strong>Unlock&nbsp;Pro</strong> in the studio toolbar, paste the key, and press Verify.</p><p style="color:#555">The key works in any browser and on any device — no account needed. Questions? <a href="https://aibeatmaker.org/contact/">Contact us</a>.</p>`;
   try {
-    await env.EMAIL.send({ to: buyerEmail, from: 'pro-keys@aibeatmaker.org', subject, text, html });
+    await sendLicenseEmail(env, buyerEmail, subject, text, html);
   } catch (error) {
     console.error('license email failed', buyerEmail, error?.code ?? error?.message ?? error);
     return jsonResponse({ ok: false, error: 'Key delivery failed; Waffo will retry.' }, { status: 500 });
