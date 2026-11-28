@@ -10,6 +10,50 @@ const footerNav = '<nav class="footer-nav" aria-label="Site"><a href="/about/">A
 
 const posts = [
   {
+    slug: 'beat-making-for-parents',
+    title: 'Beat Making for Parents — A Free, Kid-Friendly Guide',
+    description: 'How parents can start beat making with kids: a free browser studio with no sign-up, number-key drum pads, fifteen templates, and a first beat in ten minutes.',
+    eyebrow: 'FAMILY GUIDE',
+    h1Lead: 'Beat making for parents:',
+    h1Em: 'a free, kid-friendly guide',
+    intro: 'Rhythm is the most playable door into music, and beat making is how a lot of families walk through it. This guide shows how a parent and a kid can make a first beat together in about ten minutes — on the family laptop or tablet, with a free tool that needs no account, no install, and nothing to buy by accident.',
+    cta: { href: '/#studio', label: 'Open the beat maker' },
+    updated: 'November 28, 2026', updatedIso: '2026-11-28',
+    crumb: 'Beat making for parents',
+    body: `
+      <section>
+        <h2>Why beat making works for kids (and their parents)</h2>
+        <p>Learning an instrument asks for patience before it pays back fun. A drum grid is the opposite: press Play and a real groove starts immediately, and every click changes something you can hear. That instant feedback loop is why beat making holds younger attention spans — and why parents get pulled in too. No music theory is needed to start; the theory shows up later, quietly, once the ears are already trained.</p>
+      </section>
+      <section>
+        <h2>Your first session, in ten minutes</h2>
+        <p>Open the <a href="/#studio">beat maker</a> on the family laptop or tablet. Load the <strong>Four on the Floor</strong> template (124 BPM) or the relaxed <strong>Pocket Drifter</strong> (88 BPM) and press Play. Then split the roles: give the kid the keyboard — number keys 1 to 8 each play a different drum sound, like video-game pads — while the parent moves hits on the 32-step grid. After a few minutes, swap roles. The kid editing the grid and the parent jamming the pads is usually the moment it clicks for everyone.</p>
+      </section>
+      <section>
+        <h2>Why this studio is safe for family devices</h2>
+        <p>The tool runs entirely in the browser: no account, no email collected, no chat with strangers, and no ads inside the tool. Saved beats stay in your own browser storage on your device. The sounds are synthesized locally, so nothing downloads. The optional Pro upgrade ($19, one-time) is a purchase a parent would make deliberately on the <a href="/pricing/">pricing page</a> — nothing in the free studio nudges a kid toward it. The <a href="/privacy/">privacy policy</a> explains exactly what is and is not collected.</p>
+      </section>
+      <section>
+        <h2>What kids actually learn</h2>
+        <p>Quietly, a session teaches counting, repetition, and variation: why a snare on the backbeat anchors a groove, why the second bar should answer the first instead of copying it, and what swing does to a straight rhythm. Older kids can follow the pattern guides — <a href="/blog/four-on-the-floor-beat/">four on the floor</a>, <a href="/blog/dembow-rhythm-explained/">dembow</a>, <a href="/blog/hi-hat-rolls-tutorial/">hi-hat rolls</a> — and hear each concept on the grid. What it will not teach: melody, chords, or song arrangement. That honesty is deliberate; the studio is a rhythm trainer, and a good one.</p>
+      </section>
+      <section>
+        <h2>When they outgrow the two bars</h2>
+        <p>Two bars is a skill builder, not a ceiling. Export the pattern as MIDI — one track per instrument — and open it in GarageBand, BandLab, or any DAW on the same computer. The rhythm skills transfer exactly; only the sounds and arrangements are new. A beat made together at home can also travel: the share link carries the full pattern, so it can be reopened and continued anywhere. For the full beginner path, the <a href="/how-to-make-a-beat/">three-step how to make a beat guide</a> picks up where this session ends.</p>
+      </section>
+      <section class="guide-note">
+        <h2>What this guide assumes</h2>
+        <p>One shared family device with a modern browser, ten minutes, and zero budget. Everything described — templates, keyboard pads, saving, sharing, and export — is part of the free tier and was checked against the shipped tool. No claims about screen-time limits or parenting strategy are made here; that part is yours.</p>
+      </section>`,
+    metaNote: 'Method and sources: every capability cited (number-key pads 1–8, fifteen templates, template BPMs, browser-only operation, local saves, share links, MIDI/WAV export, and the absence of accounts or ads) was verified against the shipped browser tool and its privacy policy. The educational framing is general observation, not research claims.',
+    faq: [
+      ['Is the beat maker safe for kids to use alone?', 'Yes — no account, no chat, no ads inside the tool, and nothing to buy accidentally. Saved beats stay on the device. The optional Pro upgrade is a purchase a parent would make deliberately.'],
+      ['What age is this for?', 'Roughly six and up: the grid is visual and reading is not required. Younger kids love the number-key pads; teens can go deep on pattern editing, accents, and swing.'],
+      ['Do we need to install or buy anything?', 'No. It runs in any modern browser on the family laptop or tablet. The free tier includes all fifteen templates and both export formats.'],
+      ['How do parents get started with beat making if they have no music background?', 'The same way the kids do: load a template, listen, and change one step at a time. No theory is needed to start — the guides on this site introduce concepts only when the ears are ready for them.']
+    ]
+  },
+  {
     slug: 'how-to-make-beats-online',
     title: 'How to Make Beats Online — Free Beginner Guide',
     description: 'Learn how to make beats online for free with a browser beat maker: set BPM and swing, edit a two-bar drum pattern, and export MIDI or WAV — no sign-up.',
@@ -651,14 +695,14 @@ const posts = [
   },
   {
     slug: '808-slide-tutorial',
-    title: 'How to Slide an 808 — Glides, Pitch, and MIDI',
-    description: 'An 808 slide is a pitch glide between bass notes. Learn how slides work, why a step grid cannot draw them, and how to add them after MIDI export.',
+    title: 'How to Slide an 808 — 808 Slide Basics, Glide Times, and MIDI',
+    description: 'An 808 slide is a pitch glide between bass notes. Learn how the 808 slide technique works, why a step grid cannot draw it, and how to add slides after MIDI export.',
     eyebrow: '808 BASS TECHNIQUE',
     h1Lead: 'How to slide an 808:',
     h1Em: 'pitch glides, from paper to DAW',
     intro: 'The slide is the 808’s personality: the bass note does not just start, it glides into the next one. You hear it on almost every modern trap and R&B record and feel it as a siren-like pull between chords. This page explains what a slide is, why a step grid cannot show it, and how to add it to your beats with MIDI export.',
     cta: { href: '/808-beat-maker/', label: 'Open the 808 beat maker' },
-    updated: 'November 20, 2026', updatedIso: '2026-11-20',
+    updated: 'November 28, 2026', updatedIso: '2026-11-28',
     crumb: '808 slide tutorial',
     body: `
       <section>
