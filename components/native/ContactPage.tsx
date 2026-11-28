@@ -8,7 +8,7 @@ import type { Route, SiteConfig } from "../../lib/site-config";
 type ItemLike = { title?: string; body?: string };
 
 
-export default function ContactPage({ route, content, config }: { route: Route; content: PageContent; config: SiteConfig }) {
+export default function ContactPage({ content, config }: { route: Route; content: PageContent; config: SiteConfig }) {
   const strings = uiStringsFor(config.language || "en");
 
   return (
@@ -16,18 +16,11 @@ export default function ContactPage({ route, content, config }: { route: Route; 
       <a className="skip-link" href="#main">
         {strings.skipLink}
       </a>
-      <SiteHeader config={config} currentPath={route.path} strings={strings} />
+      <SiteHeader config={config} strings={strings} />
       <main id="main" className="site-container">
         <div className="page-head">
           <h1>{content.h1}</h1>
           <p className="lead">{content.heroText}</p>
-          <div className="ctas-row">
-            {content.ctas.map((cta) => (
-              <a key={cta.href} className="quiet-link" href={cta.href}>
-                {cta.label}
-              </a>
-            ))}
-          </div>
         </div>
 
         <div className="contact-grid">
@@ -35,9 +28,9 @@ export default function ContactPage({ route, content, config }: { route: Route; 
             <h2>{strings.contactFormHeading}</h2>
             <ContactForm strings={strings} action="/api/_site/contact" />
           </div>
-          <div className="contact-guide">
+          <article className="contact-guide">
             {content.sections.map((section: PageSection) => (
-              <section key={section.id} aria-labelledby={`h-${section.id}`}>
+              <section id={section.id} key={section.id} aria-labelledby={`h-${section.id}`}>
                 <h2 id={`h-${section.id}`}>{section.title}</h2>
                 <div className="prose">
                   <Body text={section.body} />
@@ -54,7 +47,14 @@ export default function ContactPage({ route, content, config }: { route: Route; 
                 ) : null}
               </section>
             ))}
-          </div>
+          </article>
+        </div>
+        <div className="tool-link-row">
+          {content.ctas.map((cta) => (
+            <a className="quiet-link" key={cta.href} href={cta.href}>
+              {cta.label}
+            </a>
+          ))}
         </div>
       </main>
       <SiteFooter config={config} strings={strings} />

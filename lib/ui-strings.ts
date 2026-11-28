@@ -106,6 +106,7 @@ const primary = {
   shareLabel: "Copy share link",
   shareCopied: "Share link copied — it opens with this beat loaded.",
   pricingCheckoutCreator: "Subscribe to Creator — $9 per month",
+  planComingSoon: "Coming soon",
   checkoutUnavailable: "Online checkout isn't connected right now. Write to us and we will set your subscription up directly.",
   contactLink: "Contact us",
   factsChecked: "Plan facts checked {date}",

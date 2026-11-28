@@ -1,27 +1,22 @@
+"use client";
+
+import { usePathname } from "next/navigation";
 import type { SiteConfig } from "../../lib/site-config";
 import type { UiStrings } from "../../lib/ui-strings";
-
-type NavItem = { label: string; href: string };
-type FooterGroup = { title: string; links: NavItem[] };
 
 function normalized(path: string): string {
   if (!path || path === "/") return "/";
   return path.replace(/\/+$/, "") || "/";
 }
 
-/** The slim petrol header: wordmark left, grouped links, one action right. */
-export function SiteHeader({
-  config,
-  currentPath,
-  strings,
-}: {
-  config: SiteConfig;
-  currentPath: string;
-  strings: UiStrings;
-}) {
-  const nav = (config.nav ?? []) as NavItem[];
+/** The slim petrol header: wordmark left, grouped links, one action right.
+ * A client component so the active link follows the live pathname — no page
+ * needs to pass the current path for aria-current to be right. */
+export function SiteHeader({ config, strings }: { config: SiteConfig; strings: UiStrings }) {
+  const pathname = usePathname() ?? "/";
+  const nav = config.nav ?? [];
   const logo = config.brandLogo ?? "/brand/logo.svg";
-  const here = normalized(currentPath);
+  const here = normalized(pathname);
   return (
     <header className="site-header">
       <div className="site-container header-inner">
@@ -53,7 +48,7 @@ export function SiteHeader({
 
 /** The footer: brand + tagline, the config's link groups, the smallprint. */
 export function SiteFooter({ config, strings }: { config: SiteConfig; strings: UiStrings }) {
-  const groups = (config.footerGroups ?? []) as FooterGroup[];
+  const groups = config.footerGroups ?? [];
   const logo = config.brandLogo ?? "/brand/logo.svg";
   return (
     <footer className="site-footer">

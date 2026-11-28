@@ -5,11 +5,11 @@ import type { PageContent } from "../../lib/content";
 import type { Route, SiteConfig } from "../../lib/site-config";
 
 
-export default function TermsPage({ route, content, config }: { route: Route; content: PageContent; config: SiteConfig }) {
+export default function TermsPage({ content, config }: { route: Route; content: PageContent; config: SiteConfig }) {
   const strings = uiStringsFor(config.language || "en");
   return (
     <>
-      <SiteHeader config={config} currentPath={route.path} strings={strings} />
+      <SiteHeader config={config} strings={strings} />
       <main id="main" className="site-container page-main">
         <div className="page-head">
           <h1>{content.h1}</h1>
@@ -24,9 +24,9 @@ export default function TermsPage({ route, content, config }: { route: Route; co
             </p>
           ) : null}
         </div>
-        <div className="reading legal-body">
+        <article className="reading legal-body">
           {content.sections.map((section) => (
-            <section key={section.id}>
+            <section id={section.id} key={section.id}>
               <h2>{section.title}</h2>
               <Body text={section.body} />
               {section.items && section.items.length > 0 ? (
@@ -41,7 +41,7 @@ export default function TermsPage({ route, content, config }: { route: Route; co
               ) : null}
             </section>
           ))}
-        </div>
+        </article>
       </main>
       <SiteFooter config={config} strings={strings} />
     </>

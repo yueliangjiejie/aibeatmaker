@@ -882,7 +882,7 @@ export default function BeatDeck({ strings: t }: { strings: UiStrings }) {
         </button>
         <input
           ref={fileRef}
-          className="file-input"
+          className="file-input" aria-label={t.openAria}
           type="file"
           accept=".json,application/json,.beat"
           data-tool-input="project-file"

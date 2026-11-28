@@ -37,7 +37,7 @@ function Photo({ src, alt, caption }: { src: string; alt: string; caption?: stri
 
 /** The one page that carries the tool. First screen: headline, the approved
  * lede and the deck; everything below supports the job the deck started. */
-export default function HomePage({ route, content, config }: { route: Route; content: PageContent; config: SiteConfig }) {
+export default function HomePage({ content, config }: { route: Route; content: PageContent; config: SiteConfig }) {
   const strings = uiStringsFor(config.language || "en");
   const ctaPrimary = content.ctas[0];
   const ctaCreator = content.ctas[1];
@@ -48,7 +48,7 @@ export default function HomePage({ route, content, config }: { route: Route; con
       <a className="skip-link" href="#beatmaker-deck">
         {strings.skipLink}
       </a>
-      <SiteHeader config={config} currentPath={route.path} strings={strings} />
+      <SiteHeader config={config} strings={strings} />
       <main id="main">
         <section className="site-container hero-row" aria-labelledby="page-h1">
           <div className="hero-copy">
@@ -78,7 +78,7 @@ export default function HomePage({ route, content, config }: { route: Route; con
           if (section.id === "how-it-works") {
             const steps = (section.steps ?? []) as StepLike[];
             return (
-              <section className="site-container section" key={section.id} aria-labelledby={`h-${section.id}`}>
+              <section id={section.id} className="site-container section" key={section.id} aria-labelledby={`h-${section.id}`}>
                 <div className="split">
                   <div>
                     <h2 id={`h-${section.id}`}>{section.title}</h2>
@@ -113,7 +113,7 @@ export default function HomePage({ route, content, config }: { route: Route; con
           if (section.id === "drum-patterns") {
             const items = (section.items ?? []) as ItemLike[];
             return (
-              <section className="section-band" key={section.id} aria-labelledby={`h-${section.id}`}>
+              <section id={section.id} className="section-band" key={section.id} aria-labelledby={`h-${section.id}`}>
                 <div className="site-container">
                   <div className="split">
                     <div>
@@ -131,7 +131,7 @@ export default function HomePage({ route, content, config }: { route: Route; con
           }
           if (section.id === "kits-and-license") {
             return (
-              <section className="site-container section" key={section.id} aria-labelledby={`h-${section.id}`}>
+              <section id={section.id} className="site-container section" key={section.id} aria-labelledby={`h-${section.id}`}>
                 <div className="split">
                   <div>
                     <h2 id={`h-${section.id}`}>{section.title}</h2>
@@ -163,7 +163,7 @@ export default function HomePage({ route, content, config }: { route: Route; con
             );
           }
           return (
-            <section className="site-container section" key={section.id} aria-labelledby={`h-${section.id}`}>
+            <section id={section.id} className="site-container section" key={section.id} aria-labelledby={`h-${section.id}`}>
               <div className="reading">
                 <h2 id={`h-${section.id}`}>{section.title}</h2>
                 <div className="prose">

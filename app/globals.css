@@ -222,8 +222,8 @@
 }
 .footer-link {
   display: inline-block;
-  padding: 7px 0;
-  min-height: 32px;
+  padding: 11px 0;
+  min-height: 44px;
   color: var(--text-quiet);
   text-decoration: none;
   font-size: 15px;
@@ -917,6 +917,10 @@
   margin: 0;
   text-wrap: pretty;
 }
+/* keep every page-main paragraph at the reading measure */
+.page-main p {
+  max-width: 72ch;
+}
 .reading {
   max-width: 72ch;
   margin: 36px auto 0;
@@ -1286,10 +1290,11 @@
   background: var(--accent);
 }
 .plan-badge {
-  margin: 0;
+  margin: 0 0 0 12px;
   color: var(--accent);
   font-size: 14px;
   font-weight: 600;
+  white-space: nowrap;
 }
 .plan-name {
   margin: 0;
@@ -1326,6 +1331,18 @@
 }
 .plan-cta .btn {
   width: 100%;
+}
+/* the paid plan while the site is free-first: a status, not a button */
+.plan-soon {
+  width: 100%;
+  margin: 0;
+  padding: 10px 16px;
+  text-align: center;
+  border: 1px solid var(--line-quiet);
+  border-radius: var(--radius-control);
+  color: var(--text-quiet);
+  font-size: 15px;
+  font-weight: 600;
 }
 .compare-section {
   margin-top: var(--space-section);
@@ -2160,4 +2177,20 @@ p, li, figcaption {
     padding: 6px 10px;
     font-size: 12.5px;
   }
+}
+
+/* links inside prose: underlined accent so they read as links in body text */
+.prose p a,
+.section p a,
+.section-band p a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-underline-offset: 3px;
+}
+.prose p a:hover,
+.section p a:hover,
+.section-band p a:hover {
+  color: var(--text);
+  text-decoration-color: var(--text);
 }

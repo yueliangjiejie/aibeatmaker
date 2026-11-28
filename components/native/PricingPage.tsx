@@ -2,7 +2,6 @@ import { SiteHeader, SiteFooter } from "../site/SiteChrome";
 import { uiStringsFor, formatMessage } from "../../lib/ui-strings";
 import type { PageContent } from "../../lib/content";
 import type { Route, SiteConfig } from "../../lib/site-config";
-import CheckoutNote from "./CheckoutNote";
 
 /** "Creator — $9 per month · Most popular" → name, big figure, unit and the
  * recommended mark, keeping every approved word on the card. */
@@ -26,31 +25,32 @@ function shortDate(iso: string): string {
 
 /** The pricing page: two plans side by side, one comparison table, the
  * quiet links and the questions a buyer asks before subscribing. */
-export default function PricingPage({ route, content, config }: { route: Route; content: PageContent; config: SiteConfig }) {
+export default function PricingPage({ content, config }: { route: Route; content: PageContent; config: SiteConfig }) {
   const strings = uiStringsFor(config.language || "en");
   const freeCta = content.ctas.find((cta) => cta.href === "/");
   const quietCtas = content.ctas.filter((cta) => cta.href !== "/");
   return (
     <>
-      <SiteHeader config={config} currentPath={route.path} strings={strings} />
+      <SiteHeader config={config} strings={strings} />
       <main id="main" className="site-container page-main">
         <div className="page-head">
           <h1>{content.h1}</h1>
           {content.heroText ? <p className="lead">{content.heroText}</p> : null}
         </div>
-        <CheckoutNote strings={strings} />
         {content.sections.map((section) => {
           if (section.id === "plans" && section.items) {
             return (
-              <section className="plan-section" key={section.id}>
+              <section id={section.id} className="plan-section" key={section.id}>
                 <div className="plan-grid">
                   {section.items.map((item, index) => {
                     const plan = splitPlanTitle(item.title);
                     const creator = index === 1;
                     return (
                       <article className={creator ? "plan-card plan-card--creator" : "plan-card"} key={item.title}>
-                        {plan.badge ? <p className="plan-badge">{plan.badge}</p> : null}
-                        <h2 className="plan-name">{plan.name}</h2>
+                        <h2 className="plan-name">
+                          {plan.name}
+                          {plan.badge ? <span className="plan-badge">{plan.badge}</span> : null}
+                        </h2>
                         <p className="plan-price">
                           <span className="plan-figure">{plan.figure}</span>
                           {plan.unit ? <span className="plan-unit">{plan.unit}</span> : null}
@@ -58,14 +58,7 @@ export default function PricingPage({ route, content, config }: { route: Route; 
                         <p className="plan-body">{item.body}</p>
                         <div className="plan-cta">
                           {creator ? (
-                            <a
-                              className="btn btn-primary"
-                              href="/api/pay/checkout?plan=creator"
-                              data-shipsite-checkout
-                              data-product="creator"
-                            >
-                              {strings.pricingCheckoutCreator}
-                            </a>
+                            <p className="plan-soon">{strings.planComingSoon}</p>
                           ) : freeCta ? (
                             <a className="btn btn-secondary" href={freeCta.href}>
                               {freeCta.label}
@@ -82,7 +75,7 @@ export default function PricingPage({ route, content, config }: { route: Route; 
           if (section.table) {
             const table = section.table;
             return (
-              <section className="compare-section" key={section.id}>
+              <section id={section.id} className="compare-section" key={section.id}>
                 <h2>{section.title}</h2>
                 {section.body ? <p>{section.body}</p> : null}
                 <div className="compare-wrap">
@@ -126,7 +119,7 @@ export default function PricingPage({ route, content, config }: { route: Route; 
           }
           if (section.id === "trust") {
             return (
-              <section className="trust-band" key={section.id}>
+              <section id={section.id} className="trust-band" key={section.id}>
                 <p className="trust-line">{section.body}</p>
                 <p className="quiet-links">
                   {quietCtas.map((cta) => (
@@ -139,7 +132,7 @@ export default function PricingPage({ route, content, config }: { route: Route; 
             );
           }
           return (
-            <section className="reading-section" key={section.id}>
+            <section id={section.id} className="reading-section" key={section.id}>
               <h2>{section.title}</h2>
               {section.body ? <p>{section.body}</p> : null}
               {(section.items ?? []).map((item) => (
