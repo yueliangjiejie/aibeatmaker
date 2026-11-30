@@ -56,6 +56,10 @@ const redoButton = document.querySelector('#redo');
 const helpDialog = document.querySelector('#help-dialog');
 let audioContext;
 const audioOutputs = new WeakMap();
+const sessionStartedAt = Date.now();
+let taskStarted = false;
+let firstGrooveTracked = false;
+let patternEdited = false;
 let timer;
 let currentStep = 0;
 let isPlaying = false;
@@ -71,10 +75,14 @@ let lastPainted = '';
 const requestedStyle = new URLSearchParams(location.search).get('style');
 if ([...genreInput.options].some(option => option.value === requestedStyle)) genreInput.value = requestedStyle;
 const sharedBeat = new URLSearchParams(location.search).get('beat');
+let sharedBeatLoaded = false;
 if (sharedBeat) {
   try {
     const bytes = Uint8Array.from(atob(sharedBeat), char => char.charCodeAt(0));
     applyState(JSON.parse(new TextDecoder().decode(bytes)));
+    patternEdited = true;
+    sharedBeatLoaded = true;
+    trackTaskStart('share_link');
   } catch { showStatus('This shared beat link could not be opened.'); }
 }
 
@@ -148,7 +156,7 @@ function renderGrid() {
     [['M', 'muted', 'Mute'], ['S', 'solo', 'Solo']].forEach(([label, property, title]) => {
       const button = document.createElement('button'); button.type = 'button'; button.className = `track-toggle${track[property] ? ' active' : ''}`;
       button.textContent = label; button.title = `${title} ${track.label}`; button.setAttribute('aria-label', button.title); button.setAttribute('aria-pressed', track[property]);
-      button.addEventListener('click', () => { pushHistory(); track[property] = !track[property]; renderGrid(); showStatus(`${track.label} ${track[property] ? (property === 'muted' ? 'muted' : 'soloed') : (property === 'muted' ? 'unmuted' : 'solo off')}.`); });
+      button.addEventListener('click', () => { pushHistory(); patternEdited = true; track[property] = !track[property]; renderGrid(); showStatus(`${track.label} ${track[property] ? (property === 'muted' ? 'muted' : 'soloed') : (property === 'muted' ? 'unmuted' : 'solo off')}.`); });
       trackActions.append(button);
     });
     head.append(name, trackActions);
@@ -165,17 +173,19 @@ function renderGrid() {
         licenseDialog.showModal();
         return;
       }
-      pushHistory(); track.sound = sound.value; kitPreset.value = 'custom';
+      pushHistory(); patternEdited = true; track.sound = sound.value; kitPreset.value = 'custom';
       clearTemplateSelection();
       audioContext ||= new AudioContext(); await audioContext.resume();
       playSound(audioContext, track, audioContext.currentTime, track.volume / 100);
+      trackTaskStart('sound_preview');
+      trackEvent('Preview Sound');
       showStatus(`${track.sound} preview.`);
     });
     const mix = document.createElement('label'); mix.className = 'track-mix'; mix.title = `${track.label} level ${track.volume}%`;
     const level = document.createElement('input'); level.type = 'range'; level.min = 0; level.max = 100; level.value = track.volume;
     level.setAttribute('aria-label', `${track.label} volume`);
     level.addEventListener('pointerdown', pushHistory);
-    level.addEventListener('input', () => { track.volume = Number(level.value); mix.title = `${track.label} level ${track.volume}%`; });
+    level.addEventListener('input', () => { patternEdited = true; track.volume = Number(level.value); mix.title = `${track.label} level ${track.volume}%`; });
     level.addEventListener('keydown', event => { if (['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) pushHistory(); });
     level.addEventListener('change', () => showStatus(`${track.label} level ${track.volume}%.`));
     mix.append(level);
@@ -187,6 +197,10 @@ function renderGrid() {
       step.dataset.step = i;
       step.setAttribute('aria-label', `${track.label}, step ${i + 1}${track.accents.includes(i) ? ', accented' : ''}`);
       step.setAttribute('aria-pressed', track.pattern.includes(i));
+      if (isPlaying && i === currentStep) {
+        step.classList.add('playhead');
+        step.setAttribute('aria-current', 'step');
+      }
       steps.append(step);
     }
     row.append(head, sound, mix, steps);
@@ -305,6 +319,9 @@ function tick() {
     const row = sequencer.querySelector(`[data-track="${track.id}"]`);
     const step = row?.querySelectorAll('.step')[currentStep];
     if (!step) return;
+    row.querySelector('.step.playhead')?.classList.remove('playhead');
+    row.querySelector('.step[aria-current="step"]')?.removeAttribute('aria-current');
+    step.classList.add('playhead'); step.setAttribute('aria-current', 'step');
     step.classList.add('playing'); setTimeout(() => step.classList.remove('playing'), 90);
     if (track.pattern.includes(currentStep) && trackAudible(track)) playSound(audioContext, track, audioContext.currentTime, (track.accents.includes(currentStep) ? 1 : 0.72) * track.volume / 100);
   });
@@ -324,12 +341,31 @@ function scheduleStep() {
 }
 
 async function togglePlayback() {
+  const playButton = document.querySelector('#play');
   if (isPlaying) {
     clearTimeout(timer); timer = undefined; isPlaying = false;
-    document.querySelector('#play-icon').textContent = '▶'; document.querySelector('#play-label').textContent = 'Play'; return;
+    sequencer.querySelectorAll('.playhead').forEach(step => step.classList.remove('playhead'));
+    sequencer.querySelectorAll('[aria-current="step"]').forEach(step => step.removeAttribute('aria-current'));
+    playButton.setAttribute('aria-pressed', 'false'); playButton.setAttribute('aria-label', 'Play beat');
+    document.querySelector('#play-icon').textContent = '▶'; document.querySelector('#play-label').textContent = 'Play beat';
+    showStatus('Playback paused.');
+    return true;
   }
-  audioContext ||= new AudioContext(); await audioContext.resume(); isPlaying = true;
-  document.querySelector('#play-icon').textContent = 'Ⅱ'; document.querySelector('#play-label').textContent = 'Pause'; scheduleStep();
+  try {
+    audioContext ||= new (window.AudioContext || window.webkitAudioContext)();
+    await audioContext.resume();
+  } catch {
+    showStatus('Audio could not start. Check browser audio settings and try again.');
+    return false;
+  }
+  isPlaying = true;
+  playButton.setAttribute('aria-pressed', 'true'); playButton.setAttribute('aria-label', 'Pause beat');
+  document.querySelector('#play-label').textContent = 'Pause beat';
+  maybeTrackFirstGroove();
+  document.querySelector('#play-icon').textContent = 'Ⅱ';
+  showStatus(`Playing ${titleInput.value || 'beat'} at ${tempoInput.value} BPM.`);
+  scheduleStep();
+  return true;
 }
 
 function setTempo(value) {
@@ -396,11 +432,7 @@ function generatePattern({ record = true, announce = true } = {}) {
   if (announce) showStatus(`${genreInput.selectedOptions[0].text} ${energy} pattern ready. Press Play to hear it.`);
 }
 
-async function loadBeatTemplate(id) {
-  const template = beatTemplates.find(item => item.id === id);
-  if (!template) return;
-  if (isPlaying) await togglePlayback();
-  pushHistory();
+function applyBeatTemplate(template) {
   genreInput.value = template.genre;
   setEnergy(template.energy);
   setTempo(template.bpm);
@@ -418,16 +450,27 @@ async function loadBeatTemplate(id) {
     const track = tracks.find(item => item.id === trackId);
     track.pattern = [...new Set(track.pattern.filter(step => !edits.remove?.includes(step)).concat(edits.add ?? []))].sort((a, b) => a - b);
   }
-  renderGrid();
   currentStep = 0;
   document.querySelectorAll('.preset-load').forEach(button => {
     const active = button.dataset.template === template.id;
     button.classList.toggle('selected', active);
     button.setAttribute('aria-pressed', String(active));
   });
+}
+
+async function loadBeatTemplate(id) {
+  const template = beatTemplates.find(item => item.id === id);
+  if (!template) return;
+  patternEdited = false;
+  if (isPlaying) await togglePlayback();
+  pushHistory();
+  applyBeatTemplate(template);
+  renderGrid();
+  trackEvent('Load Template');
+  trackTaskStart('preset');
   try {
-    await togglePlayback();
-    showStatus(`${template.title} loaded and playing. Edit any step or press Pause.`);
+    const started = await togglePlayback();
+    showStatus(started ? `${template.title} loaded and playing. Edit any step or press Pause.` : `${template.title} loaded. Press Play to listen.`);
   } catch {
     showStatus(`${template.title} loaded. Press Play to preview the beat.`);
   }
@@ -439,7 +482,7 @@ function trackAudible(track) {
 }
 
 function clearBeat() {
-  pushHistory(); tracks.forEach(track => { track.pattern = []; track.accents = []; });
+  pushHistory(); patternEdited = true; tracks.forEach(track => { track.pattern = []; track.accents = []; });
   renderGrid(); showStatus('Beat cleared. Undo to restore it.');
 }
 
@@ -451,10 +494,13 @@ function setStep(track, stepNumber, enabled) {
   clearTemplateSelection();
   track.pattern = enabled ? [...track.pattern, stepNumber].sort((a, b) => a - b) : track.pattern.filter(step => step !== stepNumber);
   if (!enabled) track.accents = track.accents.filter(step => step !== stepNumber);
+  patternEdited = true;
+  trackTaskStart('grid');
   const button = sequencer.querySelector(`[data-track="${track.id}"] [data-step="${stepNumber}"]`);
   button.classList.toggle('on', enabled); button.setAttribute('aria-pressed', enabled);
   button.setAttribute('aria-label', `${track.label}, step ${stepNumber + 1}${track.accents.includes(stepNumber) ? ', accented' : ''}`);
   if (enabled) previewStep(track, stepNumber);
+  maybeTrackFirstGroove();
   return true;
 }
 
@@ -465,6 +511,7 @@ async function previewStep(track, stepNumber) {
     await audioContext.resume();
     const velocity = (track.accents.includes(stepNumber) ? 1 : 0.72) * track.volume / 100;
     playSound(audioContext, track, audioContext.currentTime, velocity);
+    trackTaskStart('grid');
     showStatus(`${track.label} preview.`);
   } catch {
     showStatus('Audio preview is unavailable in this browser.');
@@ -481,6 +528,7 @@ async function playTrackNow(trackId) {
     audioContext ||= new (window.AudioContext || window.webkitAudioContext)();
     await audioContext.resume();
     playSound(audioContext, track, audioContext.currentTime, Math.max(track.volume / 100, 0.4));
+    trackTaskStart('keyboard');
   } catch {
     showStatus('Audio is unavailable in this browser.');
   }
@@ -499,6 +547,7 @@ function handleStepPointer(event) {
   if (event.type === 'pointerdown') {
     event.preventDefault(); pushHistory(); lastPainted = '';
     if (event.shiftKey && track.pattern.includes(stepNumber)) {
+      patternEdited = true;
       track.accents = track.accents.includes(stepNumber) ? track.accents.filter(step => step !== stepNumber) : [...track.accents, stepNumber];
       button.classList.toggle('accented', track.accents.includes(stepNumber));
       button.setAttribute('aria-label', `${track.label}, step ${stepNumber + 1}${track.accents.includes(stepNumber) ? ', accented' : ''}`);
@@ -517,6 +566,7 @@ function handleStepKeyboard(event) {
   const stepNumber = Number(button.dataset.step);
   pushHistory();
   if (event.shiftKey && track.pattern.includes(stepNumber)) {
+    patternEdited = true;
     track.accents = track.accents.includes(stepNumber) ? track.accents.filter(step => step !== stepNumber) : [...track.accents, stepNumber];
     button.classList.toggle('accented', track.accents.includes(stepNumber));
     button.setAttribute('aria-label', `${track.label}, step ${stepNumber + 1}${track.accents.includes(stepNumber) ? ', accented' : ''}`);
@@ -545,7 +595,9 @@ function saveBeat() {
   library.unshift(beat);
   try {
     localStorage.setItem('aibeatmaker-beats', JSON.stringify(library.slice(0, maxSaves)));
-    refreshSavedBeats(); savedBeats.value = beat.id; trackEvent('Save Beat'); showStatus('Saved in this browser.');
+    refreshSavedBeats(); savedBeats.value = beat.id;
+    trackTaskStart('save_project'); trackEvent('save_project', { method: 'localstorage' }); trackEvent('Save Beat');
+    showStatus('Saved in this browser.');
   } catch { showStatus('Could not save this beat in browser storage.'); }
 }
 
@@ -603,6 +655,9 @@ function downloadMidi() {
   const file = new Uint8Array([...chunk('MThd', [0, 1, 0, chunks.length, 1, 0xe0]), ...chunks.flat()]);
   const url = URL.createObjectURL(new Blob([file], { type: 'audio/midi' }));
   downloadUrl(url, '.mid');
+  trackTaskStart('export');
+  trackEvent('task_complete', { bars: '2', bpm: String(tempoInput.value), tracks_used: String(tracks.filter(track => track.pattern.length && trackAudible(track)).length), format: 'midi' });
+  trackEvent('Export MIDI');
   showStatus('MIDI downloaded.');
 }
 
@@ -664,6 +719,10 @@ async function downloadWav() {
     const rendered = await context.startRendering();
     const url = URL.createObjectURL(encodeWav(rendered.getChannelData(0), sampleRate, isPro() ? 24 : 16));
     downloadUrl(url, '.wav');
+    trackTaskStart('export');
+    trackEvent('task_complete', { bars: '2', bpm: String(tempoInput.value), tracks_used: String(tracks.filter(track => track.pattern.length && trackAudible(track)).length), format: 'wav' });
+    trackEvent('export', { duration_seconds: String(Math.round(duration * 100) / 100), format: 'wav', from: patternEdited ? 'edited' : 'demo' });
+    trackEvent('Export WAV');
     showStatus('WAV downloaded.');
   } catch (error) {
     showStatus(error.message || 'Could not render WAV.');
@@ -678,8 +737,24 @@ function showStatus(message) {
 }
 
 // Aggregate conversion events (self-hosted Plausible, no cookies). Guarded so the tool still works when the script is blocked.
-function trackEvent(name) {
-  if (typeof plausible === 'function') plausible(name);
+function trackEvent(name, props) {
+  if (typeof plausible !== 'function') return;
+  if (props) plausible(name, { props });
+  else plausible(name);
+}
+
+function trackTaskStart(source) {
+  if (taskStarted) return;
+  taskStarted = true;
+  trackEvent('task_start', { source });
+}
+
+function maybeTrackFirstGroove() {
+  if (firstGrooveTracked || !isPlaying || Date.now() - sessionStartedAt > 60000) return;
+  const stepsPlaced = tracks.reduce((total, track) => total + (trackAudible(track) ? track.pattern.length : 0), 0);
+  if (stepsPlaced < 4) return;
+  firstGrooveTracked = true;
+  trackEvent('first_groove', { steps_placed: String(stepsPlaced) });
 }
 
 function selectTrack(delta) {
@@ -697,15 +772,17 @@ function applySoundKit(name) {
   }
   pushHistory();
   clearTemplateSelection();
+  patternEdited = true;
   tracks.forEach((track, index) => { track.sound = voices[index]; });
-  renderGrid(); showStatus(`${kitPreset.selectedOptions[0].text} synth kit selected.`);
+  trackTaskStart('kit');
+  renderGrid(); trackEvent('Select Sound Kit'); showStatus(`${kitPreset.selectedOptions[0].text} synth kit selected.`);
 }
 
-tempoInput.addEventListener('input', () => { tempoPreset.value = ''; setTempo(tempoInput.value); });
-tempoNumber.addEventListener('change', () => { tempoPreset.value = ''; setTempo(tempoNumber.value); });
-tempoPreset.addEventListener('change', () => { if (tempoPreset.value) { setTempo(tempoPreset.value); showStatus(`${tempoPreset.selectedOptions[0].text} selected.`); } });
-swingInput.addEventListener('input', () => setSwing(swingInput.value));
-document.querySelectorAll('.energy').forEach(button => button.addEventListener('click', () => setEnergyFromButton(button)));
+tempoInput.addEventListener('input', () => { trackTaskStart('tempo'); patternEdited = true; tempoPreset.value = ''; setTempo(tempoInput.value); });
+tempoNumber.addEventListener('change', () => { trackTaskStart('tempo'); patternEdited = true; tempoPreset.value = ''; setTempo(tempoNumber.value); });
+tempoPreset.addEventListener('change', () => { if (tempoPreset.value) { trackTaskStart('tempo'); patternEdited = true; setTempo(tempoPreset.value); showStatus(`${tempoPreset.selectedOptions[0].text} selected.`); } });
+swingInput.addEventListener('input', () => { trackTaskStart('swing'); patternEdited = true; setSwing(swingInput.value); });
+document.querySelectorAll('.energy').forEach(button => button.addEventListener('click', () => { trackTaskStart('energy'); patternEdited = true; setEnergyFromButton(button); }));
 kitPreset.addEventListener('change', () => {
   if (PRO_KITS.has(kitPreset.value) && !isPro()) {
     const freeMatch = Object.entries(soundKits).find(([name, voices]) => !PRO_KITS.has(name) && tracks.every((track, index) => track.sound === voices[index]));
@@ -716,18 +793,18 @@ kitPreset.addEventListener('change', () => {
   }
   applySoundKit(kitPreset.value);
 });
-document.querySelector('#generate').addEventListener('click', () => { generatePattern(); trackEvent('Generate Beat'); });
+document.querySelector('#generate').addEventListener('click', () => { trackTaskStart('generator'); patternEdited = true; generatePattern(); trackEvent('Generate Beat'); });
 document.querySelectorAll('.preset-load').forEach(button => {
   button.setAttribute('aria-pressed', 'false');
-  button.addEventListener('click', () => { loadBeatTemplate(button.dataset.template); trackEvent('Load Template'); });
+  button.addEventListener('click', () => { loadBeatTemplate(button.dataset.template); });
 });
-document.querySelector('#play').addEventListener('click', togglePlayback);
+document.querySelector('#play').addEventListener('click', () => { trackTaskStart('play_button'); togglePlayback(); });
 document.querySelector('#clear').addEventListener('click', clearBeat);
 document.querySelector('#save-beat').addEventListener('click', saveBeat);
-document.querySelector('#download-midi').addEventListener('click', () => { downloadMidi(); trackEvent('Export MIDI'); });
-document.querySelector('#download-wav').addEventListener('click', () => { downloadWav(); trackEvent('Export WAV'); });
+document.querySelector('#download-midi').addEventListener('click', downloadMidi);
+document.querySelector('#download-wav').addEventListener('click', downloadWav);
 document.querySelector('#share-beat').addEventListener('click', async () => {
-  trackEvent('Copy Share Link');
+  trackTaskStart('share'); trackEvent('Copy Share Link');
   const url = new URL(location.href); url.searchParams.delete('style'); url.searchParams.set('beat', serializeShare());
   try { await navigator.clipboard.writeText(url.href); showStatus('Share link copied.'); }
   catch { window.history.replaceState(null, '', url); showStatus('Share link is ready in the address bar.'); }
@@ -737,7 +814,7 @@ document.querySelector('#undo').addEventListener('click', undo);
 document.querySelector('#redo').addEventListener('click', redo);
 savedBeats.addEventListener('change', () => {
   const beat = readSavedBeats().find(item => item.id === savedBeats.value);
-  if (beat) { pushHistory(); applyState(beat); showStatus('Beat loaded.'); }
+  if (beat) { pushHistory(); applyState(beat); patternEdited = true; trackTaskStart('saved_project'); trackEvent('Load Saved Beat'); showStatus('Beat loaded.'); }
 });
 sequencer.addEventListener('pointerdown', handleStepPointer);
 sequencer.addEventListener('pointerenter', handleStepPointer, true);
@@ -747,10 +824,10 @@ document.addEventListener('keydown', event => {
   const typing = ['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement?.tagName);
   const interactive = event.target.closest('button, a, input, textarea, select, [contenteditable="true"]');
   if (!typing && !event.metaKey && !event.ctrlKey && !event.altKey && drumKeys[event.key]) { playTrackNow(drumKeys[event.key]); return; }
-  if (event.code === 'Space' && !interactive) { event.preventDefault(); togglePlayback(); }
+  if (event.code === 'Space' && !interactive) { event.preventDefault(); trackTaskStart('keyboard'); togglePlayback(); }
   if (event.key === '?' && !typing && !helpDialog.open) helpDialog.showModal();
   if (!typing && (event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'z') { event.preventDefault(); event.shiftKey ? redo() : undo(); }
-  if (event.key === 'Enter' && (event.metaKey || event.ctrlKey) && !typing) generatePattern();
+  if (event.key === 'Enter' && (event.metaKey || event.ctrlKey) && !typing) { trackTaskStart('generator'); patternEdited = true; generatePattern(); trackEvent('Generate Beat'); }
   if (!typing && event.key === 'ArrowDown') { event.preventDefault(); selectTrack(1); }
   if (!typing && event.key === 'ArrowUp') { event.preventDefault(); selectTrack(-1); }
   if (!typing && event.key === 'Delete' && (!interactive || event.target.closest('.step'))) clearBeat();
@@ -807,4 +884,9 @@ licenseKeyInput.addEventListener('keydown', event => { if (event.key === 'Enter'
 licenseDialog.addEventListener('close', () => { if (!licenseStatus.classList.contains('error')) { licenseStatus.textContent = ''; licenseKeyInput.value = ''; } });
 updateProUI();
 
+if (!sharedBeatLoaded) {
+  const template = beatTemplates.find(item => item.genre === genreInput.value) || beatTemplates[0];
+  applyBeatTemplate(template);
+  patternEdited = false;
+}
 refreshSavedBeats(); renderGrid(); updateHistoryButtons();

@@ -113,6 +113,9 @@ body{background:var(--bg)}
 .preset-load:hover,.preset-load:focus-visible{border-color:#a9d75d;color:#d2f786;outline:none}
 .preset-load.selected{border-color:#a9d75d;background:#29311f;color:#d2f786}
 .preset-load span{color:#b7e768}
+.play-button{min-height:44px;padding-inline:14px}
+.step.playhead{position:relative;z-index:1;outline:1px solid #f3f3f1;outline-offset:1px}
+:where(button,a,input,select,textarea):focus-visible{outline:2px solid var(--lime);outline-offset:2px}
 .preset-disclosure{margin:13px 0 0;color:#868991;font:9px/1.5 var(--mono)}
 @media(max-width:800px){.preset-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:520px){.preset-library{padding:13px 11px}.preset-heading{gap:8px}.preset-heading h2{font-size:18px}.preset-heading p{font-size:11px}.preset-count{font-size:8px}.preset-grid{gap:7px}.preset-card{padding:9px}.preset-card h3{font-size:12px}.preset-card p{font-size:10px}}
