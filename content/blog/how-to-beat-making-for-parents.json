@@ -1,0 +1,143 @@
+{
+  "title": "How to Beat Making for Parents: A 20-Minute First Lesson",
+  "description": "A parent's guide to beat making: what to set up, which steps a child can do alone, and how to build a two-bar drum pattern in the free browser drum machine, then export it as a WAV.",
+  "eyebrow": "For parents",
+  "h1": "How to Beat Making for Parents: Build a First Beat Together in 20 Minutes",
+  "heroText": "Beat making looks like a screen full of buttons until someone shows you the order to press them in. This guide is written for the adult in the room: what to set up, how long a first session really takes, and which parts a child can do on their own. Everything happens in the free browser drum machine, so there is nothing to install, no account to create and no card to hand over.",
+  "ctas": [
+    {
+      "label": "Open the free drum machine",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "Next: build a trap beat",
+      "href": "/blog/how-to-make-a-trap-beat/",
+      "primary": false
+    },
+    {
+      "label": "How the free kits are licensed",
+      "href": "/terms/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-a-first-session-takes",
+      "title": "What a first session actually takes",
+      "body": "Set aside 15 to 20 minutes and plan to stop there, even if it is going well. A first beat is a demo, not a lesson: the goal is one loop that plays back and one WAV file on the desktop, because a finished small thing is what makes a child want a second session. You need a laptop or Chromebook with a browser, headphones so the kick does not turn into a family argument, and a mouse or trackpad, which is the easiest way to hit the right cell on a 16-step grid. There is no download, no sign-up form and no trial timer, and the pattern never leaves the browser it was built in."
+    },
+    {
+      "id": "steps-a-child-can-own",
+      "title": "The seven steps a child can do alone",
+      "body": "Hand over the mouse for these. Each step is one move, small enough that a seven-year-old can finish it and see the result immediately, and none of them can break the project.",
+      "steps": [
+        {
+          "title": "Open the drum machine and press play",
+          "body": "Start on the home page and press play before changing anything. A demo beat is already loaded, so the first sound arrives within seconds and your child hears what the grid is for."
+        },
+        {
+          "title": "Pick a kit",
+          "body": "Eight kits ship with the tool. Tap through them while the loop runs and let your child keep the one they like. The choice matters far more to them than it does to the beat."
+        },
+        {
+          "title": "Set the tempo to about 90 BPM",
+          "body": "Drag the tempo slider to roughly 90 BPM. The tool runs from 60 to 240, and 90 is slow enough to hear every hit while still sounding like a song rather than an exercise."
+        },
+        {
+          "title": "Clear the demo pattern",
+          "body": "Empty the grid so the next few taps are theirs and not a remix. Keep the metronome habit going by pressing play on the empty grid once, so they hear silence waiting to be filled."
+        },
+        {
+          "title": "Place the kick on steps 1, 5, 9 and 13",
+          "body": "In the kick row, tap those four cells. They divide the 16-step bar into even quarters, which is why almost any pattern built on them already sounds deliberate. Tapping a lit cell again removes it, so mistakes cost nothing."
+        },
+        {
+          "title": "Answer with the snare on 5 and 13",
+          "body": "Two snare hits, in the same columns as the second and fourth kick. This is the backbeat, the pair of hits people nod to without noticing, and it is the moment the loop stops sounding random."
+        },
+        {
+          "title": "Fill in the hi-hats and listen to two bars",
+          "body": "Hats on every step if the pattern still feels empty, or on every other step if it already feels busy. Then press play and let the loop run twice: 16 steps are one bar, so two passes is the two-bar drum pattern your child just built."
+        }
+      ]
+    },
+    {
+      "id": "three-moves-that-make-it-theirs",
+      "title": "Three small moves that make it sound like theirs",
+      "body": "Once the two bars play, these are the tweaks that turn a correct pattern into a beat with a personality. Each one takes less than a minute and is easy to undo.",
+      "items": [
+        {
+          "title": "Lean the groove back with swing",
+          "body": "Swing pushes the off-beats later, up to 60 percent. A little swing makes the same eight hits sound relaxed instead of mechanical, and children usually hear the difference before they can explain it."
+        },
+        {
+          "title": "Make one hit quieter than the rest",
+          "body": "Per-step velocity lets a single hi-hat sit further back in the mix. Quieting every second hat is the fastest way to make a straight pattern sound human."
+        },
+        {
+          "title": "Try triplet mode on the hats only",
+          "body": "Triplet mode groups the steps in threes. Leave the kick and snare where they are and let the hats run in threes for a rolling, modern feel."
+        }
+      ]
+    },
+    {
+      "id": "export-and-keep-the-beat",
+      "title": "Export the beat and keep it",
+      "body": "This is the part that makes the session feel finished, and it is also where parents usually ask what happens to the file.",
+      "steps": [
+        {
+          "title": "Export a WAV",
+          "body": "Press export and the browser renders the pattern to a 16-bit WAV file sized to its length, then downloads it. The rendering happens on your own device, so nothing is uploaded and no account is needed to get the file."
+        },
+        {
+          "title": "Save the project so it can be reopened",
+          "body": "Autosave keeps the last session in this browser, and you can also download the project itself. Save before closing the laptop: clearing browser data removes the local copy, while a downloaded project file can be kept anywhere."
+        },
+        {
+          "title": "Know what the file is and is not",
+          "body": "The free tool writes audio, not MIDI. A 16-bit WAV plays anywhere and is what most children actually want to show someone, while the saved project file is what comes back into the grid for the next session. The kit sounds carry their own licence terms: the free kits are licensed for non-commercial use, and the terms page spells out what a public release needs."
+        }
+      ]
+    },
+    {
+      "id": "where-to-go-next",
+      "title": "Where to go after the first two bars",
+      "body": "A second session is easier than the first because the moves are already known. Change one thing at a time: swap the kick pattern, or drop the tempo to 70, or let the child build the hats from scratch while you keep the drums steady. When they want a harder, faster sound, the step-by-step trap beat guide walks through half-time kicks and fast hi-hats on the same grid, and the home page explains what each of the eight kits is for. Both open in the same free drum machine, so the first beat is never more than one tab away."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Does a child need an account or an install to start beat making?",
+      "answer": "No. The drum machine runs in the browser on the home page with no sign-up, no download and no trial timer. The grid, the eight starter kits, tempo, swing, WAV export and local saving are all free, and the pattern stays in the browser it was made in."
+    },
+    {
+      "question": "How long should a first beat making session last?",
+      "answer": "About 15 to 20 minutes. That is enough time to pick a kit, set the tempo, program a kick, a snare and hi-hats, listen back to two bars and export a WAV. Stopping at a finished loop works better than pushing on into arrangement."
+    },
+    {
+      "question": "Which parts can a child do without help?",
+      "answer": "Choosing the kit, setting the tempo, tapping the kick on steps 1, 5, 9 and 13, adding the snare on 5 and 13, filling in the hi-hats, and pressing export are all single moves with a visible result. An adult is most useful for the first sentence of explanation and for keeping an eye on the volume."
+    },
+    {
+      "question": "Can the finished beat be shared, and is it really theirs?",
+      "answer": "The pattern they programmed is theirs, and the exported WAV is a normal audio file that can be sent to family or played at school. The kit sounds are licensed separately: the free kits are for non-commercial use, so anything released publicly takes the commercial licence described on the terms page."
+    },
+    {
+      "question": "Can we export MIDI for a school music app?",
+      "answer": "The free browser tool exports a WAV of the pattern and a project file the tool can reopen, not MIDI. If the next step is a school DAW that reads MIDI, the rhythm learned here still transfers directly: the same kick on 1, 5, 9 and 13 and snare on 5 and 13 can be typed into that app by hand."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "name": "How to Beat Making for Parents: Build a First Beat Together in 20 Minutes",
+    "description": "A parent's guide to a first beat making session: 15 to 20 minutes, seven steps a child can do alone, a two-bar pattern in the free browser drum machine, then a WAV export.",
+    "author": {
+      "@type": "Organization",
+      "name": "Beatmaker"
+    },
+    "datePublished": "2026-11-30",
+    "dateModified": "2026-11-30"
+  }
+}
