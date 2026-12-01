@@ -1,0 +1,57 @@
+{
+  "title": "Beat Making Guides – First Beats, Trap Patterns, Parent Sessions | Beatmaker",
+  "description": "Practical, one-sitting guides for the free browser drum machine: build a first two-bar pattern with a child, learn the trap groove, and export the result as a WAV.",
+  "h1": "Beat making guides",
+  "heroText": "Each guide here is written to be finished in one sitting with the free browser drum machine: no account, no download, nothing to install. Open the guide and the tool side by side, follow the steps on the 16-step grid, and export the pattern you end up with as a WAV.",
+  "ctas": [
+    {
+      "label": "Open the free drum machine",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "Start with the parents' walkthrough",
+      "href": "/blog/how-to-beat-making-for-parents/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "guides",
+      "title": "Guides",
+      "body": "Two ways in, both built on the same 16-step grid as the home page. Neither needs an account, and both end with a file you can keep.",
+      "items": [
+        {
+          "title": "How to beat making for parents",
+          "body": "A first session for an adult and a child with no music experience between them: what to set up, which steps a younger beginner can drive alone, and how to finish with a two-bar drum pattern exported as a WAV. Read the [parents' guide to beat making](/blog/how-to-beat-making-for-parents/)."
+        },
+        {
+          "title": "How to make a trap beat",
+          "body": "Half-time kick and snare under fast hi-hats, swing kept low and velocity tucked into the quiet hats, built step by step on the same grid. Read [how to make a trap beat](/blog/how-to-make-a-trap-beat/)."
+        }
+      ]
+    },
+    {
+      "id": "how-these-guides-work",
+      "title": "How these guides work",
+      "body": "Every guide names the kit, tempo and swing it starts from, so you can load the same settings and hear the result before changing a single step. Nothing in them asks you to sign up, and a project stays in your own browser until you export the audio or download the project file."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Do I need to install anything to follow a guide?",
+      "answer": "No. The drum machine runs in the browser tab you already have open, on the audio engine the browser ships with, and every guide works on the free tool. Headphones make the low end easier to hear, and the kits are ready before you touch the grid."
+    },
+    {
+      "question": "Can I keep the beat after the guide ends?",
+      "answer": "Yes. Export the pattern as a WAV once the two bars sound right, and download the project file if you want to reopen the exact grid, kit, tempo and velocities later. Neither step needs an account."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    "name": "Beat making guides",
+    "description": "Practical one-sitting guides for the free browser drum machine, including a first beat-making session for parents and children.",
+    "dateModified": "2026-12-03"
+  }
+}
