@@ -1,0 +1,129 @@
+{
+  "title": "How to Beat Making for Parents: Free First Steps",
+  "description": "A plain answer to how to beat making for parents, without buying software: the three free things a first session needs, one drum loop built in the browser, and a ten-minute daily rhythm for two weeks.",
+  "h1": "How to Beat Making for Parents",
+  "intro": "Most guides to how to beat making for parents are written for someone who already owns a studio. This one is written for the parent: three free things, one first loop built in the browser, and a ten-minute-a-day rhythm you can hold for two weeks before spending anything at all.",
+  "sections": [
+    {
+      "id": "why-it-is-worth-it",
+      "heading": "Why it is worth letting your child make beats",
+      "paragraphs": [
+        "Making a beat is a small, complete project: the child decides what the drums do, hears the result straight away, and can finish something in ten minutes. That decide, hear, adjust loop is the same one that makes practice worth it on any instrument, and it keeps working because the choices belong to the child.",
+        "It teaches timing and structure without a lesson book. Four beats to a bar, a kick on the strong beat, a snare answering it: a child who can hear that is already hearing how music is built. There is no keyboard to learn first, and nothing has to sound good to be worth doing.",
+        "The cheapest way to find out whether the interest is real is one bar with [the free step sequencer on this site](/) and a look at whether they come back to it tomorrow. That costs nothing and takes a browser tab."
+      ],
+      "steps": [],
+      "faq": []
+    },
+    {
+      "id": "three-free-things",
+      "heading": "The three things a free start needs: a browser, headphones, free tools",
+      "paragraphs": [
+        "You do not need a laptop with a production suite installed. Three things cover the first month, and two of them are probably already in the house.",
+        "A browser on any laptop or desktop from the last several years. The tool on this site runs on the audio engine the browser already ships, so there is nothing to install and no account to create.",
+        "One pair of headphones. Over-ear is better than earbuds, but any working pair will do, and headphones matter more than speakers here: a drum loop on laptop speakers loses its kick, while headphones keep the kick and the hats audible at a volume the rest of the house can live with.",
+        "A free tool with real drum sounds and a real grid. [The free drum kits here](/) are the eight starter kits that ship with the tool, royalty free for personal use, so picking a sound stays a listening decision rather than a purchase.",
+        "What to skip for now: MIDI keyboards, audio interfaces, studio monitors and any subscription. None of them change what a first bar sounds like."
+      ],
+      "steps": [],
+      "faq": []
+    },
+    {
+      "id": "first-bar",
+      "heading": "Build a first bar on this site: drums plus a 4-beat loop",
+      "paragraphs": [
+        "A first session should end with something that plays back. Fifteen minutes is plenty, and the five moves below take less than that.",
+        "Everything here happens on [the free 4-beat loop builder on the home page](/) — one 16-step grid, one kit, one tempo, nothing else to open."
+      ],
+      "steps": [
+        {
+          "title": "Open the deck and let the demo play once",
+          "body": "The grid arrives with a demo beat already loaded, so the first sound is not silence. Press Build a starter beat and let it loop once while your child listens to it."
+        },
+        {
+          "title": "Clear the grid, then put a kick on beats 1 and 3",
+          "body": "Tap the lit cells to clear them, then place a kick on step 1 and step 9. Four beats to a bar, so those two hits are the floor the rest of the loop stands on."
+        },
+        {
+          "title": "Answer the kick with a snare on beats 2 and 4",
+          "body": "Snare on step 5 and step 13, then play it back. The bar now has a call and an answer, which is what makes a loop sound like music rather than a metronome."
+        },
+        {
+          "title": "Add closed hats on every step, then take one hat out",
+          "body": "Hats on all sixteen steps give the loop its forward motion. Removing the last hat of the bar is the first arrangement decision a child gets to make, and it is audible immediately."
+        },
+        {
+          "title": "Count four bars and leave it running",
+          "body": "Press play and let the same bar repeat four times. That is the first section. If they are still tapping along after four bars, leave the tab open rather than saving anything yet."
+        }
+      ],
+      "faq": []
+    },
+    {
+      "id": "two-week-rhythm",
+      "heading": "A ten-minute-a-day rhythm for the first two weeks",
+      "paragraphs": [
+        "Ten focused minutes beat one long Sunday afternoon, because the loop stays familiar and every change stays audible. The plan below runs on [the free practice grid on this site](/), the same tab and the same bar every day.",
+        "Keep the same loop for the whole two weeks. New patterns are the reward at the end, not the goal; the goal is that a child can hear exactly what changed when they change one thing."
+      ],
+      "steps": [
+        {
+          "title": "Days 1 to 3: play it and tap along, change nothing",
+          "body": "Ten minutes of the same four-beat loop, with your child tapping the pads or counting the beats out loud. Most children hear the bar structure faster when they move to it."
+        },
+        {
+          "title": "Days 4 to 6: swap the kit, keep the pattern",
+          "body": "Same steps, different drum sounds. Ask which kit makes the kick easiest to hear on headphones; that question teaches more about mixing than any explanation does."
+        },
+        {
+          "title": "Days 7 and 8: one tempo up, one tempo down",
+          "body": "Drop to 80 BPM and listen, then push to 120. The pattern has not changed, so the only thing your child can hear is what tempo does to a groove."
+        },
+        {
+          "title": "Days 9 and 10: take one drum out",
+          "body": "Remove the kick from step 9, or the hats from the last four steps. A loop with a hole in it sounds different from a loop with more in it, and removing is the easier edit to undo."
+        },
+        {
+          "title": "Days 11 to 14: build a second bar that answers the first",
+          "body": "Copy the first bar in their head, then change one thing: an extra snare, a missing kick, hats on the off-beats. Playing the two bars back to back is the first time the project sounds like a track."
+        }
+      ],
+      "faq": []
+    },
+    {
+      "id": "when-paying-makes-sense",
+      "heading": "When paying makes sense: exporting a track and more than one part",
+      "paragraphs": [
+        "Everything on this page stays free: the kits, the sixteen-step grid, tempo and swing, and as many practice bars as a child wants to build. The honest moment where paid software starts to make sense is when a finished idea needs to leave the browser, either exporting a track as a file or keeping several parts going at once instead of one drum loop.",
+        "That is what Beatmaker Pro covers: a one-time $19, including a licence code for the material you release. It is a single payment rather than a subscription, and it is worth waiting for the question to actually come up. A child who is still happy tapping a loop on the home page does not need it, and nothing on this page stops working if you never buy it.",
+        "A fair test before spending anything: if the loop is still open in a tab two weeks after the first session, the export is worth paying for. If it has not been opened since day three, it is not."
+      ],
+      "steps": [],
+      "faq": []
+    },
+    {
+      "id": "questions-parents-ask",
+      "heading": "Questions parents ask",
+      "paragraphs": [],
+      "steps": [],
+      "faq": [
+        {
+          "question": "What age is a good age to start making beats?",
+          "answer": "Around eight to ten is the usual sweet spot: old enough to read a sixteen-step grid and hold four beats in mind, young enough to enjoy the repetition. Younger children can do it with an adult driving the mouse while they choose the drums. There is no upper limit, and no prior music lessons are needed."
+        },
+        {
+          "question": "Do we need to buy equipment first?",
+          "answer": "No. A browser and a pair of headphones cover it, and both are probably already in the house. A MIDI keyboard, an audio interface and studio monitors can all wait until the interest has lasted a few months, and none of them change what a first loop sounds like."
+        },
+        {
+          "question": "Will a drum loop be too loud for the rest of the house?",
+          "answer": "Headphones solve it, and they are also the better way to hear the low end of a kick. On speakers, keep the volume low enough that you can still talk over it and give ears a break every hour or so; a four-beat loop is short and repeats, so it is easy to leave running louder than anyone noticed."
+        }
+      ]
+    }
+  ],
+  "cta": {
+    "label": "用免费工具做第一小节",
+    "href": "/"
+  }
+}
