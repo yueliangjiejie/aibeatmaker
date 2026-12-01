@@ -32,6 +32,7 @@ import {
 } from "../../lib/beat/project";
 import { getPreset, projectFromPreset } from "../../lib/beat/presets";
 import { formatMessage, type UiStrings } from "../../lib/ui-strings";
+import { trackFunnelEvent, watchFunnelCtas } from "../../lib/funnel-events";
 
 const LOOKAHEAD_S = 0.12;
 const TIMER_MS = 25;
@@ -102,6 +103,8 @@ export default function BeatDeck({ strings: t }: { strings: UiStrings }) {
   const playingRef = useRef(false);
   const fileRef = useRef<HTMLInputElement | null>(null);
   const lastOpenedNameRef = useRef<string>("project.json");
+  const playbackUseReported = useRef(false);
+  const loopResultReported = useRef(false);
   const strokeRef = useRef<{ active: boolean; value: boolean; snapshot: Project | null; cells: Set<string> }>({
     active: false,
     value: true,
@@ -197,7 +200,14 @@ export default function BeatDeck({ strings: t }: { strings: UiStrings }) {
     while (q.length > 0 && q[0].time <= now) {
       current = q.shift()!.step;
     }
-    if (current >= 0) setPlayheadStep(current);
+    if (current >= 0) {
+      setPlayheadStep(current);
+      /* The first step that actually sounds is the first playable loop. */
+      if (!loopResultReported.current) {
+        loopResultReported.current = true;
+        trackFunnelEvent("result", { reason: "first_playable_loop", surface: "beat_deck_grid", step: current + 1 });
+      }
+    }
     rafRef.current = window.requestAnimationFrame(tick);
   }, []);
 
@@ -216,6 +226,10 @@ export default function BeatDeck({ strings: t }: { strings: UiStrings }) {
     playingRef.current = true;
     setPlaying(true);
     setGridState("success");
+    if (!playbackUseReported.current) {
+      playbackUseReported.current = true;
+      trackFunnelEvent("use", { reason: "playback_start", surface: "beat_deck_transport" });
+    }
     stepRef.current = 0;
     queueRef.current = [];
     nextTimeRef.current = ctx.currentTime + 0.06;
@@ -321,6 +335,10 @@ export default function BeatDeck({ strings: t }: { strings: UiStrings }) {
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, [start, stop, undo]);
+
+  /* "Build a starter beat" is a plain page link, so its press is watched from
+   * here instead of being wired inside the server-rendered page. */
+  useEffect(() => watchFunnelCtas(), []);
 
   useEffect(
     () => () => {
@@ -617,6 +635,7 @@ export default function BeatDeck({ strings: t }: { strings: UiStrings }) {
         }),
       );
       setExportState("success");
+      trackFunnelEvent("result", { reason: "first_export", surface: "beat_deck_export" });
     } catch {
       setExportState("error");
       setExportText(t.exportFailed);
