@@ -11,6 +11,13 @@ import type { Route, SiteConfig } from "../../lib/site-config";
 type StepLike = { title?: string; body?: string } | string;
 type ItemLike = { title?: string; body?: string };
 
+/** The hero's "Build a starter beat" link is the funnel's entry point; the deck
+ * watches presses on anything carrying this marker. */
+const BUILD_CTA = /build a starter beat/i;
+function funnelCta(label?: string): string | undefined {
+  return label && BUILD_CTA.test(label) ? "build-starter-beat" : undefined;
+}
+
 function Photo({ src, alt, caption }: { src: string; alt: string; caption?: string }) {
   const d = imageDerivatives(src);
   if (!d) {
@@ -57,12 +64,12 @@ export default function HomePage({ content, config }: { route: Route; content: P
               <p className="lead">{content.heroText}</p>
               <div className="hero-links">
                 {ctaPrimary ? (
-                  <a className="quiet-link" href={ctaPrimary.href}>
+                  <a className="quiet-link" href={ctaPrimary.href} data-funnel-cta={funnelCta(ctaPrimary.label)}>
                     {ctaPrimary.label}
                   </a>
                 ) : null}
                 {ctaCreator ? (
-                  <a className="quiet-link" href={ctaCreator.href}>
+                  <a className="quiet-link" href={ctaCreator.href} data-funnel-cta={funnelCta(ctaCreator.label)}>
                     {ctaCreator.label}
                   </a>
                 ) : null}
@@ -141,7 +148,7 @@ export default function HomePage({ content, config }: { route: Route; content: P
                     <p className="fine-links">
                       {smallCtas.map((cta, i) => (
                         <span key={cta.href}>
-                          <a className="quiet-link" href={cta.href}>
+                          <a className="quiet-link" href={cta.href} data-funnel-cta={funnelCta(cta.label)}>
                             {cta.label}
                           </a>
                           {i < smallCtas.length - 1 ? <span className="link-sep">, </span> : null}
