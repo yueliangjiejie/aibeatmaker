@@ -1,6 +1,7 @@
 import { siteConfig } from "@/lib/site-config";
 import { recipeStyles } from "@/components/native/recipe-styles";
 import { staticAssetHref } from "@/lib/static-assets";
+import { ClarityTag } from "@/components/site/ClarityTag";
 
 // Why this file exists at all.
 //
@@ -68,6 +69,7 @@ export default function NotFound() {
   return (
     <html lang={language}>
       <head>
+        <ClarityTag />
         <meta charSet="utf-8" />
         <title>{`${copy.title} — ${siteConfig.brandName}`}</title>
         <meta name="viewport" content="width=device-width, initial-scale=1" />
