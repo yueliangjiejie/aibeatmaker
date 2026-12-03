@@ -14,6 +14,13 @@ import { FREE_KITS, ROLES, ROLE_IDS, getKit, kitLabel, soundParamsFor } from "..
 import { playHit, masterChain } from "../../lib/beat/synth";
 import { encodeWav, formatBytes } from "../../lib/beat/wav";
 import {
+  trackExport,
+  trackTaskComplete,
+  trackTaskError,
+  trackTaskStart,
+  trackToolJob,
+} from "../../lib/analytics";
+import {
   VELOCITY_GAIN,
   cloneProject,
   countHits,
@@ -100,6 +107,8 @@ export default function BeatDeck({ strings: t }: { strings: UiStrings }) {
   const stepRef = useRef(0);
   const queueRef = useRef<Array<{ step: number; time: number }>>([]);
   const playingRef = useRef(false);
+  const seenStepRef = useRef(false);
+  const loopDoneRef = useRef(false);
   const fileRef = useRef<HTMLInputElement | null>(null);
   const lastOpenedNameRef = useRef<string>("project.json");
   const strokeRef = useRef<{ active: boolean; value: boolean; snapshot: Project | null; cells: Set<string> }>({
@@ -197,7 +206,17 @@ export default function BeatDeck({ strings: t }: { strings: UiStrings }) {
     while (q.length > 0 && q[0].time <= now) {
       current = q.shift()!.step;
     }
-    if (current >= 0) setPlayheadStep(current);
+    if (current >= 0) {
+      setPlayheadStep(current);
+      if (current > 0) {
+        seenStepRef.current = true;
+      } else if (seenStepRef.current && !loopDoneRef.current) {
+        loopDoneRef.current = true;
+        const p = projectRef.current;
+        trackTaskComplete({ tool: "beat-deck", bpm: p.bpm, hits: countHits(p) });
+        trackToolJob({ tool: "beat-deck", next: "play", bpm: p.bpm, kit: p.kit, hits: countHits(p) });
+      }
+    }
     rafRef.current = window.requestAnimationFrame(tick);
   }, []);
 
@@ -205,6 +224,7 @@ export default function BeatDeck({ strings: t }: { strings: UiStrings }) {
     const raw = Number(bpmText.trim());
     if (!Number.isFinite(raw) || raw < 60 || raw > 240) {
       setGridState("error");
+      trackTaskError("bpm_out_of_range", { tool: "beat-deck" });
       return;
     }
     if (Math.round(raw) !== projectRef.current.bpm) {
@@ -217,6 +237,14 @@ export default function BeatDeck({ strings: t }: { strings: UiStrings }) {
     setPlaying(true);
     setGridState("success");
     stepRef.current = 0;
+    seenStepRef.current = false;
+    loopDoneRef.current = false;
+    trackTaskStart({
+      tool: "beat-deck",
+      bpm: Math.round(raw),
+      kit: projectRef.current.kit,
+      hits: countHits(projectRef.current),
+    });
     queueRef.current = [];
     nextTimeRef.current = ctx.currentTime + 0.06;
     if (timerRef.current) window.clearInterval(timerRef.current);
@@ -561,6 +589,7 @@ export default function BeatDeck({ strings: t }: { strings: UiStrings }) {
     if (!Number.isFinite(raw) || raw < 60 || raw > 240) {
       setExportState("error");
       setExportText(t.exportErrorBpm);
+      trackTaskError("bpm_out_of_range", { tool: "beat-deck" });
       return;
     }
     const bpm = Math.round(raw);
@@ -617,9 +646,18 @@ export default function BeatDeck({ strings: t }: { strings: UiStrings }) {
         }),
       );
       setExportState("success");
+      trackExport({
+        tool: "beat-deck",
+        format: "wav",
+        seconds: Number(seconds.toFixed(1)),
+        bytes: wav.size,
+      });
+      trackTaskComplete({ tool: "beat-deck", bpm, hits: countHits(p) });
+      trackToolJob({ tool: "beat-deck", next: "download", bpm, kit: p.kit, hits: countHits(p) });
     } catch {
       setExportState("error");
       setExportText(t.exportFailed);
+      trackTaskError("render_failed", { tool: "beat-deck" });
     }
   }, [bpmText, t]);
 

@@ -15,12 +15,10 @@
   --color-muted: var(--text-muted);
   --color-line: var(--line);
   --color-accent: var(--accent);
-  --color-accent-ink: var(--accent-ink);
   --color-on-accent: var(--on-accent);
   --color-accent-soft: var(--accent-soft);
   --color-accent-line: var(--accent-line);
   --color-secondary: var(--secondary);
-  --color-secondary-ink: var(--secondary-ink);
   --color-secondary-soft: var(--secondary-soft);
   --color-secondary-line: var(--secondary-line);
   --color-ok: var(--ok);
@@ -66,13 +64,12 @@
   --line-quiet: #2c3d49;
 
   --accent: #ffb524;
-  --accent-ink: #231a05;
+  /* the ink that reads on an accent fill (buttons, skip link, selected chips) */
   --on-accent: #231a05;
   --accent-soft: rgba(255, 181, 36, 0.14);
   --accent-line: #b57e12;
 
   --secondary: #5bbfa8;
-  --secondary-ink: #0d2420;
   --secondary-soft: rgba(91, 191, 168, 0.14);
   --secondary-line: #2e6e60;
 
@@ -265,7 +262,7 @@
 }
 .btn-primary {
   background: var(--accent);
-  color: var(--accent-ink);
+  color: var(--on-accent);
 }
 .btn-primary:hover {
   background: #f4a91c;
@@ -410,7 +407,7 @@
   top: -48px;
   z-index: 100;
   background: var(--accent);
-  color: var(--accent-ink);
+  color: var(--on-accent);
   padding: 10px 16px;
   border-radius: var(--radius-control);
   font-weight: 600;
@@ -1086,7 +1083,7 @@
 }
 .billing-toggle button[aria-pressed="true"] {
   background: var(--accent);
-  color: var(--accent-ink);
+  color: var(--on-accent);
 }
 .compare-table {
   width: 100%;
