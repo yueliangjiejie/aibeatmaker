@@ -53,9 +53,11 @@ function loadTags(tags: Tags | null | undefined): void {
   }
 
   if (tags.clarity) {
+    // Clarity's own snippet points the tag at https://www.clarity.ms/tag/<id>;
+    // the queue bootstrap lets calls made before the tag loads through.
     appendScript(
       { id: "clarity-boot" },
-      `(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/s/0.8.3/clarity.js";y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window, document, "clarity", "script", "${tags.clarity}");`,
+      `(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window, document, "clarity", "script", "${tags.clarity}");`,
     );
   }
 
