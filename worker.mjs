@@ -1,3 +1,17 @@
+// The site's own Worker. One entry, two jobs:
+//   1. Serve the built pages exactly as the starter's static worker did —
+//      the whole asset pipeline below is that worker, behavior-identical.
+//   2. Answer the routes the plan's backend requires (owner-accounts.md
+//      94-97, 155-158, 71-72; done-criteria D04):
+//        POST /api/_site/events   analytics intake -> D1 shipsite_events
+//        POST /api/_site/contact  contact intake   -> D1 shipsite_contact_messages
+//        GET  /api/pay/plan       free-first entitlements, no session
+//      A contract route answers JSON on every outcome: 2xx on accept, 4xx
+//      with {error:{code,message}} on a body it refuses, JSON 5xx with a
+//      stable code when an upstream fails. It never 404s and never throws —
+//      the platform records an unhandled exception as `500 handler_error`,
+//      which is the failure mode QA measured on the deployed preview.
+//
 // CSP script-src (CSP_SCRIPT_SRC wrangler var):
 //   unset / anything else -> no script-src of either kind (the default). The
 //                            enforced header still carries base-uri,
@@ -19,6 +33,12 @@
 // and audio worklets). A missing manifest or an unmapped route fails open: no
 // script-src is sent for that response, with a console note so the gap is
 // observable.
+import { errorResponse } from "./backend/lib/api.mjs";
+import { handleContactRequest } from "./backend/routes/contact.mjs";
+import { handleEventsRequest } from "./backend/routes/events.mjs";
+import { handlePayPlanRequest } from "./backend/routes/pay-plan.mjs";
+import { handleAuthConfigRequest, handleGoogleStartRequest } from "./backend/routes/auth.mjs";
+
 const cspManifestCache = new WeakMap();
 
 function loadCspManifest(env, requestUrl) {
@@ -110,10 +130,67 @@ export function cacheControlFor(pathname, status) {
   return (status === 200 || status === 304) && (pathname.startsWith("/_next/static/") || pathname.startsWith("/__shipsite/static/")) ? "public, max-age=31536000, immutable" : null;
 }
 
+// The plan's contract routes (owner-accounts.md). Matched on the normalized
+// pathname; a trailing slash is cosmetic. These answer BEFORE the asset
+// pipeline, because the asset layer would serve its 404 page for every /api
+// call — the starter's static worker wearing the site's name, which is the
+// site_tree_unpublishable finding. An /api path that is not in this table is
+// off-contract and keeps falling through to the assets layer like any miss.
+const API_ROUTES = new Map([
+  ["/api/_site/events", { methods: "POST", handler: handleEventsRequest }],
+  ["/api/_site/contact", { methods: "POST", handler: handleContactRequest }],
+  ["/api/pay/plan", { methods: "GET", handler: handlePayPlanRequest }],
+  ["/api/auth/config", { methods: "GET", handler: handleAuthConfigRequest }],
+  ["/api/auth/google/start", { methods: "GET", handler: handleGoogleStartRequest }],
+]);
+
+function normalizeApiPath(pathname) {
+  let path = pathname;
+  while (path.length > 1 && path.endsWith("/")) path = path.slice(0, -1);
+  return path;
+}
+
+// The same enforced header set the page pipeline sets, so a JSON answer is
+// no laxer than a page.
+function withSecurityHeaders(response, env, request) {
+  const headers = new Headers(response.headers);
+  const preview = env.SHIPSITE_ENVIRONMENT === "preview";
+  headers.set("Content-Security-Policy", `base-uri 'self'; object-src 'none'; frame-src 'self' https://www.youtube-nocookie.com; frame-ancestors ${preview ? "https://shipsite.ai https://www.shipsite.ai" : "'none'"}; form-action 'self' https://accounts.google.com https://connect.stripe.com`);
+  headers.set("Strict-Transport-Security", "max-age=31536000; includeSubDomains; preload");
+  headers.set("X-Content-Type-Options", "nosniff");
+  if (!preview) headers.set("X-Frame-Options", "DENY");
+  else headers.delete("X-Frame-Options");
+  headers.set("Referrer-Policy", referrerPolicyFor(request.url));
+  headers.set("Permissions-Policy", "camera=(), microphone=(self), geolocation=()");
+  if (env.CF_VERSION_METADATA?.id) headers.set("X-Shipsite-Worker-Version", env.CF_VERSION_METADATA.id);
+  return new Response(response.body, { status: response.status, statusText: response.statusText, headers });
+}
+
 export default {
   async fetch(request, env) {
     const secureUrl = httpsRedirectFor(request.url);
     if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });
+
+    // Contract routes first (API_ROUTES above).
+    const apiRoute = API_ROUTES.get(normalizeApiPath(new URL(request.url).pathname));
+    if (apiRoute) {
+      let response;
+      if (request.method === "OPTIONS") {
+        response = new Response(null, { status: 204, headers: { Allow: apiRoute.methods } });
+      } else {
+        try {
+          response = await apiRoute.handler(request, env);
+        } catch (error) {
+          // Last line of defense: a contract route reports its own failure
+          // as JSON instead of letting the runtime record `500
+          // handler_error` against it.
+          console.warn(`api-handler-error:${new URL(request.url).pathname}: ${error?.message ?? error}`);
+          response = errorResponse(500, "handler_error", "the route failed before it could answer");
+        }
+      }
+      return withSecurityHeaders(response, env, request);
+    }
+
     const response = await env.ASSETS.fetch(request);
     const headers = new Headers(response.headers);
     const cacheControl = cacheControlFor(new URL(request.url).pathname, response.status);

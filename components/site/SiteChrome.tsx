@@ -2,6 +2,7 @@
 
 import { usePathname } from "next/navigation";
 import type { SiteConfig } from "../../lib/site-config";
+import { SiteAnalytics } from "./SiteAnalytics";
 import type { UiStrings } from "../../lib/ui-strings";
 
 function normalized(path: string): string {
@@ -30,6 +31,7 @@ export function SiteHeader({
   return (
     <header className="site-header">
       <div className="site-container header-inner">
+        <SiteAnalytics tags={config.analyticsTags} />
         <a className="brand" href="/">
           <img src={logo} alt="" width={30} height={30} />
           {strings.siteName}
