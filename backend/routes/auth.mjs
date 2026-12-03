@@ -39,11 +39,17 @@ export async function handleGoogleStartRequest(request, env) {
       if (env.SHIPSITE_ENVIRONMENT !== "production") headers["X-Robots-Tag"] = "noindex, nofollow";
       return new Response(null, { status: 302, headers });
     }
-    return errorResponse(
-      409,
-      "google_auth_not_configured",
-      "Google sign-in is not connected yet; the site is free to use without an account",
-    );
+    // A script's call gets exactly {"error":"google_auth_not_configured"}
+    // (owner-accounts.md: the not-ready answer agrees with /api/auth/config's
+    // sign_in_ready:false). The site is free to use without an account.
+    return new Response(JSON.stringify({ error: "google_auth_not_configured" }), {
+      status: 409,
+      headers: {
+        "Content-Type": "application/json; charset=utf-8",
+        "Cache-Control": "no-store",
+        ...(env.SHIPSITE_ENVIRONMENT !== "production" ? { "X-Robots-Tag": "noindex, nofollow" } : {}),
+      },
+    });
   }
 
   const origin = new URL(request.url).origin;
