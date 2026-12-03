@@ -1,7 +1,8 @@
 // Static asset passthrough with baseline security headers.
-// CSP allows only own-origin assets, the self-hosted Plausible script/beacon,
-// and the Cloudflare Web Analytics beacon (injected by the zone in production);
-// fonts are self-hosted, so no third-party origins are needed. Everything else
+// CSP allows own-origin assets, the self-hosted Plausible script/beacon,
+// the official Microsoft Clarity bootstrap (one inline-script hash) and the
+// clarity.ms tag it loads, and the Cloudflare Web Analytics beacon (injected
+// by the zone in production). Fonts are self-hosted. Everything else
 // (frames, forms, plugins) is denied.
 //
 // Also exposes /api/license/verify — a stateless license check for Beatmaker
@@ -9,7 +10,7 @@
 // is computed over the base64url segment with LICENSE_SECRET (see
 // wrangler secret put LICENSE_SECRET). Payload: { v, product, keyId, iat }.
 const securityHeaders = {
-  'content-security-policy': "default-src 'none'; script-src 'self' https://plausible.shipsolo.io https://static.cloudflareinsights.com; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://plausible.shipsolo.io https://cloudflareinsights.com; base-uri 'none'; form-action 'none'; frame-ancestors 'none'",
+  'content-security-policy': "default-src 'none'; script-src 'self' https://plausible.shipsolo.io https://static.cloudflareinsights.com https://www.clarity.ms https://*.clarity.ms 'sha256-G4tXnXw7jQzlstPkjBDwNgdugRiqNbedSz4h69UxTKs='; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://plausible.shipsolo.io https://cloudflareinsights.com https://www.clarity.ms https://*.clarity.ms; base-uri 'none'; form-action 'none'; frame-ancestors 'none'",
   'x-content-type-options': 'nosniff',
   'referrer-policy': 'strict-origin-when-cross-origin',
   'x-frame-options': 'DENY',
