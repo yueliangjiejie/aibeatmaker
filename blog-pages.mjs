@@ -813,6 +813,7 @@ const postHtml = post => {
   <meta name="twitter:image" content="${ogImage}">
   <title>${escapeHtml(post.title)} | Beatmaker</title>
   <script type="application/ld+json">${safeJson(structuredData)}</script>
+  <script type="text/javascript">(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","zl4gzdtang");</script>
   <script defer data-domain="aibeatmaker.org" src="https://plausible.shipsolo.io/js/script.js"></script>
   <link rel="stylesheet" href="/styles.css">
   <link rel="stylesheet" href="/fonts.css">
@@ -883,6 +884,7 @@ const indexHtml = `<!doctype html>
   <meta name="twitter:image" content="${ogImage}">
   <title>Beatmaker Blog — Beat Making Guides and Tutorials | Beatmaker</title>
   <script type="application/ld+json">${safeJson(structuredData)}</script>
+  <script type="text/javascript">(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","zl4gzdtang");</script>
   <script defer data-domain="aibeatmaker.org" src="https://plausible.shipsolo.io/js/script.js"></script>
   <link rel="stylesheet" href="/styles.css">
   <link rel="stylesheet" href="/fonts.css">
