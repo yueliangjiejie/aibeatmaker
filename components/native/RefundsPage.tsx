@@ -5,7 +5,7 @@ import type { PageContent } from "../../lib/content";
 import type { Route, SiteConfig } from "../../lib/site-config";
 
 
-export default function RefundsPage({ content, config }: { route: Route; content: PageContent; config: SiteConfig }) {
+export default function RefundsPage({ content, config, route }: { route: Route; content: PageContent; config: SiteConfig }) {
   const strings = uiStringsFor(config.language || "en");
   const schema = content.schema as { dateModified?: string } | undefined;
   const updated = schema?.dateModified;
@@ -51,7 +51,7 @@ export default function RefundsPage({ content, config }: { route: Route; content
           ))}
         </article>
       </main>
-      <SiteFooter config={config} strings={strings} />
+      <SiteFooter config={config} strings={strings} lastModified={route.lastModified} />
     </>
   );
 }

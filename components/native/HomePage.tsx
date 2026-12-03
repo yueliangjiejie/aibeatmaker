@@ -37,7 +37,7 @@ function Photo({ src, alt, caption }: { src: string; alt: string; caption?: stri
 
 /** The one page that carries the tool. First screen: headline, the approved
  * lede and the deck; everything below supports the job the deck started. */
-export default function HomePage({ content, config }: { route: Route; content: PageContent; config: SiteConfig }) {
+export default function HomePage({ content, config, route }: { route: Route; content: PageContent; config: SiteConfig }) {
   const strings = uiStringsFor(config.language || "en");
   const ctaPrimary = content.ctas[0];
   const ctaCreator = content.ctas[1];
@@ -190,7 +190,7 @@ export default function HomePage({ content, config }: { route: Route; content: P
           </section>
         ) : null}
       </main>
-      <SiteFooter config={config} strings={strings} />
+      <SiteFooter config={config} strings={strings} lastModified={route.lastModified} />
     </>
   );
 }

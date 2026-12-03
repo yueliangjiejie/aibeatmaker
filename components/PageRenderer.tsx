@@ -366,7 +366,7 @@ export function PageRenderer({ route, content, config, locale }: { route: Route;
   const origin = new URL(canonical).origin;
   const ownSchema = completeJsonLd(rewritePlaceholderJsonLd(
     isRedundantWebPageSchema(synchronizedSchema.value) || !synchronizedSchema.value
-      ? { "@context": "https://schema.org", "@type": "WebPage", name: content.h1, url: canonical, ...(lastChecked ? { dateModified: lastChecked } : {}) }
+      ? { "@context": "https://schema.org", "@type": "WebPage", name: content.h1, url: canonical, ...((lastChecked || route.lastModified) ? { dateModified: lastChecked || route.lastModified } : {}) }
       : synchronizedSchema.value,
     origin,
   ), jsonLdCtx);

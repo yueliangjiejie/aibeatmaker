@@ -25,7 +25,7 @@ function shortDate(iso: string): string {
 
 /** The pricing page: two plans side by side, one comparison table, the
  * quiet links and the questions a buyer asks before subscribing. */
-export default function PricingPage({ content, config }: { route: Route; content: PageContent; config: SiteConfig }) {
+export default function PricingPage({ content, config, route }: { route: Route; content: PageContent; config: SiteConfig }) {
   const strings = uiStringsFor(config.language || "en");
   const freeCta = content.ctas.find((cta) => cta.href === "/");
   const quietCtas = content.ctas.filter((cta) => cta.href !== "/");
@@ -154,7 +154,7 @@ export default function PricingPage({ content, config }: { route: Route; content
           ))}
         </section>
       </main>
-      <SiteFooter config={config} strings={strings} />
+      <SiteFooter config={config} strings={strings} lastModified={route.lastModified} />
     </>
   );
 }

@@ -8,7 +8,7 @@ import type { Route, SiteConfig } from "../../lib/site-config";
 type ItemLike = { title?: string; body?: string };
 
 
-export default function ContactPage({ content, config }: { route: Route; content: PageContent; config: SiteConfig }) {
+export default function ContactPage({ content, config, route }: { route: Route; content: PageContent; config: SiteConfig }) {
   const strings = uiStringsFor(config.language || "en");
 
   return (
@@ -57,7 +57,7 @@ export default function ContactPage({ content, config }: { route: Route; content
           ))}
         </div>
       </main>
-      <SiteFooter config={config} strings={strings} />
+      <SiteFooter config={config} strings={strings} lastModified={route.lastModified} />
     </>
   );
 }

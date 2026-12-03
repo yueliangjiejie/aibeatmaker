@@ -56,8 +56,30 @@ export function SiteHeader({
   );
 }
 
-/** The footer: brand + tagline, the config's link groups, the smallprint. */
-export function SiteFooter({ config, strings }: { config: SiteConfig; strings: UiStrings }) {
+/** "2026-11-28" -> "28 November 2026", without a locale that could differ
+ * between the server that prerenders the page and the browser that hydrates it. */
+function readableDate(iso: string): string {
+  const match = /^(\d{4})-(\d{2})-(\d{2})/.exec(iso);
+  const months = [
+    "January", "February", "March", "April", "May", "June",
+    "July", "August", "September", "October", "November", "December",
+  ];
+  const month = match ? months[Number(match[2]) - 1] : undefined;
+  if (!match || !month) return iso;
+  return `${Number(match[3])} ${month} ${match[1]}`;
+}
+
+/** The footer: brand + tagline, the config's link groups, the smallprint, and
+ * the page's last-updated marker when its route carries one. */
+export function SiteFooter({
+  config,
+  strings,
+  lastModified,
+}: {
+  config: SiteConfig;
+  strings: UiStrings;
+  lastModified?: string;
+}) {
   const groups = config.footerGroups ?? [];
   const logo = config.brandLogo ?? "/brand/logo.svg";
   return (
@@ -87,6 +109,12 @@ export function SiteFooter({ config, strings }: { config: SiteConfig; strings: U
           ))}
         </div>
         {config.footerNote ? <p className="footer-note">{config.footerNote}</p> : null}
+        {lastModified ? (
+          <p className="footer-updated">
+            Last updated{" "}
+            <time dateTime={lastModified}>{readableDate(lastModified)}</time>
+          </p>
+        ) : null}
       </div>
     </footer>
   );

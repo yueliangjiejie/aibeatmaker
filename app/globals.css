@@ -2205,3 +2205,12 @@ p, li, figcaption {
     min-width: 210px;
   }
 }
+
+/* The page's last-updated marker, under the footer's smallprint: a quiet line
+   that keeps the freshness the plan commits to visible on every page. */
+.footer-updated {
+  margin: 10px 0 0;
+  color: var(--text-quiet);
+  font-size: var(--step);
+  line-height: 1.6;
+}
