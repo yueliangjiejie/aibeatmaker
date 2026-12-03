@@ -336,7 +336,12 @@ export function PageRenderer({ route, content, config, locale }: { route: Route;
   // is the Organization above; a real named author comes from the copy's own
   // schema, and without one the content audit says so (an advisory warning).
   const homeRoute = config.routes.find((r) => normalizeRoutePath(r.path) === "/");
-  const lastChecked = latestCheckedAt(content);
+  // Content freshness (strategy: show_last_updated). A page whose copy carries
+  // no checked date of its own is still a page we reviewed: it reports the
+  // site's last copy review, so its WebPage node keeps a real dateModified
+  // instead of none at all. Pages with their own date (pricing's kit table,
+  // refunds' legal review) keep theirs.
+  const lastChecked = latestCheckedAt(content) ?? CONTENT_LAST_UPDATED;
   const jsonLdCtx = {
     title: pageTitle,
     h1: content.h1,
