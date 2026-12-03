@@ -473,6 +473,13 @@ export default function BeatDeck({ strings: t }: { strings: UiStrings }) {
     });
   }, []);
 
+  const toggleStepFromKey = (role: keyof Project["steps"], s: number) => {
+    const on = !projectRef.current.steps[role].includes(s);
+    const roleName = ROLES.find((r) => r.id === role)?.name ?? role;
+    pushHistory(formatMessage(on ? t.undoAddStep : t.undoRemoveStep, { track: roleName, n: s + 1 }));
+    setStep(role, s, on);
+  };
+
   const onPadPointerDown = (e: ReactPointerEvent<HTMLButtonElement>, role: keyof Project["steps"], s: number) => {
     if (e.shiftKey && projectRef.current.steps[role].includes(s)) {
       cycleVelocity(role, s);
@@ -832,15 +839,8 @@ export default function BeatDeck({ strings: t }: { strings: UiStrings }) {
                       key={s}
                       data-step={s}
                       aria-pressed={on}
-                      aria-label={
-                        on
-                          ? formatMessage(t.stepAriaOn, {
-                              track: role.name,
-                              n: s + 1,
-                              level: velLevelNames[vel],
-                            })
-                          : formatMessage(t.stepAriaOff, { track: role.name, n: s + 1 })
-                      }
+                      aria-label={formatMessage(t.stepAriaOff, { track: role.name, n: s + 1 })}
+                      title={on ? formatMessage(t.stepAriaOn, { track: role.name, n: s + 1, level: velLevelNames[vel] }) : undefined}
                       className={cx(
                         "pad",
                         on && "is-on",
@@ -849,6 +849,7 @@ export default function BeatDeck({ strings: t }: { strings: UiStrings }) {
                         playheadStep === s && "playhead",
                       )}
                       onPointerDown={(e) => onPadPointerDown(e, role.id, s)}
+                      onClick={(e) => { if (e.detail === 0) toggleStepFromKey(role.id, s); }}
                     />
                   );
                 })}
