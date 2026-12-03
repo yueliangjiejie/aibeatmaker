@@ -2191,3 +2191,17 @@ p, li, figcaption {
   color: var(--text);
   text-decoration-color: var(--text);
 }
+
+/* The comparison table's label column: at phone width a three-word term
+   ("Commercial licence certificate") must not stack one word per line, so the
+   label column keeps a readable width and the table scrolls in its wrapper
+   (.table-scroll) instead of squeezing every label. */
+@media (max-width: 640px) {
+  .compare-table {
+    min-width: 640px;
+  }
+  .compare-table th:first-child,
+  .compare-table td:first-child {
+    min-width: 210px;
+  }
+}

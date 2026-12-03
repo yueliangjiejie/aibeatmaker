@@ -1,90 +1,137 @@
 "use client";
 
-// The site's own analytics wiring (owner-accounts.md 94-118). The site posts
-// every event to its own Worker from lib/analytics.ts; this component adds the
-// mirror the owner asked for — the tags whose ids sit in
-// lib/site-config.json under analyticsTags — and only in a production build:
-// a preview never carries a third-party tag. The scripts are created with
-// ordinary DOM code, because the site's source holds no markup for a script.
+// The owner's measurement tags, loaded from lib/site-config.json
+// (analyticsTags) on the production build only: a preview reads them never.
+// Every vendor snippet is the vendor's bootstrap written as ordinary code —
+// no inline script text, so the production CSP's script-src (no
+// 'unsafe-inline') never blocks a tag — and the only addresses this file
+// creates are the vendors' own script URLs. An id the owner changes in
+// Studio lands in site-config and needs no code change here.
+//
+// The site's own event record is separate: lib/analytics.ts posts every
+// event to the site's Worker at /api/_site/events, on preview and in
+// production alike, and this component mirrors the page view into it.
 
-import { useEffect, useRef } from "react";
+import { useEffect, useMemo } from "react";
 import { usePathname } from "next/navigation";
-import type { SiteConfig } from "../../lib/site-config";
+
+import siteConfig from "../../lib/site-config.json";
 import { trackPageView } from "../../lib/analytics";
 
-type Tags = NonNullable<SiteConfig["analyticsTags"]>;
+type AnalyticsTags = {
+  ga4?: string;
+  clarity?: string;
+  cloudflare?: string;
+  plausible?: { src?: string; domain?: string } | null;
+};
 
-const attached = new Set<string>();
+type Gtag = (...args: unknown[]) => void;
+type Clarity = ((...args: unknown[]) => void) & { q?: unknown[] };
 
-function appendScript(attributes: Record<string, string>, text?: string): void {
-  if (typeof document === "undefined") return;
-  const key = attributes.src ?? attributes.id ?? "";
-  if (key !== "") {
-    if (attached.has(key)) return;
-    attached.add(key);
-  }
-  const element = document.createElement("script");
-  for (const [name, value] of Object.entries(attributes)) element.setAttribute(name, value);
-  if (text) element.textContent = text;
-  document.head.appendChild(element);
-}
-
-function loadTags(tags: Tags | null | undefined): void {
-  if (!tags) return;
-
-  if (tags.ga4) {
-    const id = encodeURIComponent(tags.ga4);
-    appendScript({ async: "true", src: `https://www.googletagmanager.com/gtag/js?id=${id}` });
-    appendScript(
-      { id: "gtag-config" },
-      [
-        "window.dataLayer = window.dataLayer || [];",
-        "function gtag(){window.dataLayer.push(arguments);}",
-        "gtag('js', new Date());",
-        `gtag('config', '${tags.ga4}');`,
-      ].join("\n"),
-    );
-  }
-
-  if (tags.plausible?.src) {
-    const attributes: Record<string, string> = { defer: "true", src: tags.plausible.src };
-    if (tags.plausible.domain) attributes["data-domain"] = tags.plausible.domain;
-    appendScript(attributes);
-  }
-
-  if (tags.clarity) {
-    // Clarity's own snippet points the tag at https://www.clarity.ms/tag/<id>;
-    // the queue bootstrap lets calls made before the tag loads through.
-    appendScript(
-      { id: "clarity-boot" },
-      `(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window, document, "clarity", "script", "${tags.clarity}");`,
-    );
-  }
-
-  if (tags.cloudflare) {
-    appendScript({
-      defer: "true",
-      src: "https://static.cloudflareinsights.com/beacon.min.js",
-      "data-cf-beacon": JSON.stringify({ token: tags.cloudflare }),
-    });
+declare global {
+  interface Window {
+    dataLayer?: unknown[];
+    gtag?: Gtag;
+    clarity?: Clarity;
+    plausible?: (event: string | unknown[], options?: { props?: Record<string, unknown> }) => void;
   }
 }
 
-export function SiteAnalytics({ tags }: { tags?: Tags | null }) {
+const configured = ((siteConfig as { analyticsTags?: AnalyticsTags }).analyticsTags ??
+  {}) as AnalyticsTags;
+
+const isProductionBuild = process.env.NEXT_PUBLIC_BUILD_ENV === "production";
+
+const installed = new Set<string>();
+
+function addScript(src: string, attributes: Record<string, string> = {}): void {
+  if (installed.has(src)) return;
+  installed.add(src);
+  const script = document.createElement("script");
+  script.async = true;
+  script.src = src;
+  script.defer = true;
+  for (const [name, value] of Object.entries(attributes)) {
+    script.setAttribute(name, value);
+  }
+  document.head.appendChild(script);
+}
+
+// GA4: dataLayer + a gtag function that queues, then gtag.js.
+function installGa4(id: string): void {
+  const w = window;
+  w.dataLayer = w.dataLayer || [];
+  w.gtag =
+    w.gtag ||
+    function gtag() {
+      // eslint-disable-next-line prefer-rest-params
+      w.dataLayer!.push(arguments);
+    };
+  w.gtag("js", new Date());
+  w.gtag("config", id);
+  addScript(`https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(id)}`);
+}
+
+// Clarity: its queueing stub, then the tag itself.
+function installClarity(id: string): void {
+  const w = window;
+  w.clarity =
+    w.clarity ||
+    function clarity() {
+      const queue = (w.clarity!.q = w.clarity!.q || []);
+      // eslint-disable-next-line prefer-rest-params
+      queue.push(arguments);
+    };
+  addScript(`https://www.clarity.ms/tag/${encodeURIComponent(id)}`);
+}
+
+// Cloudflare Web Analytics: the beacon, with the token in data-cf-beacon.
+function installCloudflare(token: string): void {
+  addScript("https://static.cloudflareinsights.com/beacon.min.js", {
+    "data-cf-beacon": JSON.stringify({ token }),
+  });
+}
+
+// Plausible: the script the owner's config names, with its domain.
+function installPlausible(src: string, domain: string | undefined): void {
+  addScript(src, domain ? { "data-domain": domain } : {});
+}
+
+function installTags(tags: AnalyticsTags): void {
+  if (!isProductionBuild || typeof window === "undefined") return;
+  if (tags.ga4) installGa4(tags.ga4);
+  if (tags.clarity) installClarity(tags.clarity);
+  if (tags.cloudflare) installCloudflare(tags.cloudflare);
+  if (tags.plausible?.src) installPlausible(tags.plausible.src, tags.plausible.domain);
+}
+
+export function SiteAnalytics({ tags }: { tags?: AnalyticsTags | null }): null {
   const pathname = usePathname();
-  const lastPath = useRef<string | null>(null);
+  const effective = tags ?? configured;
+  // A stable signature so a fresh inline object from the page chrome does not
+  // re-run the installer.
+  const signature = useMemo(
+    () =>
+      JSON.stringify([
+        effective.ga4 ?? "",
+        effective.clarity ?? "",
+        effective.cloudflare ?? "",
+        effective.plausible?.src ?? "",
+        effective.plausible?.domain ?? "",
+      ]),
+    [effective],
+  );
 
   useEffect(() => {
-    if (process.env.NEXT_PUBLIC_BUILD_ENV !== "production") return;
-    loadTags(tags);
-  }, [tags]);
+    installTags(effective);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [signature]);
 
   useEffect(() => {
-    const path = pathname ?? (typeof window !== "undefined" ? window.location.pathname : "/");
-    if (lastPath.current === path) return;
-    lastPath.current = path;
     trackPageView();
   }, [pathname]);
 
   return null;
 }
+
+export default SiteAnalytics;

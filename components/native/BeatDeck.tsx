@@ -15,6 +15,8 @@ import { playHit, masterChain } from "../../lib/beat/synth";
 import { encodeWav, formatBytes } from "../../lib/beat/wav";
 import {
   trackExport,
+  trackFirstGroove,
+  trackSaveProject,
   trackTaskComplete,
   trackTaskError,
   trackTaskStart,
@@ -464,6 +466,8 @@ export default function BeatDeck({ strings: t }: { strings: UiStrings }) {
       if (on) {
         arr.push(s);
         arr.sort((a, b) => a - b);
+        // The visitor has made their own groove from this moment on.
+        trackFirstGroove({ kit: prev.kit });
       }
       return { ...prev, steps: { ...prev.steps, [role]: arr } };
     });
@@ -516,6 +520,7 @@ export default function BeatDeck({ strings: t }: { strings: UiStrings }) {
     saveLocal(projectRef.current);
     setSaveState("saved");
     showToast(t.saveToast);
+    trackSaveProject({ where: "device" });
   }, [t, showToast]);
 
   const downloadProject = useCallback(() => {
@@ -523,6 +528,7 @@ export default function BeatDeck({ strings: t }: { strings: UiStrings }) {
     triggerDownload(blob, "beatmaker-project.json");
     setSaveState("saved");
     showToast(t.projectDownloaded);
+    trackSaveProject({ where: "download" });
   }, [t, showToast]);
 
   const applyFile = useCallback(
