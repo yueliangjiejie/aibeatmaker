@@ -12,7 +12,7 @@
 
 Pro should have a small, explicit offer: two extra synthesized kits (808 Deluxe and Tape), 24-bit WAV format, and removal of the 30 locally saved beat cap subject to browser storage. Keep free MIDI/WAV and basic editing usable.
 
-Proposed first-sale test: $2.99 USD once, without a subscription or invented scarcity. This is a hypothesis, not a validated optimal price. The owner was asked to choose $2.99 / $4.99 / $1.99; there is no confirmed new price yet. Merchant fees and the actual supported SKU/price must be checked before enabling the new offer. This branch retains the current $19 price and checkout until that is configured consistently.
+Owner-approved first-sale test: $2.99 USD once, without a subscription or invented scarcity. This is a hypothesis, not a validated optimal price. The owner selected $2.99 USD once during this task. Merchant fees and the actual supported SKU/price must be checked before enabling the new offer. This branch prepares the $2.99 copy with checkout disabled until the merchant amount and fulfillment are verified. Do not deploy it as a selling checkout yet. The November release-history note keeps its original $19 launch price as history.
 
 ## Changes prepared here
 
@@ -23,7 +23,7 @@ Proposed first-sale test: $2.99 USD once, without a subscription or invented sca
 
 ## Minimal release path
 
-1. Confirm the proposed one-time price and configure the matching merchant SKU/currency. Inspect the actual checkout amount before changing public pricing.
+1. Configure the approved $2.99 one-time price on the matching merchant SKU/currency. Inspect the actual checkout amount before changing public pricing.
 2. Verify payment -> signed webhook -> license email -> correct Pro unlock in the provider's supported test flow. Do not create a real self-purchase. A live transaction needs an authorized test buyer and explicit authorization.
 3. Agree one canonical repo and release path. Bind/import/reconcile ShipSite's work into the canonical repo; keep other work in PRs. Codex owns this release integration; ShipSite's first task is narrow diagnostics/data and PR delivery, not a separate rebuild.
 4. Publish one reviewed revision; confirm HTML/assets, merchant amount, callback and entitlement. Leave Watcha PR #3 as a separate gated integration until its environment checks pass.
@@ -33,3 +33,7 @@ Proposed first-sale test: $2.99 USD once, without a subscription or invented sca
 ## ShipSite instruction already sent
 
 Turn `turn_7a61d75eda3f4de0bde8` asks the coordinator to reconcile repository/offer drift and inspect the real CI/payment blocker. It explicitly forbids another rebuild, model switch, budget/visibility changes, price changes and deployment during the diagnostic turn. Acceptance is not a completed fix; check its reply and settings before assuming the contract is operational.
+
+Merchant configuration instruction accepted as ShipSite turn `turn_7a61d75eda3f4de0bde8` (the existing coordinator turn was reused); inspect the actual response before enabling checkout. No real payment, budget increase, repository-visibility change or production deploy is authorized by that instruction.
+
+Merge order: release this small commercial-entry change only after its Waffo gate passes. Then reconcile PR #3 with the approved $2.99 price, commerce.js/build hashing, current disclosures and this handoff before enabling Watcha. Do not let PR #3 restore its older $19 copy.
