@@ -142,3 +142,5 @@ body{background:var(--bg)}
 .footer-nav{display:flex;gap:16px;align-items:center}.footer-nav a{color:#8b8d81;text-decoration:none}.footer-nav a:hover{color:var(--ink)}@media(max-width:640px){footer{flex-wrap:wrap;gap:10px}}
 
 .track-row.track-flash{box-shadow:inset 0 0 0 1px var(--lime);background:#c7f36b12}.track-row.track-flash .track-name{color:var(--lime)}
+
+.beat-toolbar a.utility-button{display:inline-flex;align-items:center;text-decoration:none}
