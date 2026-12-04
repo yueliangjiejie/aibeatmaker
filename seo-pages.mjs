@@ -196,7 +196,7 @@ const pages = [
     sections: [
       ['Your patterns are yours', 'Everything you program on the grid — every hit, accent, tempo and swing choice — is your creative work. Use it in songs, beats for other artists, video soundtracks, games, or anything else, including commercial releases. No attribution to aibeatmaker.org is required; a mention is always appreciated but never a condition.'],
       ['No samples means nothing to clear', 'Every sound in the studio is synthesized locally in your browser. There are no sample-pack recordings behind the voices, so there is no clearance process, no royalty chain, and no paperwork attached to the sounds themselves. Export the pattern as MIDI to trigger your own samples in a DAW — those follow your sample library’s rules, not ours.'],
-      ['The Beatmaker Pro license', 'Pro is a $19 one-time purchase for a lifetime license: unlimited saved beats, 24-bit WAV export, and the exclusive 808 Deluxe and Tape synth kits. A license key unlocks Pro in your browser — no account, no subscription. The pricing page has the full Free-vs-Pro comparison, and the billing section of the terms covers refunds.'],
+      ['The Beatmaker Pro license', 'Pro is a $2.99 one-time purchase for a lifetime license: removal of the 30-save cap (browser storage limits apply), 24-bit WAV export, and the exclusive 808 Deluxe and Tape synth kits. A license key unlocks Pro in your browser — no account, no subscription. The pricing page has the full Free-vs-Pro comparison, and the billing section of the terms covers refunds.'],
       ['What you may not do', 'The tool itself — the site, its code, and the template library as a product — is not yours to resell, redistribute, or rebrand as your own service. Everything about your own musical output is covered above. The formal version of both halves lives in the terms of use.']
     ],
     tip: 'Export your finished pattern as MIDI before closing the tab. The file is your work product — it reloads into any DAW, and it documents exactly what you built.',
@@ -205,7 +205,7 @@ const pages = [
       ['Do Pro beats sound different from Free beats?', 'Pro adds unlimited saved slots, 24-bit WAV export quality, and two extra synth kits (808 Deluxe and Tape). The free tool carries the full grid and all standard voices — Pro is convenience and fidelity, not a creativity unlock.'],
       ['What happens to my Pro license after a refund?', 'Per the refund terms, a refunded Pro license is considered void. The free tool keeps working exactly as before, with no loss to anything you made on the free tier.']
     ],
-    updated: 'November 29, 2026', updatedIso: '2026-11-29'
+    updated: 'December 4, 2026', updatedIso: '2026-12-04'
   },
   {
     slug: 'updates', style: 'hiphop', crumb: 'Updates', name: 'updates',

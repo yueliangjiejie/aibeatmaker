@@ -169,7 +169,7 @@ function renderGrid() {
     sound.addEventListener('change', async () => {
       if (PRO_VOICES.has(sound.value) && !isPro()) {
         sound.value = track.sound;
-        showStatus('That voice belongs to a Pro kit — unlock it with a $19 lifetime key.');
+        showStatus('That voice belongs to a Pro kit — see the Pro pricing page for the current one-time offer.');
         licenseDialog.showModal();
         return;
       }
@@ -787,7 +787,7 @@ kitPreset.addEventListener('change', () => {
   if (PRO_KITS.has(kitPreset.value) && !isPro()) {
     const freeMatch = Object.entries(soundKits).find(([name, voices]) => !PRO_KITS.has(name) && tracks.every((track, index) => track.sound === voices[index]));
     kitPreset.value = freeMatch?.[0] || 'custom';
-    showStatus('808 Deluxe and Tape are Pro kits — unlock them with a $19 lifetime key.');
+    showStatus('808 Deluxe and Tape are Pro kits — see the Pro pricing page for the current one-time offer.');
     licenseDialog.showModal();
     return;
   }
