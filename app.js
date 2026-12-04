@@ -834,18 +834,16 @@ document.addEventListener('keydown', event => {
 });
 
 // ---- Pro license (stateless key verified by the Worker at /api/license/verify) ----
-const PRO_KEY = 'aibeatmaker-pro';
+const PRO_KEY = 'aibeatmaker-license-key';
+let verifiedLicensePro = false;
+let watchaPro = false;
 const licenseDialog = document.querySelector('#license-dialog');
 const licenseKeyInput = document.querySelector('#license-key');
 const licenseStatus = document.querySelector('#license-status');
 const unlockButton = document.querySelector('#unlock-pro');
 const proChip = document.querySelector('#pro-chip');
 
-function isPro() { return localStorage.getItem(PRO_KEY) === '1'; }
-function setPro(value) {
-  localStorage.setItem(PRO_KEY, value ? '1' : '0');
-  updateProUI();
-}
+function isPro() { return verifiedLicensePro || watchaPro; }
 
 function updateProUI() {
   const pro = isPro();
@@ -863,7 +861,9 @@ async function verifyLicense() {
     const response = await fetch('/api/license/verify', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ key }) });
     const result = await response.json().catch(() => null);
     if (response.ok && result && result.valid === true) {
-      setPro(true);
+      localStorage.setItem(PRO_KEY, key);
+      verifiedLicensePro = true;
+      updateProUI();
       licenseKeyInput.value = '';
       licenseStatus.textContent = 'Pro unlocked — everything above is now yours, forever.';
       trackEvent('Unlock Pro');
@@ -877,12 +877,31 @@ async function verifyLicense() {
   }
 }
 
+async function restoreProAccess() {
+  const savedLicense = localStorage.getItem(PRO_KEY);
+  if (savedLicense) {
+    try {
+      const response = await fetch('/api/license/verify', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ key: savedLicense }) });
+      const result = await response.json().catch(() => null);
+      verifiedLicensePro = response.ok && result?.valid === true;
+      if (response.status === 401) localStorage.removeItem(PRO_KEY);
+    } catch { verifiedLicensePro = false; }
+  }
+  try {
+    const response = await fetch('/api/watcha/access', { method: 'POST', headers: { 'content-type': 'application/json' }, body: '{}' });
+    const result = await response.json().catch(() => null);
+    watchaPro = response.ok && result?.access === 'granted' && result?.entitlement_type === 'permanent';
+  } catch { watchaPro = false; }
+  updateProUI();
+}
+
 unlockButton.addEventListener('click', () => licenseDialog.showModal());
 proChip.addEventListener('click', () => licenseDialog.showModal());
 document.querySelector('#verify-license').addEventListener('click', verifyLicense);
 licenseKeyInput.addEventListener('keydown', event => { if (event.key === 'Enter') verifyLicense(); });
 licenseDialog.addEventListener('close', () => { if (!licenseStatus.classList.contains('error')) { licenseStatus.textContent = ''; licenseKeyInput.value = ''; } });
 updateProUI();
+void restoreProAccess();
 
 if (!sharedBeatLoaded) {
   const template = beatTemplates.find(item => item.genre === genreInput.value) || beatTemplates[0];

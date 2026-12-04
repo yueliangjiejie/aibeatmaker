@@ -14,5 +14,13 @@
   },
   "send_email": [
     { "name": "EMAIL" }
+  ],
+  "d1_databases": [
+    {
+      "binding": "AUTH_DB",
+      "database_name": "beatmaker-production",
+      "database_id": "e77fb434-e445-41b7-99fc-8db15e534eaa",
+      "migrations_dir": "migrations"
+    }
   ]
 }
