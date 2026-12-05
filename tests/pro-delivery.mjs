@@ -1,0 +1,69 @@
+import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
+import vm from 'node:vm';
+
+const source = await readFile(new URL('../app.js', import.meta.url), 'utf8');
+const html = await readFile(new URL('../index.html', import.meta.url), 'utf8');
+const maxLength = Number(html.match(/id="license-key"[^>]*maxlength="(\d+)"/)[1]);
+const payload = { v: 1, product: 'aibeatmaker-pro', keyId: 'audit-key', iat: new Date().toISOString(), orderId: 'audit-order' };
+assert.ok(maxLength >= `AIM1.${Buffer.from(JSON.stringify(payload)).toString('base64url')}.${'0'.repeat(32)}`.length, 'The input must accept a complete issued key');
+
+const context = vm.createContext({
+  titleInput: { value: '' }, genreInput: { options: [] }, kitPreset: { value: '' },
+  setTempo() {}, setSwing() {}, setEnergy() {}, renderGrid() {},
+});
+vm.runInContext(source.slice(0, source.indexOf('const beatTemplates')), context);
+vm.runInContext(source.slice(source.indexOf('function applyState('), source.indexOf('function updateHistoryButtons(')), context);
+for (const kit of ['deluxe808', 'tape']) {
+  const state = vm.runInContext(`({ tracks: tracks.map((t, i) => ({ id: t.id, sound: proKits['${kit}'][i], pattern: [0], accents: [0], volume: 61 })) })`, context);
+  context.applyState(state);
+  assert.equal(vm.runInContext(`tracks.every((t, i) => t.sound === proKits['${kit}'][i] && t.sounds.includes(t.sound))`, context), true, `${kit} must survive save/load and appear in its track menu`);
+  const malformed = { tracks: [{ id: 'kick', sound: '<unknown>', pattern: [-1, 0, 32] }] };
+  context.applyState(malformed);
+  assert.equal(vm.runInContext('tracks[0].sound', context), 'Studio Kick');
+  assert.deepEqual([...vm.runInContext('tracks[0].pattern', context)], [0]);
+}
+console.log('PASS: full license input, both Pro kits round-trip and invalid imported voices/steps remain rejected.');
+
+// Exercise the real client authorization functions without a browser account
+// or a real license. API responses and local storage belong to this VM only.
+const storage = new Map([['aibeatmaker-pro', '1'], ['aibeatmaker-beats', 'saved-projects-unchanged']]);
+let reply = { status: 200, valid: true }, requests = 0;
+const status = { textContent: '', classList: { remove() {}, add() {} } };
+Object.assign(context, {
+  localStorage: { getItem: name => storage.get(name) ?? null, setItem: (name, value) => storage.set(name, value), removeItem: name => storage.delete(name) },
+  unlockButton: {}, proChip: {}, licenseKeyInput: { value: 'unit-test-key' }, licenseStatus: status,
+  document: { querySelector: () => ({ textContent: '' }) },
+  AbortSignal, showStatus() {}, trackEvent() {},
+  fetch: async () => { requests++; if (reply === null) throw new Error('offline'); return { ok: reply.status === 200, status: reply.status, async json() { return { valid: reply.valid }; } }; },
+});
+vm.runInContext(source.slice(source.indexOf('function isPro()'), source.indexOf("unlockButton.addEventListener")), context);
+assert.equal(context.isPro(), false, 'A legacy local flag alone is not a validated entitlement');
+await context.verifyLicense();
+assert.equal(context.isPro(), true);
+assert.equal(storage.get('aibeatmaker-license'), 'unit-test-key');
+reply = { status: 401, valid: false };
+await context.refreshProAccess();
+assert.equal(context.isPro(), false);
+assert.equal(storage.has('aibeatmaker-license'), false);
+reply = { status: 200, valid: true };
+context.licenseKeyInput.value = 'unit-test-key'; await context.verifyLicense();
+reply = null; await context.refreshProAccess();
+assert.equal(context.isPro(), false, 'Offline verification fails closed');
+assert.equal(storage.get('aibeatmaker-license'), 'unit-test-key', 'An outage must not destroy the recovery path');
+reply = { status: 200, valid: true }; await context.refreshProAccess();
+assert.equal(context.isPro(), true);
+assert.equal(storage.get('aibeatmaker-beats'), 'saved-projects-unchanged');
+const count = requests;
+context.licenseKeyInput.value = 'x'.repeat(2049); await context.verifyLicense();
+assert.equal(requests, count, 'Overlong pasted keys are rejected without an API call');
+let voice;
+context.playKick = (_context, _now, track) => { voice = track.sound; };
+vm.runInContext(source.slice(source.indexOf('function playSound('), source.indexOf('function trackAudible(')), context);
+vm.runInContext('proEnabled = false', context);
+const paidTrack = vm.runInContext("({...tracks[0], sound: 'Deluxe Kick'})", context);
+context.playSound({}, paidTrack, 0); assert.equal(voice, 'Studio Kick');
+vm.runInContext('proEnabled = true', context);
+context.playSound({}, paidTrack, 0); assert.equal(voice, 'Deluxe Kick');
+assert.equal(paidTrack.sound, 'Deluxe Kick', 'Free fallback must not mutate the saved paid voice');
+console.log('PASS: stored-key restore, refund/invalid-key downgrade, network recovery, input limit and Free/Pro audio boundary preserve project data.');
