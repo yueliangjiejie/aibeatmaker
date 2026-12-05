@@ -939,3 +939,27 @@ if (!sharedBeatLoaded) {
   patternEdited = false;
 }
 refreshSavedBeats(); renderGrid(); updateHistoryButtons();
+
+// First-visit nudge: the starter pattern is already on the grid, so point at
+// Play once and get out of the way on the first interaction anywhere.
+try {
+  if (!localStorage.getItem('aibeatmaker-onboarded') && !sharedBeatLoaded && !requestedStyle) {
+    localStorage.setItem('aibeatmaker-onboarded', '1');
+    const playButton = document.querySelector('#play');
+    const hint = document.querySelector('#onboard-hint');
+    if (playButton && hint) {
+      playButton.classList.add('nudge');
+      hint.hidden = false;
+      let nudgeDone = false;
+      const dismissNudge = () => {
+        if (nudgeDone) return;
+        nudgeDone = true;
+        playButton.classList.remove('nudge');
+        hint.hidden = true;
+      };
+      playButton.addEventListener('click', dismissNudge);
+      document.addEventListener('pointerdown', dismissNudge, true);
+      setTimeout(dismissNudge, 20000);
+    }
+  }
+} catch { /* storage unavailable: skip the nudge entirely */ }

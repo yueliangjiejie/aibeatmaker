@@ -133,6 +133,7 @@ const pages = [
     slug: 'how-to-make-a-beat', style: 'hiphop', crumb: 'How to make a beat', name: 'beat',
     h1Suffix: 'free guide, no sign-up', ctaLabel: 'Open the beat maker', ctaHref: '/#studio',
     eyebrow: 'FREE GUIDE · NO SIGN-UP',
+    heroImage: '/assets/demo.gif', heroImageAlt: 'Short tour of the studio: a starter pattern loads, steps are tapped to reshape it, and the loop keeps playing',
     title: 'How to Make a Beat — Free Guide, No Sign Up',
     description: 'How to make a beat in three steps: pick a style, edit the two-bar grid, export MIDI or WAV. A free browser beat maker — no account, no install.',
     lead: 'Making a beat is three moves: start from a style preset, edit the two-bar grid until it grooves, and export it. Every step below happens in the free online beat maker — no account, no download.',
@@ -321,7 +322,7 @@ for (const page of pages) {
   <header class="topbar"><a class="brand" href="/" aria-label="Beatmaker home"><span class="brand-mark">a</span><span>beat<span class="brand-light">maker</span></span></a><nav><a href="/">Studio</a><a class="nav-active" href="#guide">${escapeHtml(crumb)}</a></nav><div class="top-actions"><span class="beta-label"><i></i> BROWSER PREVIEW</span></div></header>
   <main class="content-main" id="guide">
     ${breadcrumbNav}
-    <header class="content-hero"><span class="eyebrow">${escapeHtml(page.eyebrow ?? 'BEAT MAKER GUIDE')}</span><h1>${escapeHtml(crumb)}: <em>${escapeHtml(h1Suffix)}</em></h1><p>${escapeHtml(page.lead)}</p><a class="generate-button content-cta" href="${ctaHref}">${escapeHtml(ctaLabel)} <span aria-hidden="true">→</span></a></header>
+    <header class="content-hero"><span class="eyebrow">${escapeHtml(page.eyebrow ?? 'BEAT MAKER GUIDE')}</span><h1>${escapeHtml(crumb)}: <em>${escapeHtml(h1Suffix)}</em></h1><p>${escapeHtml(page.lead)}</p><a class="generate-button content-cta" href="${ctaHref}">${escapeHtml(ctaLabel)} <span aria-hidden="true">→</span></a>${page.heroImage ? `<figure class="hero-demo"><img src="${page.heroImage}" alt="${escapeHtml(page.heroImageAlt ?? 'Studio demo')}" width="880" height="431"></figure>` : ''}</header>
     <div class="content-body">
       ${page.customBody ?? standardBody}
       <section class="guide-meta"><p><strong>Maintained by Beatmaker Studio</strong> · Updated ${pageUpdated}</p><p>This guide describes the controls and locally generated patterns in the browser tool. Genre presets are starting points, not comprehensive definitions of a musical tradition.</p><p>Related guides: ${pages.filter(item => item.slug !== page.slug).map(item => `<a href="/${item.slug}/">${escapeHtml(item.crumb ?? `${item.name} beat maker`)}</a>`).join(' · ')} · <a href="/blog/">All guides and tutorials</a></p></section>
