@@ -85,8 +85,11 @@ These tests generate only local fixture signatures, never production keys.
 
 Before restoring purchases, still verify:
 
-- The merchant's production webhook URL and enabled event list include the
-  canonical endpoint and `order.completed` / `refund.succeeded`.
+- Reconfirm the merchant webhook configuration if it changes. On December 5,
+  the logged-in Aibeatmaker LIVE webhook was enabled in Raw format at
+  `https://aibeatmaker.org/api/license/webhook`; both `order.completed` and
+  `refund.succeeded` were visibly selected. Test mode had no endpoint, and the
+  LIVE detail page showed zero deliveries. No merchant setting was changed.
 - A provider-supported test transaction and a real mailbox delivery, followed
   by full-key browser activation and restore in a second browser.
 - Provider retries/refunds and the intended partial-refund policy. The current
@@ -101,6 +104,32 @@ The provider's idempotency window is 24 hours. Persistent delivery state avoids
 ordinary later duplicates, and retries use the same key/message. A crash after
 the provider sends but before the database confirms delivery can still require
 operator reconciliation; do not promise exactly-once external email forever.
+
+## Production release evidence — December 5, 2026
+
+- PR #7 merged as `84578cbc7175dd5364529fc832739e1bdfda264c`.
+- A two-line pricing search-summary correction followed in
+  `b483e2e0989e7e1fd6f5b713fdbeb9ae15d01d7c`.
+- Final application deployment: Worker `aibeatmaker`, version
+  `e14da947-5c91-4f84-b025-90d0e327940b`. Existing secrets and dashboard variables
+  were preserved. The additive D1 migration was applied once; old tables remain.
+- Production `app.js` exactly matched the built bytes, SHA256
+  `30f06583a09533610a462dc7aa4046a69aafebe7ac3c78a8537c3f871111670c`.
+- Live home contains the 2,048-character license input and Clarity mask. Pricing
+  shows purchases paused, with truthful metadata. Privacy, terms, a genre deep
+  link and the 40-URL sitemap returned 200; an unknown URL returned a real 404.
+- Invalid-key POST returned the current handler's 401 with `no-store`; webhook
+  GET returned 405. Chrome displayed the receipt recovery instructions and
+  invalid-key feedback. This did not issue a license, send email or make a sale.
+- Frontend regression, 16 signed lifecycle scenarios, real workerd/D1 runtime
+  regression and the 40-page SEO gate passed. Email in automated tests was mocked.
+  IndexNow submission failed, so no successful submission/indexing is claimed.
+- PR #3 (account/Watcha) and PR #4 ($2.99 offer) remain open drafts, unmerged.
+  The merchant still has the observed USD19 one-time product. Purchases remain
+  paused pending the acceptance items above.
+- ShipSite was told to stay read-only and not build/deploy/change price; Codex
+  remains the source/release writer. Its status still reported GitHub had not
+  started building, independent of the verified direct Worker deployment.
 
 ## Primary references
 
