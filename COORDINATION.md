@@ -1,0 +1,77 @@
+# Codex / ShipSite collaboration agreement
+
+Recorded December 5, 2026, at the owner's request to prevent mutual overwrites.
+This file describes the current assignment. A later explicit assignment can
+transfer ownership using the handoff procedure below.
+
+## Responsibilities
+
+| Work | Owner | Other party |
+| --- | --- | --- |
+| Product code, pricing copy, SEO implementation, CI files | Codex | ShipSite reports proposed changes only |
+| Payment integration, license state, migrations, secrets/DNS changes | Codex, within the authorized scope | ShipSite reads permitted status and reports gaps; no mutation |
+| Git commits, merges, Cloudflare preview/production releases, rollback | Codex | ShipSite does not start a release pipeline |
+| Competitor research, GSC/analytics interpretation, growth recommendations | ShipSite | Codex uses evidence to choose implementation work |
+| Independent read-only acceptance | ShipSite | Codex supplies exact SHA/version, URLs and expected outcomes |
+| Implementation defects found during acceptance | Codex | ShipSite sends a reproducible finding and rechecks the fix |
+
+Read-only means no source patches, workflow installation/upgrades, PR merges,
+preview/production deployment, price/payment changes, D1 writes, secret/DNS
+changes or model changes. Preserve the existing DeepSeek selection.
+The generic ShipSite growth prompt is not authorization to ignore this scope.
+
+## Source and release baseline
+
+- Canonical source: `https://github.com/yueliangjiejie/aibeatmaker`.
+- Application release commit: `f9b6df6` (USD2.99 one-time; allowlist `2.99,19.00`).
+- Observed following commit: `a72a582`, ShipSite checker package/timeout update.
+  It is retained; it did not change application code. These SHAs are historical
+  checkpoints, not permission to overwrite newer main.
+- Production target: Cloudflare Worker `aibeatmaker`, `aibeatmaker.org`.
+- Verified application version: `7a3641b9-11e2-48e8-ae2e-d6ab08500c6a`.
+- New purchases remain paused pending real payment, receipt email and valid-key
+  cross-browser acceptance. Six Pro entitlements have implementation evidence;
+  automated fixture tests are not real payment/mail or human listening tests.
+- `PRO_DELIVERY_HANDOFF.md` contains the implementation and release evidence.
+- Legacy `aibeatmaker-org` / archived ShipSite source is not a release target.
+
+## Change and acceptance cycle
+
+1. ShipSite checks current canonical main and identifies the live version.
+2. Each finding names the URL/file, actual result, reproduction, expected result,
+   severity and acceptance criteria. Mark uncertain or untested items explicitly.
+3. Codex records the task and base SHA, implements only that scope, tests and
+   commits. Before pushing, fetch main and preserve any intervening changes.
+4. Codex releases the verified build and supplies commit, Worker version, changed
+   URLs and test limits. ShipSite rechecks exactly that version, read-only.
+5. If it fails, report to Codex; do not run a competing fix or release. A queued
+   task, accepted message or successful build is not a completed user flow.
+
+## Ownership transfer
+
+When the owner assigns implementation to ShipSite, first record:
+task scope, base SHA, isolated branch, active writer, release owner, touched
+files/resources, tests, dirty files and unfinished work. Codex stops overlapping
+edits until ShipSite hands back a commit/diff and evidence. Review and merge the
+result; never overwrite one working tree with the other's generated snapshot.
+The same procedure applies when handing implementation back to Codex.
+
+## Controls checked on December 5
+
+- Cancelled pipeline `run_608de5a3-4a2`; subsequent status showed no active run.
+- Disabled schedule `djgrowth_prj_1239399b4736f5c8f25f917a`. Its original prompt
+  explicitly instructed autonomous page edits, automatic merge and go-live.
+- Persisted this assignment in the primary ShipSite session summary and
+  `contextSnapshot.collaborationAgreement`, not only a transient chat message.
+- Project-wide growth settings still reported `dailyEnabled=true` and
+  `approval.mode=auto`. The settings API refused changes with `owner_only`:
+  the signed-in owner must turn off **Daily growth / 每日增长** at the top of
+  **Documents / 文档 → Growth plan / 增长计划**. Disabling one schedule does not
+  prove that this master setting cannot recreate it. Do not claim a complete
+  technical write-permission lock while this remains unresolved.
+- GitHub/Cloudflare connection access was not revoked. The assignment and
+  schedule cancellation reduce conflicts; they are not a provider-level ACL.
+
+Do not resume the cancelled pipeline or recreate write-capable schedules under
+this read-only agreement. Do not weaken CI/security protections to make an
+outdated ShipSite status green. No application redeploy is needed for this file.
