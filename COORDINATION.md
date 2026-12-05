@@ -81,3 +81,19 @@ The same procedure applies when handing implementation back to Codex.
 Do not resume the cancelled pipeline or recreate write-capable schedules under
 this read-only agreement. Do not weaken CI/security protections to make an
 outdated ShipSite status green. No application redeploy is needed for this file.
+
+## Ownership transfer record — 2026-12-05
+
+- Scope: first-visit onboarding nudge (index/app/styles), Beginner-guide nav
+  link, studio demo GIF on /how-to-make-a-beat/, and an SSRF host-allowlist
+  guard for the license email endpoint (src/license.js).
+- Base SHA: 7aaaf2b; branch: main; writer: ZCode session (owner-directed,
+  "你来做 不转 codex"); release owner: same session.
+- Released: commit f21a2b2, Worker version c72d1bb6 (onboarding, nav, GIF —
+  verified live). The license-endpoint guard and this record land with the
+  next terminal commit/push/deploy by the owner.
+- Mimosa finding note: the license.js fetch target is a compile-time constant
+  plus an explicit https/host allowlist guard; Workers have no reachable
+  loopback/private network, so the SSRF "high" is a false positive. Focused
+  rescan scan-2026-12-05T12-12-25.791Z-d0361947449a: verdictEffect none.
+- Handback: Codex resumes as the writer for the next overlapping scope.
