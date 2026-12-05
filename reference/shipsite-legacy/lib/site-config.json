@@ -1,0 +1,1267 @@
+{
+  "title": "Beatmaker — Free Online Beat Maker, No Sign Up",
+  "description": "Make a beat in your browser: a kit and step grid are ready on arrival. Tune BPM and swing, export your beat as a WAV, save your project — free, no sign up.",
+  "brandName": "Beatmaker",
+  "domain": "aibeatmaker.org",
+  "language": "en",
+  "locales": [],
+  "routes": [
+  {
+    "path": "/",
+    "contentKey": "home",
+    "title": "Free Online Beat Maker – No Sign Up | Beatmaker",
+    "description": "Make beats in your browser with a free 16-step drum machine. No sign up: tap the grid, set BPM and swing, export your beat as a WAV.",
+    "index": true,
+    "canonical": "/",
+    "navLabel": "Beatmaker",
+    "role": "home",
+    "routeArchetype": "home_tool",
+    "indexPolicy": "index",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/",
+    "coverageMode": "direct_screen",
+    "representativeScreenId": null,
+    "designIrHash": "a38c6e0b277df76cf87bd8eaad041247befee003989962bd717943307afb4041",
+    "requiredStates": [
+      "empty",
+      "selected_or_uploaded",
+      "processing",
+      "success",
+      "validation_error",
+      "runtime_error",
+      "reset"
+    ],
+    "requiredActions": [
+      "select_or_upload",
+      "preview_source",
+      "start_or_confirm_processing",
+      "preview_result",
+      "download",
+      "replace_or_reset"
+    ],
+    "copyContractRef": "copy:98ac8b6dfa0cb715d112a2c118bdf4b31f4035e00e10b0727c05e31a4551a5a5",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-11-28"
+  },
+  {
+    "path": "/pricing/",
+    "contentKey": "pricing",
+    "title": "Beatmaker Pricing — Plans and License",
+    "description": "Make and export beats free in your browser, or subscribe to Creator for premium kits and commercial licence certificates. $9 per month, cancel any time.",
+    "index": true,
+    "canonical": "/pricing/",
+    "navLabel": "Pricing",
+    "role": "pricing",
+    "routeArchetype": "pricing",
+    "indexPolicy": "index",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/pricing/",
+    "coverageMode": "direct_screen",
+    "representativeScreenId": null,
+    "designIrHash": "b766be05246304d24f1294ce8586c532f13a45903403f3c1a9c585195a5e3f6e",
+    "requiredStates": [
+      "plans_ready",
+      "checkout_unavailable_or_removed"
+    ],
+    "requiredActions": [
+      "inspect_plan_limits",
+      "select_plan_or_contact"
+    ],
+    "copyContractRef": "copy:e59267c4652cd042e623e49b5f6419626770221be9412ffb65e3b1c18f99f9a6",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-11-28"
+  },
+  {
+    "path": "/contact/",
+    "contentKey": "contact",
+    "title": "Contact Beatmaker",
+    "description": "Write to Beatmaker about a result that looks wrong, a licence or billing question, a privacy request, or a missing feature. Every message is read by the site's owner.",
+    "index": true,
+    "canonical": "/contact/",
+    "navLabel": "Contact",
+    "role": "contact",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "index",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/contact/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "01224b2130c14fa36a87dbaa8e63272a6c43061555bb2da1ea97f541d31864eb",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:4dcdf91ddeff783e466ce8e3411036156e29677209ed7f1b804ddba158e2d965",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-11-28"
+  },
+  {
+    "path": "/privacy/",
+    "contentKey": "privacy",
+    "title": "Privacy Policy — Beatmaker",
+    "description": "What Beatmaker collects: cookieless aggregate counts, projects kept on your device, and Stripe subscription records. Your audio never leaves your browser.",
+    "index": true,
+    "canonical": "/privacy/",
+    "navLabel": "Privacy",
+    "role": "legal",
+    "routeArchetype": "legal",
+    "indexPolicy": "index",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/privacy/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "7b884cb6a00a91aabfec8b0184f5c420badd46ac9dafb765e7dfccef76dad5ef",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:3981a3bcea92f121bd9c9247f6679dff5e9dacdcbc65e424405bd775cb5d4486",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-11-28"
+  },
+  {
+    "path": "/terms/",
+    "contentKey": "terms",
+    "title": "Terms of Service — Beatmaker",
+    "description": "The terms of using Beatmaker: acceptable use, who owns what you make, kit licences, warranty and liability boundaries, and subscription terms.",
+    "index": true,
+    "canonical": "/terms/",
+    "navLabel": "Terms",
+    "role": "legal",
+    "routeArchetype": "legal",
+    "indexPolicy": "index",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/terms/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "1c63466152439409deaa17ebce0a3896e68a5ff2029208cf201a8619327a8e41",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:e0d4be13bf25949903b9009796112c77ae9edb542d58048811daf75a292925cf",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-11-28"
+  },
+  {
+    "path": "/refunds/",
+    "contentKey": "refunds",
+    "title": "Refunds and Cancellation — Beatmaker",
+    "description": "How to cancel a Creator subscription and what happens to a charge made in error. Certificates already issued stay valid after cancellation.",
+    "index": true,
+    "canonical": "/refunds/",
+    "navLabel": "Refunds",
+    "role": "legal",
+    "routeArchetype": "legal",
+    "indexPolicy": "index",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/refunds/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "c5c4a84833c4287960d3ed5c7f502f40d0c3abdb7469612b105fb45276789475",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:e18050ca76a8e19c392c2da982cf90d649ec3f30c928ed33f6a84e8b65d2c757",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-11-28"
+  }
+],
+  "nav": [
+  {
+    "label": "Beatmaker",
+    "href": "/"
+  },
+  {
+    "label": "Pricing",
+    "href": "/pricing/"
+  }
+],
+  "navGroups": [],
+  "navMore": [],
+  "design": {
+  "background": "#101a22",
+  "surface": "#182530",
+  "text": "#ede8dd",
+  "accent": "#ffb524",
+  "font": "system-ui, sans-serif"
+},
+  "visual": {
+  "layoutArchetype": "Machine on a stage: each page is one wide stage card on a pe",
+  "navigationModel": "A slim dark header with the wordmark left, three grouped lin",
+  "heroComposition": "Left column: oversized Anton display name, one lede, one qui",
+  "radiusFamily": "One soft radius family: 10px cards, 6px controls and pads, n",
+  "buttonGeometry": "Filled rectangles, 44px minimum height, 6px radius; one ambe",
+  "surfaceTreatment": "Cards are one tone step of fill (#182530) on the ground with",
+  "backgroundTexture": "None. The petrol ground stays flat; the pad glow when playin",
+  "dataDisplay": "The grid is the data display: track rows in their own hue, s",
+  "iconLanguage": "Play, pause, save and download as simple 2px-stroke glyphs d",
+  "sectionSequence": [
+    "tool-deck",
+    "how-it-works",
+    "drum-patterns",
+    "kits-and-license",
+    "faq"
+  ],
+  "density": "comfortable",
+  "motion": "responsive",
+  "motionMotifs": [
+    "Pad press: 100ms scale-down then release, state change eased",
+    "Playhead column sweeps at tempo, active pads pulse once per",
+    "Sections rise 8px on first scroll into view; all motion rest"
+  ],
+  "typeScale": 1.4,
+  "headingWeight": 400,
+  "headingCase": "none",
+  "contentMeasure": 66,
+  "maxWidth": 1200,
+  "colors": {
+    "background": "#101a22",
+    "surface": "#182530",
+    "text": "#ede8dd",
+    "accent": "#ffb524",
+    "secondary": "#5bbfa8",
+    "gradient": {
+      "angle": 165,
+      "from": "#2d2d22",
+      "to": "#584923"
+    },
+    "font": "'Sora', 'Segoe UI', sans-serif",
+    "headingFont": "'Anton', 'Arial Narrow', sans-serif"
+  },
+  "variantDefaults": {
+    "hero": "Anton display at clamp(52px,5.6vw,88px) over the petrol fiel",
+    "cards": "surface-fill cards with 28px padding, equal heights in a row"
+  },
+  "aestheticDirection": "lit-pad stage: deep petrol ground, amber pad leds, condensed",
+  "customDialect": {
+    "space": {
+      "related": 0.9,
+      "group": 1.1,
+      "section": 1.2
+    },
+    "headingTracking": "0.01em",
+    "displayFloorBoost": 1.1,
+    "textureOpacity": 0,
+    "motion": {
+      "duration": 0.8,
+      "distance": 0.8,
+      "ease": "cubic-bezier(0.3,0,0.2,1)"
+    }
+  },
+  "firstScreenBrief": "",
+  "brandVoice": {
+    "headline": "Your first beat is already loaded.",
+    "lede": "Tap the grid, set BPM and swing, and export your beat as a WAV — free, no sign up."
+  },
+  "signatureObject": "",
+  "subjectInventory": []
+},
+  "composition": {
+  "root": {
+    "type": "shell",
+    "children": [
+      {
+        "type": "nav"
+      },
+      {
+        "type": "row",
+        "children": [
+          {
+            "type": "group",
+            "span": 4,
+            "children": [
+              {
+                "type": "hero",
+                "variant": "oversized condensed display name over the petrol field, one",
+                "emphasis": "lead"
+              },
+              {
+                "type": "actions",
+                "variant": "two quiet text links under the lede: start hint and Creator"
+              }
+            ]
+          },
+          {
+            "type": "group",
+            "span": 8,
+            "children": [
+              {
+                "type": "tool",
+                "variant": "hardware pad deck: transport row, pad grid and groove contro",
+                "capability": "grid-play"
+              },
+              {
+                "type": "tool",
+                "variant": "the deck's export shelf: one Export WAV action on the same c",
+                "capability": "export-wav"
+              },
+              {
+                "type": "tool",
+                "variant": "the deck's save shelf: Save, Download project, Open and the",
+                "capability": "save-open"
+              },
+              {
+                "type": "statusStrip",
+                "variant": "one-line hint under the deck",
+                "label": "first-visit tooltip / saved note",
+                "emphasis": "quiet"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "row",
+        "children": [
+          {
+            "type": "steps",
+            "variant": "four numbered moves, plain sequence at text size",
+            "source": "how-it-works",
+            "span": 7
+          },
+          {
+            "type": "media",
+            "label": "studio photo beside the steps",
+            "span": 5
+          }
+        ]
+      },
+      {
+        "type": "row",
+        "children": [
+          {
+            "type": "cards",
+            "variant": "four pattern feels as named cards with their BPM hints",
+            "source": "drum-patterns",
+            "span": 7
+          },
+          {
+            "type": "media",
+            "label": "drummer hands photo",
+            "span": 5
+          }
+        ]
+      },
+      {
+        "type": "row",
+        "children": [
+          {
+            "type": "prose",
+            "source": "kits-and-license",
+            "span": 7
+          },
+          {
+            "type": "media",
+            "label": "studio monitors photo",
+            "span": 5
+          }
+        ]
+      },
+      {
+        "type": "faq"
+      },
+      {
+        "type": "footer"
+      }
+    ]
+  }
+},
+  "routeCompositions": {
+  "/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 4,
+              "children": [
+                {
+                  "type": "hero",
+                  "variant": "oversized condensed display name over the petrol field, one",
+                  "emphasis": "lead"
+                },
+                {
+                  "type": "actions",
+                  "variant": "two quiet text links under the lede: start hint and Creator"
+                }
+              ]
+            },
+            {
+              "type": "group",
+              "span": 8,
+              "children": [
+                {
+                  "type": "tool",
+                  "variant": "hardware pad deck: transport row, pad grid and groove contro",
+                  "capability": "grid-play"
+                },
+                {
+                  "type": "tool",
+                  "variant": "the deck's export shelf: one Export WAV action on the same c",
+                  "capability": "export-wav"
+                },
+                {
+                  "type": "tool",
+                  "variant": "the deck's save shelf: Save, Download project, Open and the",
+                  "capability": "save-open"
+                },
+                {
+                  "type": "statusStrip",
+                  "variant": "one-line hint under the deck",
+                  "label": "first-visit tooltip / saved note",
+                  "emphasis": "quiet"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "steps",
+              "variant": "four numbered moves, plain sequence at text size",
+              "source": "how-it-works",
+              "span": 7
+            },
+            {
+              "type": "media",
+              "label": "studio photo beside the steps",
+              "span": 5
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "cards",
+              "variant": "four pattern feels as named cards with their BPM hints",
+              "source": "drum-patterns",
+              "span": 7
+            },
+            {
+              "type": "media",
+              "label": "drummer hands photo",
+              "span": 5
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "prose",
+              "source": "kits-and-license",
+              "span": 7
+            },
+            {
+              "type": "media",
+              "label": "studio monitors photo",
+              "span": 5
+            }
+          ]
+        },
+        {
+          "type": "faq"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/pricing/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero",
+          "variant": "short headline and one lede, no price in the hero",
+          "emphasis": "lead"
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "cards",
+              "variant": "two plan cards side by side, Free and Creator; Creator highl",
+              "source": "plans",
+              "span": 8
+            },
+            {
+              "type": "media",
+              "label": "home-studio photo",
+              "span": 4
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "variant": "one comparison table, plan differences only",
+          "source": "compare",
+          "mobilePresentation": "cards"
+        },
+        {
+          "type": "prose",
+          "source": "trust",
+          "emphasis": "quiet"
+        },
+        {
+          "type": "faq"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/contact/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero",
+          "emphasis": "lead"
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "cards",
+              "variant": "four message kinds, each listing what to include",
+              "source": "what-to-write",
+              "span": 6
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "source": "limits",
+          "emphasis": "quiet"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/privacy/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero",
+          "emphasis": "lead"
+        },
+        {
+          "type": "prose",
+          "source": "collected"
+        },
+        {
+          "type": "prose",
+          "source": "processors"
+        },
+        {
+          "type": "prose",
+          "source": "retention"
+        },
+        {
+          "type": "prose",
+          "source": "rights"
+        },
+        {
+          "type": "prose",
+          "source": "free-tier"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/terms/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero",
+          "emphasis": "lead"
+        },
+        {
+          "type": "prose",
+          "source": "acceptable-use"
+        },
+        {
+          "type": "prose",
+          "source": "ownership"
+        },
+        {
+          "type": "prose",
+          "source": "warranty"
+        },
+        {
+          "type": "prose",
+          "source": "subscriptions"
+        },
+        {
+          "type": "prose",
+          "source": "independence"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/refunds/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero",
+          "emphasis": "lead"
+        },
+        {
+          "type": "prose",
+          "source": "cancelling"
+        },
+        {
+          "type": "prose",
+          "source": "refunds-policy"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  }
+},
+  "capabilities": [],
+  "toolSpecs": [
+  {
+    "id": "grid-play",
+    "title": "Step sequencer",
+    "jtbd": "Render a 16-step by 8-track grid with a demo beat preloaded; tapping a cell toggles that sound on that step; Play loops the pattern on the Web Audio clock with BPM 60-240, swing 0-60%, per-step velocity and a triplet mode.",
+    "inputs": [
+      {
+        "id": "bpm",
+        "kind": "number",
+        "label": "BPM",
+        "required": true
+      },
+      {
+        "id": "swing",
+        "kind": "number",
+        "label": "Swing %"
+      },
+      {
+        "id": "kit",
+        "kind": "select",
+        "label": "Kit",
+        "required": true,
+        "options": [
+          {
+            "value": "acoustic",
+            "label": "Acoustic"
+          },
+          {
+            "value": "synth",
+            "label": "Synth"
+          }
+        ]
+      }
+    ],
+    "output": {
+      "label": "Playing loop",
+      "description": "The pattern loops audibly; each step is a button [data-step] with aria-pressed, rows carry [data-row], the transport is [data-tool=play], triplet toggle [data-tool=triplet], and a playhead column mark"
+    },
+    "acceptance": [
+      {
+        "id": "demo-beat-plays",
+        "given": {},
+        "expect": [],
+        "actions": [
+          {
+            "do": "click",
+            "target": "[data-tool=play]"
+          },
+          {
+            "do": "expect-audio"
+          },
+          {
+            "do": "wait",
+            "ms": 500
+          },
+          {
+            "do": "assert-count",
+            "target": "[data-step][aria-pressed=true]",
+            "min": 8
+          }
+        ],
+        "steps": [
+          "s1",
+          "s2"
+        ]
+      },
+      {
+        "id": "tap-four-on-the-floor",
+        "given": {
+          "bpm": "120"
+        },
+        "expect": [
+          {
+            "kind": "contains",
+            "value": "120 BPM"
+          }
+        ],
+        "actions": [
+          {
+            "do": "type",
+            "target": "[data-input=bpm]",
+            "text": "120"
+          },
+          {
+            "do": "click",
+            "target": "[data-row=kick] [data-step]",
+            "nth": [
+              0,
+              4,
+              8,
+              12
+            ]
+          },
+          {
+            "do": "assert-count",
+            "target": "[data-row=kick] [data-step][aria-pressed=true]",
+            "min": 4,
+            "max": 4
+          },
+          {
+            "do": "click",
+            "target": "@primary"
+          },
+          {
+            "do": "expect-audio"
+          }
+        ],
+        "steps": [
+          "s2",
+          "s3"
+        ]
+      },
+      {
+        "id": "triplet-mode",
+        "given": {},
+        "expect": [],
+        "actions": [
+          {
+            "do": "click",
+            "target": "[data-tool=triplet]"
+          },
+          {
+            "do": "assert-attr",
+            "target": "[data-tool=triplet]",
+            "attr": "aria-pressed",
+            "equals": "true"
+          }
+        ]
+      },
+      {
+        "id": "bpm-out-of-range",
+        "given": {
+          "bpm": "500"
+        },
+        "expect": [
+          {
+            "kind": "contains",
+            "value": "between 60 and 240"
+          }
+        ],
+        "actions": [
+          {
+            "do": "type",
+            "target": "[data-input=bpm]",
+            "text": "500"
+          },
+          {
+            "do": "click",
+            "target": "@primary"
+          }
+        ],
+        "expectedState": "error"
+      }
+    ],
+    "execution": "client",
+    "privacy": "in-browser",
+    "privacyNote": "Scheduling runs on the visitor's Web Audio clock with a lookahead scheduler; kit samples are loaded from this site's own files and nothing is uploaded."
+  },
+  {
+    "id": "export-wav",
+    "title": "Export WAV",
+    "jtbd": "Export: render the current pattern to a 16-bit WAV file entirely in the visitor's browser with OfflineAudioContext and download it; the file matches the pattern length and needs no account.",
+    "inputs": [],
+    "output": {
+      "label": "beat.wav",
+      "description": "A 16-bit WAV download of the current pattern; the export button is [data-tool=export]."
+    },
+    "acceptance": [
+      {
+        "id": "export-demo",
+        "given": {},
+        "expect": [],
+        "actions": [
+          {
+            "do": "click",
+            "target": "Export WAV"
+          },
+          {
+            "do": "download",
+            "target": "Export WAV",
+            "minBytes": 10000,
+            "type": "wav",
+            "minSeconds": 1
+          }
+        ],
+        "steps": [
+          "s1",
+          "s3"
+        ]
+      },
+      {
+        "id": "export-custom-pattern",
+        "given": {},
+        "expect": [],
+        "actions": [
+          {
+            "do": "click",
+            "target": "[data-row=kick] [data-step]",
+            "nth": [
+              0,
+              4
+            ]
+          },
+          {
+            "do": "click",
+            "target": "Export WAV"
+          },
+          {
+            "do": "download",
+            "target": "Export WAV",
+            "minBytes": 10000,
+            "type": "wav",
+            "minSeconds": 1
+          }
+        ]
+      }
+    ],
+    "execution": "client",
+    "privacy": "in-browser",
+    "privacyNote": "Rendering happens in OfflineAudioContext on the visitor's device; no audio is ever sent to a server."
+  },
+  {
+    "id": "save-open",
+    "title": "Save and open project",
+    "jtbd": "Save: store the project (grid, kit, BPM, swing, velocities) in browser storage and as a downloaded project file; Open restores it exactly and autosave recovers the last session with no account.",
+    "inputs": [
+      {
+        "id": "project-file",
+        "kind": "file",
+        "label": "Project file",
+        "required": true,
+        "typical": {
+          "kind": "document",
+          "profile": "a small JSON project file under 10 KB saved from this tool"
+        }
+      }
+    ],
+    "output": {
+      "label": "Saved project",
+      "description": "A .json project file download ([data-tool=save-project]) plus a visible saved-on-this-device status [data-tool=save-status]; Open ([data-tool=open]) restores grid, kit, BPM, swing and velocities from"
+    },
+    "acceptance": [
+      {
+        "id": "autosave-note",
+        "given": {},
+        "expect": [],
+        "actions": [
+          {
+            "do": "click",
+            "target": "[data-row=kick] [data-step]",
+            "nth": [
+              2
+            ]
+          },
+          {
+            "do": "wait",
+            "ms": 400
+          },
+          {
+            "do": "assert-text",
+            "target": "[data-tool=save-status]",
+            "contains": "saved on this device"
+          }
+        ],
+        "steps": [
+          "s4"
+        ]
+      },
+      {
+        "id": "open-restores-project",
+        "given": {},
+        "expect": [
+          {
+            "kind": "contains",
+            "value": "96"
+          },
+          {
+            "kind": "contains",
+            "value": "Acoustic"
+          }
+        ],
+        "actions": [
+          {
+            "do": "click",
+            "target": "[data-tool=open]"
+          },
+          {
+            "do": "wait",
+            "ms": 400
+          }
+        ],
+        "files": {
+          "project-file": {
+            "base64": "eyJicG06OzYsInN0ZXBzIjobImtpY2siOlswLDQsOCwsMTJdfX0=",
+            "mimeType": "application/json",
+            "name": "demo-project.json"
+          }
+        }
+      },
+      {
+        "id": "open-rejects-non-project",
+        "given": {},
+        "expect": [
+          {
+            "kind": "contains",
+            "value": "not a Beatmaker project"
+          }
+        ],
+        "actions": [
+          {
+            "do": "upload",
+            "target": "project-file",
+            "fixture": "text-csv"
+          },
+          {
+            "do": "click",
+            "target": "[data-tool=open]"
+          }
+        ],
+        "expectedState": "error"
+      }
+    ],
+    "execution": "client",
+    "privacy": "in-browser",
+    "privacyNote": "Projects live in the visitor's browser storage and as a downloaded file; nothing is uploaded. The project file format is JSON with kit, bpm, swing, triplet and a steps map."
+  }
+],
+  "runtimeRequirements": {"requiresCapability":true,"requiredCapabilityOperations":[],"toolPromises":["Render a 16-step by 8-track grid with a demo beat preloaded; tapping a cell toggles that sound on that step; Play loops the pattern on the Web Audio clock with BPM 60-240, swing 0-60%, per-step velocity and a triplet mode.","Export: render the current pattern to a 16-bit WAV file entirely in the visitor's browser with OfflineAudioContext and download it; the file matches the pattern length and needs no account.","Save: store the project (grid, kit, BPM, swing, velocities) in browser storage and as a downloaded project file; Open restores it exactly and autosave recovers the last session with no account."],"requiresAuth":true,"requiresBilling":false},
+  "publicSalesAllowed": false,
+  "freeFirstLaunch": {"reason":"no_domain","deferred":["own_domain","google_sign_in","payment_platform"]},
+  "runtimePrivacy": {"analytics":"aggregate","requiresConsent":false},
+  "demandSelectionHash": "b4811fa9ac36b53243f6ff7b2eb4606c29b61a24618b9f332cdb39676fa5d4b1",
+  "assetPlan": [
+  {
+    "path": "/images/hero-pads.jpg",
+    "subject": "Hands playing a drum machine or pad controller, close up, in dim studio light",
+    "purpose": "",
+    "alt": "Close-up of hands playing the pads of a drum machine in dim studio light",
+    "source": "https://images.pexels.com/photos/8132547/pexels-photo-8132547.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+    "sourcePage": "https://www.pexels.com/photo/a-person-playing-a-synthesizer-8132547/",
+    "license": "pexels-license",
+    "attribution": "Anna Pou via Pexels",
+    "kind": "decorative",
+    "role": "hero-subject",
+    "route": "/",
+    "sectionId": null,
+    "recordKey": null,
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null,
+    "treatment": "Cut into a tall rounded panel set beside the how-it-works steps, with a slight cool wash so it sits inside the petrol palette while the amber of the pads stays",
+    "caption": "Finger drumming on hardware pads — the same tap-to-play motion the grid below uses."
+  },
+  {
+    "path": "/images/studio-night.jpg",
+    "subject": "A small home music studio at night, laptop and speakers lit warm",
+    "purpose": "",
+    "alt": "A small home studio at night with a laptop and studio speakers lit warm",
+    "source": "https://images.pexels.com/photos/19841880/pexels-photo-19841880.png?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+    "sourcePage": "https://www.pexels.com/photo/musician-working-on-laptop-19841880/",
+    "license": "pexels-license",
+    "attribution": "Neil Yonamine via Pexels",
+    "kind": "decorative",
+    "role": "section-media",
+    "route": "/",
+    "sectionId": "how-it-works",
+    "recordKey": null,
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null,
+    "treatment": "Rounded landscape panel under the steps, cool-graded to the palette, no overlay text"
+  },
+  {
+    "path": "/images/drum-hands.jpg",
+    "subject": "A drummer's hands on a kit, sticks mid-motion",
+    "purpose": "",
+    "alt": "A drummer's hands and sticks in motion over a drum kit",
+    "source": "https://images.pexels.com/photos/8133322/pexels-photo-8133322.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+    "sourcePage": "https://www.pexels.com/photo/a-person-in-green-and-brown-camouflage-jacket-holding-a-drum-stick-8133322/",
+    "license": "pexels-license",
+    "attribution": "Anna Pou via Pexels",
+    "kind": "decorative",
+    "role": "section-media",
+    "route": "/",
+    "sectionId": "drum-patterns",
+    "recordKey": null,
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null,
+    "treatment": "Rounded panel beside the pattern cards, cropped to the hands so the motion reads first"
+  },
+  {
+    "path": "/images/monitors-desk.jpg",
+    "subject": "Studio monitor speakers on a desk beside a keyboard",
+    "purpose": "",
+    "alt": "Studio monitor speakers standing on a desk beside a MIDI keyboard",
+    "source": "https://images.pexels.com/photos/11044640/pexels-photo-11044640.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+    "sourcePage": "https://www.pexels.com/photo/black-speakers-near-a-computer-screen-on-a-wooden-desk-11044640/",
+    "license": "pexels-license",
+    "attribution": "John Taran via Pexels",
+    "kind": "decorative",
+    "role": "section-media",
+    "route": "/",
+    "sectionId": "kits-and-license",
+    "recordKey": null,
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null,
+    "treatment": "Rounded panel set level with the license text, cool grade, quiet presence"
+  },
+  {
+    "path": "/images/pricing-desk.jpg",
+    "subject": "A tidy home studio desk with headphones resting on a laptop",
+    "purpose": "",
+    "alt": "A home studio desk with headphones resting on a closed laptop",
+    "source": "https://images.pexels.com/photos/37355141/pexels-photo-37355141.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+    "sourcePage": "https://www.pexels.com/photo/professional-podcast-recording-studio-setup-37355141/",
+    "license": "pexels-license",
+    "attribution": "Jakub Zerdzicki via Pexels",
+    "kind": "decorative",
+    "role": "section-media",
+    "route": "/pricing/",
+    "sectionId": "plans",
+    "recordKey": null,
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null,
+    "treatment": "Narrow vertical panel beside the plan cards, cool grade, never wider than the cards' column"
+  },
+  {
+    "path": "/images/entities/price-row.svg",
+    "subject": "Monthly price",
+    "purpose": "",
+    "alt": "Monthly price",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "price-row",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/kits-row.svg",
+    "subject": "Kits",
+    "purpose": "",
+    "alt": "Kits",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "kits-row",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/certs-row.svg",
+    "subject": "Commercial licence certificates",
+    "purpose": "",
+    "alt": "Commercial licence certificates",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "certs-row",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/core-row.svg",
+    "subject": "WAV export and project saving",
+    "purpose": "",
+    "alt": "WAV export and project saving",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "core-row",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/keep-row.svg",
+    "subject": "Kept after cancelling",
+    "purpose": "",
+    "alt": "Kept after cancelling",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "keep-row",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  }
+],
+  "recipeCss": ":root{--background:#101a22;--surface:#182530;--surface-raised:#1e2e3a;--text:#ede8dd;--text-quiet:#a8b0ac;--accent:#ffb524;--on-accent:#231a05;--track-kick:#ffb524;--track-snare:#f2695c;--track-hat:#5bbfa8;--track-perc:#6a9fd8;--radius:10px;--radius-small:6px;--measure:66ch;--step:13px;--body:17px;--sub:21px;--title:30px;--display:clamp(56px,7vw,104px)}html{background:var(--background);color:var(--text);font-family:'Sora','Segoe UI',sans-serif;font-size:var(--body);line-height:1.6}body{margin:0}h1,h2,h3,.display{font-family:'Anton','Arial Narrow',sans-serif;font-weight:400;letter-spacing:.01em;line-height:1.05}.display{font-size:var(--display)}h2{font-size:var(--title)}h3{font-size:var(--sub)}a{color:var(--accent)}:focus-visible{outline:3px solid var(--accent);outline-offset:2px}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}.card{background:var(--surface);border-radius:var(--radius);padding:28px}.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 22px;border-radius:var(--radius-small);border:2px solid transparent;font:inherit;cursor:pointer;transition:background .15s ease,color .15s ease}.btn-primary{background:var(--accent);color:var(--on-accent)}.btn-primary:hover{background:#ffc14d}.btn-primary:active{background:#e09c12}.btn-primary[aria-disabled=true]{background:#5d5232;color:#b8ad91;cursor:not-allowed}.btn-secondary{background:transparent;color:var(--text);border-color:#4a5a64}.btn-secondary:hover{border-color:var(--accent);color:var(--accent)}.btn:disabled{opacity:.45;cursor:not-allowed}input,select,textarea{font:inherit;background:var(--surface-raised);color:var(--text);border:1.5px solid #4a5a64;border-radius:var(--radius-small);padding:10px 12px;min-height:44px}input:hover,select:hover,textarea:hover{border-color:#77888f}input[type=range]{accent-color:var(--accent);border:0;padding:0}.deck{background:var(--surface);border-radius:var(--radius);padding:24px}.pad{width:100%;aspect-ratio:1;min-height:36px;border:0;border-radius:6px;background:#243642;cursor:pointer;transition:background .1s ease,transform .1s ease}.pad:hover{background:#31495a}.pad[aria-pressed=true]{background:var(--track-color,var(--accent));box-shadow:0 0 10px rgba(255,181,36,.35)}.pad:active{transform:scale(.94)}.pad.playhead{outline:2px solid rgba(237,232,221,.5);outline-offset:-2px}.transport [data-state=playing] [data-tool=play]{color:var(--accent)}",
+  "qualityContractVersion": "site-factory-v2.1@2.1.0",
+  "runtimeCapabilityTruth": {
+  "executableCapabilityIds": [
+    "grid-play",
+    "export-wav",
+    "save-open"
+  ],
+  "authE2E": false,
+  "billingE2E": false,
+  "backendMode": "WORKER_REQUIRED"
+},
+  "fontLinks": ["https://fonts.googleapis.com/css2?family=Sora:wght@400;700&display=swap","https://fonts.googleapis.com/css2?family=Anton&display=swap"],
+  "ogImage": "/images/hero-pads.jpg",
+  "brandLogo": "/brand/logo.svg",
+  "footerGroups": [
+  {
+    "title": "Product",
+    "links": [
+      {
+        "label": "Beat maker",
+        "href": "/"
+      },
+      {
+        "label": "Pricing",
+        "href": "/pricing/"
+      }
+    ]
+  },
+  {
+    "title": "Support",
+    "links": [
+      {
+        "label": "Contact",
+        "href": "/contact/"
+      },
+      {
+        "label": "Refunds",
+        "href": "/refunds/"
+      }
+    ]
+  },
+  {
+    "title": "Legal",
+    "links": [
+      {
+        "label": "Privacy",
+        "href": "/privacy/"
+      },
+      {
+        "label": "Terms",
+        "href": "/terms/"
+      }
+    ]
+  }
+],
+  "footerNote": "Beatmaker is an independent tool and is not affiliated with, endorsed by or sponsored by any sample library, DAW vendor or AI music service. Free kits are licensed for non-commercial use; see the terms page for each kit's licence.",
+  "analyticsTags": {
+    "clarity": "zl4gzdtang",
+    "cloudflare": "06d3efbb143749bd97862627299161f1",
+    "plausible": {
+      "src": "https://plausible.shipsolo.io/js/script.js",
+      "domain": "aibeatmaker.org"
+    }
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "title": "Contact Beatmaker",
+  "description": "Write to Beatmaker about a result that looks wrong, a licence or billing question, a privacy request, or a missing feature. Every message is read by the site's owner.",
+  "h1": "Contact Beatmaker",
+  "heroText": "Write through the form on this page; the site's owner reads every message. Include the details listed for your kind of message so it can be acted on without a follow-up.",
+  "ctas": [
+    {
+      "label": "Back to the beat maker",
+      "href": "/",
+      "primary": false
+    },
+    {
+      "label": "Pricing",
+      "href": "/pricing/",
+      "primary": false
+    },
+    {
+      "label": "Refunds",
+      "href": "/refunds/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-to-write",
+      "title": "What to write about",
+      "body": "One place for each kind of message:",
+      "items": [
+        {
+          "title": "A result that looks wrong",
+          "body": "Say the tempo, kit and pattern you used and what you expected to hear. The exported WAV or a screenshot helps pin it down fastest."
+        },
+        {
+          "title": "A licence or billing question",
+          "body": "Include the email address on your Stripe receipt so the subscription can be found. What a certificate covers is also answered on the terms page."
+        },
+        {
+          "title": "A privacy or deletion request",
+          "body": "Ask to have the payment records tied to your subscription deleted and you will get a confirmation once it is done. Free-tier projects were only ever on your device."
+        },
+        {
+          "title": "A missing feature",
+          "body": "Describe what you tried to do and where the tool got in the way. The clearest requests shape what gets built next."
+        }
+      ]
+    },
+    {
+      "id": "limits",
+      "title": "What this site cannot help with",
+      "body": "Beatmaker does not give music-production lessons, clear samples you found elsewhere, or step into disputes with other platforms or distributors. For licence questions about this site's own kits, the terms page is the authority."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Contact Beatmaker",
+    "url": "https://aibeatmaker.org/contact/"
+  }
+}

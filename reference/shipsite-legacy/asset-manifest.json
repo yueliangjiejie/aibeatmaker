@@ -1,0 +1,16 @@
+{
+  "available": [
+    "/images/drum-hands.jpg",
+    "/images/hero-pads.jpg",
+    "/images/monitors-desk.jpg",
+    "/images/pricing-desk.jpg",
+    "/images/studio-night.jpg",
+    "/images/vision-manifest.json",
+    "/images/entities/price-row.svg",
+    "/images/entities/kits-row.svg",
+    "/images/entities/certs-row.svg",
+    "/images/entities/core-row.svg",
+    "/images/entities/keep-row.svg"
+  ],
+  "missing": []
+}
