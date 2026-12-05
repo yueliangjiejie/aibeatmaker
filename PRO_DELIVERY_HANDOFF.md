@@ -1,0 +1,111 @@
+# Pro delivery repair — 2026-12-05
+
+## Scope and release boundary
+
+This repairs the existing Waffo/license delivery path. Email-account/Watcha PR #3
+and the approved $2.99 offer PR #4 remain separate drafts. New purchase links on
+the site are paused until provider checkout, email receipt and activation are
+tested. Existing signed receipt keys and Free features remain supported.
+
+The owner authorized a read-only check of their logged-in Waffo page. Observed:
+
+- Store: `STO_5K5hEBAM856KvbzUxr7V07` (Aibeatmaker).
+- Product: `PROD_5wIUaT3uSFPgAfwi9f5jnb`, **Beatmaker Pro — Lifetime**.
+- Production, one-time, USD 19.00. No merchant price was changed.
+
+## Implemented
+
+- The input accepts up to 2,048 characters, matching the bounded server check;
+  license fields are masked for Clarity. The original 80-character limit could
+  not accept the issued format.
+- Both Pro kits are in the per-track catalog and survive saved-state, share and
+  undo/redo restoration. Unknown voices and invalid steps remain rejected.
+- A saved/shared project retains paid voice data, while unverified Free playback
+  renders the corresponding free voice without rewriting that project.
+- Pro stores its receipt key locally and verifies online on restore, focus,
+  relevant actions and periodically while visible. A local `pro=1` marker alone
+  does not restore entitlement. Network failure downgrades paid execution while
+  retaining the recovery key and saved projects; reconnecting can restore Pro.
+- Correctly signed historical keys are imported into durable license records.
+  Older customers may need to paste their receipt key once after this update.
+- Waffo callbacks retain RSA-SHA256 verification over the original body, the
+  official 45-minute past window and a tight 60-second future-skew window.
+- Configured store, USD currency and merchant-owned product metadata/name are
+  checked. The official SDK does not guarantee a `productId` webhook field, so
+  the implementation does not invent one. If present,
+  `productMetadata.beatmaker_product_id` must match the configured product ID;
+  otherwise the verified exact product name is used with the store ID.
+- Successful payment state, positive charge and an explicit subtotal-version
+  allowlist are required. Validate subtotal rather than assuming a tax-inclusive
+  charge equals the advertised price. Production allows 19.00 only; tests also
+  cover an explicitly configured 2.99 version for the later price rollout.
+- Durable orders/events, atomic event/order identity checks, delivery leases,
+  stable per-order keys and Resend idempotency replace best-effort Cache API
+  deduplication. A failed email remains retryable. Refund tombstones prevent
+  replay or out-of-order purchase callbacks from reactivating refunded orders.
+- First verification is recorded; successful refunds revoke associated order
+  keys. Standalone manually issued keys can be revoked by their hash through
+  authorized database operations; they do not magically acquire an order link.
+- Privacy and terms describe local key storage, verification, delivery records
+  and Resend. Unsupported mastered-audio/unlimited-capacity/future-kit claims
+  are removed from the pricing copy. No secret values were read or changed.
+- CSP, static routing, license signing secret/format and unrelated code remain
+  intact. Pure browser synthesis is not tamper-proof server-side DRM.
+
+## Database and release procedure
+
+`LICENSE_DB` reuses the existing `beatmaker-production` database
+`e77fb434-e445-41b7-99fc-8db15e534eaa`. It is not the separate ShipSite preview
+database. `migrations/license/0001_pro_delivery.sql` only adds
+`pro_license_orders`, `pro_license_keys`, `pro_license_events` and an index.
+Existing contact, analytics and migration tables must remain intact.
+
+1. Run `node tests/pro-delivery.mjs` and
+   `node --experimental-sqlite tests/license-delivery.mjs`.
+2. Run `bash build.sh` and the existing 40-page SEO gate.
+3. Dry-run the Worker with the installed Wrangler. Run
+   `tests/license-runtime.mjs <bundle/index.js>` with Miniflare available via
+   `NODE_PATH` from that Wrangler's dependency directory. The test uses the
+   installed official v4 configuration adapter and an inline bundle to avoid
+   this environment's scriptPath loading failure.
+4. Apply the additive SQL file to the verified production database, and verify
+   the old tables plus the three new tables by name (no buyer data dump).
+5. Commit/push/review; deploy the canonical root Worker `aibeatmaker`, preserving
+   existing secrets and unrelated dashboard variables. Check the production
+   HTML, current hashed app.js, API rejection behavior, CSP and deep links.
+
+## Tests and remaining acceptance
+
+Automated frontend tests exercise full-key input, both Pro-kit round trips,
+invalid imports, receipt-key persistence, revocation, network recovery and the
+Free/Pro audio boundary. Lifecycle tests use real RSA/HMAC and SQLite with
+outbound email mocked. The workerd/real D1 runtime test covers legacy restore,
+purchase, duplicate callbacks, email payload, refund and replay prevention.
+These tests generate only local fixture signatures, never production keys.
+
+Before restoring purchases, still verify:
+
+- The merchant's production webhook URL and enabled event list include the
+  canonical endpoint and `order.completed` / `refund.succeeded`.
+- A provider-supported test transaction and a real mailbox delivery, followed
+  by full-key browser activation and restore in a second browser.
+- Provider retries/refunds and the intended partial-refund policy. The current
+  implementation revokes an order on any successful refund; do not assume that
+  an absent refund amount means “not refunded.”
+- Restore the website purchase link only after these checks. A 200 response,
+  local fixture event or merchant API connection is not payment acceptance.
+- Reconcile PR #3/#4 with this module and migration; they must not reintroduce
+  stateless verification, the 80-character input or old paid-voice catalogs.
+
+The provider's idempotency window is 24 hours. Persistent delivery state avoids
+ordinary later duplicates, and retries use the same key/message. A crash after
+the provider sends but before the database confirms delivery can still require
+operator reconciliation; do not promise exactly-once external email forever.
+
+## Primary references
+
+- [Waffo official webhook schema](https://github.com/waffo-com/waffo-pancake-sdk-go/blob/main/types.go)
+- [Waffo webhook guide](https://github.com/waffo-com/waffo-pancake-sdk-go/blob/main/docs/webhook-guide.md)
+- [Cloudflare D1 batch transactions](https://developers.cloudflare.com/d1/worker-api/d1-database/#batch)
+- [Workers timing-safe comparison](https://developers.cloudflare.com/workers/examples/protect-against-timing-attacks/)
+- [Resend idempotency](https://resend.com/docs/dashboard/emails/idempotency-keys)

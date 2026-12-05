@@ -23,6 +23,10 @@ const proKits = {
 Object.assign(soundKits, proKits);
 const PRO_KITS = new Set(Object.keys(proKits));
 const PRO_VOICES = new Set(Object.values(proKits).flat());
+tracks.forEach((track, index) => track.sounds.push(...Object.values(proKits).map(voices => voices[index])));
+const PRO_KEY = 'aibeatmaker-pro';
+const PRO_LICENSE_KEY = 'aibeatmaker-license';
+let proEnabled = false;
 const beatTemplates = [
   { id: 'pocket-drifter', genre: 'hiphop', bpm: 88, energy: 'chill', swing: 10, kit: 'dusty', title: 'Pocket Drifter', changes: { kick: { remove: [7, 23], add: [14, 30] }, 'closed-hat': { remove: [6, 14, 22, 30], add: [3, 11, 19, 27] } } },
   { id: 'dusty-backbeat', genre: 'hiphop', bpm: 82, energy: 'chill', swing: 18, kit: 'dusty', title: 'Dusty Backbeat', changes: { kick: { remove: [10, 26], add: [6, 22] }, clap: { remove: [12, 28] }, perc: { add: [3, 19] } } },
@@ -63,6 +67,7 @@ let patternEdited = false;
 let timer;
 let currentStep = 0;
 let isPlaying = false;
+let startingPlayback = false;
 let energy = 'chill';
 let swing = 0;
 let history = [];
@@ -164,18 +169,22 @@ function renderGrid() {
     sound.className = 'track-sound';
     sound.setAttribute('aria-label', `${track.label} sound, select to preview`);
     track.sounds.forEach(label => {
-      const option = document.createElement('option'); option.value = label; option.textContent = label; option.selected = track.sound === label; sound.append(option);
+      const option = document.createElement('option'); option.value = label; option.textContent = PRO_VOICES.has(label) ? `${label} ✦ Pro` : label; option.selected = track.sound === label; sound.append(option);
     });
     sound.addEventListener('change', async () => {
+      try {
+        audioContext ||= new (window.AudioContext || window.webkitAudioContext)();
+        await audioContext.resume();
+      } catch { sound.value = track.sound; showStatus('Audio could not start. Please try again.'); return; }
+      if (PRO_VOICES.has(sound.value)) await refreshProAccess();
       if (PRO_VOICES.has(sound.value) && !isPro()) {
         sound.value = track.sound;
-        showStatus('That voice belongs to a Pro kit — unlock it with a $19 lifetime key.');
+        showStatus('This is a Pro sound. Verify your receipt key under Unlock Pro; reconnect if verification is unavailable.');
         licenseDialog.showModal();
         return;
       }
       pushHistory(); patternEdited = true; track.sound = sound.value; kitPreset.value = 'custom';
       clearTemplateSelection();
-      audioContext ||= new AudioContext(); await audioContext.resume();
       playSound(audioContext, track, audioContext.currentTime, track.volume / 100);
       trackTaskStart('sound_preview');
       trackEvent('Preview Sound');
@@ -289,6 +298,8 @@ function playNoise(context, now, { duration, frequency, gainValue, type = 'highp
 }
 
 function playSound(context, track, now, velocity = 1) {
+  // Preserve paid voices in saved/shared projects; Free playback uses its free voice.
+  if (PRO_VOICES.has(track.sound) && !isPro()) track = { ...track, sound: track.sounds[0] };
   if (track.id === 'kick') return playKick(context, now, track, velocity);
   if (track.id === 'snare') return playSnare(context, now, track, velocity);
   if (track.id === 'clap') return playNoise(context, now, { duration: 0.1, frequency: track.sound === 'Finger Snap' ? 2600 : track.sound === 'Arena Clap' ? 1200 : 1400, gainValue: (track.sound === 'Tape Clap' ? 0.11 : 0.14) * velocity, bursts: track.sound === 'Wide Clap' ? 5 : track.sound === 'Arena Clap' ? 6 : 3 });
@@ -351,12 +362,19 @@ async function togglePlayback() {
     showStatus('Playback paused.');
     return true;
   }
+  if (startingPlayback) return false;
+  startingPlayback = true;
+  playButton.disabled = true;
   try {
     audioContext ||= new (window.AudioContext || window.webkitAudioContext)();
     await audioContext.resume();
+    await refreshProAccess();
   } catch {
     showStatus('Audio could not start. Check browser audio settings and try again.');
     return false;
+  } finally {
+    startingPlayback = false;
+    playButton.disabled = false;
   }
   isPlaying = true;
   playButton.setAttribute('aria-pressed', 'true'); playButton.setAttribute('aria-label', 'Pause beat');
@@ -582,13 +600,14 @@ function serializeShare() {
   return btoa(binary);
 }
 
-function saveBeat() {
+async function saveBeat() {
+  await refreshProAccess();
   const beat = captureState();
   beat.id = `${Date.now()}`;
   const library = readSavedBeats();
   const maxSaves = isPro() ? Number.MAX_SAFE_INTEGER : 30;
   if (library.length >= maxSaves) {
-    showStatus('Free tier stores up to 30 beats — Pro saves without limit.');
+    showStatus('Free stores up to 30 beats. Restore Pro with your receipt key to remove this cap; browser storage limits still apply.');
     licenseDialog.showModal();
     return;
   }
@@ -700,9 +719,11 @@ function encodeWav(samples, sampleRate, bitsPerSample = 16) {
 
 async function downloadWav() {
   const button = document.querySelector('#download-wav');
+  if (button.disabled) return;
   button.disabled = true;
   showStatus('Rendering WAV…');
   try {
+    await refreshProAccess();
     const OfflineContext = window.OfflineAudioContext || window.webkitOfflineAudioContext;
     if (!OfflineContext) throw new Error('WAV export is not supported in this browser.');
     const sampleRate = 44100;
@@ -783,11 +804,12 @@ tempoNumber.addEventListener('change', () => { trackTaskStart('tempo'); patternE
 tempoPreset.addEventListener('change', () => { if (tempoPreset.value) { trackTaskStart('tempo'); patternEdited = true; setTempo(tempoPreset.value); showStatus(`${tempoPreset.selectedOptions[0].text} selected.`); } });
 swingInput.addEventListener('input', () => { trackTaskStart('swing'); patternEdited = true; setSwing(swingInput.value); });
 document.querySelectorAll('.energy').forEach(button => button.addEventListener('click', () => { trackTaskStart('energy'); patternEdited = true; setEnergyFromButton(button); }));
-kitPreset.addEventListener('change', () => {
+kitPreset.addEventListener('change', async () => {
+  if (PRO_KITS.has(kitPreset.value)) await refreshProAccess();
   if (PRO_KITS.has(kitPreset.value) && !isPro()) {
     const freeMatch = Object.entries(soundKits).find(([name, voices]) => !PRO_KITS.has(name) && tracks.every((track, index) => track.sound === voices[index]));
     kitPreset.value = freeMatch?.[0] || 'custom';
-    showStatus('808 Deluxe and Tape are Pro kits — unlock them with a $19 lifetime key.');
+    showStatus('808 Deluxe and Tape require a verified Pro license. Restore Pro with your receipt key.');
     licenseDialog.showModal();
     return;
   }
@@ -834,17 +856,39 @@ document.addEventListener('keydown', event => {
 });
 
 // ---- Pro license (stateless key verified by the Worker at /api/license/verify) ----
-const PRO_KEY = 'aibeatmaker-pro';
 const licenseDialog = document.querySelector('#license-dialog');
 const licenseKeyInput = document.querySelector('#license-key');
 const licenseStatus = document.querySelector('#license-status');
 const unlockButton = document.querySelector('#unlock-pro');
 const proChip = document.querySelector('#pro-chip');
 
-function isPro() { return localStorage.getItem(PRO_KEY) === '1'; }
+function isPro() { return proEnabled; }
 function setPro(value) {
-  localStorage.setItem(PRO_KEY, value ? '1' : '0');
+  proEnabled = value;
+  try { localStorage.setItem(PRO_KEY, value ? '1' : '0'); } catch { /* The current tab still works if storage is unavailable. */ }
   updateProUI();
+  renderGrid();
+}
+
+async function refreshProAccess() {
+  let key;
+  try { key = localStorage.getItem(PRO_LICENSE_KEY); } catch { return; }
+  if (!key) return;
+  try {
+    const response = await fetch('/api/license/verify', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ key }), signal: AbortSignal.timeout(8000) });
+    const result = await response.json();
+    if (key !== localStorage.getItem(PRO_LICENSE_KEY)) return;
+    setPro(response.ok && result.valid === true);
+    if (response.status === 401) {
+      localStorage.removeItem(PRO_LICENSE_KEY);
+      showStatus('This Pro license is no longer active. Your saved beats are safe; use your receipt key or contact support.');
+    } else if (!response.ok) {
+      showStatus('Pro verification is temporarily unavailable. Your saved beats are safe; retry when connected.');
+    }
+  } catch {
+    setPro(false);
+    showStatus('Pro could not be verified. Free features remain available; reconnect to restore Pro.');
+  }
 }
 
 function updateProUI() {
@@ -858,14 +902,16 @@ async function verifyLicense() {
   const key = licenseKeyInput.value.trim();
   licenseStatus.classList.remove('error');
   if (!key) { licenseStatus.textContent = 'Paste the license key from your email first.'; licenseStatus.classList.add('error'); return; }
+  if (key.length > 2048) { licenseStatus.textContent = 'That key is too long. Paste only the key from your receipt.'; licenseStatus.classList.add('error'); return; }
   licenseStatus.textContent = 'Verifying with the license server…';
   try {
-    const response = await fetch('/api/license/verify', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ key }) });
+    const response = await fetch('/api/license/verify', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ key }), signal: AbortSignal.timeout(8000) });
     const result = await response.json().catch(() => null);
     if (response.ok && result && result.valid === true) {
+      try { localStorage.setItem(PRO_LICENSE_KEY, key); } catch { /* Re-enter the receipt key next visit if storage is blocked. */ }
       setPro(true);
       licenseKeyInput.value = '';
-      licenseStatus.textContent = 'Pro unlocked — everything above is now yours, forever.';
+      licenseStatus.textContent = 'Pro unlocked in this browser. Keep your receipt key to restore it elsewhere.';
       trackEvent('Unlock Pro');
     } else {
       licenseStatus.textContent = 'That key is not valid. Check the email and try again.';
@@ -883,6 +929,9 @@ document.querySelector('#verify-license').addEventListener('click', verifyLicens
 licenseKeyInput.addEventListener('keydown', event => { if (event.key === 'Enter') verifyLicense(); });
 licenseDialog.addEventListener('close', () => { if (!licenseStatus.classList.contains('error')) { licenseStatus.textContent = ''; licenseKeyInput.value = ''; } });
 updateProUI();
+refreshProAccess();
+window.addEventListener('focus', refreshProAccess);
+setInterval(() => { if (document.visibilityState === 'visible') refreshProAccess(); }, 300000);
 
 if (!sharedBeatLoaded) {
   const template = beatTemplates.find(item => item.genre === genreInput.value) || beatTemplates[0];

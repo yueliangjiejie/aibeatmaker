@@ -12,6 +12,20 @@
     "binding": "ASSETS",
     "run_worker_first": true
   },
+  "d1_databases": [
+    {
+      "binding": "LICENSE_DB",
+      "database_name": "beatmaker-production",
+      "database_id": "e77fb434-e445-41b7-99fc-8db15e534eaa",
+      "migrations_dir": "migrations/license"
+    }
+  ],
+  "vars": {
+    "WAFFO_STORE_ID": "STO_5K5hEBAM856KvbzUxr7V07",
+    "WAFFO_PRODUCT_ID": "PROD_5wIUaT3uSFPgAfwi9f5jnb",
+    "WAFFO_PRODUCT_NAME": "Beatmaker Pro — Lifetime",
+    "WAFFO_ALLOWED_SUBTOTALS": "19.00"
+  },
   "send_email": [
     { "name": "EMAIL" }
   ]
