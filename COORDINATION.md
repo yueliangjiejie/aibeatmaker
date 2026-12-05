@@ -61,14 +61,20 @@ The same procedure applies when handing implementation back to Codex.
 - Cancelled pipeline `run_608de5a3-4a2`; subsequent status showed no active run.
 - Disabled schedule `djgrowth_prj_1239399b4736f5c8f25f917a`. Its original prompt
   explicitly instructed autonomous page edits, automatic merge and go-live.
+- Disabled `djconvert_track_prj_1239399b4736f5c8f25f917a`, which independently
+  instructed an automatic tracking-code repair followed by build/QA/go-live.
+  Its reported event-measurement issue remains a proposed Codex investigation;
+  cancelling this task does not mean the measurement issue was fixed.
 - Persisted this assignment in the primary ShipSite session summary and
   `contextSnapshot.collaborationAgreement`, not only a transient chat message.
 - Project-wide growth settings still reported `dailyEnabled=true` and
   `approval.mode=auto`. The settings API refused changes with `owner_only`:
-  the signed-in owner must turn off **Daily growth / 每日增长** at the top of
-  **Documents / 文档 → Growth plan / 增长计划**. Disabling one schedule does not
-  prove that this master setting cannot recreate it. Do not claim a complete
-  technical write-permission lock while this remains unresolved.
+  only the signed-in owner can change **Daily growth / 每日增长** at the top of
+  **Documents / 文档 → Growth plan / 增长计划**. The owner explicitly chose to
+  keep this master switch on. Respect that choice. Disabled individual tasks
+  do not prove that the platform cannot recreate them. ShipSite's requested
+  role remains read-only recommendations; do not claim a complete technical
+  write-permission lock while auto mode and connection access remain in place.
 - GitHub/Cloudflare connection access was not revoked. The assignment and
   schedule cancellation reduce conflicts; they are not a provider-level ACL.
 
