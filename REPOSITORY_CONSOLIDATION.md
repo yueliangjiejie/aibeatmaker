@@ -71,3 +71,19 @@ Validation for this consolidation: compare root production sources and clean
 build artifacts against the canonical base, run the existing SEO gate, verify
 the subtree against its source commit, and verify all archival refs remotely.
 These checks do not claim the archived Next.js app or its payments are ready.
+
+## Recorded consolidation validation
+
+- Clean root build: passed; existing SEO validation covered all 40 pages.
+- Production output comparison: 57 files, zero SHA-256 differences from the
+  clean canonical base `e6aa1ca840a737e9268802013ce75240b2f11893`.
+- Imported subtree equals original source tree
+  `4f6aff1397a9c574626ffb37069cfe7f9c631c33`.
+- The newly written coordination files pass `git diff --check`. The unchanged
+  legacy `components/native/registry.tsx` contains an existing extra blank line
+  at EOF; it is preserved so the subtree remains byte-identical.
+- The historical credential-pattern scan examined 174 text blobs with no
+  matches for the limited token/private-key patterns checked. This is not a
+  general security review of the archived application.
+- IndexNow submission failed in the local network environment. Build/SEO
+  validation succeeded; no search-submission or indexing success is claimed.
