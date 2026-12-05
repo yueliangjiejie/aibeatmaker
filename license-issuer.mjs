@@ -1,5 +1,5 @@
-// License key issuer for Beatmaker Pro. One key per sale, no database:
-// the Worker at /api/license/verify rechecks the HMAC signature at unlock time.
+// Manual license key issuer for Beatmaker Pro; it does not write the database.
+// The Worker verifies the signature and registers activation/revocation state.
 //
 // Usage:
 //   1. Create the signing secret once and store it in Cloudflare:
