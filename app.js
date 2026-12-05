@@ -67,6 +67,7 @@ let patternEdited = false;
 let timer;
 let currentStep = 0;
 let isPlaying = false;
+let startingPlayback = false;
 let energy = 'chill';
 let swing = 0;
 let history = [];
@@ -171,6 +172,10 @@ function renderGrid() {
       const option = document.createElement('option'); option.value = label; option.textContent = PRO_VOICES.has(label) ? `${label} ✦ Pro` : label; option.selected = track.sound === label; sound.append(option);
     });
     sound.addEventListener('change', async () => {
+      try {
+        audioContext ||= new (window.AudioContext || window.webkitAudioContext)();
+        await audioContext.resume();
+      } catch { sound.value = track.sound; showStatus('Audio could not start. Please try again.'); return; }
       if (PRO_VOICES.has(sound.value)) await refreshProAccess();
       if (PRO_VOICES.has(sound.value) && !isPro()) {
         sound.value = track.sound;
@@ -180,7 +185,6 @@ function renderGrid() {
       }
       pushHistory(); patternEdited = true; track.sound = sound.value; kitPreset.value = 'custom';
       clearTemplateSelection();
-      audioContext ||= new AudioContext(); await audioContext.resume();
       playSound(audioContext, track, audioContext.currentTime, track.volume / 100);
       trackTaskStart('sound_preview');
       trackEvent('Preview Sound');
@@ -358,13 +362,19 @@ async function togglePlayback() {
     showStatus('Playback paused.');
     return true;
   }
-  await refreshProAccess();
+  if (startingPlayback) return false;
+  startingPlayback = true;
+  playButton.disabled = true;
   try {
     audioContext ||= new (window.AudioContext || window.webkitAudioContext)();
     await audioContext.resume();
+    await refreshProAccess();
   } catch {
     showStatus('Audio could not start. Check browser audio settings and try again.');
     return false;
+  } finally {
+    startingPlayback = false;
+    playButton.disabled = false;
   }
   isPlaying = true;
   playButton.setAttribute('aria-pressed', 'true'); playButton.setAttribute('aria-label', 'Pause beat');
@@ -708,11 +718,12 @@ function encodeWav(samples, sampleRate, bitsPerSample = 16) {
 }
 
 async function downloadWav() {
-  await refreshProAccess();
   const button = document.querySelector('#download-wav');
+  if (button.disabled) return;
   button.disabled = true;
   showStatus('Rendering WAV…');
   try {
+    await refreshProAccess();
     const OfflineContext = window.OfflineAudioContext || window.webkitOfflineAudioContext;
     if (!OfflineContext) throw new Error('WAV export is not supported in this browser.');
     const sampleRate = 44100;

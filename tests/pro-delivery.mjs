@@ -67,3 +67,38 @@ vm.runInContext('proEnabled = true', context);
 context.playSound({}, paidTrack, 0); assert.equal(voice, 'Deluxe Kick');
 assert.equal(paidTrack.sound, 'Deluxe Kick', 'Free fallback must not mutate the saved paid voice');
 console.log('PASS: stored-key restore, refund/invalid-key downgrade, network recovery, input limit and Free/Pro audio boundary preserve project data.');
+
+// Slow verification must not create duplicate playback schedulers/renders.
+const buttons = new Map();
+context.document.querySelector = selector => {
+  if (!buttons.has(selector)) buttons.set(selector, { disabled: false, setAttribute() {}, textContent: '' });
+  return buttons.get(selector);
+};
+let release, starts = 0, renders = 0, exports = 0;
+const messages = [];
+context.refreshProAccess = () => new Promise(resolve => { release = resolve; });
+Object.assign(context, {
+  isPlaying: false, startingPlayback: false, audioContext: null,
+  tempoInput: { value: '92' }, swing: 0,
+  maybeTrackFirstGroove() {}, scheduleStep() { starts++; }, trackTaskStart() {},
+  window: { AudioContext: class { async resume() {} } },
+});
+const play = context.togglePlayback();
+await Promise.resolve();
+assert.equal(await context.togglePlayback(), false);
+release(); await play;
+assert.equal(starts, 1);
+assert.equal(buttons.get('#play').disabled, false);
+context.window.OfflineAudioContext = class {
+  async startRendering() { renders++; return { getChannelData: () => new Float32Array(4) }; }
+};
+Object.assign(context, { patternEdited: false, showStatus: message => messages.push(message), trackAudible: () => true, playSound() {}, URL: { createObjectURL: () => 'blob:unit-test' }, encodeWav() { return {}; }, downloadUrl() { exports++; } });
+vm.runInContext(source.slice(source.indexOf('async function downloadWav('), source.indexOf('function showStatus(')), context);
+const wav = context.downloadWav();
+await context.downloadWav();
+release(); await wav;
+assert.equal(renders, 1);
+assert.equal(exports, 1);
+assert.equal(messages.at(-1), 'WAV downloaded.');
+assert.equal(buttons.get('#download-wav').disabled, false);
+console.log('PASS: delayed verification permits only one playback start and one WAV render per action.');
