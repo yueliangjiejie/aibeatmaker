@@ -1,5 +1,9 @@
 # aibeatmaker.org
 
+This is the canonical repository. ShipSite's previous implementation and history
+are preserved separately; see [repository consolidation](REPOSITORY_CONSOLIDATION.md)
+before choosing a build or deployment entrypoint.
+
 Static prototype for an AI beat making product. The current preview builds a local two-bar drum pattern from style and energy presets and synthesizes eight tracks in the browser. It includes four synth kits, per-track voice selection, mute/solo, and a level fader. It supports named BPM quick picks, Swing, MIDI export, and browser-synthesized WAV export; it does not call an AI model or load licensed sample recordings.
 
 ## Cloudflare Workers

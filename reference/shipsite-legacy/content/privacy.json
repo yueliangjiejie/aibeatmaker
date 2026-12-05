@@ -1,0 +1,65 @@
+{
+  "title": "Privacy Policy — Beatmaker",
+  "description": "What Beatmaker collects: cookieless aggregate counts, projects kept on your device, and Stripe subscription records. Your audio never leaves your browser.",
+  "h1": "Privacy policy",
+  "heroText": "Beatmaker runs almost entirely on your device. This page states every kind of data the site touches and what happens to it.",
+  "ctas": [
+    {
+      "label": "Refunds",
+      "href": "/refunds/",
+      "primary": false
+    },
+    {
+      "label": "Contact",
+      "href": "/contact/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "collected",
+      "title": "What is collected",
+      "body": "Three kinds of data exist here:",
+      "items": [
+        {
+          "title": "Aggregate page counts",
+          "body": "Cookieless counts of which pages and buttons get used, kept as rolling totals with no device identifier and no cookies."
+        },
+        {
+          "title": "Your projects",
+          "body": "Saved beats stay in your browser's storage on your device and are never uploaded."
+        },
+        {
+          "title": "Subscription records",
+          "body": "If you subscribe, Stripe keeps your email and payment reference for billing; this site sees only the subscription status."
+        }
+      ]
+    },
+    {
+      "id": "processors",
+      "title": "Who processes data",
+      "body": "Hosting and the cookieless counts run on first-party infrastructure. Payments and subscription data are processed by Stripe under its own privacy policy."
+    },
+    {
+      "id": "retention",
+      "title": "How long data is kept",
+      "body": "Aggregate counts roll over and are not tied to you. Stripe keeps payment records as long as finance and tax law requires."
+    },
+    {
+      "id": "rights",
+      "title": "Your choices and rights",
+      "body": "No consent banner is needed because no non-essential cookies are set; if that ever changes, the site will ask first. To query or delete anything tied to a subscription, write through the contact form. Global Privacy Control and Do Not Track signals are honoured as a request not to sell data — nothing is sold today."
+    },
+    {
+      "id": "free-tier",
+      "title": "The free-tier promise",
+      "body": "On the free tier your audio never leaves the device: patterns are made, exported and saved locally, and no server ever receives a sound file."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Privacy policy",
+    "url": "https://aibeatmaker.org/privacy/"
+  }
+}

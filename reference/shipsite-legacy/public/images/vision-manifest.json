@@ -1,0 +1,150 @@
+{
+  "version": 1,
+  "updatedAt": "2026-11-27T18:00:27.688Z",
+  "assets": {
+    "/images/drum-hands.jpg": {
+      "path": "/images/drum-hands.jpg",
+      "width": 1880,
+      "height": 1253,
+      "orientation": "landscape",
+      "dominantColors": [],
+      "contentDescription": "Close-up of a drummer's hand gripping a drumstick mid-motion, with cymbals visible; drummer wears a camouflage jacket under warm pink-tinted lighting.",
+      "subjectTags": [
+        "drums",
+        "drumsticks",
+        "hand",
+        "cymbal",
+        "camouflage",
+        "warm light"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 78,
+      "suitableRoles": [
+        "hero-subject",
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-11-27T18:00:27.688Z",
+      "sourceEtag": "ab81780261df0eac6839a1be0007d960"
+    },
+    "/images/hero-pads.jpg": {
+      "path": "/images/hero-pads.jpg",
+      "width": 1880,
+      "height": 1253,
+      "orientation": "landscape",
+      "dominantColors": [],
+      "contentDescription": "Close-up of a person's hands playing a drum machine with colorful backlit pads, knobs, ports and a small screen visible; person wears a white shirt and checkered vest in dim purple-toned light.",
+      "subjectTags": [
+        "drum machine",
+        "pads",
+        "hands",
+        "music production",
+        "studio",
+        "hardware"
+      ],
+      "composition": "full-scene",
+      "textDensity": "some",
+      "qualityScore": 88,
+      "suitableRoles": [
+        "hero-subject",
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-11-27T18:00:27.688Z",
+      "sourceEtag": "ec429c8b95d22c232d9e97cdb7ad899e"
+    },
+    "/images/monitors-desk.jpg": {
+      "path": "/images/monitors-desk.jpg",
+      "width": 865,
+      "height": 1300,
+      "orientation": "portrait",
+      "dominantColors": [],
+      "contentDescription": "Studio monitor speakers on a wooden desk beside a computer screen showing audio software, with rack gear, headphones and a keyboard in a dim, acoustically treated room.",
+      "subjectTags": [
+        "studio monitors",
+        "desk",
+        "speakers",
+        "computer",
+        "headphones",
+        "studio"
+      ],
+      "composition": "full-scene",
+      "textDensity": "some",
+      "qualityScore": 80,
+      "suitableRoles": [
+        "section-media",
+        "gallery-media",
+        "atmospheric-background"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-11-27T18:00:27.688Z",
+      "sourceEtag": "a730d461d0d1bacfbc89a442899cb253"
+    },
+    "/images/pricing-desk.jpg": {
+      "path": "/images/pricing-desk.jpg",
+      "width": 1880,
+      "height": 1254,
+      "orientation": "landscape",
+      "dominantColors": [],
+      "contentDescription": "A podcasting microphone on a boom arm with headphones hung on it, in front of an open laptop on a desk, with a green potted plant, smartphone, and camera tripod visible in a home studio setting.",
+      "subjectTags": [
+        "podcast",
+        "microphone",
+        "headphones",
+        "laptop",
+        "home studio",
+        "desk"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 88,
+      "suitableRoles": [
+        "hero-subject",
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-11-27T18:00:27.688Z",
+      "sourceEtag": "cda4766a7287d9ab70e974ec6858d322"
+    },
+    "/images/studio-night.jpg": {
+      "path": "/images/studio-night.jpg",
+      "width": 1880,
+      "height": 1253,
+      "orientation": "landscape",
+      "dominantColors": [],
+      "contentDescription": "A person viewed from behind seated at a wooden desk at night, between two studio monitor speakers, with a laptop, audio interface, headphones and sheet music in dim purple lighting.",
+      "subjectTags": [
+        "home studio",
+        "desk",
+        "speakers",
+        "laptop",
+        "night",
+        "music production"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 82,
+      "suitableRoles": [
+        "hero-subject",
+        "section-media",
+        "gallery-media",
+        "atmospheric-background"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-11-27T18:00:27.688Z",
+      "sourceEtag": "3749d907d9c16766ffc030459f1155e9"
+    }
+  },
+  "vision": {
+    "lastVlmSuccessAt": "2026-11-27T18:00:27.688Z"
+  }
+}

@@ -1,0 +1,163 @@
+{
+  "title": "Free Online Beat Maker – No Sign Up | Beatmaker",
+  "description": "Make beats in your browser with a free 16-step drum machine. No sign up: tap the grid, set BPM and swing, export your beat as a WAV.",
+  "h1": "Free Online Beat Maker",
+  "heroText": "Tap a 16-step grid and make beats online right now. The drum machine is loaded and ready: pick a kit, set your BPM and swing, and export your beat as a WAV file. No sign up, nothing to install, and your project never leaves your browser. Need the commercial rights to release what you make? The Creator plan on the pricing page is built for that.",
+  "ctas": [
+    {
+      "label": "Start making beats — free",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "See what Creator adds",
+      "href": "/pricing/",
+      "primary": false
+    },
+    {
+      "label": "Refunds",
+      "href": "/refunds/",
+      "primary": false
+    },
+    {
+      "label": "Contact",
+      "href": "/contact/",
+      "primary": false
+    },
+    {
+      "label": "Privacy",
+      "href": "/privacy/",
+      "primary": false
+    },
+    {
+      "label": "Terms",
+      "href": "/terms/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "how-it-works",
+      "title": "How it works",
+      "body": "Four moves from an empty page to a finished beat. Everything runs in your browser on the audio engine it already ships ([documentation for the browser's built-in audio engine](https://developer.mozilla.org/en-US/docs/Web/API/Web_Audio_API)) — no upload, no install.",
+      "steps": [
+        {
+          "title": "Tap the grid",
+          "body": "A 16-step sequencer across eight tracks. Tap a cell to place a hit, tap again to clear it, and a demo beat is preloaded so you hear the drum machine working before you change a thing."
+        },
+        {
+          "title": "Shape the groove",
+          "body": "Set the tempo anywhere from 60 to 240 BPM and add swing up to 60% for a laid-back feel. Triplet mode and per-step velocity give each drum pattern its own push."
+        },
+        {
+          "title": "Export a WAV",
+          "body": "Render the pattern you built to a 16-bit WAV file sized to its length and download it. No account, and the export runs entirely on your device."
+        },
+        {
+          "title": "Save and come back",
+          "body": "Autosave keeps your last session and brings it back even if you closed the tab, so a work in progress survives the walk away."
+        }
+      ]
+    },
+    {
+      "id": "drum-patterns",
+      "title": "Drum patterns to start from",
+      "body": "The grid suits any style built on a steady drum beat. Load the demo, clear it, then try one of these feels:",
+      "items": [
+        {
+          "title": "Hip hop beats",
+          "body": "A relaxed pattern around 90 BPM: kick on 1 and 7, snare on 5 and 13, closed hats on every step. A touch of swing makes the groove lean back on its own."
+        },
+        {
+          "title": "Trap drum pattern",
+          "body": "Fast hats over a slow half-time kick and snare. Push the tempo near 140 BPM, keep swing low, and use velocity to tuck quieter hats behind the loud ones."
+        },
+        {
+          "title": "Lofi beats",
+          "body": "Drop to 70 BPM and swing to the maximum, leaving space between kick and snare. Per-step velocity makes the same eight hits sound human."
+        },
+        {
+          "title": "Boom bap",
+          "body": "A hard, dry loop near 90 BPM: kick on the downbeat, snare cracking on 2 and 4, hats straight. Keep velocity even and let the drums carry it."
+        }
+      ]
+    },
+    {
+      "id": "kits-and-license",
+      "title": "Free kits, clear terms",
+      "body": "The eight kits that ship with the tool are royalty free for personal, non-commercial use; each kit's licence is listed on the terms page. When your music starts going out to the world, the Creator plan adds premium kits and commercial licence certificates."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Is this beat maker really free?",
+      "answer": "Yes. Every core tool is free and runs in your browser: the step grid, all eight starter kits, swing, tempo, WAV export and local project saving. There is no sign-up form and no trial timer. The only paid part is the Creator plan, chosen on the pricing page when you want commercial licence certificates and premium kits."
+    },
+    {
+      "question": "Do I need an account to export a beat?",
+      "answer": "No. Export works the moment the page loads: your browser renders the audio and hands it to you as a download, so nothing is registered and no sound file is sent to a server. Saved projects live in this browser's storage too, which is why the privacy policy has so little to declare."
+    },
+    {
+      "question": "Can I release a track built on these beats?",
+      "answer": "The pattern and arrangement you program are yours. The kit sounds carry their own terms: the free kits are licensed for non-commercial use, so releasing a track that uses them takes the commercial licence certificates that come with the Creator plan — one certificate per track, valid for that track for good."
+    },
+    {
+      "question": "Where are my saved beats kept?",
+      "answer": "On your own device, nowhere else. A save writes the grid, kit, tempo, swing and velocities to this browser's storage, or you can download a project file and keep it anywhere. Clearing your browser data removes local saves, so keep a downloaded copy of anything you care about. If a saved project will not reopen, write through the contact form."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Beatmaker",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Any modern browser",
+        "url": "https://aibeatmaker.org/",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Is this beat maker really free?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Every core tool is free and runs in your browser: the step grid, all eight starter kits, swing, tempo, WAV export and local project saving. There is no sign-up form and no trial timer."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do I need an account to export a beat?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Export works the moment the page loads: your browser renders the audio and hands it to you as a download."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I release a track built on these beats?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Your pattern is yours; the free kits are licensed for non-commercial use, and commercial release takes the Creator plan's licence certificates."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Where are my saved beats kept?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "In your own browser's storage on your device, never uploaded. Clearing browser data removes local saves."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}
