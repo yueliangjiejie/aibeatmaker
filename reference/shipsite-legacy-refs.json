@@ -1,0 +1,91 @@
+{
+  "source_repository": "https://github.com/yueliangjiejie/aibeatmaker-org",
+  "snapshot_commit": "c25c77f11a3bf87b664bca58af49887452d8e498",
+  "refs": [
+    {
+      "original_branch": "cursor/clarity-head-tag-2e84",
+      "commit": "912f56c6b272e2c02f9eabf582fda5b9bce1e91b",
+      "tag": "archive/shipsite-legacy/2026-12-05/cursor/clarity-head-tag-2e84"
+    },
+    {
+      "original_branch": "main",
+      "commit": "fc980242e3355b19e921c9ab3f2cecca5bf18b3d",
+      "tag": "archive/shipsite-legacy/2026-12-05/main"
+    },
+    {
+      "original_branch": "shipsite/change-chg-81cb7099b44346ad83d6-v2",
+      "commit": "553b376884777dc3b0cf516d16d1d785db8d1101",
+      "tag": "archive/shipsite-legacy/2026-12-05/shipsite/change-chg-81cb7099b44346ad83d6-v2"
+    },
+    {
+      "original_branch": "shipsite/change-chg-f159659392bc4045be63-v1",
+      "commit": "b68d6a8f7dc5639cd9be58496f7f8ce53946c106",
+      "tag": "archive/shipsite-legacy/2026-12-05/shipsite/change-chg-f159659392bc4045be63-v1"
+    },
+    {
+      "original_branch": "shipsite/run_2f1ac63c-bb6",
+      "commit": "c25c77f11a3bf87b664bca58af49887452d8e498",
+      "tag": "archive/shipsite-legacy/2026-12-05/shipsite/run_2f1ac63c-bb6"
+    },
+    {
+      "original_branch": "shipsite/run_a5dd0810-450",
+      "commit": "5d965e3ed2f82a8ad0f81f883cdc0d978cb63fa4",
+      "tag": "archive/shipsite-legacy/2026-12-05/shipsite/run_a5dd0810-450"
+    },
+    {
+      "original_branch": "shipsite/run_d84d7eac-28b",
+      "commit": "dfa3748475b896d2457660be5bc72326b5d218f6",
+      "tag": "archive/shipsite-legacy/2026-12-05/shipsite/run_d84d7eac-28b"
+    },
+    {
+      "original_branch": "shipsite/run_ffcc5821-ed3",
+      "commit": "50e5a68e15aa9acf94f5e38eee3120b340ab93b3",
+      "tag": "archive/shipsite-legacy/2026-12-05/shipsite/run_ffcc5821-ed3"
+    },
+    {
+      "original_branch": "shipsite/task-4045be63-412090bc-a1",
+      "commit": "5c991a88067b4038143afe46b14c3979686104ea",
+      "tag": "archive/shipsite-legacy/2026-12-05/shipsite/task-4045be63-412090bc-a1"
+    },
+    {
+      "original_branch": "shipsite/task-4045be63-42ee960f-a1",
+      "commit": "2c61e75ca7b6fb95d2a870947ee35a625b8e75d1",
+      "tag": "archive/shipsite-legacy/2026-12-05/shipsite/task-4045be63-42ee960f-a1"
+    },
+    {
+      "original_branch": "shipsite/task-4045be63-4f6ca378-a1",
+      "commit": "c6e78c1c8dd46160fe0c812b85b3ec383b2e7078",
+      "tag": "archive/shipsite-legacy/2026-12-05/shipsite/task-4045be63-4f6ca378-a1"
+    },
+    {
+      "original_branch": "shipsite/task-46ad83d6-47cd893d-a1",
+      "commit": "d924961bc2fcd5881c973d063e54514f8bbee04b",
+      "tag": "archive/shipsite-legacy/2026-12-05/shipsite/task-46ad83d6-47cd893d-a1"
+    },
+    {
+      "original_branch": "shipsite/task-46ad83d6-4931891f-a1",
+      "commit": "3400b7ee7670b2cdf6c0794a6e05cda5d5aa3717",
+      "tag": "archive/shipsite-legacy/2026-12-05/shipsite/task-46ad83d6-4931891f-a1"
+    },
+    {
+      "original_branch": "shipsite/task-46ad83d6-49b2bc3b-a1",
+      "commit": "fb5f9443de0de9d871b22e18ab89740405ebfe83",
+      "tag": "archive/shipsite-legacy/2026-12-05/shipsite/task-46ad83d6-49b2bc3b-a1"
+    },
+    {
+      "original_branch": "shipsite/task-46ad83d6-49b2bc3b-a2",
+      "commit": "6000aa30ceaf94b08308892f4261c37734e97966",
+      "tag": "archive/shipsite-legacy/2026-12-05/shipsite/task-46ad83d6-49b2bc3b-a2"
+    },
+    {
+      "original_branch": "shipsite/task-46ad83d6-4dfb911b-a1",
+      "commit": "aa79b236b20d0109c51c0f4cadfa68e4f66dcc55",
+      "tag": "archive/shipsite-legacy/2026-12-05/shipsite/task-46ad83d6-4dfb911b-a1"
+    },
+    {
+      "original_branch": "shipsite/task-46ad83d6-4e1caf1e-a1",
+      "commit": "8db847d4ae932f0dc2c5ddc541a08284194def1e",
+      "tag": "archive/shipsite-legacy/2026-12-05/shipsite/task-46ad83d6-4e1caf1e-a1"
+    }
+  ]
+}
