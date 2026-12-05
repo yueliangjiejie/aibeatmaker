@@ -18,7 +18,7 @@ const posts = [
     h1Em: 'a free, kid-friendly guide',
     intro: 'Rhythm is the most playable door into music, and beat making is how a lot of families walk through it. This guide shows how a parent and a kid can make a first beat together in about ten minutes — on the family laptop or tablet, with a free tool that needs no account, no install, and nothing to buy by accident.',
     cta: { href: '/#studio', label: 'Open the beat maker' },
-    updated: 'November 28, 2026', updatedIso: '2026-11-28',
+    updated: 'December 5, 2026', updatedIso: '2026-12-05',
     crumb: 'Beat making for parents',
     body: `
       <section>
@@ -31,7 +31,7 @@ const posts = [
       </section>
       <section>
         <h2>Why this studio is safe for family devices</h2>
-        <p>The tool runs entirely in the browser: no account, no email collected, no chat with strangers, and no ads inside the tool. Saved beats stay in your own browser storage on your device. The sounds are synthesized locally, so nothing downloads. The optional Pro upgrade ($19, one-time) is a purchase a parent would make deliberately on the <a href="/pricing/">pricing page</a> — nothing in the free studio nudges a kid toward it. The <a href="/privacy/">privacy policy</a> explains exactly what is and is not collected.</p>
+        <p>The tool runs entirely in the browser: no account, no email collected, no chat with strangers, and no ads inside the tool. Saved beats stay in your own browser storage on your device. The sounds are synthesized locally, so nothing downloads. The optional Pro upgrade ($2.99, one-time) is a purchase a parent would make deliberately on the <a href="/pricing/">pricing page</a> — nothing in the free studio nudges a kid toward it. The <a href="/privacy/">privacy policy</a> explains exactly what is and is not collected.</p>
       </section>
       <section>
         <h2>What kids actually learn</h2>

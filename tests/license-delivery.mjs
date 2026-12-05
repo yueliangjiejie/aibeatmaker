@@ -8,6 +8,7 @@ Object.defineProperty(globalThis, 'crypto', { value: webcrypto, configurable: tr
 Object.defineProperty(crypto.subtle, 'timingSafeEqual', { value: (a, b) => timingSafeEqual(Buffer.from(a), Buffer.from(b)) });
 const pair = generateKeyPairSync('rsa', { modulusLength: 2048 });
 const secret = 'unit-test-only-license-secret-not-a-production-credential';
+const config = JSON.parse(await readFile(new URL('../wrangler.jsonc', import.meta.url), 'utf8'));
 const migration = await readFile(new URL('../migrations/license/0001_pro_delivery.sql', import.meta.url), 'utf8');
 let assertions = 0;
 
@@ -27,7 +28,7 @@ function setup() {
       } catch (error) { sql.exec('ROLLBACK'); throw error; }
     },
   };
-  const env = { LICENSE_DB: db, LICENSE_SECRET: secret, WAFFO_WEBHOOK_PUBLIC_KEY: pair.publicKey.export({ type: 'spki', format: 'pem' }), RESEND_API_KEY: 'unit-test-no-network', WAFFO_STORE_ID: 'STO_test', WAFFO_PRODUCT_ID: 'PROD_test', WAFFO_PRODUCT_NAME: 'Beatmaker Pro', WAFFO_ALLOWED_SUBTOTALS: '19.00,2.99' };
+  const env = { LICENSE_DB: db, LICENSE_SECRET: secret, WAFFO_WEBHOOK_PUBLIC_KEY: pair.publicKey.export({ type: 'spki', format: 'pem' }), RESEND_API_KEY: 'unit-test-no-network', WAFFO_STORE_ID: 'STO_test', WAFFO_PRODUCT_ID: 'PROD_test', WAFFO_PRODUCT_NAME: 'Beatmaker Pro', WAFFO_ALLOWED_SUBTOTALS: config.vars.WAFFO_ALLOWED_SUBTOTALS };
   return { sql, env, db };
 }
 

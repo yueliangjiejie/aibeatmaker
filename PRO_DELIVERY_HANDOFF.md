@@ -1,5 +1,16 @@
 # Pro delivery repair — 2026-12-05
 
+## Current price update — December 5, 2026
+
+The owner confirmed changing the original Pro product to USD2.99 one-time and
+unlisting Trial. The original product ID/name remain the fulfillment target.
+`WAFFO_ALLOWED_SUBTOTALS` now accepts `2.99,19.00`, preserving historical paid
+orders. Pricing, terms, the license guide and the parent guide use USD2.99;
+the changelog retains the original USD19 launch as history. Purchases remain
+paused until the real payment, email and cross-browser acceptance checks pass.
+PR #4 is not required for this narrowly scoped price update and stays unmerged.
+The merchant observation and release evidence below describe the earlier repair.
+
 ## Scope and release boundary
 
 This repairs the existing Waffo/license delivery path. Email-account/Watcha PR #3
@@ -37,8 +48,8 @@ The owner authorized a read-only check of their logged-in Waffo page. Observed:
   otherwise the verified exact product name is used with the store ID.
 - Successful payment state, positive charge and an explicit subtotal-version
   allowlist are required. Validate subtotal rather than assuming a tax-inclusive
-  charge equals the advertised price. Production allows 19.00 only; tests also
-  cover an explicitly configured 2.99 version for the later price rollout.
+  charge equals the advertised price. Production accepts both 2.99 and 19.00;
+  lifecycle tests read the deployed configuration's price allowlist.
 - Durable orders/events, atomic event/order identity checks, delivery leases,
   stable per-order keys and Resend idempotency replace best-effort Cache API
   deduplication. A failed email remains retryable. Refund tombstones prevent

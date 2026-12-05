@@ -24,7 +24,7 @@
     "WAFFO_STORE_ID": "STO_5K5hEBAM856KvbzUxr7V07",
     "WAFFO_PRODUCT_ID": "PROD_5wIUaT3uSFPgAfwi9f5jnb",
     "WAFFO_PRODUCT_NAME": "Beatmaker Pro — Lifetime",
-    "WAFFO_ALLOWED_SUBTOTALS": "19.00"
+    "WAFFO_ALLOWED_SUBTOTALS": "2.99,19.00"
   },
   "send_email": [
     { "name": "EMAIL" }
