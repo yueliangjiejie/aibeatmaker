@@ -911,7 +911,7 @@ async function verifyLicense() {
       try { localStorage.setItem(PRO_LICENSE_KEY, key); } catch { /* Re-enter the receipt key next visit if storage is blocked. */ }
       setPro(true);
       licenseKeyInput.value = '';
-      licenseStatus.textContent = 'Pro unlocked — everything above is now yours, forever.';
+      licenseStatus.textContent = 'Pro unlocked in this browser. Keep your receipt key to restore it elsewhere.';
       trackEvent('Unlock Pro');
     } else {
       licenseStatus.textContent = 'That key is not valid. Check the email and try again.';
