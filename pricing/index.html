@@ -68,8 +68,18 @@
             <li><span class="no">—</span> No account required to run Free</li>
           </ul>
           <div class="plan-cta">
-            <a class="generate-button content-cta" href="https://pancake.waffo.ai/store/aibeatmaker-now5nqw5/product/PROD_5wIUaT3uSFPgAfwi9f5jnb?type=onetime&amp;currency=USD" target="_blank" rel="noopener">Get Pro — $19 <span aria-hidden="true">→</span></a>
-            <p class="plan-cta-note">secure checkout · license key emailed automatically · no account needed</p>
+            <div class="watcha-account" id="watcha-account" data-clarity-mask="true">
+              <label for="watcha-email">Sign in or restore Pro with email</label>
+              <input id="watcha-email" type="email" maxlength="254" autocomplete="email" placeholder="you@example.com">
+              <button class="utility-button" id="watcha-send-code" type="button">Email me a sign-in code</button>
+              <div id="watcha-code-step" hidden>
+                <label for="watcha-code">Six-digit code</label>
+                <input id="watcha-code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="000000">
+                <button class="generate-button content-cta" id="watcha-checkout" type="button">Verify and continue →</button>
+              </div>
+              <p class="plan-cta-note" id="watcha-checkout-status" role="status" aria-live="polite">$19 USD · one-time purchase · secure checkout</p>
+              <button class="utility-button" id="watcha-sign-out" type="button" hidden>Sign out / use another email</button>
+            </div>
           </div>
         </div>
       </div>
@@ -77,10 +87,10 @@
         <h2>Pricing questions</h2>
         <div class="faq">
           <details><summary>Is Pro a subscription?</summary><p>No. Pro is a $19 one-time payment for a lifetime license. There is no monthly fee, no annual renewal, and no catch. If we ever introduce optional ongoing services, this page will say so before they cost anything.</p></details>
-          <details><summary>How do I buy Pro?</summary><p>Click Get Pro and pay at our secure checkout — run by Waffo.com Limited, our Merchant of Record, which handles the payment and tax. Your license key is emailed to the address you enter at checkout right after payment; paste it under Unlock Pro in the studio toolbar and Pro is on. No account is created.</p></details>
+          <details><summary>How do I buy or restore Pro?</summary><p>Enter your email and use the sign-in code we send. This restores the same Pro account on another device. Our entitlement request sends the provider a random account ID; checkout payment and contact details are handled by the provider.</p></details>
           <details><summary>Do I lose anything if I never pay?</summary><p>No. The free tier is the real tool, not a demo: all 15 templates, the full grid, MIDI and WAV export keep working exactly as they do today. Pro is only for people who want more storage, higher-quality export, and extra kits.</p></details>
-          <details><summary>Can I get a refund?</summary><p>Yes — an unused Pro license can be refunded in full within 7 days of purchase. Once the key is activated, the sale is final. The Free tier carries no charges to refund. Full details in our <a href="/terms/#refunds">Terms of Use</a>.</p></details>
-          <details><summary>Does the license transfer across devices?</summary><p>Your key is yours — enter it on your laptop, studio machine, or phone. The unlock is tied to the key, not to an account or a single device.</p></details>
+          <details><summary>Can I get a refund?</summary><p>You may request a full refund within 7 days if you have not used paid Pro features. Contact us with your order ID; approved refunds revoke the related Pro access. Full details in our <a href="/terms/#refunds">Terms of Use</a>.</p></details>
+          <details><summary>Can I use Pro on another device?</summary><p>Yes. Sign in with the same email address and check your Pro access.</p></details>
         </div>
       </section>
       <section class="guide-meta">
@@ -91,5 +101,6 @@
     <p class="back-link"><a href="/#studio">← Back to the beat maker</a></p>
   </main>
   <footer><span>© 2026 Beatmaker Studio</span><nav class="footer-nav" aria-label="Site"><a href="/about/">About</a><a href="/blog/">Blog</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/contact/">Contact</a><a href="mailto:support@aibeatmaker.org">support@aibeatmaker.org</a></nav><span>Made for the first spark.</span></footer>
+  <script src="/pricing.js"></script>
 </body>
 </html>

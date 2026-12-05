@@ -20,4 +20,12 @@ Pricing and comparisons live at `/pricing`. Pro unlocks in the studio: two exclu
 
 Buyer emails are delivered through **Resend** (`RESEND_API_KEY` secret, domain `aibeatmaker.org` verified with a `resend._domainkey` DKIM TXT record; sender `pro-keys@aibeatmaker.org`). The `send_email` binding (`EMAIL`) stays as fallback but on the Workers free plan it can only reach verified destination addresses, so Resend is required for buyers. Support inbox: `support@aibeatmaker.org` is a Cloudflare Email Routing rule forwarding to the owner's Gmail (MX + SPF on the zone; verified end to end 2026-11-28).
 
+## Watcha entitlement checkout
+
+New Pro checkout uses Watcha's permanent entitlement API (`POST /v1/entitlements/access`). Users verify an email code; the Worker stores a random stable `user_id` mapped to the verified email in D1, then sends only that ID to Watcha. Sessions are stored as hashed bearer tokens in D1 and delivered through a Secure, HttpOnly cookie. Required bindings/secrets: D1 `AUTH_DB`, Worker secrets `AUTH_SECRET`, `WATCHA_API_KEY`, `WATCHA_ENTITLEMENT_ID`, and the existing `RESEND_API_KEY` (or verified `EMAIL` binding). Apply `migrations/0001_accounts.sql` and bind the resulting database as `AUTH_DB` before deploy. The Worker must fail closed when account or payment configuration is missing.
+
+Keep `/api/license/verify` and `/api/license/webhook` for existing Waffo license buyers. Watcha sandbox application, permanent entitlement, `$19 USD` price support/configuration, a successful email-code flow, and a purchase/access recheck must be verified before production deployment. Do not use the Agent credential as a Worker secret.
+
+Run `node tests/watcha-account.mjs` (Node 22 with `node:sqlite`) for the account/entitlement contract checks against real SQLite and simulated email/provider responses. See [WATCHA_RELEASE_CHECKLIST.md](WATCHA_RELEASE_CHECKLIST.md) for the seven release checks and unresolved external configuration. This integration branch must not be deployed before the real environment checks pass.
+
 See [DEVELOPMENT_PLAN.md](DEVELOPMENT_PLAN.md) for product scope, audit notes, and launch checklist.

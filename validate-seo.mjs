@@ -40,6 +40,14 @@ for (const file of files) {
   assert.ok(html.includes('t.src="https://www.clarity.ms/tag/"+i') && html.includes('"zl4gzdtang"'), `${urlPath}: missing Clarity tag`);
   assert.ok(html.match(/<link\s+rel="icon"\s+type="image\/png"[^>]*href="\/favicon\.png"/i), `${urlPath}: missing favicon link`);
   assert.ok(html.includes('href="/apple-touch-icon.png"'), `${urlPath}: missing apple-touch-icon link`);
+  if (urlPath === '/privacy/') {
+    const policy = html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
+    for (const provider of ['Plausible', 'Microsoft Clarity', 'Resend', 'Watcha', 'Waffo']) {
+      assert.ok(policy.includes(provider), `Privacy policy: missing ${provider} disclosure`);
+    }
+    assert.doesNotMatch(policy, /no tracking pixels|only third-party request|this site has no accounts/i, 'Privacy policy: obsolete blanket claim');
+    assert.doesNotMatch(description, /no accounts/i, 'Privacy description must reflect optional email accounts');
+  }
   const jsonLd = JSON.parse(scripts[0][1]);
   const graph = jsonLd['@graph'] ?? [jsonLd];
 
