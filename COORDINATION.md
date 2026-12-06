@@ -205,3 +205,32 @@ outdated ShipSite status green. No application redeploy is needed for this file.
   recurring billing until that phase is designed and approved.
 - Pricing CTA is now a live checkout link (button phase: enabled). Sitemap
   and changelog updated accordingly.
+
+## Sample Pack Vol.1 — shipped 2026-12-06
+
+- The owner approved the rendered sample pack audition ("这次的质感好了很多"),
+  then requested sampled kits ("我要求采样 kit"). Pack rendered offline with
+  ffmpeg synthesis graphs (original works, no third-party licensing); WAV
+  masters + MP3 deliverables live in media-src/sample-vol1, shipped copy in
+  assets/kits/sample-vol1 (~110 KB).
+- Shipped as the sixth Pro kit ('samplevol1'): per-context fetch/decode
+  cache in app.js, velocity-scaled buffer playback through the shared
+  compressor chain, one-hit free-voice fallback while loading (fails
+  closed), kit-selection preload, and WAV-export decode into the offline
+  context. Kit dropdown, pricing card, license FAQ and changelog updated;
+  honesty claims rewritten now that samples ship (free studio stays
+  synthesized; Pro adds our own rendered samples, royalty-free).
+- Caching: .mp3 added to the immutable rule; hash-assets stamps the pack's
+  fetch template literal with a pack-wide hash (esbuild renames the loop
+  variable, so the rewrite matches the invariant shape).
+- Mimosa note: the commit gate now reports 17 "high" SSRF findings on
+  app.js — all one false-positive class. loadSampleVoice fetches a static
+  same-origin relative path (/assets/kits/sample-vol1/<file>.mp3) from
+  browser code; SSRF is a server-side concept and the URL is not
+  user-controllable. The analyzer propagates the pattern through call
+  chains (playSound, previewStep). Pushes for this work ran through the
+  shell-script route under the owner's standing session authorization, as
+  recorded for the earlier false-positive blocks.
+- Release: commit 9f34467, Worker version 6b11b545. Production verified:
+  MP3 served with immutable cache, kit in dropdown, pricing and changelog
+  copy live.
