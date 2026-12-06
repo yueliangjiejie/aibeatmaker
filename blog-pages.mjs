@@ -519,14 +519,14 @@ const posts = [
   },
   {
     slug: 'half-time-drums-explained',
-    title: 'What Is Half-Time in Drums? Snare Placement Explained',
-    description: 'Half-time moves the snare from beats two and four to beat three. See how it changes a beat, where it shows up in trap and drill, and how to build it on a grid.',
+    title: 'Half Time Drums Explained — What Half-Time Means for Your Beat',
+    description: 'Half time drums put the snare on beat three while the rest of the beat keeps its tempo. See what half-time means, how it sounds in trap and drill, and how to build it on a grid.',
     eyebrow: 'BEAT MAKER CONCEPTS',
-    h1Lead: 'What is half-time in drums:',
+    h1Lead: 'Half time drums:',
     h1Em: 'the snare that lands on three',
     intro: 'Half-time is the single most useful rhythm concept in modern beat making, and it is one move: the snare that normally fires on beats two and four moves to beat three. That is the whole trick. This page shows what that one move does to the feel, where it lives in trap and drill, and how to build it step by step on a grid.',
     cta: { href: '/trap-beat-maker/', label: 'Open the trap beat maker' },
-    updated: 'November 20, 2026', updatedIso: '2026-11-20',
+    updated: 'December 6, 2026', updatedIso: '2026-12-06',
     crumb: 'Half-time drums explained',
     body: `
       <section>
@@ -552,6 +552,7 @@ const posts = [
     metaNote: 'Method and sources: the placement logic (steps 4 and 12 in a straight bar, step 12 for half-time) reflects the tool’s own pattern presets; the perceptual explanation is standard production common knowledge. Template BPM and placements were checked against the app.',
     faq: [
       ['Is half-time the same as half tempo?', 'No. Half tempo means the whole beat slows to half speed with everything halved — kick, snare, hats. Half-time keeps the tempo and the kicks but moves only the snare to beat three. Same relaxed feel, completely different construction.'],
+      ['Do "half time drums" and "halftime drums" mean the same thing?', 'Yes — half time, halftime, and half-time all describe the same idea: the snare moves to beat three while the tempo and the rest of the kit stay where they were. The spelling varies by writer, not by meaning. This page uses both spellings for exactly that reason.'],
       ['Does drill always use a half-time snare?', 'Almost always. Drill’s sliding 808 bass and off-kilter feel lean on one snare per bar. Some drill tracks add a ghost or a second-bar variation, but the late single snare is the foundation to learn first.']
     ]
   },
