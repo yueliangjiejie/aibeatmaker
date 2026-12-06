@@ -77,7 +77,7 @@ const pages = [
   {
     slug: 'online-drum-machine', style: 'hiphop', crumb: 'Online drum machine', h1Suffix: 'program it step by step', ctaLabel: 'Open the drum machine',
     title: 'Free Drum Machine Online — Browser Step Sequencer',
-    description: 'A free drum machine online: program kick, snare, clap, hats, percussion and bass on a 32-step grid in your browser, balance each track, and export MIDI or WAV.',
+    description: 'A free drum machine online: program kick, snare, clap, hats, percussion and bass on a 32-step sequencer grid in your browser, balance each track, and export MIDI or WAV.',
     lead: 'Use this browser drum machine like a step sequencer: pick a voice for each track, place hits on the two-bar grid, balance the levels, and play the loop. No install, no sign-up.',
     sections: [
       ['Eight tracks, 32 steps', 'The grid holds eight synthesized tracks — kick, snare, clap, closed hat, open hat, percussion, ride and 808 bass — across two bars of sixteen steps each. Click or drag across cells to add or remove hits, and Shift-click to accent a hit so it plays louder.'],
