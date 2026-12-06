@@ -10,6 +10,58 @@ const footerNav = '<nav class="footer-nav" aria-label="Site"><a href="/about/">A
 
 const posts = [
   {
+    slug: 'beat-making-tips-for-new-dads',
+    title: 'Beat Making Tips for New Dads — Sessions That Survive Sleep Deprivation',
+    description: 'Practical beat making tips for new dads: 15-minute nap-time sessions, one-hand keyboard pads, headphone mixing, and saving progress before you fall asleep.',
+    eyebrow: 'FOR NEW DADS',
+    h1Lead: 'Beat making tips for new dads:',
+    h1Em: 'short sessions that stick',
+    intro: 'New dads do not have evenings anymore — they have naps, contact-sleep shifts, and twenty unpredicted minutes. Beat making actually fits that: a free browser studio means zero setup time, and a two-bar loop is a project small enough to survive on fragmented sleep. These tips assume a laptop, headphones, and maybe one free hand.',
+    cta: { href: '/#studio', label: 'Open the beat maker' },
+    updated: 'December 6, 2026', updatedIso: '2026-12-06',
+    crumb: 'Beat making tips for new dads',
+    body: `
+      <section>
+        <h2>Tip 1 · Run on templates, not inspiration</h2>
+        <p>Sleep-deprived brains cannot cold-start creativity, and they should not have to. Load a ready-made template — <strong>Pocket Drifter</strong> (88 BPM) is relaxed enough to work at 2 AM — and press Play. The starter loop is your reference point; your only job today is to change three steps. Templates turn "I should make music" into "I pressed one button and something is already playing".</p>
+      </section>
+      <section>
+        <h2>Tip 2 · Learn the one-hand pads first</h2>
+        <p>Number keys 1 to 8 play the eight drum sounds — the whole kit on your left hand. You can sketch a groove with keys alone while the grid waits for the day you have two hands and a plan. The pads respect each track's volume, so lowering a row tames it in your headphone mix too.</p>
+      </section>
+      <section>
+        <h2>Tip 3 · Headphones are the volume knob</h2>
+        <p>The studio is silent to everyone else when you wear headphones — the sounds are synthesized on your device and never play through speakers unless you let them. Late-night sessions are a volume-fader decision, not a neighbor negotiation. Pull the master levels down before the baby monitor picks up your 808.</p>
+      </section>
+      <section>
+        <h2>Tip 4 · Save a copy every single session</h2>
+        <p>Sleep deprivation erases progress; <strong>Save a copy</strong> does not. One click writes the beat into this browser on this device — no account, no upload. Make it the last action of every session, the same way you put the burp cloth back in the same place. Future you cannot rebuild the groove you liked at 3 AM, but the save list can.</p>
+      </section>
+      <section>
+        <h2>Tip 5 · Change three steps, then stop</h2>
+        <p>The trap with any hobby in the newborn months is chasing long sessions that never happen. Cap it instead: per session, move three steps and listen. Three deliberate edits a day compounds into a real groove language within a week — and a 15-minute session that ends on time is one you actually get to have again tomorrow.</p>
+      </section>
+      <section>
+        <h2>Tip 6 · Share the link, not the file</h2>
+        <p><strong>Copy share link</strong> packs your whole beat — pattern, tempo, swing — into a URL. Send it to your partner, a friend, the group chat. Whoever opens it hears exactly what you made and can edit their own copy. It is the fastest way to turn a private 2 AM loop into something you get feedback on.</p>
+      </section>
+      <section>
+        <h2>What to skip in the early months</h2>
+        <p>Music theory, gear upgrades, and full-song arrangements all ask for time and attention you do not have. The free studio deliberately does not teach theory or generate melodies — it trains rhythm, which is the part you can practice in fragments. When the sessions get longer, the <a href="/how-to-make-a-beat/">three-step guide</a> and a DAW take you further.</p>
+      </section>
+      <section class="guide-note">
+        <h2>What this guide assumes</h2>
+        <p>One laptop or tablet, headphones, and unpredictable fragments of time. Everything described — templates, keyboard pads, saving, share links, headphone-friendly synthesis — is part of the free tier, no account and no install. The <a href="/blog/beat-making-for-parents/">family co-play guide</a> covers making beats together with your kid when they are old enough to join.</p>
+      </section>`,
+    metaNote: 'Method and sources: every capability cited (templates with BPM values, number-key pads, per-track volume, browser-local saves, share links, headphone synthesis, no-account operation) was verified against the shipped browser tool. Sleep and parenting advice is deliberately out of scope.',
+    faq: [
+      ['Is beat making realistic with a newborn in the house?', 'Yes — if sessions are sized honestly. Fifteen minutes, template-first, three edits per session. The browser studio has zero setup time, which is the whole advantage over gear or a DAW in the newborn months.'],
+      ['Can I do it one-handed on a laptop?', 'Mostly. Number keys 1–8 play all eight drum sounds with one hand on the keyboard row. Grid editing wants both hands, so save that for the nap shift.'],
+      ['Will it wake the baby?', 'Not through headphones. The sounds are synthesized on your device and only play where you route them; pulling track faders down keeps the 2 AM 808 in your ears.'],
+      ['How is this different from the beat making guide for parents?', 'That guide is about making beats together with your kid. This one is tips for solo dad sessions on fragmented sleep — shorter, template-driven, with a save-everything habit at its core.']
+    ]
+  },
+  {
     slug: 'beat-making-for-parents',
     title: 'Beat Making for Parents — A Free, Kid-Friendly Guide',
     description: 'How parents can start beat making with kids: a free browser studio with no sign-up, number-key drum pads, fifteen templates, and a first beat in ten minutes.',
