@@ -4,7 +4,8 @@
 // not part of build.sh - it is a development tool for kit sound design.
 //
 // Usage: node kit-preview.mjs && open kit-preview.html
-import { readFile, writeFile } from 'node:fs/promises';
+import { readFile, writeFile, readdir } from 'node:fs/promises';
+import { join } from 'node:path';
 
 const source = await readFile('app.js', 'utf8');
 
@@ -65,6 +66,15 @@ const pieces = [
   'const isPro = () => true;'
 ].join('\n\n');
 
+// Rendered sample pack (offline ffmpeg synthesis - original works, no third
+// party licensing). Embedded as base64 so the page works from file://.
+const sampleDir = 'media-src/sample-vol1';
+const samples = {};
+for (const file of (await readdir(sampleDir)).filter(f => f.endsWith('.mp3')).sort()) {
+  samples[file.replace(/\.mp3$/, '')] = (await readFile(join(sampleDir, file))).toString('base64');
+}
+const samplesJs = JSON.stringify(samples);
+
 const html = `<!doctype html>
 <html lang="en">
 <head>
@@ -87,10 +97,15 @@ const html = `<!doctype html>
 <h2 style="color:#ee906d">A/B 对比 · 同一个鼓 × 所有 kit 依次播放（差异最明显的听法）</h2>
 <div class="row" id="compare"></div>
 <p id="now" style="color:#c7f36b;font-size:15px;min-height:22px;margin-top:12px"></p>
-<h2 style="color:#9b9c91">逐个试听</h2>
+<h2 style="color:#c7f36b">Sample Pack Vol.1 —— 离线渲染采样（拟作为新 Pro kit，这就是"采样质感"方向）</h2>
+<div class="row" id="samples"></div>
+<p id="sample-status" style="color:#9b9c91;font-size:12px"></p>
+<h2 style="color:#9b9c91">逐个试听（浏览器实时合成 kit）</h2>
 <div id="app"></div>
 <script>
 ${pieces}
+
+const SAMPLES = ${samplesJs};
 
 const context = new (window.AudioContext || window.webkitAudioContext)();
 document.getElementById('app').innerHTML = Object.entries(soundKits).map(([kit, voices]) => {
@@ -100,6 +115,7 @@ document.getElementById('app').innerHTML = Object.entries(soundKits).map(([kit, 
     + '</div></section>';
 }).join('');
 document.getElementById('compare').innerHTML = tracks.map((track, index) => '<button onclick="compareTrack(' + index + ')">对比 ' + track.label + '</button>').join('');
+document.getElementById('samples').innerHTML = Object.keys(SAMPLES).map(name => '<button onclick="playSample(\\'' + name + '\\')">' + name + '</button>').join('');
 
 function audition(kit, index) {
   context.resume();
@@ -117,6 +133,23 @@ function compareTrack(index) {
     setTimeout(() => { if (token === compareToken) document.getElementById('now').textContent = (order + 1) + '/' + entries.length + ' · ' + kit + ' · ' + voice; }, 50 + order * 600);
   });
   setTimeout(() => { if (token === compareToken) document.getElementById('now').textContent = '播完了 · 再点一次重听'; }, 50 + entries.length * 600);
+}
+
+const sampleBuffers = {};
+async function playSample(name) {
+  context.resume();
+  document.getElementById('sample-status').textContent = name + ' · 解码中…';
+  if (!sampleBuffers[name]) {
+    const raw = atob(SAMPLES[name]);
+    const bytes = new Uint8Array(raw.length);
+    for (let i = 0; i < raw.length; i++) bytes[i] = raw.charCodeAt(i);
+    sampleBuffers[name] = await context.decodeAudioData(bytes.buffer);
+  }
+  const source = context.createBufferSource();
+  source.buffer = sampleBuffers[name];
+  source.connect(getAudioOutput(context));
+  source.start();
+  document.getElementById('sample-status').textContent = name + ' · 播放中';
 }
 </script>
 </body>
