@@ -264,6 +264,33 @@ as: Plausible 30-day unique visitors vs
 If below threshold at the window, freeze paid expansion and re-evaluate
 the licensing pitch (per bet_2 if_fail).
 
+## Task assignment to ShipSite — subscription pricing package — 2026-12-06
+
+Owner directed ("你发给 shipsite 安排任务"). Sent to the primary ShipSite
+session (sess_c02cabd0) with these deliverables — all read-only
+research/recommendation work per the role boundary; implementation stays
+with the writer, owner executes merchant-side steps:
+
+- T1 monthly/annual price recommendation: reconcile ShipSite's original
+  Creator $9/mo decision (in 产品方案) with the shipped $19 buyout +
+  9.50 promo reality and SUBSCRIPTION_PLAN.md; output a formal price
+  proposal (monthly, annual discount, first-month promo yes/no) for the
+  owner to decide.
+- T2 Waffo subscription product configuration checklist for the owner:
+  product structure (monthly + annual), the actual webhook eventType
+  strings for subscription lifecycle (started/renewed/canceled/failed)
+  from Waffo docs, trial and new-user coupon configuration guidance.
+- T3 catalog unification: ShipSite's 设计方案 still carries the stale
+  "Creator $9/mo, 12 kits, 30 certificates/month" assumptions
+  (PRO_PRICING_AUDIT legacy item) — update its catalog to the current
+  model so both sides stop contradicting each other.
+- T4 theme research for Sample Pack Vol.2+ ranked by search demand.
+
+Writer (this session) keeps: subscription billing system development
+(webhook lifecycle events, D1 expiry schema, verify extension, client
+status), which starts once T1 price is decided, the owner confirms, and
+T2's product exists. Owner: decide price, execute Waffo dashboard steps.
+
 ## ShipSite read-only recheck requested — 2026-12-06
 
 Owner directed coordination ("跟 shipsite 进行协调，复查，合规之后落实提交
