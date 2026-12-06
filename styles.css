@@ -398,3 +398,62 @@ a.picture-step:hover{border-color:var(--lime);background:#222a20}
   .home-main .result-actions .utility-button{font-size:16px;min-height:48px;padding:12px}
 }
 @media(max-width:480px){.studio-heading .local-badge{display:none}}
+
+/* Studio first: keep the playable grid ahead of setup and explanations. */
+.studio-page .topbar{min-height:64px;padding-block:8px;flex-wrap:nowrap;gap:24px}
+.studio-page .topbar nav{display:flex;order:initial;width:auto;margin-left:auto;gap:20px}
+.studio-page .top-actions{margin-left:0}.studio-page .beta-label{display:none}
+.studio-page .search-button span{display:none}.studio-page .search-button{padding:10px}
+.studio-page .nav-pro{color:var(--lime)}
+.studio-page .home-main{max-width:1360px;padding:16px 24px}
+.studio-page .result-card{margin-top:0;padding:16px;border-radius:12px}
+.studio-title{display:flex;align-items:baseline;gap:20px;margin-bottom:12px;scroll-margin-top:80px}
+.studio-title h1{font:700 26px/1.3 var(--display);letter-spacing:-.6px;margin:0}
+.studio-title>span{font-size:16px;color:#c4c8ce}
+.studio-transport{display:flex;align-items:center;gap:10px;margin-bottom:14px;position:relative;z-index:5}
+.studio-transport .play-button{min-height:52px;min-width:120px;font-size:20px}
+.quick-template{flex:1;min-width:0}.quick-template select{width:100%;min-height:52px;padding:10px 34px 10px 12px;font:600 17px var(--display);background:#24282e;color:var(--ink);border:1px solid #505a64;border-radius:8px}
+.tool-menu{position:relative;flex:none}.tool-menu>summary{display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:10px 14px;border:1px solid #454d55;border-radius:8px;cursor:pointer;font:600 17px var(--display);list-style:none}
+.tool-menu>summary::-webkit-details-marker{display:none}.tool-menu[open]>summary{border-color:var(--lime)}
+.more-menu>summary{font-size:22px;letter-spacing:2px}
+.tool-menu-panel{position:absolute;right:0;top:calc(100% + 8px);width:290px;max-width:calc(100vw - 48px);padding:12px;background:#202327;border:1px solid #59616b;border-radius:10px;box-shadow:0 12px 30px #0008;display:flex;flex-direction:column;gap:8px}
+.tool-menu-panel>.utility-button{justify-content:flex-start;width:100%;text-decoration:none;text-align:left}
+.tool-menu-panel b{margin-left:auto;font-size:13px;color:var(--lime)}
+.tool-menu-panel .saved-beats-wrap{flex:none;width:100%}.tool-menu-panel .saved-beats-wrap .field-label{display:none}
+#toggle-mixer{min-height:52px}#toggle-mixer[aria-pressed=true]{border-color:var(--lime);color:var(--lime)}
+.studio-page #onboard-hint{display:none!important}
+.studio-page .pattern-head,.studio-page .track-row{grid-template-columns:144px 0 0 minmax(0,1fr);min-width:1164px;column-gap:0}
+.studio-page .pattern-head{padding:0 0 8px;font-size:13px}
+.studio-page .pattern-head>span:first-child{font-size:0}.studio-page .pattern-head>span:first-child svg{display:none}
+.studio-page .track-row{min-height:56px;padding:5px 0}
+.studio-page .track-head{padding:0 10px 0 0;gap:0}
+.studio-page .track-actions,.studio-page .track-sound,.studio-page .track-mix,.studio-page .sound-head,.studio-page .mix-head{display:none}
+.studio-page .steps{grid-template-columns:repeat(32,minmax(28px,1fr));gap:4px}
+.studio-page .step{min-width:28px;height:44px}
+.studio-page .pattern-scroll{padding-bottom:6px}
+.studio-page .show-mixer .pattern-head,.studio-page .show-mixer .track-row{grid-template-columns:164px 140px 96px minmax(0,1fr);min-width:1580px}
+.studio-page .show-mixer .track-row{min-height:104px}
+.studio-page .show-mixer .track-actions{display:flex}.studio-page .show-mixer .track-sound,.studio-page .show-mixer .sound-head,.studio-page .show-mixer .mix-head{display:block}.studio-page .show-mixer .track-mix{display:flex}
+.studio-page .result-foot{margin-top:8px;min-height:44px;justify-content:space-between}.studio-page #status-message:empty{display:none}
+.studio-upgrade{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:14px 4px;margin:0 0 8px;font-size:16px;color:#c4c8ce}
+.studio-upgrade strong{color:var(--ink);margin-right:10px}.studio-upgrade .utility-button{border-color:#788b4f;color:var(--lime)}
+.restore-pro{border-top:1px solid #454d55;margin-top:24px;padding-top:16px}.restore-pro>summary{font-size:18px;cursor:pointer;min-height:44px}
+.license-dialog .pro-offer-note{font-size:16px;line-height:1.6}.license-dialog h2{margin-right:36px}
+@media(max-width:800px){
+ .studio-page .topbar{gap:12px;padding-inline:14px}.studio-page .topbar nav{gap:14px}.studio-page .topbar nav a{font-size:16px}
+ .studio-page .home-main{padding:12px}.studio-page .result-card{padding:14px 10px}
+ .studio-title{gap:8px;flex-wrap:wrap}.studio-title>span{display:none}
+ .studio-transport{flex-wrap:wrap;gap:8px}.studio-transport .play-button{flex:0 0 100px;min-width:100px}.quick-template{flex-basis:calc(100% - 108px)}
+ .studio-transport .download-menu{margin-left:auto}.studio-transport .tool-menu-panel{z-index:10}
+ .studio-page .pattern-head,.studio-page .track-row{grid-template-columns:132px 0 0 minmax(0,1fr);min-width:1152px}
+ .studio-page .show-mixer .pattern-head,.studio-page .show-mixer .track-row{grid-template-columns:164px 140px 96px minmax(0,1fr);min-width:1580px}
+ .studio-upgrade{font-size:16px;gap:10px}.studio-upgrade strong{display:block}
+}
+@media(max-width:480px){.studio-page .brand>span:last-child{display:none}.studio-page .topbar{gap:10px}.studio-page .topbar nav{gap:16px}.studio-title h1{font-size:24px}.studio-transport .utility-button,.tool-menu>summary{padding:10px;font-size:16px}.quick-template select{font-size:16px}.more-menu .tool-menu-panel{right:0}.download-menu .tool-menu-panel{right:-110px}}
+
+.studio-page .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.studio-transport #play-icon{color:inherit}
+.studio-page .result-foot #status-message{font:16px/1.5 var(--display);order:initial;flex:1;text-align:left;color:#c4c8ce}
+.license-dialog{background:#191c20;color:var(--ink);border:1px solid #59616b;border-radius:16px}
+.license-dialog::backdrop{background:#000a}.license-dialog .content-cta{text-decoration:none}
+@media(max-width:480px){#toggle-mixer span{display:none}#toggle-mixer{width:48px;min-width:48px}.studio-transport #play-icon{display:inline-flex}}

@@ -102,3 +102,40 @@ assert.equal(exports, 1);
 assert.equal(messages.at(-1), 'WAV downloaded.');
 assert.equal(buttons.get('#download-wav').disabled, false);
 console.log('PASS: delayed verification permits only one playback start and one WAV render per action.');
+
+// An explicit Pro export request must open the offer before any render/download.
+let offers = 0, bitDepth;
+context.openProOffer = source => { assert.equal(source, 'wav24'); offers++; };
+context.refreshProAccess = async () => {};
+vm.runInContext('proEnabled = false', context);
+await context.downloadWav({ requirePro: true });
+assert.equal(offers, 1);
+assert.equal(renders, 1, 'A locked export must not render');
+assert.equal(exports, 1, 'A locked export must not download');
+assert.equal(buttons.get('#download-wav').disabled, false);
+context.encodeWav = (_samples, _rate, bits) => { bitDepth = bits; return {}; };
+await context.downloadWav();
+assert.equal(bitDepth, 16, 'Free audio download remains available');
+vm.runInContext('proEnabled = true', context);
+await context.downloadWav({ requirePro: true });
+assert.equal(bitDepth, 24, 'Verified Pro receives the advertised bit depth');
+assert.equal(offers, 1, 'Verified Pro should not see an upgrade gate');
+console.log('PASS: explicit 24-bit upgrade gate blocks Free renders; Free 16-bit and verified Pro 24-bit exports work.');
+
+const ids = [...html.matchAll(/\bid="([^"]+)"/g)].map(match => match[1]);
+assert.equal(new Set(ids).size, ids.length, 'Transport reordering must preserve unique IDs');
+assert.ok(html.indexOf('id="sequencer"') < html.indexOf('id="beat-settings"'), 'Real tool precedes configuration');
+assert.ok(html.indexOf('id="sequencer"') < html.indexOf('id="beat-templates"'), 'Real tool precedes template explanations');
+const quickOptions = html.match(/id="quick-template"[\s\S]*?<\/select>/)[0];
+assert.equal([...quickOptions.matchAll(/<option value="[^"]+"/g)].length, 15);
+assert.ok(html.includes('id="pro-checkout" href="https://pancake.waffo.ai/'), 'Upgrade includes the live original Pro checkout');
+console.log('PASS: editor-first order, unique controls, 15 immediate template choices and real Pro checkout entry.');
+
+// Editing after pressing Play must still be counted, without duplicate funnel events.
+const funnel = [], funnelContext = vm.createContext({ taskStarted: false, firstEditTracked: false, firstPlaybackTracked: false, trackEvent: (name, props) => funnel.push({ name, props }) });
+vm.runInContext(source.slice(source.indexOf('function trackTaskStart('), source.indexOf('function maybeTrackFirstGroove(')), funnelContext);
+for (const action of ['play_button', 'playback', 'playback', 'grid', 'preset', 'grid']) funnelContext.trackTaskStart(action);
+assert.equal(funnel.filter(event => event.name === 'First Playback').length, 1);
+assert.equal(funnel.filter(event => event.name === 'First Edit').length, 1);
+assert.equal(funnel.find(event => event.name === 'First Edit').props.source, 'grid');
+console.log('PASS: first playback/edit funnel events remain distinct after Play and count once per page visit.');

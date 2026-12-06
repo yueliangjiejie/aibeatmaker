@@ -93,6 +93,8 @@ let audioContext;
 const audioOutputs = new WeakMap();
 const sessionStartedAt = Date.now();
 let taskStarted = false;
+let firstEditTracked = false;
+let firstPlaybackTracked = false;
 let firstGrooveTracked = false;
 let patternEdited = false;
 let timer;
@@ -225,8 +227,8 @@ function renderGrid() {
       if (PRO_VOICES.has(sound.value)) await refreshProAccess();
       if (PRO_VOICES.has(sound.value) && !isPro()) {
         sound.value = track.sound;
-        showStatus('This is a Pro sound. Verify your receipt key under Unlock Pro; reconnect if verification is unavailable.');
-        licenseDialog.showModal();
+        showStatus('This sound is included in Pro. Explore Pro or restore your receipt key.');
+        openProOffer();
         return;
       }
       pushHistory(); patternEdited = true; track.sound = sound.value; kitPreset.value = 'custom';
@@ -470,6 +472,7 @@ async function togglePlayback() {
     playButton.disabled = false;
   }
   isPlaying = true;
+  trackTaskStart('playback');
   playButton.setAttribute('aria-pressed', 'true'); playButton.setAttribute('aria-label', 'Pause beat');
   document.querySelector('#play-label').textContent = 'Pause';
   maybeTrackFirstGroove();
@@ -502,6 +505,8 @@ function setEnergy(value) {
 }
 
 function clearTemplateSelection() {
+  const quickTemplate = document.querySelector('#quick-template');
+  if (quickTemplate) quickTemplate.value = '';
   document.querySelectorAll('.preset-load.selected').forEach(button => {
     button.classList.remove('selected');
     button.setAttribute('aria-pressed', 'false');
@@ -562,6 +567,8 @@ function applyBeatTemplate(template) {
     track.pattern = [...new Set(track.pattern.filter(step => !edits.remove?.includes(step)).concat(edits.add ?? []))].sort((a, b) => a - b);
   }
   currentStep = 0;
+  const quickTemplate = document.querySelector('#quick-template');
+  if (quickTemplate) quickTemplate.value = template.id;
   document.querySelectorAll('.preset-load').forEach(button => {
     const active = button.dataset.template === template.id;
     button.classList.toggle('selected', active);
@@ -700,8 +707,8 @@ async function saveBeat() {
   const library = readSavedBeats();
   const maxSaves = isPro() ? Number.MAX_SAFE_INTEGER : 30;
   if (library.length >= maxSaves) {
-    showStatus('Free stores up to 30 beats. Restore Pro with your receipt key to remove this cap; browser storage limits still apply.');
-    licenseDialog.showModal();
+    showStatus('30 beats saved. Pro removes this cap; browser storage limits still apply.');
+    openProOffer('save_cap');
     return;
   }
   library.unshift(beat);
@@ -810,13 +817,18 @@ function encodeWav(samples, sampleRate, bitsPerSample = 16) {
   return new Blob([buffer], { type: 'audio/wav' });
 }
 
-async function downloadWav() {
+async function downloadWav({ requirePro = false } = {}) {
   const button = document.querySelector('#download-wav');
   if (button.disabled) return;
   button.disabled = true;
   showStatus('Rendering WAV…');
   try {
     await refreshProAccess();
+    if (requirePro && !isPro()) {
+      openProOffer('wav24');
+      showStatus('24-bit WAV is included in Pro. Free WAV and MIDI are still available.');
+      return;
+    }
     const OfflineContext = window.OfflineAudioContext || window.webkitOfflineAudioContext;
     if (!OfflineContext) throw new Error('WAV export is not supported in this browser.');
     const sampleRate = 44100;
@@ -860,6 +872,14 @@ function trackEvent(name, props) {
 }
 
 function trackTaskStart(source) {
+  if (!firstPlaybackTracked && source === 'playback') {
+    firstPlaybackTracked = true;
+    trackEvent('First Playback');
+  }
+  if (!firstEditTracked && ['grid', 'preset'].includes(source)) {
+    firstEditTracked = true;
+    trackEvent('First Edit', { source });
+  }
   if (taskStarted) return;
   taskStarted = true;
   trackEvent('task_start', { source });
@@ -904,8 +924,8 @@ kitPreset.addEventListener('change', async () => {
   if (PRO_KITS.has(kitPreset.value) && !isPro()) {
     const freeMatch = Object.entries(soundKits).find(([name, voices]) => !PRO_KITS.has(name) && tracks.every((track, index) => track.sound === voices[index]));
     kitPreset.value = freeMatch?.[0] || 'custom';
-    showStatus('Pro kits require a verified Pro license. Restore Pro with your receipt key.');
-    licenseDialog.showModal();
+    showStatus('This kit is included in Pro. Explore Pro or restore your receipt key.');
+    openProOffer();
     return;
   }
   applySoundKit(kitPreset.value);
@@ -921,6 +941,22 @@ document.querySelector('#clear').addEventListener('click', clearBeat);
 document.querySelector('#save-beat').addEventListener('click', saveBeat);
 document.querySelector('#download-midi').addEventListener('click', downloadMidi);
 document.querySelector('#download-wav').addEventListener('click', downloadWav);
+document.querySelector('#download-pro-wav').addEventListener('click', () => downloadWav({ requirePro: true }));
+document.querySelector('#quick-template').addEventListener('change', event => { if (event.target.value) loadBeatTemplate(event.target.value); });
+document.querySelector('#toggle-mixer').addEventListener('click', event => {
+  const expanded = document.querySelector('#beat-editor').classList.toggle('show-mixer');
+  event.currentTarget.setAttribute('aria-pressed', String(expanded));
+});
+document.querySelector('#pro-checkout').addEventListener('click', () => trackEvent('Pro Checkout Click', { from: proOfferSource }));
+// Keep the transport uncluttered after choosing a menu action.
+document.querySelectorAll('.tool-menu-panel button, .tool-menu-panel a').forEach(button => button.addEventListener('click', () => { button.closest('details').open = false; }));
+document.addEventListener('click', event => {
+  document.querySelectorAll('.tool-menu[open]').forEach(menu => { if (!menu.contains(event.target)) menu.open = false; });
+});
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape') document.querySelectorAll('.tool-menu[open]').forEach(menu => { menu.open = false; menu.querySelector('summary').focus(); });
+});
+
 document.querySelector('#share-beat').addEventListener('click', async () => {
   trackTaskStart('share'); trackEvent('Copy Share Link');
   const url = new URL(location.href); url.searchParams.delete('style'); url.searchParams.set('beat', serializeShare());
@@ -1010,7 +1046,8 @@ function updateProUI() {
   unlockButton.hidden = pro;
   proChip.hidden = !pro;
   proChip.textContent = pro ? proChipLabel() : 'PRO · LIFETIME';
-  document.querySelector('#wav-label').textContent = pro ? 'Audio · 24-bit' : 'Download audio';
+  document.querySelector('#wav-label').textContent = pro ? 'WAV · 24-bit' : 'WAV · Free';
+  document.querySelector('#download-pro-wav').hidden = pro;
 }
 
 async function verifyLicense() {
@@ -1039,7 +1076,13 @@ async function verifyLicense() {
   }
 }
 
-unlockButton.addEventListener('click', () => licenseDialog.showModal());
+let proOfferSource = 'studio';
+function openProOffer(source = 'sound_kit') {
+  proOfferSource = source;
+  trackEvent('Pro Offer Viewed', { from: source });
+  licenseDialog.showModal();
+}
+unlockButton.addEventListener('click', () => openProOffer('studio'));
 proChip.addEventListener('click', () => licenseDialog.showModal());
 document.querySelector('#verify-license').addEventListener('click', verifyLicense);
 licenseKeyInput.addEventListener('keydown', event => { if (event.key === 'Enter') verifyLicense(); });

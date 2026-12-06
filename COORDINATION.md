@@ -386,3 +386,22 @@ request. Release evidence for the recheck:
   valid SVG, local image files and meaningful alt text; 34 pages have pictures.
 - Preserve the current live checkout and owner-approved price/coupon. ShipSite
   may recheck the released version read-only, without editing or deploying.
+
+## Ownership and acceptance — studio-first conversion, 2026-12-06
+
+- Base `efabb5e`; branch `codex/studio-first-conversion-20261206`; active writer
+  and release owner: Codex. Scope: simplify homepage into a playable editor
+  first, retain large text/pictures, expose actual Pro checkout at paid-feature
+  intent and document the monetization decision. No backend/config/CI changes.
+- ShipSite's first browser audit timed out. In `turn_58a79e45072848388129` it
+  delivered text advice based on Codex-supplied current facts: retain Free
+  MIDI/16-bit WAV, sell extra kits/24-bit/more local saves, keep current price
+  pending evidence and observe playback/edit/offer/checkout funnel events.
+  This is advice, not independent acceptance of the new layout or payment flow.
+- Current $19 one-time / WSL7DAP6 $9.50 first-100 offer, live original Pro
+  checkout, historical orders, allowed subtotals and six kits are preserved.
+  No subscription is offered. See STUDIO_FIRST_REVIEW.md for tests and caveats.
+- ShipSite handback: recheck the exact released SHA and Worker version read-only.
+  Check homepage grid-first hierarchy, mobile menus, paid export/kit offer,
+  retained free exports, and /pricing/ consistency. Do not start build/deploy,
+  change source, install CI, change payments, or apply the old paused baseline.
