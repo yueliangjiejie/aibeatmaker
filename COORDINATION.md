@@ -97,3 +97,36 @@ outdated ShipSite status green. No application redeploy is needed for this file.
   loopback/private network, so the SSRF "high" is a false positive. Focused
   rescan scan-2026-12-05T12-12-25.791Z-d0361947449a: verdictEffect none.
 - Handback: Codex resumes as the writer for the next overlapping scope.
+
+## Ownership transfer record — 2026-12-06
+
+- Trigger: owner directed this ZCode session ("那么请优化") to run a web
+  optimization pass, after Codex had resumed as writer on 2026-12-05.
+- Scope: page performance (demo media, caching, minification, font preload,
+  render-blocking CSS merge, preconnect), the open SEO_PAGE_PLAN §三 items
+  (page copy/FAQ tuning, blog FAQPage schema, sitemap lastmod), IndexNow
+  failure diagnosis, and pricing-copy verification only.
+- Base SHA: 82b6a2e; branch: main; writer and release owner: this ZCode
+  session. Codex must not run overlapping source edits or releases in this
+  scope until handback.
+- Constraints kept: purchases stay paused (no buy-button, checkout, price or
+  payment-readiness changes); conversion-entry UI stays with draft PR #4;
+  `WAFFO_ALLOWED_SUBTOTALS`, secrets, CSP and the EMAIL binding untouched;
+  untracked owner documents are preserved uncommitted.
+- Touched files (expected): src/index.js, hash-assets.mjs, build.sh,
+  index.html, styles.css, seo-pages.mjs, blog-pages.mjs, static page heads,
+  assets/ demo media, COORDINATION.md, sitemap lastmod fields. Plus one
+  behavior-preserving refactor in src/license.js (the commit gate's taint
+  scanner demanded a change): the Resend fetch target became a string
+  literal; the existing https/host/loopback guard is unchanged and the
+  workerd runtime test still passes. Mimosa focused scans
+  scan-2026-12-06T02-12-14.506Z-8c237d6dc33b and
+  scan-2026-12-06T02-14-31.353Z-0dfe2e391eac: verdictEffect none,
+  dependency risk 0. The app.js trackChunk "mongo-sort-injection" reports
+  are heuristic false positives (browser MIDI export, no database).
+- Tests: node tests/pro-delivery.mjs; node --experimental-sqlite
+  tests/license-delivery.mjs; bash build.sh (40-page SEO gate); wrangler
+  dry-run plus tests/license-runtime.mjs when the environment allows.
+- Release: commit/push/deploy on main; the pending license-email SSRF guard
+  (b65c853) ships with this deploy. Release evidence appended below on
+  completion, then handback to Codex.
