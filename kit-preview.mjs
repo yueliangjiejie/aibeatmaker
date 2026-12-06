@@ -84,6 +84,10 @@ const html = `<!doctype html>
 <body>
 <h1>Beatmaker kit audition</h1>
 <p>Local preview generated from app.js - real synthesis code, nothing deployed. Click a voice to hear it. Pro kits are unlocked here for sound design only.</p>
+<h2 style="color:#ee906d">A/B 对比 · 同一个鼓 × 所有 kit 依次播放（差异最明显的听法）</h2>
+<div class="row" id="compare"></div>
+<p id="now" style="color:#c7f36b;font-size:15px;min-height:22px;margin-top:12px"></p>
+<h2 style="color:#9b9c91">逐个试听</h2>
 <div id="app"></div>
 <script>
 ${pieces}
@@ -95,11 +99,24 @@ document.getElementById('app').innerHTML = Object.entries(soundKits).map(([kit, 
     + voices.map((voice, index) => '<button onclick="audition(\\'' + kit + '\\',' + index + ')">' + tracks[index].label + ' · ' + voice + '</button>').join('')
     + '</div></section>';
 }).join('');
+document.getElementById('compare').innerHTML = tracks.map((track, index) => '<button onclick="compareTrack(' + index + ')">对比 ' + track.label + '</button>').join('');
 
 function audition(kit, index) {
   context.resume();
   const voice = soundKits[kit][index];
   playSound(context, { id: tracks[index].id, sound: voice, sounds: [voice] }, context.currentTime + 0.03, 1);
+}
+
+let compareToken = 0;
+function compareTrack(index) {
+  context.resume();
+  const token = ++compareToken;
+  const entries = Object.entries(soundKits).map(([kit, voices]) => [kit, voices[index]]);
+  entries.forEach(([kit, voice], order) => {
+    playSound(context, { id: tracks[index].id, sound: voice, sounds: [voice] }, context.currentTime + 0.05 + order * 0.6, 1);
+    setTimeout(() => { if (token === compareToken) document.getElementById('now').textContent = (order + 1) + '/' + entries.length + ' · ' + kit + ' · ' + voice; }, 50 + order * 600);
+  });
+  setTimeout(() => { if (token === compareToken) document.getElementById('now').textContent = '播完了 · 再点一次重听'; }, 50 + entries.length * 600);
 }
 </script>
 </body>

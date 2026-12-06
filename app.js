@@ -267,18 +267,18 @@ function playKick(context, now, track, velocity = 1) {
     return;
   }
   if (track.sound === 'Drill Kick') {
-    playTone(context, now, { frequency: 130, endFrequency: 34, duration: 0.11, gainValue: 0.74 * velocity });
-    playTone(context, now, { frequency: 1800, endFrequency: 800, duration: 0.01, gainValue: 0.1 * velocity, type: 'triangle' });
+    playTone(context, now, { frequency: 145, endFrequency: 30, duration: 0.12, gainValue: 0.76 * velocity });
+    playTone(context, now, { frequency: 2600, endFrequency: 1100, duration: 0.01, gainValue: 0.12 * velocity, type: 'triangle' });
     return;
   }
   if (track.sound === 'Club Kick') {
-    playTone(context, now, { frequency: 150, endFrequency: 45, duration: 0.13, gainValue: 0.75 * velocity });
-    playTone(context, now, { frequency: 2000, endFrequency: 900, duration: 0.01, gainValue: 0.11 * velocity, type: 'triangle' });
+    playTone(context, now, { frequency: 165, endFrequency: 50, duration: 0.14, gainValue: 0.8 * velocity });
+    playTone(context, now, { frequency: 2800, endFrequency: 1300, duration: 0.012, gainValue: 0.14 * velocity, type: 'triangle' });
     return;
   }
   if (track.sound === 'Boom Kick') {
-    playTone(context, now, { frequency: 118, endFrequency: 38, duration: 0.17, gainValue: 0.7 * velocity });
-    playNoise(context, now, { duration: 0.03, frequency: 600, gainValue: 0.04 * velocity, type: 'lowpass' });
+    playTone(context, now, { frequency: 108, endFrequency: 42, duration: 0.19, gainValue: 0.68 * velocity });
+    playNoise(context, now, { duration: 0.035, frequency: 500, gainValue: 0.06 * velocity, type: 'lowpass' });
     return;
   }
   playTone(context, now, { frequency: deep ? 105 : tight ? 175 : 145, endFrequency: deep ? 32 : tight ? 48 : 40, duration: tight ? 0.09 : 0.15, gainValue: 0.72 * velocity });
@@ -286,9 +286,9 @@ function playKick(context, now, track, velocity = 1) {
 }
 
 function playSnare(context, now, track, velocity = 1) {
-  const body = { 'Soft Snare': 145, 'Power Snare': 230, 'Tape Snare': 120, 'Drill Snare': 240, 'Club Snare': 200, 'Boom Snare': 165 }[track.sound] ?? 175;
+  const body = { 'Soft Snare': 145, 'Power Snare': 230, 'Tape Snare': 120, 'Drill Snare': 260, 'Club Snare': 210, 'Boom Snare': 155 }[track.sound] ?? 175;
   playTone(context, now, { frequency: body, endFrequency: body * 0.72, duration: 0.095, gainValue: 0.12 * velocity, type: 'triangle' });
-  playNoise(context, now, { duration: 0.12, frequency: { 'Bright Snare': 2200, 'Power Snare': 2500, 'Tape Snare': 1100, 'Drill Snare': 2600, 'Club Snare': 1900, 'Boom Snare': 1500 }[track.sound] ?? 1300, gainValue: { 'Soft Snare': 0.18, 'Power Snare': 0.3, 'Tape Snare': 0.16, 'Drill Snare': 0.28, 'Club Snare': 0.24, 'Boom Snare': 0.3 }[track.sound] ?? 0.26, });
+  playNoise(context, now, { duration: 0.12, frequency: { 'Bright Snare': 2200, 'Power Snare': 2500, 'Tape Snare': 1100, 'Drill Snare': 3200, 'Club Snare': 2000, 'Boom Snare': 1400 }[track.sound] ?? 1300, gainValue: { 'Soft Snare': 0.18, 'Power Snare': 0.3, 'Tape Snare': 0.16, 'Drill Snare': 0.32, 'Club Snare': 0.28, 'Boom Snare': 0.34 }[track.sound] ?? 0.26, });
 }
 
 function playBass(context, now, track, velocity = 1) {
@@ -298,9 +298,9 @@ function playBass(context, now, track, velocity = 1) {
     'Grit Bass': { fundamental: 82, endFrequency: 48, duration: 0.24, gainValue: 0.34, type: 'triangle', harmonicGain: 0.14, harmonicType: 'sawtooth', harmonicDuration: 0.2 },
     'Deluxe Sub': { fundamental: 58, endFrequency: 36, duration: 0.3, gainValue: 0.4, type: 'triangle', harmonicGain: 0.18, harmonicType: 'sawtooth', harmonicDuration: 0.26 },
     'Tape Bass': { fundamental: 96, endFrequency: 40, duration: 0.26, gainValue: 0.34, type: 'sine', harmonicGain: 0.08, harmonicType: 'triangle', harmonicDuration: 0.2 },
-    'Drill Sub': { fundamental: 52, endFrequency: 32, duration: 0.32, gainValue: 0.42, type: 'triangle', harmonicGain: 0.16, harmonicType: 'sawtooth', harmonicDuration: 0.26 },
-    'Club Bass': { fundamental: 78, endFrequency: 50, duration: 0.22, gainValue: 0.32, type: 'triangle', harmonicGain: 0.13, harmonicType: 'triangle', harmonicDuration: 0.2 },
-    'Boom Bass': { fundamental: 84, endFrequency: 40, duration: 0.25, gainValue: 0.36, type: 'triangle', harmonicGain: 0.15, harmonicType: 'triangle', harmonicDuration: 0.2 }
+    'Drill Sub': { fundamental: 48, endFrequency: 28, duration: 0.42, gainValue: 0.45, type: 'triangle', harmonicGain: 0.18, harmonicType: 'sawtooth', harmonicDuration: 0.34 },
+    'Club Bass': { fundamental: 82, endFrequency: 52, duration: 0.2, gainValue: 0.34, type: 'triangle', harmonicGain: 0.12, harmonicType: 'triangle', harmonicDuration: 0.18 },
+    'Boom Bass': { fundamental: 88, endFrequency: 44, duration: 0.27, gainValue: 0.37, type: 'triangle', harmonicGain: 0.16, harmonicType: 'triangle', harmonicDuration: 0.22 }
   };
   // Unknown names keep the original default: a plain triangle bass at 82 Hz.
   const bass = bassSettings[track.sound] ?? { fundamental: 82, endFrequency: 48, duration: 0.24, gainValue: 0.34, type: 'triangle', harmonicGain: 0.14, harmonicType: 'triangle', harmonicDuration: 0.2 };
@@ -327,25 +327,25 @@ function playSound(context, track, now, velocity = 1) {
   if (track.id === 'kick') return playKick(context, now, track, velocity);
   if (track.id === 'snare') return playSnare(context, now, track, velocity);
   if (track.id === 'clap') {
-    const frequency = { 'Finger Snap': 2600, 'Arena Clap': 1200, 'Drill Clap': 2000, 'Club Clap': 1300, 'Boom Clap': 1400 }[track.sound] ?? 1400;
-    const gainValue = { 'Tape Clap': 0.11, 'Drill Clap': 0.1, 'Club Clap': 0.15, 'Boom Clap': 0.13 }[track.sound] ?? 0.14;
-    const bursts = { 'Wide Clap': 5, 'Arena Clap': 6, 'Drill Clap': 2, 'Club Clap': 6, 'Boom Clap': 3 }[track.sound] ?? 3;
+    const frequency = { 'Finger Snap': 2600, 'Arena Clap': 1200, 'Drill Clap': 2400, 'Club Clap': 1250, 'Boom Clap': 1150 }[track.sound] ?? 1400;
+    const gainValue = { 'Tape Clap': 0.11, 'Drill Clap': 0.08, 'Club Clap': 0.17, 'Boom Clap': 0.12 }[track.sound] ?? 0.14;
+    const bursts = { 'Wide Clap': 5, 'Arena Clap': 6, 'Drill Clap': 2, 'Club Clap': 8, 'Boom Clap': 3 }[track.sound] ?? 3;
     return playNoise(context, now, { duration: 0.1, frequency, gainValue: gainValue * velocity, bursts });
   }
   if (track.id === 'closed-hat') {
-    const frequency = { 'Shaker': 4200, 'Tambourine': 6000, 'Deluxe Hat': 8200, 'Tape Hat': 4500, 'Drill Hat': 9000, 'Club Hat': 7800, 'Boom Hat': 6800 }[track.sound] ?? 7500;
-    const duration = { 'Tape Hat': 0.07, 'Drill Hat': 0.045, 'Club Hat': 0.05, 'Boom Hat': 0.06 }[track.sound] ?? 0.055;
-    const gainValue = { 'Deluxe Hat': 0.09, 'Tape Hat': 0.06, 'Drill Hat': 0.07, 'Club Hat': 0.085, 'Boom Hat': 0.075 }[track.sound] ?? 0.08;
+    const frequency = { 'Shaker': 4200, 'Tambourine': 6000, 'Deluxe Hat': 8200, 'Tape Hat': 4500, 'Drill Hat': 9500, 'Club Hat': 8500, 'Boom Hat': 6000 }[track.sound] ?? 7500;
+    const duration = { 'Tape Hat': 0.07, 'Drill Hat': 0.04, 'Club Hat': 0.045, 'Boom Hat': 0.07 }[track.sound] ?? 0.055;
+    const gainValue = { 'Deluxe Hat': 0.09, 'Tape Hat': 0.06, 'Drill Hat': 0.06, 'Club Hat': 0.095, 'Boom Hat': 0.07 }[track.sound] ?? 0.08;
     return playNoise(context, now, { duration, frequency, gainValue: gainValue * velocity, bursts: track.sound === 'Shaker' ? 2 : 1 });
   }
   if (track.id === 'open-hat') {
-    const frequency = { 'Ride': 5200, 'Tape Open Hat': 5000, 'Deluxe Open Hat': 6800, 'Drill Open Hat': 7200, 'Club Open Hat': 6000, 'Boom Open Hat': 5600 }[track.sound] ?? 6500;
-    const duration = { 'Crash': 0.32, 'Tape Open Hat': 0.22, 'Deluxe Open Hat': 0.18, 'Drill Open Hat': 0.14, 'Club Open Hat': 0.2, 'Boom Open Hat': 0.18 }[track.sound] ?? 0.16;
-    const gainValue = { 'Deluxe Open Hat': 0.11, 'Crash': 0.1, 'Drill Open Hat': 0.08, 'Club Open Hat': 0.09, 'Boom Open Hat': 0.08 }[track.sound] ?? 0.08;
+    const frequency = { 'Ride': 5200, 'Tape Open Hat': 5000, 'Deluxe Open Hat': 6800, 'Drill Open Hat': 8000, 'Club Open Hat': 6400, 'Boom Open Hat': 4800 }[track.sound] ?? 6500;
+    const duration = { 'Crash': 0.32, 'Tape Open Hat': 0.22, 'Deluxe Open Hat': 0.18, 'Drill Open Hat': 0.12, 'Club Open Hat': 0.26, 'Boom Open Hat': 0.2 }[track.sound] ?? 0.16;
+    const gainValue = { 'Deluxe Open Hat': 0.11, 'Crash': 0.1, 'Drill Open Hat': 0.07, 'Club Open Hat': 0.1, 'Boom Open Hat': 0.075 }[track.sound] ?? 0.08;
     return playNoise(context, now, { duration, frequency, gainValue: gainValue * velocity });
   }
   if (track.id === 'perc') {
-    const settings = { 'Low Tom': { frequency: 180, duration: 0.16, type: 'lowpass', tone: { frequency: 190, endFrequency: 95, duration: 0.22, gainValue: 0.3, type: 'sine' } }, 'Rim Click': { frequency: 2400, duration: 0.045 }, 'Deluxe Perc': { frequency: 900, duration: 0.09, type: 'bandpass' }, 'Tape Perc': { frequency: 700, duration: 0.12, type: 'lowpass' }, 'Drill Perc': { frequency: 1500, duration: 0.05, type: 'bandpass' }, 'Club Perc': { frequency: 2800, duration: 0.06, type: 'highpass' }, 'Boom Perc': { frequency: 500, duration: 0.1, type: 'lowpass', tone: { frequency: 220, endFrequency: 110, duration: 0.18, gainValue: 0.28, type: 'sine' } } };
+    const settings = { 'Low Tom': { frequency: 180, duration: 0.16, type: 'lowpass', tone: { frequency: 190, endFrequency: 95, duration: 0.22, gainValue: 0.3, type: 'sine' } }, 'Rim Click': { frequency: 2400, duration: 0.045 }, 'Deluxe Perc': { frequency: 900, duration: 0.09, type: 'bandpass' }, 'Tape Perc': { frequency: 700, duration: 0.12, type: 'lowpass' }, 'Drill Perc': { frequency: 1800, duration: 0.04, type: 'bandpass' }, 'Club Perc': { frequency: 3400, duration: 0.07, type: 'highpass' }, 'Boom Perc': { frequency: 450, duration: 0.12, type: 'lowpass', tone: { frequency: 180, endFrequency: 90, duration: 0.2, gainValue: 0.3, type: 'sine' } } };
     const hit = settings[track.sound] ?? { frequency: 1250, duration: 0.07, type: 'bandpass' };
     // Low-passed perc noise alone disappears on laptop speakers; entries with
     // a pitched tone body stay audible everywhere.
@@ -353,7 +353,7 @@ function playSound(context, track, now, velocity = 1) {
     return playNoise(context, now, { frequency: hit.frequency, duration: hit.duration, type: hit.type, gainValue: 0.16 * velocity });
   }
   if (track.id === 'ride') {
-    const settings = { 'Deluxe Ride': { duration: 0.22, frequency: 7800, gainValue: 0.08 }, 'Tape Ride': { duration: 0.3, frequency: 4200, gainValue: 0.06 }, 'Drill Ride': { duration: 0.18, frequency: 8600, gainValue: 0.06 }, 'Club Ride': { duration: 0.24, frequency: 7600, gainValue: 0.07 }, 'Boom Ride': { duration: 0.26, frequency: 5200, gainValue: 0.065 } };
+    const settings = { 'Deluxe Ride': { duration: 0.22, frequency: 7800, gainValue: 0.08 }, 'Tape Ride': { duration: 0.3, frequency: 4200, gainValue: 0.06 }, 'Drill Ride': { duration: 0.15, frequency: 9000, gainValue: 0.055 }, 'Club Ride': { duration: 0.28, frequency: 8000, gainValue: 0.075 }, 'Boom Ride': { duration: 0.3, frequency: 4600, gainValue: 0.06 } };
     if (settings[track.sound]) return playNoise(context, now, { ...settings[track.sound], gainValue: settings[track.sound].gainValue * velocity });
     return playNoise(context, now, { duration: track.sound === 'Crash' ? 0.32 : 0.2, frequency: track.sound === 'Soft Ride' ? 4800 : 7200, gainValue: 0.075 * velocity });
   }
