@@ -107,7 +107,7 @@ const posts = [
   },
   {
     slug: 'beat-making-for-parents',
-    title: 'Beat Making for Parents — A Free Family Guide (Kids & Grandparents Too)',
+    title: 'Beat Making Tips for Parents, Families & Grandparents — Free Guide',
     description: 'How parents, grandparents, and families can start beat making with kids: a free browser studio with no sign-up, number-key drum pads, fifteen templates, and a first beat in ten minutes — classroom-friendly too.',
     eyebrow: 'FAMILY GUIDE',
     h1Lead: 'Beat making for parents:',
@@ -139,7 +139,7 @@ const posts = [
       </section>
       <section>
         <h2>Grandparents, classrooms, and expecting parents</h2>
-        <p>The same ten-minute session works for the whole extended family. <strong>Grandparents</strong>: no account, no install, and the template buttons do the starting — the <a href="/blog/beat-making-for-grandparents/">grandparents guide</a> walks the grandparent-grandkid version step by step. <strong>Elementary classrooms</strong>: the tool runs from one browser tab on a projector, students take turns on the number keys, and the absence of accounts or chat keeps it classroom-safe. <strong>Expecting parents</strong>: load the Laid-back preset (72 BPM), build a slow two-bar loop, and you have a homemade lullaby ritual — it will not be sleep science, but it will be yours.</p>
+        <p>The same ten-minute session works for the whole extended family. <strong>Grandparents</strong>: no account, no install, and the template buttons do the starting — the <a href="/blog/beat-making-for-grandparents/">grandparents guide</a> walks the grandparent-grandkid version step by step. <strong>Elementary classrooms</strong>: the tool runs from one browser tab on a projector, students take turns on the number keys, and the absence of accounts or chat keeps it classroom-safe. <strong>Expecting parents</strong>: load the Laid-back preset (72 BPM), build a slow two-bar loop, and you have a homemade lullaby ritual — it will not be sleep science, but it will be yours. <strong>Solo dad on fragmented sleep?</strong> The <a href="/blog/beat-making-tips-for-new-dads/">new dads tips guide</a> sizes the sessions for that reality.</p>
       </section>
       <section class="guide-note">
         <h2>What this guide assumes</h2>
@@ -151,9 +151,10 @@ const posts = [
       ['What age is this for?', 'Roughly six and up: the grid is visual and reading is not required. Younger kids love the number-key pads; teens can go deep on pattern editing, accents, and swing.'],
       ['Do we need to install or buy anything?', 'No. It runs in any modern browser on the family laptop or tablet. The free tier includes all fifteen templates and both export formats.'],
       ['How do parents get started with beat making if they have no music background?', 'The same way the kids do: load a template, listen, and change one step at a time. No theory is needed to start — the guides on this site introduce concepts only when the ears are ready for them.'],
-      ['Can grandparents do this with their grandkids?', 'Yes — the same ten-minute session works, and the <a href="/blog/beat-making-for-grandparents/">grandparents guide</a> walks it step by step. Grandparents bring the patience and the rhythm; the grandkids bring the button-mashing.'],
+      ['Can grandparents do this with their grandkids?', 'Yes — the same ten-minute session works, and the grandparents guide on this site walks it step by step. Grandparents bring the patience and the rhythm; the grandkids bring the button-mashing.'],
       ['Is it suitable for elementary school students?', 'Yes — the grid is visual, no reading is required, and the absence of accounts, chat, or ads makes it classroom-safe. A teacher can run the whole lesson from one browser tab on a projector.'],
-      ['We are expecting — can we make something for the baby?', 'A sweet ritual: load the Laid-back preset (72 BPM) and build a slow two-bar loop together. It is not sleep science, but a homemade lullaby you made before the birth is yours forever.']
+      ['We are expecting — can we make something for the baby?', 'A sweet ritual: load the Laid-back preset (72 BPM) and build a slow two-bar loop together. It is not sleep science, but a homemade lullaby you made before the birth is yours forever.'],
+      ['Is it realistic with a newborn in the house?', 'Yes — if sessions are sized honestly: fifteen minutes, template-first, three edits per session. The new dads tips guide on this site is the solo-fragmented-session version of this routine — zero setup time is the whole advantage over gear or a DAW.']
     ]
   },
   {
