@@ -1,0 +1,102 @@
+// Generates kit-preview.html: a local, offline audition page for every synth
+// kit (free and Pro). It embeds the REAL synthesis functions sliced out of
+// app.js, so what you hear is exactly what production plays. Not deployed,
+// not part of build.sh - it is a development tool for kit sound design.
+//
+// Usage: node kit-preview.mjs && open kit-preview.html
+import { readFile, writeFile } from 'node:fs/promises';
+
+const source = await readFile('app.js', 'utf8');
+
+// Slice a top-level const array/object literal or function by brace balance.
+function slice(startMarker, kind = 'brace') {
+  const start = source.indexOf(startMarker);
+  if (start === -1) throw new Error(`marker not found: ${startMarker}`);
+  const open = source.indexOf(kind === 'brace' ? '{' : '[', start);
+  let depth = 0;
+  for (let i = open; i < source.length; i++) {
+    if (source[i] === (kind === 'brace' ? '{' : '[')) depth++;
+    else if (source[i] === (kind === 'brace' ? '}' : ']')) {
+      depth--;
+      if (depth === 0) return source.slice(start, i + 1) + (kind === 'brace' ? ';' : ');');
+    }
+  }
+  throw new Error(`unbalanced block after: ${startMarker}`);
+}
+
+function sliceFunction(name) {
+  const start = source.indexOf(`function ${name}(`);
+  if (start === -1) throw new Error(`function not found: ${name}`);
+  const open = source.indexOf('{', start);
+  let depth = 0;
+  for (let i = open; i < source.length; i++) {
+    if (source[i] === '{') depth++;
+    else if (source[i] === '}') {
+      depth--;
+      if (depth === 0) return source.slice(start, i + 1);
+    }
+  }
+  throw new Error(`unbalanced function: ${name}`);
+}
+
+const pieces = [
+  slice('const tracks = [', 'bracket'),
+  slice('const soundKits = {'),
+  slice('const proKits = {'),
+  'Object.assign(soundKits, proKits);',
+  'const PRO_VOICES = new Set(Object.values(proKits).flat());',
+  'const audioOutputs = new Map();',
+  sliceFunction('noiseBuffer'),
+  sliceFunction('getAudioOutput'),
+  sliceFunction('playTone'),
+  sliceFunction('playKick'),
+  sliceFunction('playSnare'),
+  sliceFunction('playBass'),
+  sliceFunction('playNoise'),
+  sliceFunction('playSound'),
+  // The audition page is an owner tool: everything is unlocked locally.
+  'const isPro = () => true;'
+].join('\n\n');
+
+const html = `<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Beatmaker kit audition (local)</title>
+<style>
+  body{margin:0;background:#11120f;color:#f1f0e9;font-family:ui-sans-serif,system-ui;padding:28px}
+  h1{font-size:20px;margin:0 0 4px} p{color:#9b9c91;font-size:12px;margin:0 0 24px}
+  h2{font-size:14px;margin:26px 0 10px;color:#c7f36b}
+  .row{display:flex;flex-wrap:wrap;gap:8px}
+  button{background:#20211c;color:#f1f0e9;border:1px solid #34352e;border-radius:8px;padding:10px 14px;font-size:13px;cursor:pointer}
+  button:hover{border-color:#c7f36b}
+  .free h2{color:#9b9c91}
+</style>
+</head>
+<body>
+<h1>Beatmaker kit audition</h1>
+<p>Local preview generated from app.js - real synthesis code, nothing deployed. Click a voice to hear it. Pro kits are unlocked here for sound design only.</p>
+<div id="app"></div>
+<script>
+${pieces}
+
+const context = new (window.AudioContext || window.webkitAudioContext)();
+document.getElementById('app').innerHTML = Object.entries(soundKits).map(([kit, voices]) => {
+  const pro = kit in proKits;
+  return '<section class="' + (pro ? 'pro' : 'free') + '"><h2>' + kit + (pro ? ' ✦ Pro' : ' (free)') + '</h2><div class="row">'
+    + voices.map((voice, index) => '<button onclick="audition(\\'' + kit + '\\',' + index + ')">' + tracks[index].label + ' · ' + voice + '</button>').join('')
+    + '</div></section>';
+}).join('');
+
+function audition(kit, index) {
+  context.resume();
+  const voice = soundKits[kit][index];
+  playSound(context, { id: tracks[index].id, sound: voice, sounds: [voice] }, context.currentTime + 0.03, 1);
+}
+</script>
+</body>
+</html>`;
+
+await writeFile('kit-preview.html', html);
+console.log('kit-preview: wrote kit-preview.html');
