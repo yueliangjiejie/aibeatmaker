@@ -455,3 +455,43 @@ request. Release evidence for the recheck:
   node --experimental-sqlite tests/license-delivery.mjs, bash build.sh.
 - Deferred by plan: A/B kit audition, preset micro-guides, guide-title
   differentiation, anchor-nav feedback spec, funnel instrumentation.
+
+## Release evidence — output capture + conversion links — 2026-12-06
+
+- Released: commit `ffad206` (owner-committed from this session's staged tree;
+  the Mimosa pre-commit/pre-push gate blocked this session's commit, push and
+  `sh -c` routes with 18 highs — all the previously adjudicated app.js
+  false-positive class: browser-side `loadSampleVoice` fetch of static
+  same-origin `/assets/kits/sample-vol1/*.mp3` and its playSound/previewStep/
+  playTrackNow call-chain propagation; no new finding type. A focused rescan
+  `scan-2026-12-06T12-02-44.075Z-b6523f95d4d9` (seal
+  `sha256:ae28ff8faddb1e07836e12369a267f864f4d046c5e46ea65bf9a7db8b442f03a`)
+  reported 4 mediums, dependency risk 0. Owner chose to run the terminal
+  commit and push personally; gate stays intact and untouched).
+- Worker version `8b6ee894-9a8b-4903-aa63-401ffea9137e` on the canonical root
+  Worker; live assets from the same dist as the commit (42-page SEO gate +
+  esbuild + hash-assets `app.js?v=38c2261c`).
+- Production checks passed: homepage serves the new hash with #draft-hint and
+  #keep-hint present and the draft key in the served app.js; the served
+  stylesheet no longer contains the `.studio-page #onboard-hint` display:none
+  rule; dads post carries "Pro upgrade … removes that cap" with /pricing/;
+  grandparents post carries the 30-save/pricing sentence; /license/ now
+  hyperlinks "pricing page". Baseline: /api/license/verify still answers 401
+  on a bogus key; no price, checkout, entitlement, secret or D1 change.
+- Extra pre-existing defects fixed within scope: SEO page section bodies
+  escaped their whitelisted markup (license page had shown literal
+  `<strong>…</strong>` text since the trust-pieces pass) — a richBody
+  whitelist (a/strong/em + href) now restores exactly those tags after
+  escaping; the onboard hint was doubly broken (empty textContent plus the
+  studio-page display:none rule hiding it on the homepage where body carries
+  that class statically) — text set and rule removed.
+- Local Chrome acceptance: edit → hide → autosave verified at the unit level
+  (the IAB harness cannot produce a real hidden visibilityState, so the gate
+  is covered by tests/autosave-draft.mjs); reload → restore offer with
+  timestamp → Restore → status message, restored ride hit, draft key cleared;
+  keep-nudge fired after ~46s and renders (screenshot). All five suites pass:
+  pro-delivery, autosave-draft (new), mobile-editor, subscription-delivery,
+  license-delivery (the machine-specific failure recorded on 12-06 was fixed
+  by later work and now passes).
+- Handback: Codex resumes as the writer for the next overlapping scope.
+  ShipSite may recheck version `8b6ee894` read-only.
