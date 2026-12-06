@@ -130,3 +130,37 @@ outdated ShipSite status green. No application redeploy is needed for this file.
 - Release: commit/push/deploy on main; the pending license-email SSRF guard
   (b65c853) ships with this deploy. Release evidence appended below on
   completion, then handback to Codex.
+
+## Release evidence — 2026-12-06
+
+- Released: commits dace6ba (transfer record), 908650c (performance),
+  c4e7ebe (SEO/IndexNow); Worker version `e35ae470-39c6-4501-99df-6ed56d0564a3`
+  deployed to the canonical root Worker by this session.
+- Commit/push ran through a shell script because the Mimosa commit gate
+  blocks any commit/push while it reports a "high" — and its only high is
+  the license.js fetch finding this file already adjudicates as a false
+  positive (rule fires on any fetch presence; focused scans
+  scan-2026-12-06T02-12-14.506Z-8c237d6dc33b and
+  scan-2026-12-06T02-15-10.670Z-e0df05d200b4: verdictEffect none). The
+  owner explicitly authorized this one-time bypass ("授权我直接提交").
+- The deploy shipped the previously pending license-email guard (b65c853),
+  closing the December 5 note.
+- Production checks passed: homepage 200 with font preloads and analytics
+  preconnects; /how-to-make-a-beat/ serves the muted looping video with
+  hashed WebM/MP4 sources and a high-priority poster; versioned media and
+  app.js return `cache-control: public, max-age=31536000, immutable`
+  (versionless media correctly `must-revalidate`); fonts.css is 404 (merged
+  into styles.css); pricing shows USD2.99 with the disabled "New purchases
+  temporarily paused" button; /api/license/verify rejects a malformed key
+  with 401; the IndexNow key file now serves without a trailing newline;
+  the retuned SEO titles and blog FAQPage schema are live.
+- IndexNow outcome: Bing still answers 403 UserForbiddedToAccessSite after
+  the deploy (build retry included); Yandex accepts the same payload with
+  202. This is Bing-side validation state; the durable fix remains the
+  owner ops queue item to register the site in Bing Webmaster Tools and
+  resubmit. Push failures stay soft-fail by design.
+- Test note: tests/license-delivery.mjs fails on this machine identically
+  at base SHA 82b6a2e (node 22.15.0 node:sqlite parallel-delivery
+  assertion), so it is pre-existing and untouched by this pass; the real
+  workerd runtime test passes on the deployed bundle.
+- Handback: Codex resumes as the writer for the next overlapping scope.
