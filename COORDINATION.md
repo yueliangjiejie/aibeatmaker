@@ -405,3 +405,10 @@ request. Release evidence for the recheck:
   Check homepage grid-first hierarchy, mobile menus, paid export/kit offer,
   retained free exports, and /pricing/ consistency. Do not start build/deploy,
   change source, install CI, change payments, or apply the old paused baseline.
+- Released application `8df12a0`, Worker
+  `85f55d45-a035-46c0-bc92-f936b196310a`; live assets match dist byte-for-byte.
+  Production Chrome playback and paid offer passed; actual checkout showed
+  $19 and $9.50 after existing coupon, without submitting payment. Merchant
+  description alone was corrected from two to six kits after live inspection;
+  product ID, price, coupon, payment configuration and secrets did not change.
+  Subsequent release-receipt documentation does not require an app redeploy.

@@ -55,3 +55,25 @@ and refund downgrade, slow verification, Free/Pro WAV bit depth, duplicate IDs,
 editor order and 15-template selector. Existing 17 Waffo lifecycle scenarios and
 five subscription assertions passed. Build/SEO gate covers 42 URLs. IndexNow
 403 is pre-existing; this work does not claim indexing or increased revenue.
+
+## Release receipt
+
+- Application commit `8df12a0`; Worker version
+  `85f55d45-a035-46c0-bc92-f936b196310a`. Production homepage and asset bytes
+  match the clean build (app.js SHA-256
+  `6aa0ba2de2c84905a2fbadb572c31f772bc8defaf66846ff4d92706379904d41`;
+  styles.css `b2bd518c2314f4950c65a9de2988d78627ebc90cc6982da10d14bda1dcabf93d`).
+- Live Chrome: grid-first layout, Play/Pause, paid export offer and Escape menu
+  dismissal verified. Real checkout shows the original lifetime Pro product at
+  $19; applying existing WSL7DAP6 shows $9.50. No email/payment details entered
+  and no purchase submitted in this round.
+- During live checkout acceptance the merchant description still said two kits.
+  Updated only that description through the signed-in Waffo product editor to
+  six actual kits, preserving local-storage/online-verification/no-AI caveats.
+  A new buyer checkout displays the new six-kit text; price remains $19.
+  All other merchant settings were left as they were. Translation regeneration
+  across every checkout language was not independently tested.
+- Home, pricing, beginner/style/parent guides, local SVG and sitemap return 200;
+  sitemap has 42 URLs; nonexistent route returns 404. Original source checkout
+  was fast-forwarded with user documents preserved. ShipSite gets the same SHA
+  and version for read-only acceptance, not permission to start a release.
