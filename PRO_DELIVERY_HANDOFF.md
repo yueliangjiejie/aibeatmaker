@@ -1,6 +1,20 @@
 # Pro delivery repair — 2026-12-05
 
-## Current price update — December 5, 2026
+## Current price update — December 6, 2026
+
+The owner set the offer to the **USD 19.00 anchor price with a new-user 50%
+coupon** (`WSL7DAP6`, merchant-configured in Waffo: 50% off, one-time,
+100 redemptions, no expiry). `WAFFO_ALLOWED_SUBTOTALS` now accepts
+`2.99,9.50,19.00` — the 9.50 version covers coupon checkouts where Waffo
+reports the discounted subtotal (historical payloads show subtotal pre-tax
+and chargedAmount tax-inclusive). All price copy (pricing, terms, license
+guide, parents guide, updates changelog) uses the $19 anchor + code; the
+December 5 USD2.99 experiment remains history. Go-live is two-phase by
+owner decision: the buy button stays disabled until the owner runs a real
+test transaction (webhook → real email → paste-key activation), then a
+follow-up deploy enables it.
+
+## Previous price update — December 5, 2026
 
 The owner confirmed changing the original Pro product to USD2.99 one-time and
 unlisting Trial. The original product ID/name remain the fulfillment target.

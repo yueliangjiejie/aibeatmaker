@@ -205,7 +205,7 @@ const pages = [
     sections: [
       ['Your patterns are yours', 'Everything you program on the grid — every hit, accent, tempo and swing choice — is your creative work. Use it in songs, beats for other artists, video soundtracks, games, or anything else, including commercial releases. No attribution to aibeatmaker.org is required; a mention is always appreciated but never a condition.'],
       ['No samples means nothing to clear', 'Every sound in the studio is synthesized locally in your browser. There are no sample-pack recordings behind the voices, so there is no clearance process, no royalty chain, and no paperwork attached to the sounds themselves. Export the pattern as MIDI to trigger your own samples in a DAW — those follow your sample library’s rules, not ours.'],
-      ['The Beatmaker Pro license', 'Pro is a $2.99 one-time purchase for a lifetime license: removal of the 30-beat local save cap (browser storage limits apply), 24-bit WAV export, and the exclusive 808 Deluxe and Tape synth kits. A license key unlocks Pro in your browser — no account, no subscription. The pricing page has the full Free-vs-Pro comparison, and the billing section of the terms covers refunds.'],
+      ['The Beatmaker Pro license', 'Pro is a $19 one-time purchase for a lifetime license (new users currently get 50% off with code WSL7DAP6 at checkout — $9.50): removal of the 30-beat local save cap (browser storage limits apply), 24-bit WAV export, and the exclusive 808 Deluxe and Tape synth kits. A license key unlocks Pro in your browser — no account, no subscription. The pricing page has the full Free-vs-Pro comparison, and the billing section of the terms covers refunds.'],
       ['What you may not do', 'The tool itself — the site, its code, and the template library as a product — is not yours to resell, redistribute, or rebrand as your own service. Everything about your own musical output is covered above. The formal version of both halves lives in the terms of use.']
     ],
     tip: 'Export your finished pattern as MIDI before closing the tab. The file is your work product — it reloads into any DAW, and it documents exactly what you built.',
@@ -225,8 +225,12 @@ const pages = [
     lead: 'A short, honest changelog for the free beat maker: what shipped, when, and who it matters for. Features land on this page when they are live on the site — not before.',
     customBody: `
       <section>
+        <h2>December 6, 2026 — Pro relaunch at $19 with a new-user 50% code</h2>
+        <p>Beatmaker Pro returns to its <a href="/pricing/">$19 one-time anchor price</a>, and new users get 50% off with code <strong>WSL7DAP6</strong> at checkout ($19 → $9.50, limited redemptions). Checkout runs on Waffo, the key is emailed automatically, and purchases go live after the final payment check completes.</p>
+      </section>
+      <section>
         <h2>December 5, 2026 — Pro price update</h2>
-        <p>Beatmaker Pro is now listed at <a href="/pricing/">$2.99 one-time</a>. Existing $19 purchases keep their Pro rights. New purchases remain paused on this site while payment and license delivery are verified.</p>
+        <p>Beatmaker Pro was listed at <a href="/pricing/">$2.99 one-time</a>. Existing $19 purchases keep their Pro rights. New purchases remained paused on this site while payment and license delivery were verified.</p>
       </section>
       <section>
         <h2>November 28, 2026 — A reachable support inbox</h2>
@@ -261,7 +265,7 @@ const pages = [
       ['Will updates affect my saved beats?', 'No. Saved beats live in your browser’s local storage and load the same way after every update. If a future change ever affects that, it will be announced here first.'],
       ['Where do I report a bug or request a feature?', 'Email support@aibeatmaker.org or use the contact page — bug reports that include browser and device details get fixed fastest.']
     ],
-    updated: 'December 5, 2026', updatedIso: '2026-12-05'
+    updated: 'December 6, 2026', updatedIso: '2026-12-06'
   }
 ];
 

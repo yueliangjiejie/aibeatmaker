@@ -151,6 +151,13 @@ for (const mutation of [
   assert.equal((await worker.fetch(signed(e), env)).status, 200);
   assert.equal((await verify(legacyKey(), { ...env, LICENSE_DB: null })).status, 503); assertions++;
 }
+{
+  const { env } = setup(); const e = order('ORD_promo');
+  delete e.data.productMetadata; e.data.listPrice.subtotal = '9.50'; e.data.chargedAmount = '10.26';
+  assert.equal((await worker.fetch(signed(e), env)).status, 200);
+  const key = requests.at(-1).body.text.match(/AIM1\.[\w-]+\.[a-f0-9]{32}/)[0];
+  assert.equal((await verify(key, env)).status, 200); assertions++;
+}
 
 // Event identity cannot silently move to a different order, even concurrently.
 {

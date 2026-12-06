@@ -164,3 +164,26 @@ outdated ShipSite status green. No application redeploy is needed for this file.
   assertion), so it is pre-existing and untouched by this pass; the real
   workerd runtime test passes on the deployed bundle.
 - Handback: Codex resumes as the writer for the next overlapping scope.
+
+## Ownership transfer record — 2026-12-06 (payment wiring, two-phase)
+
+- Trigger: owner directed ("我想按照新人5折…你能设置好网页的付费环节吗") a
+  return to the $19 anchor price with a new-user 50% coupon (WSL7DAP6,
+  merchant-configured, 100 redemptions, no expiry).
+- Scope: subtotal allowlist +9.50, pricing/terms/license/updates/parents-post
+  copy to the $19 anchor + 50% code, promo FAQ, sitemap lastmod, test case,
+  checkout link wiring. Base SHA: 48cb683; branch: main; writer and release
+  owner: this ZCode session (owner-directed).
+- Two-phase go-live chosen by the owner ("分两步：先接后开"): phase 1 ships
+  all copy with the buy button still disabled; the owner then runs a real
+  test transaction through the confirmed checkout URL (pancake.waffo.ai
+  store aibeatmaker-now5nqw5, product PROD_5wIUaT3uSFPgAfwi9f5jnb) and
+  verifies webhook → real email → paste-key activation; phase 2 enables the
+  button in a follow-up deploy. Purchases must not be promoted until
+  phase 2.
+- Price-version facts: merchant list price stays USD 19.00; coupon subtotal
+  9.50 is owner-authorized; historical 2.99 and 19.00 versions keep
+  fulfilling. Tests read the deployed allowlist from wrangler.jsonc and a
+  new 9.50 acceptance case covers the coupon payload shape.
+- Handback: Codex resumes as the writer after phase 2 unless the owner
+  reassigns.
