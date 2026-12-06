@@ -226,7 +226,7 @@ const pages = [
     customBody: `
       <section>
         <h2>December 6, 2026 — Pro relaunch at $19 with a new-user 50% code</h2>
-        <p>Beatmaker Pro returns to its <a href="/pricing/">$19 one-time anchor price</a>, and new users get 50% off with code <strong>WSL7DAP6</strong> at checkout ($19 → $9.50, limited redemptions). Checkout runs on Waffo, the key is emailed automatically, and purchases go live after the final payment check completes.</p>
+        <p>Beatmaker Pro returns to its <a href="/pricing/">$19 one-time anchor price</a>, and the first 100 new users get 50% off with code <strong>WSL7DAP6</strong> at checkout ($19 → $9.50). Checkout runs on Waffo and the key is emailed automatically. The full payment chain — checkout, delivery email, and key activation — was verified with a real transaction before checkout reopened.</p>
       </section>
       <section>
         <h2>December 5, 2026 — Pro price update</h2>

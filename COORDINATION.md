@@ -187,3 +187,21 @@ outdated ShipSite status green. No application redeploy is needed for this file.
   new 9.50 acceptance case covers the coupon payload shape.
 - Handback: Codex resumes as the writer after phase 2 unless the owner
   reassigns.
+
+## Phase 2 — checkout live — 2026-12-06
+
+- Owner's real transaction (order A202612060259556283257, Alipay,
+  USD 9.50 with code WSL7DAP6) verified the whole chain: webhook accepted
+  the 9.50 price version, the Resend email delivered, and the key
+  activated ("Pro unlocked in this browser"). The owner refunded this test
+  order via the merchant dashboard (reason: plan change) — refunding also
+  exercises the revocation path; the key auto-invalidates.
+- Business decision recorded: the one-time lifetime product ships now;
+  a monthly **subscription model is deferred to a second phase** by owner
+  choice ("先开卖买断，订阅二期"). A subscription switch is a billing-system
+  rebuild (new Waffo subscription product, recurring webhook events,
+  D1 expiry/cancellation schema, verify + client changes, full copy
+  rewrite), not a copy change. The current terms still promise no
+  recurring billing until that phase is designed and approved.
+- Pricing CTA is now a live checkout link (button phase: enabled). Sitemap
+  and changelog updated accordingly.
