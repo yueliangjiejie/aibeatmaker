@@ -18,7 +18,7 @@ function slice(startMarker, kind = 'brace') {
     if (source[i] === (kind === 'brace' ? '{' : '[')) depth++;
     else if (source[i] === (kind === 'brace' ? '}' : ']')) {
       depth--;
-      if (depth === 0) return source.slice(start, i + 1) + (kind === 'brace' ? ';' : ');');
+      if (depth === 0) return source.slice(start, i + 1) + ';';
     }
   }
   throw new Error(`unbalanced block after: ${startMarker}`);
@@ -27,9 +27,16 @@ function slice(startMarker, kind = 'brace') {
 function sliceFunction(name) {
   const start = source.indexOf(`function ${name}(`);
   if (start === -1) throw new Error(`function not found: ${name}`);
-  const open = source.indexOf('{', start);
+  // Skip the parameter list first: destructured params like ({ a, b }) contain
+  // braces that must not be mistaken for the function body.
+  let paren = 1, i = source.indexOf('(', start) + 1;
+  for (; i < source.length && paren > 0; i++) {
+    if (source[i] === '(') paren++;
+    else if (source[i] === ')') paren--;
+  }
+  while (source[i] !== '{') i++;
   let depth = 0;
-  for (let i = open; i < source.length; i++) {
+  for (; i < source.length; i++) {
     if (source[i] === '{') depth++;
     else if (source[i] === '}') {
       depth--;
