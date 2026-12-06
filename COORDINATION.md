@@ -271,11 +271,20 @@ session (sess_c02cabd0) with these deliverables — all read-only
 research/recommendation work per the role boundary; implementation stays
 with the writer, owner executes merchant-side steps:
 
-- T1 monthly/annual price recommendation: reconcile ShipSite's original
-  Creator $9/mo decision (in 产品方案) with the shipped $19 buyout +
-  9.50 promo reality and SUBSCRIPTION_PLAN.md; output a formal price
-  proposal (monthly, annual discount, first-month promo yes/no) for the
-  owner to decide.
+- T1 monthly/annual price RESOLVED by owner decision ("应该按照
+  shipsite 的原方案"): adopt ShipSite's original Creator scheme —
+  single paid tier, Creator $9/month, monthly only at launch (annual
+  tier and first-month promo deferred until conversion data exists).
+  Original scheme mechanics to map onto current reality: cleared
+  commercial kits (target 12; 6 exist today — content line grows to it,
+  launch copy promises only what ships), commercial license
+  certificates (ShipSite spec: 30/month, server-issued with order ID,
+  survive cancellation), new kits available to subscribers
+  immediately. The $19 lifetime buyout coexists: buyout = permanent
+  rights to the kits that exist at purchase time; subscription = all
+  kits including monthly additions. ShipSite's T1 deliverable is
+  re-scoped to mapping this scheme onto the current implementation
+  (certificate mechanics, kit-count staging), not re-deriving prices.
 - T2 Waffo subscription product configuration checklist for the owner:
   product structure (monthly + annual), the actual webhook eventType
   strings for subscription lifecycle (started/renewed/canceled/failed)
