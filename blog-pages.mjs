@@ -160,11 +160,11 @@ const posts = [
   },
   {
     slug: 'how-to-make-beats-online',
-    title: 'How to Make Beats Online — Free Beginner Guide',
-    description: 'Learn how to make beats online for free with a browser beat maker: set BPM and swing, edit a two-bar drum pattern, and export MIDI or WAV — no sign-up.',
+    title: 'How to Make Beats Online — First-Beat Walkthrough in 5 Steps',
+    description: 'Make your first beat online with this 5-step walkthrough: pick a style, set BPM and swing, edit the 32-step grid, then export MIDI or WAV — free, no sign-up.',
     eyebrow: 'BEGINNER TUTORIAL',
     h1Lead: 'How to make beats online:',
-    h1Em: 'a free beginner guide',
+    h1Em: 'a first-beat walkthrough',
     intro: 'You can create a drum beat in a browser without installing a DAW or signing up. This walkthrough uses a free online beat maker to build a short, editable rhythm sketch.',
     cta: { href: '/#studio', label: 'Open the beat maker' },
     updated: 'November 22, 2026', updatedIso: '2026-11-22',
@@ -173,6 +173,7 @@ const posts = [
       <section>
         <h2>The quick answer: how to make a beat for free</h2>
         <p>Every step in this guide runs in a free online beat maker, so the short version is this: open the <a href="/#studio">browser studio</a>, pick a style, set a tempo (92 BPM is a safe start), generate a two-bar pattern, click or drag steps until the groove feels right, and export MIDI or WAV. No account, no download, no trial — the browser tab is the studio. What free does not buy you: full songs, melodies, or your own samples. Export the pattern to a DAW when the sketch outgrows two bars.</p>
+        <p>Two beginner guides live on this site, by design. This one is the full walkthrough: every control explained once, in order, for a first session of roughly ten minutes. <a href="/how-to-make-a-beat/">How to make a beat</a> is the short method — the same journey compressed into three moves: pick a style, edit the grid, take the file with you. Read this page the first time; keep the three-step one for every session after.</p>
       </section>
       <section>
         <h2>1. Choose a starting style</h2>
@@ -193,6 +194,7 @@ const posts = [
       <section>
         <h2>5. Continue the sketch in a DAW</h2>
         <p>Choose MIDI when you want editable notes on separate instrument tracks. Import the .mid file into your DAW, then assign your own drum or instrument sounds to those tracks. Choose WAV when you want to keep the sound of this browser preview: it is one combined mono mix, not separate audio stems. MIDI does not contain the browser sounds.</p>
+        <p>Once your first export is done, shrink the routine: revisit the <a href="/how-to-make-a-beat/">three-step method</a> instead of this page — it is the condensed version of everything above, suited to short repeat sessions, while this walkthrough stays the reference for what each control does.</p>
       </section>
       <section class="guide-note">
         <h2>What this free beat maker does</h2>
