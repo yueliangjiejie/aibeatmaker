@@ -876,6 +876,7 @@ const postHtml = post => {
   <link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/fonts/space-grotesk-latin-var.woff2?v=">
   <link rel="stylesheet" href="/styles.css">
   <link rel="stylesheet" href="/content.css">
+  <script src="/search.js" defer></script>
 </head>
 <body>
   <header class="topbar"><a class="brand" href="/" aria-label="Beatmaker home"><span class="brand-mark">a</span><span>beat<span class="brand-light">maker</span></span></a><nav><a href="/#studio">Beat maker</a><a class="nav-active" href="/blog/">Blog</a></nav><div class="top-actions"><span class="beta-label"><i></i> FREE BROWSER TOOL</span></div></header>
@@ -950,6 +951,7 @@ const indexHtml = `<!doctype html>
   <link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/fonts/space-grotesk-latin-var.woff2?v=">
   <link rel="stylesheet" href="/styles.css">
   <link rel="stylesheet" href="/content.css">
+  <script src="/search.js" defer></script>
 </head>
 <body>
   <header class="topbar"><a class="brand" href="/" aria-label="Beatmaker home"><span class="brand-mark">a</span><span>beat<span class="brand-light">maker</span></span></a><nav><a href="/#studio">Beat maker</a><a class="nav-active" href="/blog/">Blog</a></nav><div class="top-actions"><span class="beta-label"><i></i> FREE BROWSER TOOL</span></div></header>

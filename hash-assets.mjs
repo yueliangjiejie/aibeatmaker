@@ -23,7 +23,7 @@ async function* walk(dir) {
   }
 }
 
-const targets = ['app.js', 'styles.css', 'content.css'];
+const targets = ['app.js', 'styles.css', 'content.css', 'search.js'];
 
 (async () => {
   const hashes = {};
@@ -64,6 +64,7 @@ const targets = ['app.js', 'styles.css', 'content.css'];
     html = html.replace(/app\.js(?:\?v=[0-9a-f]+)?"/g, `app.js?v=${hashes['app.js']}"`);
     html = html.replace(/styles\.css(?:\?v=[0-9a-zA-Z-]+)?"/g, `styles.css?v=${hashes['styles.css']}"`);
     html = html.replace(/\/content\.css(?:\?v=[0-9a-f]+)?"/g, `/content.css?v=${hashes['content.css']}"`);
+    html = html.replace(/\/search\.js(?:\?v=[0-9a-f]+)?"/g, `/search.js?v=${hashes['search.js']}"`);
     html = html.replace(/\/(assets\/[A-Za-z0-9._-]+\.(?:webm|mp4|webp|gif))(?:\?v=[0-9a-f]*)?"/g,
       (match, path) => `/${path}?v=${versioned[path] ?? match}"`);
     html = html.replace(/\/(assets\/fonts\/[A-Za-z0-9._-]+\.woff2)(?:\?v=[0-9a-f]*)?"/g,
