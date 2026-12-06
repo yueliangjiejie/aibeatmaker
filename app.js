@@ -97,6 +97,7 @@ let firstEditTracked = false;
 let firstPlaybackTracked = false;
 let firstGrooveTracked = false;
 let patternEdited = false;
+let outputCaptured = false;
 let timer;
 let currentStep = 0;
 let isPlaying = false;
@@ -758,6 +759,7 @@ async function saveBeat() {
   try {
     localStorage.setItem('aibeatmaker-beats', JSON.stringify(library.slice(0, maxSaves)));
     refreshSavedBeats(); savedBeats.value = beat.id;
+    outputCaptured = true;
     trackTaskStart('save_project'); trackEvent('save_project', { method: 'localstorage' }); trackEvent('Save Beat');
     showStatus('Saved in this browser.');
   } catch { showStatus('Could not save this beat in browser storage.'); }
@@ -817,6 +819,7 @@ function downloadMidi() {
   const file = new Uint8Array([...chunk('MThd', [0, 1, 0, chunks.length, 1, 0xe0]), ...chunks.flat()]);
   const url = URL.createObjectURL(new Blob([file], { type: 'audio/midi' }));
   downloadUrl(url, '.mid');
+  outputCaptured = true;
   trackTaskStart('export');
   trackEvent('task_complete', { bars: '2', bpm: String(tempoInput.value), tracks_used: String(tracks.filter(track => track.pattern.length && trackAudible(track)).length), format: 'midi' });
   trackEvent('Export MIDI');
@@ -890,6 +893,7 @@ async function downloadWav({ requirePro = false } = {}) {
     const rendered = await context.startRendering();
     const url = URL.createObjectURL(encodeWav(rendered.getChannelData(0), sampleRate, isPro() ? 24 : 16));
     downloadUrl(url, '.wav');
+    outputCaptured = true;
     trackTaskStart('export');
     trackEvent('task_complete', { bars: '2', bpm: String(tempoInput.value), tracks_used: String(tracks.filter(track => track.pattern.length && trackAudible(track)).length), format: 'wav' });
     trackEvent('export', { duration_seconds: String(Math.round(duration * 100) / 100), format: 'wav', from: patternEdited ? 'edited' : 'demo' });
@@ -1161,6 +1165,7 @@ try {
     const hint = document.querySelector('#onboard-hint');
     if (playButton && hint) {
       playButton.classList.add('nudge');
+      hint.textContent = 'Press play — then tap squares to change the beat.';
       hint.hidden = false;
       let nudgeDone = false;
       const dismissNudge = () => {
@@ -1175,3 +1180,90 @@ try {
     }
   }
 } catch { /* storage unavailable: skip the nudge entirely */ }
+
+// Output capture: autosave an edited draft when the tab hides, offer it back on
+// the next load, and nudge once toward save/export if a session ends with edits
+// but no output. Drafts live under their own key and never touch the saved-beats
+// library or its 30-beat cap. See COORDINATION.md, ownership transfer 2026-12-06.
+const DRAFT_KEY = 'aibeatmaker-draft';
+const KEEP_HINT_DELAY = 45000;
+const KEEP_HINT_LIFE = 15000;
+const DRAFT_HINT_LIFE = 20000;
+
+function saveDraft(state = captureState()) {
+  if (!state.tracks.some(track => track.pattern.length)) return false;
+  try {
+    localStorage.setItem(DRAFT_KEY, JSON.stringify({ ...state, savedAt: Date.now() }));
+    return true;
+  } catch { return false; }
+}
+
+function readDraft() {
+  try {
+    const draft = JSON.parse(localStorage.getItem(DRAFT_KEY) || 'null');
+    return draft && Array.isArray(draft.tracks) ? draft : null;
+  } catch { return null; }
+}
+
+function clearDraft() {
+  try { localStorage.removeItem(DRAFT_KEY); } catch { /* storage unavailable */ }
+}
+
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'hidden' && patternEdited) saveDraft();
+});
+
+// Offer a saved draft back on a fresh load (not after a shared link or an
+// already-edited session). Dismissing keeps the draft; the next hide overwrites it.
+(function offerDraft() {
+  const hint = document.querySelector('#draft-hint');
+  if (!hint || patternEdited || sharedBeatLoaded) return;
+  const draft = readDraft();
+  if (!draft) return;
+  const text = document.createElement('span');
+  const savedAt = Number(draft.savedAt);
+  text.textContent = Number.isFinite(savedAt) && savedAt > 0
+    ? `You left an unsaved beat here at ${new Date(savedAt).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })}.`
+    : 'You left an unsaved beat here.';
+  const restore = document.createElement('button');
+  restore.type = 'button';
+  restore.textContent = 'Restore';
+  restore.addEventListener('click', () => {
+    hint.hidden = true;
+    const saved = readDraft();
+    if (!saved) return;
+    try {
+      applyState(saved);
+      clearDraft();
+      patternEdited = true;
+      showStatus('Draft restored — save it to keep it.');
+    } catch {
+      clearDraft();
+      showStatus('That draft could not be restored.');
+    }
+  });
+  hint.replaceChildren(text, restore);
+  hint.hidden = false;
+  const hideDraftHint = () => { hint.hidden = true; };
+  document.addEventListener('pointerdown', event => { if (!hint.contains(event.target)) hideDraftHint(); }, true);
+  setTimeout(hideDraftHint, DRAFT_HINT_LIFE);
+})();
+
+// One keep-nudge per session: edits happened but nothing was saved or exported.
+(function watchForKeepNudge() {
+  const hint = document.querySelector('#keep-hint');
+  if (!hint) return;
+  const watch = setInterval(() => {
+    if (outputCaptured) { clearInterval(watch); return; }
+    if (!patternEdited) return;
+    clearInterval(watch);
+    setTimeout(() => {
+      if (outputCaptured || !patternEdited) return;
+      hint.textContent = 'Keep this beat — save a copy or download it from the tool menus.';
+      hint.hidden = false;
+      const hideKeepHint = () => { hint.hidden = true; };
+      document.addEventListener('pointerdown', hideKeepHint, true);
+      setTimeout(hideKeepHint, KEEP_HINT_LIFE);
+    }, KEEP_HINT_DELAY);
+  }, 1000);
+})();

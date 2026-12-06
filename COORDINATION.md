@@ -427,3 +427,31 @@ request. Release evidence for the recheck:
 - ShipSite handback is read-only against the new exact SHA/version. Do not
   reopen source/build/deploy pipelines, revert the current checkout or alter
   commercial terms. Report actual device/orientation and blocked controls.
+
+## Ownership transfer record — output capture + conversion links, 2026-12-06
+
+- Trigger: owner directed this ZCode session ("根据这些分析，制定优化开发计划，
+  并执行优化任务", executor confirmed via "我来执行") after a 7-session
+  usage-recording analysis showed zero save/export events and missing pricing
+  paths from the family guides.
+- Scope: (1) draft autosave on tab hide + restore offer, post-edit keep/export
+  nudge, empty onboard-hint text fix (app.js, index.html, styles.css,
+  tests/autosave-draft.mjs); (2) pricing links in the grandparents and new-dads
+  posts plus the license page (blog-pages.mjs, seo-pages.mjs); (3) grid-first
+  landing acceptance; (4) this record and release evidence.
+- Base SHA: `96c66f9` (fast-forwarded from stale local `1475cee` before edits;
+  Codex's phone-editor commit preserved). Branch: main. Writer and release
+  owner: this ZCode session. Codex must not run overlapping source edits or
+  releases in this scope until handback.
+- Constraints kept: live checkout, $19 anchor, WSL7DAP6 coupon, six Pro kits,
+  subscription code and allowlists untouched; no payment/price/entitlement/CI
+  changes; untracked owner documents stay uncommitted; the phone-editor
+  pagination behavior is not regressed.
+- Dirty files at start: only owner untracked documents
+  (PRO_PRICING_AUDIT_2026-12-05.md, image1.png, image2.png, screenshots/,
+  市场机会报告) — preserved.
+- Tests planned: node tests/pro-delivery.mjs, node tests/mobile-editor.mjs,
+  node tests/autosave-draft.mjs (new), node tests/subscription-delivery.mjs,
+  node --experimental-sqlite tests/license-delivery.mjs, bash build.sh.
+- Deferred by plan: A/B kit audition, preset micro-guides, guide-title
+  differentiation, anchor-nav feedback spec, funnel instrumentation.

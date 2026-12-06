@@ -36,7 +36,7 @@ const posts = [
       </section>
       <section>
         <h2>Make it a tradition</h2>
-        <p>The beats you make together can travel: <strong>Copy share link</strong> packs the whole pattern into a URL you can paste into the family group chat — the grandkids' parents hear the collaboration even from another city. Some families make a beat for every birthday; others do a "beat of the week". The free tier covers all of it, and the beats you make are yours to keep and use however the family likes.</p>
+        <p>The beats you make together can travel: <strong>Copy share link</strong> packs the whole pattern into a URL you can paste into the family group chat — the grandkids' parents hear the collaboration even from another city. Some families make a beat for every birthday; others do a "beat of the week". The free tier covers all of it, and the beats you make are yours to keep and use however the family likes. If the family eventually wants extra sound kits or more than the 30 saved beats the free tier keeps per browser, the optional Pro upgrade is there on the <a href="/pricing/">pricing page</a> ($19 once, half price for new users) — a purchase an adult would make deliberately, never something the site pushes at the kids.</p>
       </section>
       <section>
         <h2>What the grandkids will teach you</h2>
@@ -80,7 +80,7 @@ const posts = [
       </section>
       <section>
         <h2>Tip 4 · Save a copy every single session</h2>
-        <p>Sleep deprivation erases progress; <strong>Save a copy</strong> does not. One click writes the beat into this browser on this device — no account, no upload. Make it the last action of every session, the same way you put the burp cloth back in the same place. Future you cannot rebuild the groove you liked at 3 AM, but the save list can.</p>
+        <p>Sleep deprivation erases progress; <strong>Save a copy</strong> does not. One click writes the beat into this browser on this device — no account, no upload. Make it the last action of every session, the same way you put the burp cloth back in the same place. Future you cannot rebuild the groove you liked at 3 AM, but the save list can. The free tier keeps 30 of those saves per browser; when the list starts to feel small, the <a href="/pricing/">Pro upgrade</a> removes that cap — still one purchase, still no account.</p>
       </section>
       <section>
         <h2>Tip 5 · Change three steps, then stop</h2>
