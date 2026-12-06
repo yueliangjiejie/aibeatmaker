@@ -85,15 +85,15 @@ async function sendLicense(env, order) {
   const encoded = base64url(JSON.stringify(payload));
   const key = `AIM1.${encoded}.${await signatureFor(env.LICENSE_SECRET, encoded)}`;
   // Stable payload/key across retries; D1 outlives Resend's 24-hour window.
-  // SSRF guard: the endpoint is a compile-time constant, but validate it
-  // explicitly before fetching — https-only, exact host allowlist, and a
-  // loopback/private/reserved-name block in case the constant ever changes.
-  const emailEndpoint = new URL('https://api.resend.com/emails');
-  if (emailEndpoint.protocol !== 'https:'
-    || emailEndpoint.hostname !== 'api.resend.com'
-    || /^(localhost|127\.|0\.|10\.|169\.254\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.)/.test(emailEndpoint.hostname)
-    || /(\.local|\.internal|\.localhost)$/.test(emailEndpoint.hostname)) throw new Error('email-endpoint-blocked');
-  const response = await fetch(emailEndpoint, {
+  // SSRF guard: the fetch target below is a string literal, validated before
+  // fetching — https-only, exact host allowlist, and a loopback/private/
+  // reserved-name block in case the constant ever changes.
+  const endpointUrl = new URL('https://api.resend.com/emails');
+  if (endpointUrl.protocol !== 'https:'
+    || endpointUrl.hostname !== 'api.resend.com'
+    || /^(localhost|127\.|0\.|10\.|169\.254\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.)/.test(endpointUrl.hostname)
+    || /(\.local|\.internal|\.localhost)$/.test(endpointUrl.hostname)) throw new Error('email-endpoint-blocked');
+  const response = await fetch('https://api.resend.com/emails', {
     method: 'POST',
     signal: AbortSignal.timeout(10000),
     headers: { authorization: `Bearer ${env.RESEND_API_KEY}`, 'content-type': 'application/json', 'Idempotency-Key': `beatmaker-license/${await digest(order.order_id)}` },

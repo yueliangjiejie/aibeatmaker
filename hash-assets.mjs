@@ -1,6 +1,10 @@
 // Appends short content-hash queries (?v=) to built asset URLs so the Worker
 // can cache them immutably for a year (see src/index.js). Run after the dist
 // tree is assembled, before validation. Portable: runs anywhere node does.
+//
+// fonts.css was merged into styles.css, so @font-face src URLs are versioned
+// inside the built styles.css. Hero media (demo.webm/.mp4/poster) and the two
+// preloaded variable fonts are versioned directly in the HTML.
 import { createHash } from 'node:crypto';
 import { readdir, readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
@@ -19,11 +23,25 @@ async function* walk(dir) {
   }
 }
 
-const targets = ['app.js', 'styles.css', 'content.css', 'fonts.css'];
+const targets = ['app.js', 'styles.css', 'content.css'];
 
 (async () => {
   const hashes = {};
   for (const name of targets) hashes[name] = await short(join(outDir, name));
+
+  // Version-stamped URLs: hero media under /assets/ and font files under
+  // /assets/fonts/ (the two variable fonts are preloaded from the HTML head).
+  const versioned = {};
+  for (const rel of await readdir(join(outDir, 'assets'))) {
+    if (/\.(webm|mp4|webp|gif)$/.test(rel)) {
+      versioned[`assets/${rel}`] = await short(join(outDir, 'assets', rel));
+    }
+  }
+  for (const rel of await readdir(join(outDir, 'assets', 'fonts'))) {
+    if (rel.endsWith('.woff2')) {
+      versioned[`assets/fonts/${rel}`] = await short(join(outDir, 'assets', 'fonts', rel));
+    }
+  }
 
   for await (const file of walk(outDir)) {
     let html = await readFile(file, 'utf8');
@@ -31,12 +49,15 @@ const targets = ['app.js', 'styles.css', 'content.css', 'fonts.css'];
     html = html.replace(/app\.js(?:\?v=[0-9a-f]+)?"/g, `app.js?v=${hashes['app.js']}"`);
     html = html.replace(/styles\.css(?:\?v=[0-9a-zA-Z-]+)?"/g, `styles.css?v=${hashes['styles.css']}"`);
     html = html.replace(/\/content\.css(?:\?v=[0-9a-f]+)?"/g, `/content.css?v=${hashes['content.css']}"`);
-    html = html.replace(/\/fonts\.css(?:\?v=[0-9a-f]+)?"/g, `/fonts.css?v=${hashes['fonts.css']}"`);
+    html = html.replace(/\/(assets\/[A-Za-z0-9._-]+\.(?:webm|mp4|webp|gif))(?:\?v=[0-9a-f]*)?"/g,
+      (match, path) => `/${path}?v=${versioned[path] ?? match}"`);
+    html = html.replace(/\/(assets\/fonts\/[A-Za-z0-9._-]+\.woff2)(?:\?v=[0-9a-f]*)?"/g,
+      (match, path) => `/${path}?v=${versioned[path] ?? match}"`);
     if (html !== before) await writeFile(file, html);
   }
 
-  // Version the woff2 references inside the built fonts.css.
-  const cssPath = join(outDir, 'fonts.css');
+  // Version the woff2 references inside the built styles.css (@font-face src).
+  const cssPath = join(outDir, 'styles.css');
   let css = await readFile(cssPath, 'utf8');
   for (const w of await readdir(join(outDir, 'assets', 'fonts'))) {
     if (!w.endsWith('.woff2')) continue;
@@ -45,5 +66,5 @@ const targets = ['app.js', 'styles.css', 'content.css', 'fonts.css'];
     css = css.replace(new RegExp(`/assets/fonts/${escaped}(?:\\?v=[0-9a-f]+)?'`, 'g'), `/assets/fonts/${w}?v=${ver}'`);
   }
   await writeFile(cssPath, css);
-  console.log('hash-assets:', JSON.stringify(hashes));
+  console.log('hash-assets:', JSON.stringify({ ...hashes, media: versioned }));
 })().catch(error => { console.error(error); process.exit(1); });

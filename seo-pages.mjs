@@ -11,7 +11,8 @@ const pages = [
       ['Make room for hi-hat movement', 'The closed-hat row gives you a repeating pulse. Remove a few hits to leave space, or add neighboring steps to create a quicker burst. The editor uses a 32-step grid, so each bar can hold a different variation.'],
       ['Shape the low end', 'The 808 row is a simple synthesized bass tone, not a sampled 808 instrument. Try aligning it with selected kick hits, then remove notes where you want the rhythm to breathe. Press Play and adjust by ear.']
     ], tip: 'A useful first edit is to keep the snare pattern steady and change only one kick or hi-hat step in the second bar. That gives the loop a small variation without losing its reference point.',
-    faq: [['Is this an AI trap beat generator?', 'Not yet. This preview uses a local Trap pattern preset and energy setting. The beat name is only a label, and no AI model is connected.'], ['Can I export my trap beat?', 'Yes. Download the browser-synthesized pattern as WAV, or export the note pattern as MIDI.']]
+    faq: [['Is this an AI trap beat generator?', 'Not yet. This preview uses a local Trap pattern preset and energy setting. The beat name is only a label, and no AI model is connected.'], ['Can I export my trap beat?', 'Yes. Download the browser-synthesized pattern as WAV, or export the note pattern as MIDI.'], ['What makes a trap beat half-time?', 'In a half-time trap pattern the snare lands once per bar instead of twice, so the loop feels slower even at a high BPM. Load the Half-Time 808 template from the beat template library to hear the difference, then reshape it on the grid.']],
+    updated: 'December 6, 2026', updatedIso: '2026-12-06'
   },
   {
     slug: 'lofi-beat-maker', style: 'lofi', name: 'Lo-fi', title: 'Lo-fi Beat Maker Online — Create and Edit a Lo-fi Drum Loop',
@@ -22,7 +23,8 @@ const pages = [
       ['Change the pulse, not every hit', 'The closed-hat row gives the loop a regular reference. Turn off selected hits to make the pulse less busy, or move a few accents by clicking the grid. A small change between bars can make a repeated loop feel less static.'],
       ['Know what this sketch includes', 'This browser preview synthesizes drum-like sounds and a simple bass tone. It includes adjustable swing and exports browser-synthesized audio as WAV. It does not add vinyl noise, sampled drums, chords, or melody. You can use the pattern as a rhythm starting point and continue the production in another tool.']
     ], tip: 'Try lowering the energy setting before adding more steps. Then compare the two-bar loop with one or two extra hat hits in the second bar.',
-    faq: [['Does this make a complete lo-fi song?', 'No. It creates and plays a two-bar drum pattern sketch. It does not generate chords, melody, samples, or a finished song.'], ['Can I download the lo-fi loop?', 'Yes. Download the browser-synthesized loop as WAV or the note pattern as MIDI.']]
+    faq: [['Does this make a complete lo-fi song?', 'No. It creates and plays a two-bar drum pattern sketch. It does not generate chords, melody, samples, or a finished song.'], ['Can I download the lo-fi loop?', 'Yes. Download the browser-synthesized loop as WAV or the note pattern as MIDI.'], ['What tempo is a lo-fi hip hop beat?', 'Lo-fi drum loops usually sit between 70 and 90 BPM. The beat template library covers that range with starters like Rain Window (76 BPM), Tape Loop (84 BPM) and Soft Crate (90 BPM); you can also type any tempo from 60 to 160.']],
+    updated: 'December 6, 2026', updatedIso: '2026-12-06'
   },
   {
     slug: 'hip-hop-beat-maker', style: 'hiphop', name: 'Hip-hop', title: 'Hip-Hop Beat Maker Online — Sketch a Drum Pattern',
@@ -33,7 +35,8 @@ const pages = [
       ['Use the second bar as a variation', 'The step sequencer shows two bars of sixteen steps each. Keep the first bar simple, then add or remove a kick or hat hit in the second bar. This creates a clear A/B feel while keeping the loop easy to follow.'],
       ['Balance kick and bass steps', 'The bass row is a short synthesized tone, not a full bass instrument. Try matching its hits to the kick, then remove a bass step if the low end feels too crowded. The sounds are generated locally in your browser.']
     ], tip: 'For a quick experiment, leave the snare unchanged, remove one kick hit, and play the loop again. Compare the groove before editing the hats.',
-    faq: [['Is this a full hip-hop production app?', 'It is a small drum-pattern sketchpad. It does not arrange a full track, load sample recordings, or generate chords and melody.'], ['Does the beat name generate the hip-hop beat?', 'No. The current pattern comes from the selected style and energy. The beat name is only a label.']]
+    faq: [['Is this a full hip-hop production app?', 'It is a small drum-pattern sketchpad. It does not arrange a full track, load sample recordings, or generate chords and melody.'], ['Does the beat name generate the hip-hop beat?', 'No. The current pattern comes from the selected style and energy. The beat name is only a label.'], ['What BPM should a boom bap hip-hop beat use?', 'Boom bap sketches commonly sit between 85 and 95 BPM. The beat template library includes Pocket Drifter (88 BPM), Dusty Backbeat (82 BPM) and Late Night Loop (94 BPM) as starting points.']],
+    updated: 'December 6, 2026', updatedIso: '2026-12-06'
   },
   {
     slug: 'house-beat-maker', style: 'house', name: 'House', title: 'House Beat Maker Online — Build a Four-on-the-Floor Sketch',
@@ -44,7 +47,8 @@ const pages = [
       ['Add contrast with hats and clap', 'The preset places closed hats between the main kick positions and layers clap with the snare backbeat. Toggle any cell to simplify the groove or add a different accent. Listen after each change so the kick remains easy to follow.'],
       ['Make a two-bar phrase', 'The sequencer contains two bars. Use the first as your base pattern and change a few cells in the second bar for a variation. Tempo is adjustable from 60 to 160 BPM; choose a value by listening to what suits your track.']
     ], tip: 'If the pattern feels too busy, remove a few hat hits before changing the kick. A steady kick can make smaller edits elsewhere easier to compare.',
-    faq: [['Does this house beat maker export audio?', 'Yes. Download a browser-synthesized WAV or export the pattern as MIDI.'], ['Can I customize the house pattern?', 'Yes. Click a step in any instrument row to turn that hit on or off.']]
+    faq: [['Does this house beat maker export audio?', 'Yes. Download a browser-synthesized WAV or export the pattern as MIDI.'], ['Can I customize the house pattern?', 'Yes. Click a step in any instrument row to turn that hit on or off.'], ['What is four-on-the-floor?', 'Four-on-the-floor means the kick plays on every quarter note: steps 1, 5, 9 and 13 in each bar of the grid. The House preset starts from that pulse, and the four-on-the-floor guide breaks down why it works.']],
+    updated: 'December 6, 2026', updatedIso: '2026-12-06'
   },
   {
     slug: 'afrobeat-beat-maker', style: 'afro', name: 'Afrobeat', title: 'Afrobeat Beat Maker Online — Sketch a Syncopated Groove',
@@ -55,7 +59,8 @@ const pages = [
       ['Edit one layer at a time', 'Keep the snare and clap steady while you move a kick hit, then listen again. Next, try changing a hat step. Editing one instrument row at a time helps you hear which layer changes the groove.'],
       ['Treat the preset as a sketch', 'Afrobeat covers many musical traditions and arrangements. This preset is only a simple browser-generated rhythm exercise, not a representation of the full genre. The sounds are synthesized locally and can be edited on the 32-step grid.']
     ], tip: 'Try removing one kick hit in the first bar and placing it on a nearby offbeat step. Keep the second bar unchanged as a reference while you compare.',
-    faq: [['Does this represent every Afrobeat style?', 'No. It is one simple rhythm preset for experimentation; the genre includes a much wider range of sounds and musical traditions.'], ['Is this pattern generated by AI?', 'No. The current preset is created locally from the selected style and energy.']]
+    faq: [['Does this represent every Afrobeat style?', 'No. It is one simple rhythm preset for experimentation; the genre includes a much wider range of sounds and musical traditions.'], ['Is this pattern generated by AI?', 'No. The current preset is created locally from the selected style and energy.'], ['What BPM should an afrobeat pattern use?', 'Afrobeat-influenced sketches often sit between 95 and 115 BPM depending on the tradition you are referencing. Generate the preset, play the loop, and adjust the tempo by ear — the studio accepts any value from 60 to 160.']],
+    updated: 'December 6, 2026', updatedIso: '2026-12-06'
   },
   {
     slug: '808-beat-maker', style: 'trap', name: '808', crumb: '808 beat maker',
@@ -71,15 +76,16 @@ const pages = [
   },
   {
     slug: 'online-drum-machine', style: 'hiphop', crumb: 'Online drum machine', h1Suffix: 'program it step by step', ctaLabel: 'Open the drum machine',
-    title: 'Online Drum Machine — Free Browser Step Sequencer',
-    description: 'A free online drum machine in your browser. Program kick, snare, clap, hats, percussion and bass on a 32-step grid, balance each track, and export MIDI or WAV.',
+    title: 'Free Drum Machine Online — Browser Step Sequencer',
+    description: 'A free drum machine online: program kick, snare, clap, hats, percussion and bass on a 32-step grid in your browser, balance each track, and export MIDI or WAV.',
     lead: 'Use this browser drum machine like a step sequencer: pick a voice for each track, place hits on the two-bar grid, balance the levels, and play the loop. No install, no sign-up.',
     sections: [
       ['Eight tracks, 32 steps', 'The grid holds eight synthesized tracks — kick, snare, clap, closed hat, open hat, percussion, ride and 808 bass — across two bars of sixteen steps each. Click or drag across cells to add or remove hits, and Shift-click to accent a hit so it plays louder.'],
       ['Mixer controls on every track', 'Each row has a volume fader plus mute and solo buttons, so you can hear how any pair of tracks sits together before you build the rest. Swap a track voice from its row menu and audition it with a click; four preset kits change every track at once.'],
       ['From the grid to your DAW', 'Export the pattern as MIDI with one track per instrument, or download the browser-synthesized loop as WAV. Patterns save in this browser, and a share link carries the full pattern, tempo and swing so someone else can open your groove and edit it.']
     ], tip: 'Try soloing only the kick and closed hat, then adding one snare hit. Hearing the pattern in layers makes it obvious which row is crowding the groove.',
-    faq: [['Is this online drum machine free?', 'Yes. It runs in your browser with no sign-up and no install. Saved beats stay in this browser on your device.'], ['Can I use a drum machine online on my phone?', 'Yes. The grid scrolls sideways on small screens, and you can swipe across steps. Every control, including export, works on a phone browser.']]
+    faq: [['Is this online drum machine free?', 'Yes. It runs in your browser with no sign-up and no install. Saved beats stay in this browser on your device.'], ['Can I use a drum machine online on my phone?', 'Yes. The grid scrolls sideways on small screens, and you can swipe across steps. Every control, including export, works on a phone browser.']],
+    updated: 'December 6, 2026', updatedIso: '2026-12-06'
   },
   {
     slug: 'beat-generator', crumb: 'Beat generator', h1Suffix: 'a preset, then your edits', ctaLabel: 'Open the beat generator', ctaHref: '/#studio',
@@ -115,25 +121,27 @@ const pages = [
       ['Move the snare, keep the feel', 'Try shifting one snare hit a step earlier or later and listen. The dembow shell is sturdy: small moves keep the feel, big moves break it. This is the fastest way to learn what the rhythm actually is — by feeling where it stops being itself.'],
       ['Build around it', 'Once the shell feels right, add percussion on the off-steps, keep hats sparse, and let the 808 row shadow the kick like the preset does. Two bars are enough: most reggaeton grooves repeat with tiny variations, and the second bar is where you put yours.']
     ], tip: 'Solo the snare row and clap along with it until you can predict the next hit. Then unsolo everything — you will hear the whole pattern differently once the shell is in your body.',
-    faq: [['What is the dembow pattern?', 'It is the syncopated snare-and-kick rhythm at the core of reggaeton. This tool loads it as the Reggaeton preset so you can hear and edit it directly on the grid.'], ['What BPM is reggaeton?', 'Most reggaeton sits between roughly 88 and 100 BPM. The tempo presets include a Dembow option at 96 BPM.']]
+    faq: [['What is the dembow pattern?', 'It is the syncopated snare-and-kick rhythm at the core of reggaeton. This tool loads it as the Reggaeton preset so you can hear and edit it directly on the grid.'], ['What BPM is reggaeton?', 'Most reggaeton sits between roughly 88 and 100 BPM. The tempo presets include a Dembow option at 96 BPM.'], ['Can I make a reggaeton beat online for free?', 'Yes. Load the dembow preset, edit it on the two-bar grid, and export MIDI or WAV — all free, with no account or install.']],
+    updated: 'December 6, 2026', updatedIso: '2026-12-06'
   },
   {
     slug: 'keyboard-drum-machine', style: 'hiphop', crumb: 'Keyboard drum machine', h1Suffix: 'your keys are the pads', ctaLabel: 'Open the drum machine', ctaHref: '/#studio',
-    title: 'Keyboard Drum Machine — Play Drums With Number Keys',
-    description: 'Play a drum machine with your computer keyboard: number keys 1–8 trigger kick, snare, clap, hats, percussion and 808 live in your browser. Free, no sign-up.',
+    title: 'Keyboard Drum Machine — Play Drums Online Free With Number Keys',
+    description: 'Play drums online for free with your computer keyboard: number keys 1–8 trigger kick, snare, clap, hats, percussion and 808 live in your browser. No sign-up.',
     lead: 'Number keys 1 to 8 are your pads. Each key triggers one of the eight synthesized voices instantly — jam a groove, then paint the steps you just found onto the grid.',
     sections: [
       ['Eight keys, eight voices', 'Open the beat maker and press 1 through 8. The keys follow the track order in the grid: 1 is the kick, 2 the snare, 3 the clap, 4 and 5 the closed and open hats, 6 and 7 the percussion and ride, and 8 the 808 bass. Each hit respects the track’s volume and mute settings, so your mixer moves apply while you play.'],
       ['From jamming to a pattern', 'Play a rhythm with the keys until something feels good, then click the same rhythm into the grid step by step. Keys for the feel, grid for the precision — that loop is how a lot of drum programming actually gets done. Holding a key repeats the hit like a roll.'],
       ['Keys and shortcuts together', 'Space starts and stops the loop, so you can jam over your own playback. The keys only trigger sounds while you are not typing in a text field, and they never conflict with undo, redo, or the arrow-key track selection — see the keyboard map under the How to edit button.']
     ], tip: 'Set the style to Drill or Reggaeton, press Play, and jam answer phrases with the number keys over the loop. Playing against a steady pattern trains timing faster than playing alone.',
-    faq: [['Do the keys work while the beat is playing?', 'Yes. Press Space to start the loop, then play along with number keys 1–8 on top of it.'], ['Which key plays which drum?', 'The keys follow the grid order: 1 kick, 2 snare, 3 clap, 4 closed hat, 5 open hat, 6 percussion, 7 ride, 8 808 bass. The map is also listed in the help dialog.']]
+    faq: [['Do the keys work while the beat is playing?', 'Yes. Press Space to start the loop, then play along with number keys 1–8 on top of it.'], ['Which key plays which drum?', 'The keys follow the grid order: 1 kick, 2 snare, 3 clap, 4 closed hat, 5 open hat, 6 percussion, 7 ride, 8 808 bass. The map is also listed in the help dialog.'], ['Can I play drums online for free?', 'Yes. The keyboard pads and the full step sequencer are free in your browser — no download, no account. Export what you play as MIDI or WAV.']],
+    updated: 'December 6, 2026', updatedIso: '2026-12-06'
   },
   {
     slug: 'how-to-make-a-beat', style: 'hiphop', crumb: 'How to make a beat', name: 'beat',
     h1Suffix: 'free guide, no sign-up', ctaLabel: 'Open the beat maker', ctaHref: '/#studio',
     eyebrow: 'FREE GUIDE · NO SIGN-UP',
-    heroImage: '/assets/demo.gif', heroImageAlt: 'Short tour of the studio: a starter pattern loads, steps are tapped to reshape it, and the loop keeps playing',
+    heroVideo: '/assets/demo.webm?v=', heroVideoMp4: '/assets/demo.mp4?v=', heroPoster: '/assets/demo-poster.webp?v=', heroImageAlt: 'Short tour of the studio: a starter pattern loads, steps are tapped to reshape it, and the loop keeps playing',
     title: 'How to Make a Beat — Free Guide, No Sign Up',
     description: 'How to make a beat in three steps: pick a style, edit the two-bar grid, export MIDI or WAV. A free browser beat maker — no account, no install.',
     lead: 'Making a beat is three moves: start from a style preset, edit the two-bar grid until it grooves, and export it. Every step below happens in the free online beat maker — no account, no download.',
@@ -148,7 +156,7 @@ const pages = [
       ['Do I need to install anything?', 'No. It runs entirely in your browser, including on phones — swipe the grid sideways on small screens and every control, including export, works.'],
       ['Can I use the beat I make in my own song?', 'Yes — the pattern you program is your work, free to use in personal and commercial projects. The licenses page spells out exactly what that covers.']
     ],
-    updated: 'November 29, 2026', updatedIso: '2026-11-29'
+    updated: 'December 6, 2026', updatedIso: '2026-12-06'
   },
   {
     slug: 'drum-patterns', style: 'hiphop', crumb: 'Drum patterns', name: 'drum patterns',
@@ -314,15 +322,19 @@ for (const page of pages) {
   <script type="application/ld+json">${safeJson(structuredData)}</script>
   <script type="text/javascript">(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","zl4gzdtang");</script>
   <script defer data-domain="aibeatmaker.org" src="https://plausible.shipsolo.io/js/script.js"></script>
+  ${page.heroVideo ? `  <link rel="preload" as="image" href="${page.heroPoster}" fetchpriority="high">` : ''}
+  <link rel="preconnect" href="https://www.clarity.ms">
+  <link rel="preconnect" href="https://plausible.shipsolo.io" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/fonts/dm-sans-latin-var.woff2?v=">
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/fonts/space-grotesk-latin-var.woff2?v=">
   <link rel="stylesheet" href="/styles.css">
-  <link rel="stylesheet" href="/fonts.css">
   <link rel="stylesheet" href="/content.css">
 </head>
 <body>
   <header class="topbar"><a class="brand" href="/" aria-label="Beatmaker home"><span class="brand-mark">a</span><span>beat<span class="brand-light">maker</span></span></a><nav><a href="/">Studio</a><a class="nav-active" href="#guide">${escapeHtml(crumb)}</a></nav><div class="top-actions"><span class="beta-label"><i></i> BROWSER PREVIEW</span></div></header>
   <main class="content-main" id="guide">
     ${breadcrumbNav}
-    <header class="content-hero"><span class="eyebrow">${escapeHtml(page.eyebrow ?? 'BEAT MAKER GUIDE')}</span><h1>${escapeHtml(crumb)}: <em>${escapeHtml(h1Suffix)}</em></h1><p>${escapeHtml(page.lead)}</p><a class="generate-button content-cta" href="${ctaHref}">${escapeHtml(ctaLabel)} <span aria-hidden="true">→</span></a>${page.heroImage ? `<figure class="hero-demo"><img src="${page.heroImage}" alt="${escapeHtml(page.heroImageAlt ?? 'Studio demo')}" width="880" height="431"></figure>` : ''}</header>
+    <header class="content-hero"><span class="eyebrow">${escapeHtml(page.eyebrow ?? 'BEAT MAKER GUIDE')}</span><h1>${escapeHtml(crumb)}: <em>${escapeHtml(h1Suffix)}</em></h1><p>${escapeHtml(page.lead)}</p><a class="generate-button content-cta" href="${ctaHref}">${escapeHtml(ctaLabel)} <span aria-hidden="true">→</span></a>${page.heroVideo ? `<figure class="hero-demo"><video poster="${page.heroPoster}" autoplay loop muted playsinline width="880" height="430" aria-label="${escapeHtml(page.heroImageAlt ?? 'Studio demo')}"><source src="${page.heroVideo}" type="video/webm"><source src="${page.heroVideoMp4}" type="video/mp4"></video></figure>` : page.heroImage ? `<figure class="hero-demo"><img src="${page.heroImage}" alt="${escapeHtml(page.heroImageAlt ?? 'Studio demo')}" width="880" height="431"></figure>` : ''}</header>
     <div class="content-body">
       ${page.customBody ?? standardBody}
       <section class="guide-meta"><p><strong>Maintained by Beatmaker Studio</strong> · Updated ${pageUpdated}</p><p>This guide describes the controls and locally generated patterns in the browser tool. Genre presets are starting points, not comprehensive definitions of a musical tradition.</p><p>Related guides: ${pages.filter(item => item.slug !== page.slug).map(item => `<a href="/${item.slug}/">${escapeHtml(item.crumb ?? `${item.name} beat maker`)}</a>`).join(' · ')} · <a href="/blog/">All guides and tutorials</a></p></section>

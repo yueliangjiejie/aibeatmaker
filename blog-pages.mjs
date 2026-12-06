@@ -785,7 +785,8 @@ const postHtml = post => {
   ];
   const structuredData = { '@context': 'https://schema.org', '@graph': [
     { '@type': 'Article', headline: post.title, description: post.description, mainEntityOfPage: canonical, author: { '@type': 'Organization', name: 'Beatmaker Studio', url: 'https://aibeatmaker.org/' }, publisher: { '@type': 'Organization', name: 'Beatmaker Studio', url: 'https://aibeatmaker.org/' }, dateModified: post.updatedIso, inLanguage: 'en' },
-    { '@type': 'BreadcrumbList', itemListElement: breadcrumbs.map((item, index) => ({ '@type': 'ListItem', position: index + 1, name: item.name, item: item.item })) }
+    { '@type': 'BreadcrumbList', itemListElement: breadcrumbs.map((item, index) => ({ '@type': 'ListItem', position: index + 1, name: item.name, item: item.item })) },
+    ...(post.faq?.length ? [{ '@type': 'FAQPage', mainEntity: post.faq.map(([question, answer]) => ({ '@type': 'Question', name: question, acceptedAnswer: { '@type': 'Answer', text: answer } })) }] : [])
   ] };
   const faq = post.faq.map(([question, answer]) => `<details><summary>${escapeHtml(question)}</summary><p>${escapeHtml(answer)}</p></details>`).join('\n');
   return `<!doctype html>
@@ -815,8 +816,11 @@ const postHtml = post => {
   <script type="application/ld+json">${safeJson(structuredData)}</script>
   <script type="text/javascript">(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","zl4gzdtang");</script>
   <script defer data-domain="aibeatmaker.org" src="https://plausible.shipsolo.io/js/script.js"></script>
+  <link rel="preconnect" href="https://www.clarity.ms">
+  <link rel="preconnect" href="https://plausible.shipsolo.io" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/fonts/dm-sans-latin-var.woff2?v=">
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/fonts/space-grotesk-latin-var.woff2?v=">
   <link rel="stylesheet" href="/styles.css">
-  <link rel="stylesheet" href="/fonts.css">
   <link rel="stylesheet" href="/content.css">
 </head>
 <body>
@@ -886,8 +890,11 @@ const indexHtml = `<!doctype html>
   <script type="application/ld+json">${safeJson(structuredData)}</script>
   <script type="text/javascript">(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","zl4gzdtang");</script>
   <script defer data-domain="aibeatmaker.org" src="https://plausible.shipsolo.io/js/script.js"></script>
+  <link rel="preconnect" href="https://www.clarity.ms">
+  <link rel="preconnect" href="https://plausible.shipsolo.io" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/fonts/dm-sans-latin-var.woff2?v=">
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/fonts/space-grotesk-latin-var.woff2?v=">
   <link rel="stylesheet" href="/styles.css">
-  <link rel="stylesheet" href="/fonts.css">
   <link rel="stylesheet" href="/content.css">
 </head>
 <body>
