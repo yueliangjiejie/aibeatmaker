@@ -1,5 +1,32 @@
 const stepsPerBar = 16;
 const stepCount = stepsPerBar * 2;
+// Sample Pack Vol.1: rendered one-shots served from /assets/kits/sample-vol1/.
+// Buffers are cached per audio context; a voice that is not decoded yet falls
+// back to the track's free voice for that one hit while it loads. The pack is
+// our own offline-rendered work, so the commercial-use grant covers it as-is.
+const SAMPLE_VOICE_FILES = { 'Sample Kick': 'kick', 'Sample Snare': 'snare', 'Sample Clap': 'clap', 'Sample Hat': 'closedhat', 'Sample Open Hat': 'openhat', 'Sample Perc': 'perc', 'Sample Ride': 'ride', 'Sample 808': 'sub808' };
+const sampleKitCache = new WeakMap();
+function cachedSample(context, voice) { return sampleKitCache.get(context)?.get(voice); }
+async function loadSampleVoice(context, voice) {
+  const file = SAMPLE_VOICE_FILES[voice];
+  if (!file || !context) return undefined;
+  let cache = sampleKitCache.get(context);
+  if (!cache) { cache = new Map(); sampleKitCache.set(context, cache); }
+  if (cache.has(voice)) return cache.get(voice);
+  try {
+    const response = await fetch(`/assets/kits/sample-vol1/${file}.mp3`);
+    if (!response.ok) throw new Error(String(response.status));
+    const buffer = await context.decodeAudioData(await response.arrayBuffer());
+    cache.set(voice, buffer);
+    return buffer;
+  } catch {
+    return undefined;
+  }
+}
+function preloadSampleKit() {
+  if (typeof audioContext !== 'undefined' && audioContext) Object.keys(SAMPLE_VOICE_FILES).forEach(voice => loadSampleVoice(audioContext, voice));
+}
+
 const tracks = [
   { id: 'kick', label: 'KICK', note: 36, sound: 'Studio Kick', sounds: ['Studio Kick', 'Deep Kick', 'Tight Kick'], pattern: [0, 10, 16, 24], accents: [], volume: 80, muted: false, solo: false },
   { id: 'snare', label: 'SNARE', note: 38, sound: 'Dry Snare', sounds: ['Dry Snare', 'Bright Snare', 'Soft Snare'], pattern: [4, 12, 20, 28], accents: [], volume: 80, muted: false, solo: false },
@@ -21,7 +48,8 @@ const proKits = {
   tape: ['Tape Kick', 'Tape Snare', 'Tape Clap', 'Tape Hat', 'Tape Open Hat', 'Tape Perc', 'Tape Ride', 'Tape Bass'],
   drillkit: ['Drill Kick', 'Drill Snare', 'Drill Clap', 'Drill Hat', 'Drill Open Hat', 'Drill Perc', 'Drill Ride', 'Drill Sub'],
   clubkit: ['Club Kick', 'Club Snare', 'Club Clap', 'Club Hat', 'Club Open Hat', 'Club Perc', 'Club Ride', 'Club Bass'],
-  boombap: ['Boom Kick', 'Boom Snare', 'Boom Clap', 'Boom Hat', 'Boom Open Hat', 'Boom Perc', 'Boom Ride', 'Boom Bass']
+  boombap: ['Boom Kick', 'Boom Snare', 'Boom Clap', 'Boom Hat', 'Boom Open Hat', 'Boom Perc', 'Boom Ride', 'Boom Bass'],
+  samplevol1: ['Sample Kick', 'Sample Snare', 'Sample Clap', 'Sample Hat', 'Sample Open Hat', 'Sample Perc', 'Sample Ride', 'Sample 808']
 };
 Object.assign(soundKits, proKits);
 const PRO_KITS = new Set(Object.keys(proKits));
@@ -324,6 +352,20 @@ function playNoise(context, now, { duration, frequency, gainValue, type = 'highp
 function playSound(context, track, now, velocity = 1) {
   // Preserve paid voices in saved/shared projects; Free playback uses its free voice.
   if (PRO_VOICES.has(track.sound) && !isPro()) track = { ...track, sound: track.sounds[0] };
+  if (SAMPLE_VOICE_FILES[track.sound]) {
+    const buffer = cachedSample(context, track.sound);
+    if (!buffer) {
+      loadSampleVoice(context, track.sound).catch(() => {});
+      return playSound(context, { ...track, sound: track.sounds[0] }, now, velocity);
+    }
+    const voice = context.createGain();
+    voice.gain.value = velocity;
+    const source = context.createBufferSource();
+    source.buffer = buffer;
+    source.connect(voice).connect(getAudioOutput(context));
+    source.start(now);
+    return;
+  }
   if (track.id === 'kick') return playKick(context, now, track, velocity);
   if (track.id === 'snare') return playSnare(context, now, track, velocity);
   if (track.id === 'clap') {
@@ -765,6 +807,8 @@ async function downloadWav() {
     const sampleRate = 44100;
     const duration = (stepCount * 60000 / Number(tempoInput.value) / 4) / 1000 + 1;
     const context = new OfflineContext(1, Math.ceil(sampleRate * duration), sampleRate);
+    const sampleVoices = tracks.filter(track => SAMPLE_VOICE_FILES[track.sound]).map(track => track.sound);
+    if (sampleVoices.length) await Promise.all(sampleVoices.map(voice => loadSampleVoice(context, voice)));
     let start = 0;
     const baseStep = 60000 / Number(tempoInput.value) / 4 / 1000;
     for (let step = 0; step < stepCount; step++) {
@@ -845,11 +889,12 @@ kitPreset.addEventListener('change', async () => {
   if (PRO_KITS.has(kitPreset.value) && !isPro()) {
     const freeMatch = Object.entries(soundKits).find(([name, voices]) => !PRO_KITS.has(name) && tracks.every((track, index) => track.sound === voices[index]));
     kitPreset.value = freeMatch?.[0] || 'custom';
-    showStatus('808 Deluxe and Tape require a verified Pro license. Restore Pro with your receipt key.');
+    showStatus('Pro kits require a verified Pro license. Restore Pro with your receipt key.');
     licenseDialog.showModal();
     return;
   }
   applySoundKit(kitPreset.value);
+  if (kitPreset.value === 'samplevol1') preloadSampleKit();
 });
 document.querySelector('#generate').addEventListener('click', () => { trackTaskStart('generator'); patternEdited = true; generatePattern(); trackEvent('Generate Beat'); });
 document.querySelectorAll('.preset-load').forEach(button => {

@@ -21,7 +21,7 @@ const securityHeaders = {
 };
 
 const hashedAsset = /^[0-9a-f]{8}$/;
-const staticFile = /\.(css|js|mjs|woff2?|png|jpe?g|webp|gif|webm|mp4|ico|svg)$/i;
+const staticFile = /\.(css|js|mjs|woff2?|png|jpe?g|webp|gif|webm|mp4|mp3|ico|svg)$/i;
 
 function withHeaders(response, status, immutable = false) {
   const headers = new Headers(response.headers);
