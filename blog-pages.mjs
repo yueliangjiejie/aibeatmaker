@@ -519,7 +519,7 @@ const posts = [
       </section>
       <section>
         <h2>4. Edit the roll on the grid, not by ear alone</h2>
-        <p>Click or drag to add the closed-hat hits one by one, then drag to remove any that feel crowded. On phones, swipe the grid sideways to reach the second bar. Select the closed-hat sound in the track row to preview it first — each voice has its own length and brightness — and use Shift-click on a hit to accent the last note of the run, which gives the roll a shape instead of a flat wall of hats.</p>
+        <p>Click or drag to add the closed-hat hits one by one, then drag to remove any that feel crowded. On phones, use the arrow buttons to reach the second bar, then tap Sounds to show the voice controls. Select the closed-hat sound in the track row to preview it first — each voice has its own length and brightness — and use Shift-click on a hit to accent the last note of the run, which gives the roll a shape instead of a flat wall of hats.</p>
       </section>
       <section>
         <h2>5. Keep the rest of the pattern honest</h2>

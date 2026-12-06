@@ -25,6 +25,8 @@ ShipSite continues to audit read-only; no parallel source/release work.
 - View paging, instrument grouping and orientation do not modify notes, kit,
   mute, solo, volume, tempo, swing, history, saved data, entitlement or exports.
   Keyboard track selection focuses a visible step and selects the right group.
+- Phone FAQs and the hi-hat tutorial now describe Previous/Next paging and
+  Sounds instead of instructing users to drag the old desktop grid sideways.
 - Prices, checkout, license server, database, analytics provider, model and CI
   are unchanged.
 

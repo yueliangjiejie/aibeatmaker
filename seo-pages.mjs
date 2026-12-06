@@ -85,7 +85,7 @@ const pages = [
       ['Mixer controls on every track', 'Each row has a volume fader plus mute and solo buttons, so you can hear how any pair of tracks sits together before you build the rest. Swap a track voice from its row menu and audition it with a click; four preset kits change every track at once.'],
       ['From the grid to your DAW', 'Export the pattern as MIDI with one track per instrument, or download the browser-synthesized loop as WAV. Patterns save in this browser, and a share link carries the full pattern, tempo and swing so someone else can open your groove and edit it.']
     ], tip: 'Try soloing only the kick and closed hat, then adding one snare hit. Hearing the pattern in layers makes it obvious which row is crowding the groove.',
-    faq: [['Is this online drum machine free?', 'Yes. It runs in your browser with no sign-up and no install. Saved beats stay in this browser on your device.'], ['Can I use a drum machine online on my phone?', 'Yes. The grid scrolls sideways on small screens, and you can swipe across steps. Every control, including export, works on a phone browser.']],
+    faq: [['Is this online drum machine free?', 'Yes. It runs in your browser with no sign-up and no install. Saved beats stay in this browser on your device.'], ['Can I use a drum machine online on my phone?', 'Yes. The studio shows touch-sized step pages on phones. Use the arrow buttons to reach all 32 steps, and choose Drums or Perc + 808 on shorter screens. Rotate your phone for a wider editing view. Playback needs a browser with Web Audio support.']],
     updated: 'December 6, 2026', updatedIso: '2026-12-06'
   },
   {
@@ -154,7 +154,7 @@ const pages = [
     tip: 'Make one edit at a time — a single kick move, five BPM, a little swing — and listen after each change. Small, single edits are how a preset becomes your beat.',
     faq: [
       ['Is it really free with no sign-up?', 'Yes. The full studio is free: all fifteen templates, every editing control, and MIDI/WAV export, with no account. Saved beats stay in your browser storage on your device.'],
-      ['Do I need to install anything?', 'No. It runs entirely in your browser, including on phones — swipe the grid sideways on small screens and every control, including export, works.'],
+      ['Do I need to install anything?', 'No. It runs in a modern browser. On phones, use the arrow buttons to reach every step; rotate for a wider editing view. On shorter screens, use Drums or Perc + 808 to choose the instruments.'],
       ['Can I use the beat I make in my own song?', 'Yes — the pattern you program is your work, free to use in personal and commercial projects. The licenses page spells out exactly what that covers.']
     ],
     updated: 'December 6, 2026', updatedIso: '2026-12-06'
@@ -191,7 +191,7 @@ const pages = [
       </section>`,
     faq: [
       ['Are these drum patterns royalty-free?', 'Yes. The patterns are original arrangements played with synthesized sounds — no sample recordings behind them. Whatever you program with them is yours to use, including commercial work.'],
-      ['Do the patterns work on a phone?', 'Yes. The grid scrolls sideways on small screens, and every template loads and plays on a mobile browser.'],
+      ['Do the patterns work on a phone?', 'Yes. On phones, use the arrow buttons to reach all 32 steps. Every template remains editable. On shorter screens, switch between Drums and Perc + 808; rotate your phone for a wider editing view.'],
       ['Can I edit a pattern after loading it?', 'Every step of it. Loading a template only places hits on the grid; from that moment it behaves exactly like a pattern you built from scratch.']
     ],
     updated: 'November 29, 2026', updatedIso: '2026-11-29'
