@@ -22,7 +22,9 @@ async function collectSitemapUrls() {
   if (!/^[0-9a-f]{32}$/.test(key)) throw new Error('indexnow.json key must be a 32-char lowercase hex string');
 
   // 1. Self-verification file: https://aibeatmaker.org/<key>.txt
-  await writeFile(join(outDir, `${key}.txt`), `${key}\n`);
+  // Body is the key with no trailing newline: some engines compare the full
+  // file body strictly against the submitted key.
+  await writeFile(join(outDir, `${key}.txt`), key);
   console.log(`indexnow: verification file written (${key}.txt)`);
 
   // 2. Collect URLs and push.
@@ -33,17 +35,26 @@ async function collectSitemapUrls() {
     keyLocation: `https://aibeatmaker.org/${key}.txt`,
     urlList
   };
+  const post = () => fetch('https://api.indexnow.org/IndexNow', {
+    method: 'POST',
+    headers: { 'content-type': 'application/json; charset=utf-8' },
+    body: JSON.stringify(payload)
+  });
   try {
-    const res = await fetch('https://api.indexnow.org/IndexNow', {
-      method: 'POST',
-      headers: { 'content-type': 'application/json; charset=utf-8' },
-      body: JSON.stringify(payload)
-    });
+    let res = await post();
     // 200 = all accepted, 202 = accepted, partially processed; both fine.
+    // A 403 means an engine (in practice Bing) does not yet associate the key
+    // with this site. Its validation fetch may race the freshly deployed key
+    // file, so retry once after a short wait before reporting failure.
+    if (res.status === 403) {
+      await new Promise(resolve => setTimeout(resolve, 15000));
+      res = await post();
+    }
     if (res.status === 200 || res.status === 202) {
       console.log(`indexnow: pushed ${urlList.length} URLs (HTTP ${res.status})`);
     } else {
-      console.warn(`indexnow: Bing returned HTTP ${res.status} for ${urlList.length} URLs; will retry next deploy`);
+      const body = (await res.text().catch(() => '')).slice(0, 300);
+      console.warn(`indexnow: HTTP ${res.status} for ${urlList.length} URLs; will retry next deploy${body ? ` — ${body}` : ''}`);
     }
   } catch (error) {
     console.warn('indexnow: push failed, will retry next deploy:', error.message);
