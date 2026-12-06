@@ -345,8 +345,12 @@ function playSound(context, track, now, velocity = 1) {
     return playNoise(context, now, { duration, frequency, gainValue: gainValue * velocity });
   }
   if (track.id === 'perc') {
-    const settings = { 'Low Tom': { frequency: 180, duration: 0.16, type: 'lowpass' }, 'Rim Click': { frequency: 2400, duration: 0.045 }, 'Deluxe Perc': { frequency: 900, duration: 0.09, type: 'bandpass' }, 'Tape Perc': { frequency: 700, duration: 0.12, type: 'lowpass' }, 'Drill Perc': { frequency: 1500, duration: 0.05, type: 'bandpass' }, 'Club Perc': { frequency: 2800, duration: 0.06, type: 'highpass' }, 'Boom Perc': { frequency: 500, duration: 0.1, type: 'lowpass' } };
-    return playNoise(context, now, { ...(settings[track.sound] ?? { frequency: 1250, duration: 0.07, type: 'bandpass' }), gainValue: 0.16 * velocity });
+    const settings = { 'Low Tom': { frequency: 180, duration: 0.16, type: 'lowpass', tone: { frequency: 190, endFrequency: 95, duration: 0.22, gainValue: 0.3, type: 'sine' } }, 'Rim Click': { frequency: 2400, duration: 0.045 }, 'Deluxe Perc': { frequency: 900, duration: 0.09, type: 'bandpass' }, 'Tape Perc': { frequency: 700, duration: 0.12, type: 'lowpass' }, 'Drill Perc': { frequency: 1500, duration: 0.05, type: 'bandpass' }, 'Club Perc': { frequency: 2800, duration: 0.06, type: 'highpass' }, 'Boom Perc': { frequency: 500, duration: 0.1, type: 'lowpass', tone: { frequency: 220, endFrequency: 110, duration: 0.18, gainValue: 0.28, type: 'sine' } } };
+    const hit = settings[track.sound] ?? { frequency: 1250, duration: 0.07, type: 'bandpass' };
+    // Low-passed perc noise alone disappears on laptop speakers; entries with
+    // a pitched tone body stay audible everywhere.
+    if (hit.tone) playTone(context, now, { ...hit.tone, gainValue: hit.tone.gainValue * velocity });
+    return playNoise(context, now, { frequency: hit.frequency, duration: hit.duration, type: hit.type, gainValue: 0.16 * velocity });
   }
   if (track.id === 'ride') {
     const settings = { 'Deluxe Ride': { duration: 0.22, frequency: 7800, gainValue: 0.08 }, 'Tape Ride': { duration: 0.3, frequency: 4200, gainValue: 0.06 }, 'Drill Ride': { duration: 0.18, frequency: 8600, gainValue: 0.06 }, 'Club Ride': { duration: 0.24, frequency: 7600, gainValue: 0.07 }, 'Boom Ride': { duration: 0.26, frequency: 5200, gainValue: 0.065 } };
