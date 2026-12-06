@@ -14,7 +14,7 @@ const context = vm.createContext({
 });
 vm.runInContext(source.slice(0, source.indexOf('const beatTemplates')), context);
 vm.runInContext(source.slice(source.indexOf('function applyState('), source.indexOf('function updateHistoryButtons(')), context);
-for (const kit of ['deluxe808', 'tape']) {
+for (const kit of vm.runInContext('Object.keys(proKits)', context)) {
   const state = vm.runInContext(`({ tracks: tracks.map((t, i) => ({ id: t.id, sound: proKits['${kit}'][i], pattern: [0], accents: [0], volume: 61 })) })`, context);
   context.applyState(state);
   assert.equal(vm.runInContext(`tracks.every((t, i) => t.sound === proKits['${kit}'][i] && t.sounds.includes(t.sound))`, context), true, `${kit} must survive save/load and appear in its track menu`);
@@ -23,7 +23,7 @@ for (const kit of ['deluxe808', 'tape']) {
   assert.equal(vm.runInContext('tracks[0].sound', context), 'Studio Kick');
   assert.deepEqual([...vm.runInContext('tracks[0].pattern', context)], [0]);
 }
-console.log('PASS: full license input, both Pro kits round-trip and invalid imported voices/steps remain rejected.');
+console.log('PASS: full license input, every Pro kit round-trip and invalid imported voices/steps remain rejected.');
 
 // Exercise the real client authorization functions without a browser account
 // or a real license. API responses and local storage belong to this VM only.

@@ -205,13 +205,13 @@ const pages = [
     sections: [
       ['Your patterns are yours', 'Everything you program on the grid — every hit, accent, tempo and swing choice — is your creative work. Use it in songs, beats for other artists, video soundtracks, games, or anything else, including commercial releases. No attribution to aibeatmaker.org is required; a mention is always appreciated but never a condition.'],
       ['No samples means nothing to clear', 'Every sound in the studio is synthesized locally in your browser. There are no sample-pack recordings behind the voices, so there is no clearance process, no royalty chain, and no paperwork attached to the sounds themselves. Export the pattern as MIDI to trigger your own samples in a DAW — those follow your sample library’s rules, not ours.'],
-      ['The Beatmaker Pro license', 'Pro is a $19 one-time purchase for a lifetime license (new users currently get 50% off with code WSL7DAP6 at checkout — $9.50): removal of the 30-beat local save cap (browser storage limits apply), 24-bit WAV export, and the exclusive 808 Deluxe and Tape synth kits. A license key unlocks Pro in your browser — no account, no subscription. The pricing page has the full Free-vs-Pro comparison, and the billing section of the terms covers refunds.'],
+      ['The Beatmaker Pro license', 'Pro is a $19 one-time purchase for a lifetime license (new users currently get 50% off with code WSL7DAP6 at checkout — $9.50): removal of the 30-beat local save cap (browser storage limits apply), 24-bit WAV export, and five exclusive synth kits (808 Deluxe, Tape, Drill, Club and Boom Bap). A license key unlocks Pro in your browser — no account, no subscription. The pricing page has the full Free-vs-Pro comparison, and the billing section of the terms covers refunds.'],
       ['What you may not do', 'The tool itself — the site, its code, and the template library as a product — is not yours to resell, redistribute, or rebrand as your own service. Everything about your own musical output is covered above. The formal version of both halves lives in the terms of use.']
     ],
     tip: 'Export your finished pattern as MIDI before closing the tab. The file is your work product — it reloads into any DAW, and it documents exactly what you built.',
     faq: [
       ['Can I sell beats I make with this tool?', 'Yes. A pattern you program is your creative work — sell it, license it to artists, or use it in client work. What you cannot sell is the tool itself, or a copy of this site presented as your own product.'],
-      ['Do Pro beats sound different from Free beats?', 'Pro removes the 30-beat local save cap (browser storage limits apply) and adds 24-bit WAV export and two extra synth kits (808 Deluxe and Tape). The free tool carries the full grid and all standard voices — Pro is convenience and fidelity, not a creativity unlock.'],
+      ['Do Pro beats sound different from Free beats?', 'Pro removes the 30-beat local save cap (browser storage limits apply) and adds 24-bit WAV export plus five extra synth kits (808 Deluxe, Tape, Drill, Club and Boom Bap) with their own per-track voices. The free tool carries the full grid and all standard voices — Pro is convenience and fidelity, not a creativity unlock.'],
       ['What happens to my Pro license after a refund?', 'Per the refund terms, a refunded Pro license is considered void. The free tool keeps working exactly as before, with no loss to anything you made on the free tier.']
     ],
     updated: 'December 5, 2026', updatedIso: '2026-12-05'
@@ -224,6 +224,10 @@ const pages = [
     description: 'What has shipped on aibeatmaker.org: the Pro lifetime license, automatic key delivery through Waffo checkout, pattern guides, and the two-bar studio itself.',
     lead: 'A short, honest changelog for the free beat maker: what shipped, when, and who it matters for. Features land on this page when they are live on the site — not before.',
     customBody: `
+      <section>
+        <h2>December 6, 2026 — Three new Pro kits</h2>
+        <p>Pro grew from two to five exclusive synth kits: <strong>Drill</strong> (tight punch, cold hats, heavy 808), <strong>Club</strong> (bright four-on-the-floor set) and <strong>Boom Bap</strong> (dusty 90s thump). Same price — every new kit lands in the existing Pro at no extra cost, and every voice is synthesized in your browser.</p>
+      </section>
       <section>
         <h2>December 6, 2026 — Pro relaunch at $19 with a new-user 50% code</h2>
         <p>Beatmaker Pro returns to its <a href="/pricing/">$19 one-time anchor price</a>, and the first 100 new users get 50% off with code <strong>WSL7DAP6</strong> at checkout ($19 → $9.50). Checkout runs on Waffo and the key is emailed automatically. The full payment chain — checkout, delivery email, and key activation — was verified with a real transaction before checkout reopened.</p>
