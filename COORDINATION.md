@@ -300,6 +300,36 @@ Writer (this session) keeps: subscription billing system development
 status), which starts once T1 price is decided, the owner confirms, and
 T2's product exists. Owner: decide price, execute Waffo dashboard steps.
 
+## Subscription billing system built — 2026-12-06
+
+The pre-T2 parts of the Creator billing system are built, tested and
+deployed (Worker version e7331387, commit after 8a717ad; migration
+0002 already applied to production D1 — pro_subscriptions,
+pro_subscription_events, pro_license_certificates verified present,
+0001 tables intact):
+
+- src/subscription.js: lifecycle matcher + handler on the existing
+  signed webhook (start/renew -> active + period + signed key email,
+  payment failed -> past_due, cancel -> period end or immediate),
+  verify extension for t=subscription tokens (period-based), and the
+  certificate endpoint (POST /api/subscription/certificate, 30/month,
+  order-referenced, survives cancellation).
+- Event names are declared placeholders in SUBSCRIPTION_EVENTS pending
+  ShipSite T2; unmatched events keep skipping as before and the handler
+  stays dormant until the owner sets WAFFO_SUB_STORE_ID (plus product
+  env) after creating the Waffo subscription product.
+- app.js shows PRO - RENEWS <date> for subscription activations and
+  PRO - LIFETIME for buyouts.
+- tests/subscription-delivery.mjs: start/renew/cancel/past_due,
+  duplicate events, email idempotency, certificate quota 429, closed
+  failures. All suites pass; workerd runtime test passes.
+
+Still open for subscription go-live: ShipSite T1 mapping details + T2
+checklist (in its session), owner creates the Waffo subscription
+product ($9/month, per the original scheme) and sets
+WAFFO_SUB_STORE_ID/PRODUCT env, pricing page Subscribe tab, and the
+monthly sample-pack cadence (Vol.1 shipped).
+
 ## ShipSite read-only recheck requested — 2026-12-06
 
 Owner directed coordination ("跟 shipsite 进行协调，复查，合规之后落实提交
