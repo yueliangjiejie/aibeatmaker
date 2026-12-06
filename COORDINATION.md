@@ -293,3 +293,10 @@ request. Release evidence for the recheck:
 - Known non-goals for the recheck: purchases are LIVE (phase 2 done) —
   do not "restore" anything; IndexNow Bing submissions still fail with
   403 (owner ops); bet_2 window runs to 2027-02-28.
+- Compliance scan artifact: deep scan scan-2026-12-06T05-38-04.150Z-bfb1ae1e15fd
+  (seal sha256:287f601285fe5f3f1639e76419f3fa0e38a44c9b6ac40dc5b24c241131026dab):
+  26 findings = the adjudicated false-positive classes only (browser-side
+  fetch of static same-origin paths reported as SSRF; the MIDI byte-builder
+  reported as mongo-sort-injection), 24x app.js + 2x src/license.js,
+  dependency risk 0. Final deployed Worker version for today:
+  0e30491b-6d9a-4f17-8d4a-ff955026ba50 (commit e269559).
