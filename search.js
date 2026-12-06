@@ -16,7 +16,7 @@
     button.className = 'search-button';
     button.type = 'button';
     button.setAttribute('aria-label', 'Search the site');
-    button.innerHTML = '<span aria-hidden="true">⌕</span><span class="search-label">Search</span>';
+    button.innerHTML = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="m20.5 20.5-4.2-4.2"/></svg><span class="search-label">Search</span>';
     button.addEventListener('click', () => openSearch(''));
     actions.prepend(button);
   }

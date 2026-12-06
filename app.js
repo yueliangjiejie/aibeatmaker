@@ -179,6 +179,18 @@ function redo() {
   showStatus('Change restored.');
 }
 
+// Simple line pictograms per instrument row — readable without text.
+const TRACK_ICONS = {
+  kick: '<svg class="tic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3"/></svg>',
+  snare: '<svg class="tic" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="8.5" rx="7.5" ry="3"/><path d="M4.5 8.5v6c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3v-6"/><path d="M12 11.5V3.5M9 5.5 7 3.5M15 5.5l2-2"/></svg>',
+  clap: '<svg class="tic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M18.4 5.6l-2.8 2.8M8.4 15.6l-2.8 2.8"/></svg>',
+  'closed-hat': '<svg class="tic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8.5h16M4 11.5h16M12 11.5V19M8 21h8"/></svg>',
+  'open-hat': '<svg class="tic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.5h16M4 13.5h16M12 6.5 4 13.5M12 13.5V19M8 21h8"/></svg>',
+  perc: '<svg class="tic" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="7" width="16" height="11" rx="2"/><path d="M9 12.5h6"/></svg>',
+  ride: '<svg class="tic" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="8" rx="8.5" ry="2.5"/><path d="M12 10.5V19M8 21h8M17 4l2-2"/></svg>',
+  bass: '<svg class="tic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12c1.5-4.5 3.5-4.5 5 0s3.5 4.5 5 0 3.5-4.5 5 0 3 3 3 0"/></svg>'
+};
+
 function renderGrid() {
   sequencer.replaceChildren();
   tracks.forEach((track, index) => {
@@ -187,11 +199,11 @@ function renderGrid() {
     row.dataset.track = track.id;
     const head = document.createElement('div'); head.className = 'track-head';
     const name = document.createElement('div'); name.className = 'track-name';
-    name.innerHTML = `<i class="track-dot"></i>${track.label}`;
+    name.innerHTML = `<i class="track-dot"></i>${TRACK_ICONS[track.id] || ''}${track.label}`;
     const trackActions = document.createElement('div'); trackActions.className = 'track-actions';
-    [['M', 'muted', 'Mute'], ['S', 'solo', 'Solo']].forEach(([label, property, title]) => {
+    [['<svg class="ttic" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="m16 9 5 6M21 9l-5 6"/></svg>', 'muted', 'Mute'], ['<svg class="ttic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4" height="6" rx="2"/><rect x="17" y="14" width="4" height="6" rx="2"/></svg>', 'solo', 'Solo']].forEach(([icon, property, title]) => {
       const button = document.createElement('button'); button.type = 'button'; button.className = `track-toggle${track[property] ? ' active' : ''}`;
-      button.textContent = label; button.title = `${title} ${track.label}`; button.setAttribute('aria-label', button.title); button.setAttribute('aria-pressed', track[property]);
+      button.innerHTML = icon; button.title = `${title} ${track.label}`; button.setAttribute('aria-label', button.title); button.setAttribute('aria-pressed', track[property]);
       button.addEventListener('click', () => { pushHistory(); patternEdited = true; track[property] = !track[property]; renderGrid(); showStatus(`${track.label} ${track[property] ? (property === 'muted' ? 'muted' : 'soloed') : (property === 'muted' ? 'unmuted' : 'solo off')}.`); });
       trackActions.append(button);
     });
@@ -436,7 +448,7 @@ async function togglePlayback() {
     sequencer.querySelectorAll('.playhead').forEach(step => step.classList.remove('playhead'));
     sequencer.querySelectorAll('[aria-current="step"]').forEach(step => step.removeAttribute('aria-current'));
     playButton.setAttribute('aria-pressed', 'false'); playButton.setAttribute('aria-label', 'Play beat');
-    document.querySelector('#play-icon').textContent = '▶'; document.querySelector('#play-label').textContent = 'Play beat';
+    document.querySelector('#play-icon').innerHTML = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5.5v13l11-6.5z"/></svg>'; document.querySelector('#play-label').textContent = 'Play beat';
     showStatus('Playback paused.');
     return true;
   }
@@ -458,7 +470,7 @@ async function togglePlayback() {
   playButton.setAttribute('aria-pressed', 'true'); playButton.setAttribute('aria-label', 'Pause beat');
   document.querySelector('#play-label').textContent = 'Pause beat';
   maybeTrackFirstGroove();
-  document.querySelector('#play-icon').textContent = 'Ⅱ';
+    document.querySelector('#play-icon').innerHTML = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg>';
   showStatus(`Playing ${titleInput.value || 'beat'} at ${tempoInput.value} BPM.`);
   scheduleStep();
   return true;
@@ -995,7 +1007,7 @@ function updateProUI() {
   unlockButton.hidden = pro;
   proChip.hidden = !pro;
   proChip.textContent = pro ? proChipLabel() : 'PRO · LIFETIME';
-  document.querySelector('#download-wav').textContent = pro ? 'Export WAV · 24-bit' : 'Export WAV';
+  document.querySelector('#wav-label').textContent = pro ? 'Export WAV · 24-bit' : 'Export WAV';
 }
 
 async function verifyLicense() {
