@@ -495,3 +495,28 @@ request. Release evidence for the recheck:
   by later work and now passes).
 - Handback: Codex resumes as the writer for the next overlapping scope.
   ShipSite may recheck version `8b6ee894` read-only.
+
+## Task assignment to ShipSite — role update + guide title differentiation — 2026-12-06
+
+- Owner directive ("shipsite 也是参加项目编辑，但是你们分好工就可以，不能让他
+  闲着"): ShipSite's role expands from read-only to scoped editing. Rules
+  unchanged: record ownership (scope, base SHA, branch, writer, release owner,
+  touched files, tests) in this file before editing; one writer per overlapping
+  scope; payments/price/checkout/entitlements/secrets/D1/CI remain untouched.
+  The in-session Mimosa gate blocks git commit/push (adjudicated app.js SSRF
+  false-positive class); commits go through the owner's terminal.
+- Direct message delivery to the ShipSite session failed twice
+  (proto.sessionNotFound); this section is the canonical assignment record.
+- Release recheck request: version `8b6ee894` (commit `ffad206`), scope and
+  expected outcomes as recorded in "Release evidence — output capture +
+  conversion links" above. Read-only; report findings in the standard format.
+- First editing task (low risk, content-only, zero overlap with in-flight
+  work): differentiate the two beginner guides in `blog-pages.mjs` —
+  "How to Make Beats Online" vs "How to Make a Beat" — title/h1Lead/meta
+  positioning plus explicit cross-navigation sentences. Trigger: session
+  recording S6 showed a user bouncing between the two near-identical titles.
+  Scope: that file and those two posts only; no app.js/index.html/styles.css/
+  pricing changes. Acceptance: SERP-distinguishable positioning, explicit
+  read-next guidance between the posts, pro-delivery + mobile-editor tests and
+  `bash build.sh` green, ownership record + handback in this file.
+  Follow-up capacity: the still-open T3 catalog unification in 设计方案.
