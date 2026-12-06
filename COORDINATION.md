@@ -234,3 +234,32 @@ outdated ShipSite status green. No application redeploy is needed for this file.
 - Release: commit 9f34467, Worker version 6b11b545. Production verified:
   MP3 served with immutable cache, kit in dropdown, pricing and changelog
   copy live.
+
+## Pro trust pieces + bet_2 measurement — 2026-12-06
+
+Per the ShipSite strategy contract (payer = creators releasing work
+commercially; paid value = "商用授权高级 kit+许可证书"; the "授权优先"
+scenario's warning that free/paid licensing must be clearly distinguished
+on the license page), shipped:
+
+- /license page now carries a kit-by-kit licensing section (free kits:
+  commercial use, no attribution; Pro synth kits: covered by the Pro
+  license; Sample Pack Vol.1: rendered in-house, no third-party
+  recordings) and drops the outdated "no samples" claim.
+- Pricing Pro card leads with the commercial-license bullet ("cleared for
+  your releases, certificate in your receipt email").
+- Receipt email (src/license.js) includes a COMMERCIAL USE LICENSE block;
+  the Unlock Pro success state says the commercial license is active.
+- Receipt email wording change is backward-safe: lifecycle tests assert
+  the key inside body text, not the exact body.
+
+bet_2 measurement (from the ShipSite validation framework): hypothesis =
+commercial licensing (premium kits + certificate) is a valid reason to
+pay; metric = 30-day active free users → paid conversion ≥ 1.5%;
+decision window = 12 weeks from checkout going live (2026-12-06, so
+review by 2027-02-28); minimum sample = 1000 monthly visitors. Measure
+as: Plausible 30-day unique visitors vs
+`npx wrangler d1 execute beatmaker-production --remote --command
+"SELECT COUNT(*) FROM pro_license_orders WHERE state='active'"`.
+If below threshold at the window, freeze paid expansion and re-evaluate
+the licensing pitch (per bet_2 if_fail).

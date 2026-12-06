@@ -99,7 +99,7 @@ async function sendLicense(env, order) {
     headers: { authorization: `Bearer ${env.RESEND_API_KEY}`, 'content-type': 'application/json', 'Idempotency-Key': `beatmaker-license/${await digest(order.order_id)}` },
     body: JSON.stringify({
       from: 'Beatmaker <pro-keys@aibeatmaker.org>', to: [order.buyer_email], subject: 'Your Beatmaker Pro license key',
-      text: `Thanks for buying Beatmaker Pro!\n\nYour license key:\n${key}\n\nOpen https://aibeatmaker.org, choose Unlock Pro and paste the complete key. Keep this email to restore Pro on another browser. Pro is verified online; saved beats stay on your device.\n\nSupport: https://aibeatmaker.org/contact/`,
+      text: `Thanks for buying Beatmaker Pro!\n\nYour license key:\n${key}\n\nCOMMERCIAL USE LICENSE\nYour Beatmaker Pro license covers all Pro kits — including rendered sample packs — in unlimited personal and commercial productions, with no attribution required. This email is your proof of license: keep it, the receipt key above is your certificate reference.\n\nOpen https://aibeatmaker.org, choose Unlock Pro and paste the complete key. Keep this email to restore Pro on another browser. Pro is verified online; saved beats stay on your device.\n\nSupport: https://aibeatmaker.org/contact/`,
     }),
   });
   if (!response.ok) throw new Error('license-email-failed');
