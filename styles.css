@@ -519,3 +519,9 @@ a.picture-step:hover{border-color:var(--lime);background:#222a20}
 .studio-page.track-paged .track-banks .utility-button{min-height:44px;padding:8px;font-size:16px}
 .studio-page.track-paged:not(.phone-landscape) .step-pages{flex-wrap:wrap;justify-content:center;gap:8px}
 .studio-page.track-paged:not(.phone-landscape) .track-banks{width:100%;justify-content:center}
+
+/* Keep recovery and save guidance in flow, clear of phone page/track controls. */
+.editor-hints{display:flex;flex-wrap:wrap;gap:8px}
+.editor-hints #onboard-hint,.editor-hints #draft-hint,.editor-hints #keep-hint{position:static;white-space:normal;max-width:100%;font:16px/1.5 var(--display);margin-top:8px}
+.editor-hints #onboard-hint::before,.editor-hints #draft-hint::before,.editor-hints #keep-hint::before{display:none}
+.editor-hints #draft-hint{flex-wrap:wrap}.editor-hints #draft-hint button{font:600 16px var(--display);min-height:44px;padding:8px 12px}

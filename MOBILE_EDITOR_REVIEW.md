@@ -81,3 +81,16 @@ First Playback -> First Edit -> Pro Offer Viewed -> Pro Checkout Click funnel;
 use actual orders for revenue. Further supplied recordings should distinguish
 orientation, viewport, repeated taps, visible occlusion, first edit/export and
 navigation back, while treating automated recording summaries as hypotheses.
+
+
+## Integration with subsequent main changes
+
+Preserved `ffad206` draft autosave/restore, keep nudge and family-guide pricing
+links and `512392e` scoped ShipSite title assignment. Phone tutorial edits touch
+only the hi-hat article and three phone FAQs, outside the two assigned guides.
+New onboard/draft/keep hints now sit after the grid in normal document flow,
+with readable text and a 44px Restore button. They no longer cover pagination
+or drum cells. Recovery and save behavior are retained. The combined version
+requires and runs the new autosave regression as well as the prior gates.
+The original phone interactions above were checked before this hint placement
+integration; no new physical-device or browser visual pass is claimed for it.

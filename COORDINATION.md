@@ -520,3 +520,18 @@ request. Release evidence for the recheck:
   read-next guidance between the posts, pro-delivery + mobile-editor tests and
   `bash build.sh` green, ownership record + handback in this file.
   Follow-up capacity: the still-open T3 catalog unification in 设计方案.
+
+## Mobile closeout integration — 2026-12-06
+
+- Codex integrated current main through `512392e`, preserving `ffad206` draft
+  autosave/recovery/keep hints and its guide conversion links. Handback above
+  permits Codex to resume. ShipSite retains its separately assigned two-guide
+  title task; this patch touches only the hi-hat article and three phone FAQs.
+- Replaced obsolete phone sideways-drag instructions with step-page arrows and
+  instrument groups. Moved onboarding/draft/keep hints below the grid into normal
+  flow, retaining recovery behavior while avoiding overlap with mobile controls.
+- All five regression suites and the 42-page build/SEO gate passed after the
+  integration. Earlier Chrome phone acceptance remains evidence for the step
+  editor; no fresh visual pass is claimed for this last hint-position change.
+- Scope excludes prices, payments, entitlements, secrets, database, model and CI.
+  ShipSite source work stays within its assigned posts and must not deploy.
