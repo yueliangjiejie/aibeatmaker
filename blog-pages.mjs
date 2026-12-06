@@ -10,6 +10,50 @@ const footerNav = '<nav class="footer-nav" aria-label="Site"><a href="/about/">A
 
 const posts = [
   {
+    slug: 'beat-making-for-grandparents',
+    title: 'Beat Making for Grandparents — A Free Activity to Share with the Kids',
+    description: 'Grandparents can make beats with the grandkids in the browser: load a template, play drum sounds with number keys, save and share the results — free, no account, no install.',
+    eyebrow: 'GRANDPARENTS & KIDS',
+    h1Lead: 'Beat making for grandparents:',
+    h1Em: 'an activity to share with the kids',
+    intro: 'The hardest part of grandparenting at a distance is finding an activity that works for both generations. Beat making is that rare overlap: no instruments, no theory, no setup — just a free browser page where a grandparent\'s patience meets a grandkid\'s button-mashing, and a groove comes out.',
+    cta: { href: '/#studio', label: 'Open the beat maker' },
+    updated: 'December 6, 2026', updatedIso: '2026-12-06',
+    crumb: 'Beat making for grandparents',
+    body: `
+      <section>
+        <h2>Why this works across generations</h2>
+        <p>Most hobbies pick a side: too slow for the kids, too fast for the grandparents. A drum grid sits in the middle. Press Play and a real groove plays immediately — the grandkid gets instant gratification, and the grandparent gets something structured to join. Many grandparents grew up with rhythm everywhere in popular music; they often have better instincts than they expect. Nobody needs to read music, and nothing needs to be installed: the tool runs in the browser you are already using.</p>
+      </section>
+      <section>
+        <h2>The ten-minute first session</h2>
+        <p>Open the <a href="/#studio">beat maker</a> and load <strong>Four on the Floor</strong> (124 BPM) for an instant groove, or <strong>Rain Window</strong> (76 BPM) if the grandkids are younger and you want something gentler. Press Play and listen once all the way through. Then split the roles: the grandkid takes the number keys 1–8 (each key plays a different drum sound, like a video game), and the grandparent moves steps on the 32-square grid. After a few minutes, swap. The swap is where the magic happens — each side finally appreciates what the other was doing.</p>
+      </section>
+      <section>
+        <h2>Grandparent-specific tips</h2>
+        <p>Everything starts from a template button, so there is no blank-canvas problem. If a control confuses you, the <strong>? How to edit</strong> button next to Play opens a one-screen map of every control. <strong>Save a copy</strong> after each session writes the beat into the browser on that device — ask for it by name if a grandkid did it and you cannot find the button. And if the beat falls apart, there is an undo for every change; there is no way to break it permanently.</p>
+      </section>
+      <section>
+        <h2>Make it a tradition</h2>
+        <p>The beats you make together can travel: <strong>Copy share link</strong> packs the whole pattern into a URL you can paste into the family group chat — the grandkids' parents hear the collaboration even from another city. Some families make a beat for every birthday; others do a "beat of the week". The free tier covers all of it, and the beats you make are yours to keep and use however the family likes.</p>
+      </section>
+      <section>
+        <h2>What the grandkids will teach you</h2>
+        <p>Let them lead sometimes. They will find the sounds menu, the accent trick, and the swing slider faster than any manual could explain — and explaining their discovery to you is half their fun. What you bring is the questions a musician asks: where should the drum land, what makes this one different, when does it repeat. Between the two of you, that is a complete music lesson disguised as play.</p>
+      </section>
+      <section class="guide-note">
+        <h2>What this guide assumes</h2>
+        <p>One shared device with a modern browser, ten minutes, and zero budget. Everything described — templates, keyboard pads, the help dialog, saving, and share links — is part of the free tier and was verified against the shipped tool. The <a href="/blog/beat-making-for-parents/">parents guide</a> covers the parent-and-kid version of the same session.</p>
+      </section>`,
+    metaNote: 'Method and sources: every capability cited (template names and BPMs, number-key pads 1–8, the help dialog, Save a copy, Copy share link, free-tier scope, and the absence of accounts or installs) was verified against the shipped browser tool. Intergenerational-learning framing is general observation, not research claims.',
+    faq: [
+      ['Is the tool too complicated for grandparents?', 'No. Starting is two clicks — a template button, then Play. There is nothing to install and no account to create, and every change is undoable, so nothing a grandkid taps can break it. A one-screen map of every control lives behind the "? How to edit" button.'],
+      ['What ages are the grandkids this works for?', 'About six and up. Younger kids love the number-key pads (keys 1–8 each play a drum sound); older kids can edit the grid, add accents, and learn swing. Reading is not required for the pads.'],
+      ['Does it cost anything to use with grandkids?', 'The free tier covers everything in this guide: all fifteen templates, saving, sharing, and export. The optional Pro upgrade ($19 one-time) is a purchase an adult would make deliberately — nothing pushes it at the kids.'],
+      ['Can we use the beats we make in family videos?', 'Yes. Beats you make are yours to use — in family videos, birthday slideshows, anything personal or even commercial. There are no samples to clear; the sounds are synthesized in your browser.']
+    ]
+  },
+  {
     slug: 'beat-making-tips-for-new-dads',
     title: 'Beat Making Tips for New Dads — Sessions That Survive Sleep Deprivation',
     description: 'Practical beat making tips for new dads: 15-minute nap-time sessions, one-hand keyboard pads, headphone mixing, and saving progress before you fall asleep.',
@@ -63,11 +107,11 @@ const posts = [
   },
   {
     slug: 'beat-making-for-parents',
-    title: 'Beat Making for Parents — A Free, Kid-Friendly Guide',
-    description: 'How parents can start beat making with kids: a free browser studio with no sign-up, number-key drum pads, fifteen templates, and a first beat in ten minutes.',
+    title: 'Beat Making for Parents — A Free Family Guide (Kids & Grandparents Too)',
+    description: 'How parents, grandparents, and families can start beat making with kids: a free browser studio with no sign-up, number-key drum pads, fifteen templates, and a first beat in ten minutes — classroom-friendly too.',
     eyebrow: 'FAMILY GUIDE',
     h1Lead: 'Beat making for parents:',
-    h1Em: 'a free, kid-friendly guide',
+    h1Em: 'a free family guide — kids & grandparents included',
     intro: 'Rhythm is the most playable door into music, and beat making is how a lot of families walk through it. This guide shows how a parent and a kid can make a first beat together in about ten minutes — on the family laptop or tablet, with a free tool that needs no account, no install, and nothing to buy by accident.',
     cta: { href: '/#studio', label: 'Open the beat maker' },
     updated: 'December 6, 2026', updatedIso: '2026-12-06',
@@ -93,6 +137,10 @@ const posts = [
         <h2>When they outgrow the two bars</h2>
         <p>Two bars is a skill builder, not a ceiling. Export the pattern as MIDI — one track per instrument — and open it in GarageBand, BandLab, or any DAW on the same computer. The rhythm skills transfer exactly; only the sounds and arrangements are new. A beat made together at home can also travel: the share link carries the full pattern, so it can be reopened and continued anywhere. For the full beginner path, the <a href="/how-to-make-a-beat/">three-step how to make a beat guide</a> picks up where this session ends.</p>
       </section>
+      <section>
+        <h2>Grandparents, classrooms, and expecting parents</h2>
+        <p>The same ten-minute session works for the whole extended family. <strong>Grandparents</strong>: no account, no install, and the template buttons do the starting — the <a href="/blog/beat-making-for-grandparents/">grandparents guide</a> walks the grandparent-grandkid version step by step. <strong>Elementary classrooms</strong>: the tool runs from one browser tab on a projector, students take turns on the number keys, and the absence of accounts or chat keeps it classroom-safe. <strong>Expecting parents</strong>: load the Laid-back preset (72 BPM), build a slow two-bar loop, and you have a homemade lullaby ritual — it will not be sleep science, but it will be yours.</p>
+      </section>
       <section class="guide-note">
         <h2>What this guide assumes</h2>
         <p>One shared family device with a modern browser, ten minutes, and zero budget. Everything described — templates, keyboard pads, saving, sharing, and export — is part of the free tier and was checked against the shipped tool. No claims about screen-time limits or parenting strategy are made here; that part is yours.</p>
@@ -102,7 +150,10 @@ const posts = [
       ['Is the beat maker safe for kids to use alone?', 'Yes — no account, no chat, no ads inside the tool, and nothing to buy accidentally. Saved beats stay on the device. The optional Pro upgrade is a purchase a parent would make deliberately.'],
       ['What age is this for?', 'Roughly six and up: the grid is visual and reading is not required. Younger kids love the number-key pads; teens can go deep on pattern editing, accents, and swing.'],
       ['Do we need to install or buy anything?', 'No. It runs in any modern browser on the family laptop or tablet. The free tier includes all fifteen templates and both export formats.'],
-      ['How do parents get started with beat making if they have no music background?', 'The same way the kids do: load a template, listen, and change one step at a time. No theory is needed to start — the guides on this site introduce concepts only when the ears are ready for them.']
+      ['How do parents get started with beat making if they have no music background?', 'The same way the kids do: load a template, listen, and change one step at a time. No theory is needed to start — the guides on this site introduce concepts only when the ears are ready for them.'],
+      ['Can grandparents do this with their grandkids?', 'Yes — the same ten-minute session works, and the <a href="/blog/beat-making-for-grandparents/">grandparents guide</a> walks it step by step. Grandparents bring the patience and the rhythm; the grandkids bring the button-mashing.'],
+      ['Is it suitable for elementary school students?', 'Yes — the grid is visual, no reading is required, and the absence of accounts, chat, or ads makes it classroom-safe. A teacher can run the whole lesson from one browser tab on a projector.'],
+      ['We are expecting — can we make something for the baby?', 'A sweet ritual: load the Laid-back preset (72 BPM) and build a slow two-bar loop together. It is not sleep science, but a homemade lullaby you made before the birth is yours forever.']
     ]
   },
   {
