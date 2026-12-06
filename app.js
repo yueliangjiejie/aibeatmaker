@@ -951,6 +951,23 @@ function setPro(value) {
   renderGrid();
 }
 
+function rememberProKind(result) {
+  try {
+    if (result && result.kind === 'subscription') localStorage.setItem('aibeatmaker-pro-kind', JSON.stringify({ kind: result.kind, renewsAt: result.renewsAt }));
+    else localStorage.removeItem('aibeatmaker-pro-kind');
+  } catch { /* Storage blocked: the chip falls back to the lifetime label. */ }
+}
+
+function proChipLabel() {
+  try {
+    const meta = JSON.parse(localStorage.getItem('aibeatmaker-pro-kind') ?? 'null');
+    if (meta && meta.kind === 'subscription' && meta.renewsAt && Number.isFinite(Date.parse(meta.renewsAt))) {
+      return 'PRO · RENEWS ' + new Date(meta.renewsAt).toLocaleDateString('en-US', { month: 'short', day: 'numeric' }).toUpperCase();
+    }
+  } catch { /* fall through to the lifetime label. */ }
+  return 'PRO · LIFETIME';
+}
+
 async function refreshProAccess() {
   let key;
   try { key = localStorage.getItem(PRO_LICENSE_KEY); } catch { return; }
@@ -960,6 +977,7 @@ async function refreshProAccess() {
     const result = await response.json();
     if (key !== localStorage.getItem(PRO_LICENSE_KEY)) return;
     setPro(response.ok && result.valid === true);
+    rememberProKind(result);
     if (response.status === 401) {
       localStorage.removeItem(PRO_LICENSE_KEY);
       showStatus('This Pro license is no longer active. Your saved beats are safe; use your receipt key or contact support.');
@@ -976,6 +994,7 @@ function updateProUI() {
   const pro = isPro();
   unlockButton.hidden = pro;
   proChip.hidden = !pro;
+  proChip.textContent = pro ? proChipLabel() : 'PRO · LIFETIME';
   document.querySelector('#download-wav').textContent = pro ? 'Export WAV · 24-bit' : 'Export WAV';
 }
 
@@ -991,6 +1010,7 @@ async function verifyLicense() {
     if (response.ok && result && result.valid === true) {
       try { localStorage.setItem(PRO_LICENSE_KEY, key); } catch { /* Re-enter the receipt key next visit if storage is blocked. */ }
       setPro(true);
+      rememberProKind(result);
       licenseKeyInput.value = '';
       licenseStatus.textContent = 'Pro unlocked — commercial use license active. Every Pro kit is cleared for your releases; keep the receipt key to restore Pro elsewhere.';
       trackEvent('Unlock Pro');

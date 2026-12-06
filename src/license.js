@@ -1,3 +1,5 @@
+import { matchSubscriptionEvent, handleSubscriptionEvent, verifySubscriptionPayload } from './subscription.js';
+
 // Waffo's signed order/refund contract: official waffo-com/waffo-pancake-sdk-go,
 // types.go WebhookEventData. Product IDs are not guaranteed in the envelope:
 // match the configured store plus merchant-owned product metadata/name.
@@ -46,6 +48,11 @@ export async function handleLicenseVerify(request, env) {
   }
   const orderId = payload.orderId == null ? null : payload.orderId;
   if (orderId !== null && !textId(orderId)) return json({ valid: false, error: 'Invalid license order.' }, 401);
+  // Subscription tokens carry no order: they check the subscription period table.
+  if (payload.t === 'subscription') {
+    const result = await verifySubscriptionPayload(env, payload);
+    return json(result, result.valid ? 200 : (String(result.error || '').includes('temporarily') ? 503 : 401));
+  }
   try {
     const now = new Date().toISOString();
     const keyHash = await digest(key);
@@ -124,7 +131,13 @@ export async function handleLicenseWebhook(request, env) {
   try { event = JSON.parse(raw); } catch { return json({ ok: false, error: 'Malformed event body.' }, 400); }
   if (!event || typeof event !== 'object' || Array.isArray(event)) return json({ ok: false, error: 'Malformed event body.' }, 400);
   if (event.mode !== 'prod') return json({ ok: true, skipped: 'test-mode' });
-  if (!['order.completed', 'refund.succeeded'].includes(event.eventType)) return json({ ok: true, skipped: 'unhandled-event' });
+  if (!['order.completed', 'refund.succeeded'].includes(event.eventType)) {
+    // Subscription lifecycle events ride the same signed webhook; names are
+    // configured in subscription.js (placeholders pending ShipSite task T2).
+    const subscriptionAction = matchSubscriptionEvent(event);
+    if (subscriptionAction) return handleSubscriptionEvent(event, env, subscriptionAction);
+    return json({ ok: true, skipped: 'unhandled-event' });
+  }
   const data = event.data;
   if (!textId(event.eventId) || !textId(event.storeId) || !textId(data?.orderId)) return json({ ok: false, error: 'Event is missing its order, store or event ID.' }, 400);
   try {

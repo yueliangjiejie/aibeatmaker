@@ -1,4 +1,5 @@
 import { handleLicenseVerify, handleLicenseWebhook } from './license.js';
+import { handleCertificateIssue } from './subscription.js';
 
 // Static asset passthrough with baseline security headers.
 // CSP allows own-origin assets, the self-hosted Plausible script/beacon,
@@ -45,6 +46,11 @@ export default {
     // Pro signature, activation and refund-state verification for app.js.
     if (url.pathname === '/api/license/verify') {
       const response = await handleLicenseVerify(request, env);
+      return withHeaders(response, response.status);
+    }
+    // Commercial license certificates for active Creator subscriptions.
+    if (url.pathname === '/api/subscription/certificate') {
+      const response = await handleCertificateIssue(request, env);
       return withHeaders(response, response.status);
     }
     // Waffo Pancake fulfillment webhook (see handleLicenseWebhook).
