@@ -412,3 +412,18 @@ request. Release evidence for the recheck:
   description alone was corrected from two to six kits after live inspection;
   product ID, price, coupon, payment configuration and secrets did not change.
   Subsequent release-receipt documentation does not require an app redeploy.
+
+## Ownership and acceptance — phone editor, 2026-12-06
+
+- Base `1475cee`; branch `codex/mobile-step-pages-20261206`; source and release
+  owner Codex. User rejected sideways scrolling as adequate phone support.
+- Scope: phone step pagination, short-screen instrument groups, low-landscape
+  workspace, mobile mixing layout, keyboard focus and targeted regressions.
+  No pricing, payment, model, secrets, database, CI or entitlement changes.
+- Chrome checks cover 320x667 / 390x823 portrait and 568x320 / 667x375 / 844x390
+  landscape, including the last 808 step and real full-length MIDI export.
+  Existing payment regressions passed. See MOBILE_EDITOR_REVIEW.md for exact
+  evidence, usage-record interpretation and physical-device/measurement limits.
+- ShipSite handback is read-only against the new exact SHA/version. Do not
+  reopen source/build/deploy pipelines, revert the current checkout or alter
+  commercial terms. Report actual device/orientation and blocked controls.

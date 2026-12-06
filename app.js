@@ -106,6 +106,8 @@ let swing = 0;
 let history = [];
 let future = [];
 let selectedTrack = 0;
+let visibleStepStart = 0;
+let mobileBank = 0;
 let painting = false;
 let paintValue = false;
 let lastPainted = '';
@@ -263,6 +265,47 @@ function renderGrid() {
     row.append(head, sound, mix, steps);
     sequencer.append(row);
   });
+  updateStepViewport();
+}
+
+// Pagination changes the view only. The pattern, playback and exports stay 32 steps.
+function getStepViewport(width, height, firstStep = 0) {
+  const mobile = width <= 1000;
+  const landscape = mobile && width > height && height <= 500;
+  const pageSize = mobile ? (width > 600 || landscape ? 8 : 4) : 32;
+  const first = Math.max(0, Math.min(32 - pageSize, Math.floor(firstStep / pageSize) * pageSize));
+  return { pageSize, first, end: first + pageSize, landscape, banked: mobile && (landscape || height <= 740) };
+}
+
+function updateStepViewport() {
+  const view = getStepViewport(window.innerWidth, window.innerHeight, visibleStepStart);
+  visibleStepStart = view.first;
+  document.body.classList.toggle('mobile-steps', view.pageSize < 32);
+  document.body.classList.toggle('wide-steps', view.pageSize === 8);
+  document.body.classList.toggle('phone-landscape', view.landscape);
+  document.body.classList.toggle('track-paged', view.banked);
+  document.querySelector('#step-pages').hidden = view.pageSize === 32;
+  document.querySelector('#step-range').textContent = `${view.first + 1}–${view.end} / 32`;
+  document.querySelector('#steps-prev').disabled = view.first === 0;
+  document.querySelector('#steps-next').disabled = view.end === 32;
+  sequencer.querySelectorAll('.track-row').forEach((row, index) => {
+    row.hidden = view.banked && Math.floor(index / 4) !== mobileBank;
+    row.querySelectorAll('.step').forEach(step => {
+      const number = Number(step.dataset.step);
+      step.hidden = number < view.first || number >= view.end;
+    });
+  });
+  document.querySelectorAll('.step-count>span').forEach((beat, index) => {
+    beat.hidden = index * 4 < view.first || index * 4 >= view.end;
+  });
+  document.querySelectorAll('[data-track-bank]').forEach(button => button.setAttribute('aria-pressed', String(Number(button.dataset.trackBank) === mobileBank)));
+  if (view.pageSize < 32) document.querySelector('.pattern-scroll').scrollLeft = 0;
+}
+
+function changeStepPage(direction) {
+  const view = getStepViewport(window.innerWidth, window.innerHeight, visibleStepStart);
+  visibleStepStart += direction * view.pageSize;
+  updateStepViewport();
 }
 
 function noiseBuffer(context, duration) {
@@ -894,8 +937,10 @@ function maybeTrackFirstGroove() {
 }
 
 function selectTrack(delta) {
-  selectedTrack = (selectedTrack + delta + tracks.length) % tracks.length; renderGrid();
-  sequencer.querySelector(`[data-track="${tracks[selectedTrack].id}"] .step`)?.focus();
+  selectedTrack = (selectedTrack + delta + tracks.length) % tracks.length;
+  mobileBank = Math.floor(selectedTrack / 4);
+  renderGrid();
+  sequencer.querySelector(`[data-track="${tracks[selectedTrack].id}"] .step:not([hidden])`)?.focus();
 }
 
 function setEnergyFromButton(button) { setEnergy(button.dataset.energy); }
@@ -936,6 +981,14 @@ document.querySelectorAll('.preset-load').forEach(button => {
   button.setAttribute('aria-pressed', 'false');
   button.addEventListener('click', () => { loadBeatTemplate(button.dataset.template); });
 });
+document.querySelector('#steps-prev').addEventListener('click', () => changeStepPage(-1));
+document.querySelector('#steps-next').addEventListener('click', () => changeStepPage(1));
+document.querySelectorAll('[data-track-bank]').forEach(button => button.addEventListener('click', () => {
+  mobileBank = Number(button.dataset.trackBank);
+  updateStepViewport();
+}));
+window.addEventListener('resize', updateStepViewport);
+
 document.querySelector('#play').addEventListener('click', () => { trackTaskStart('play_button'); togglePlayback(); });
 document.querySelector('#clear').addEventListener('click', clearBeat);
 document.querySelector('#save-beat').addEventListener('click', saveBeat);

@@ -1,5 +1,8 @@
 # Studio-first conversion review — December 6, 2026
 
+Phone layout note: the sideways-scroll approach below is superseded by
+MOBILE_EDITOR_REVIEW.md; desktop and the paid offer remain as recorded.
+
 Owner request: remove front-screen clutter, put the real tool first, and agree
 on a practical paid offer with ShipSite. Base `efabb5e`; Codex owns all source
 and releases. This supersedes the homepage hierarchy in FAMILY_UI_REVIEW.md;
