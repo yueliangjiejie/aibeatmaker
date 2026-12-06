@@ -198,7 +198,10 @@ function renderGrid() {
     row.className = `track-row${index === selectedTrack ? ' track-selected' : ''}${track.muted ? ' track-muted' : ''}${track.solo ? ' track-solo' : ''}`;
     row.dataset.track = track.id;
     const head = document.createElement('div'); head.className = 'track-head';
-    const name = document.createElement('div'); name.className = 'track-name';
+    const name = document.createElement('button'); name.type = 'button'; name.className = 'track-name';
+    name.setAttribute('aria-label', `Preview ${track.label} sound`);
+    name.title = `Tap to hear ${track.label}`;
+    name.addEventListener('click', () => playTrackNow(track.id));
     name.innerHTML = `<i class="track-dot"></i>${TRACK_ICONS[track.id] || ''}${track.label}`;
     const trackActions = document.createElement('div'); trackActions.className = 'track-actions';
     [['<svg class="ttic" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="m16 9 5 6M21 9l-5 6"/></svg>', 'muted', 'Mute'], ['<svg class="ttic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4" height="6" rx="2"/><rect x="17" y="14" width="4" height="6" rx="2"/></svg>', 'solo', 'Solo']].forEach(([icon, property, title]) => {
@@ -448,7 +451,7 @@ async function togglePlayback() {
     sequencer.querySelectorAll('.playhead').forEach(step => step.classList.remove('playhead'));
     sequencer.querySelectorAll('[aria-current="step"]').forEach(step => step.removeAttribute('aria-current'));
     playButton.setAttribute('aria-pressed', 'false'); playButton.setAttribute('aria-label', 'Play beat');
-    document.querySelector('#play-icon').innerHTML = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5.5v13l11-6.5z"/></svg>'; document.querySelector('#play-label').textContent = 'Play beat';
+    document.querySelector('#play-icon').innerHTML = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5.5v13l11-6.5z"/></svg>'; document.querySelector('#play-label').textContent = 'Play';
     showStatus('Playback paused.');
     return true;
   }
@@ -468,7 +471,7 @@ async function togglePlayback() {
   }
   isPlaying = true;
   playButton.setAttribute('aria-pressed', 'true'); playButton.setAttribute('aria-label', 'Pause beat');
-  document.querySelector('#play-label').textContent = 'Pause beat';
+  document.querySelector('#play-label').textContent = 'Pause';
   maybeTrackFirstGroove();
     document.querySelector('#play-icon').innerHTML = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg>';
   showStatus(`Playing ${titleInput.value || 'beat'} at ${tempoInput.value} BPM.`);
@@ -1007,7 +1010,7 @@ function updateProUI() {
   unlockButton.hidden = pro;
   proChip.hidden = !pro;
   proChip.textContent = pro ? proChipLabel() : 'PRO · LIFETIME';
-  document.querySelector('#wav-label').textContent = pro ? 'Export WAV · 24-bit' : 'Export WAV';
+  document.querySelector('#wav-label').textContent = pro ? 'Audio · 24-bit' : 'Download audio';
 }
 
 async function verifyLicense() {

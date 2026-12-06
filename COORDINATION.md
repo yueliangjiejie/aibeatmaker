@@ -366,3 +366,23 @@ request. Release evidence for the recheck:
   reported as mongo-sort-injection), 24x app.js + 2x src/license.js,
   dependency risk 0. Final deployed Worker version for today:
   0e30491b-6d9a-4f17-8d4a-ff955026ba50 (commit e269559).
+
+## Ownership and acceptance — family picture UI, 2026-12-06
+
+- Owner asked for larger text, simple pictograms and illustrated instructions
+  for families/grandparents. Writer/release owner: Codex. Base: local commit
+  `33ad795`, preserving the existing icon pass and all preceding ZCode work.
+- Scope: studio readability, larger controls, a consistent four-column grid,
+  picture help, instrument-button previews, and illustrations in written guides.
+  No payment, price, entitlement, secret, model, schema or backend changes.
+- Added four original local SVG scenes (pick/play/tap/keep), shared picture
+  lessons and illustrative genre rhythm diagrams. Existing copy/SEO stays
+  available; explanatory keyboard text moves behind the help disclosure.
+- Local Chrome acceptance at normal zoom: Play/Pause, step toggle, Undo and
+  rerender passed; picture help renders. Guide checked at 390px and 320px.
+  These are browser checks, not a claim of usability testing with nonreaders.
+- Frontend regression, 17 Waffo lifecycle scenarios, five subscription
+  assertions and the 42-page SEO gate passed. Static checks found unique IDs,
+  valid SVG, local image files and meaningful alt text; 34 pages have pictures.
+- Preserve the current live checkout and owner-approved price/coupon. ShipSite
+  may recheck the released version read-only, without editing or deploying.

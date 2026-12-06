@@ -1,3 +1,4 @@
+import { pictureGuide, rhythmPicture } from './picture-guide.mjs';
 import { mkdir, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 
@@ -882,15 +883,7 @@ const escapeHtml = value => value.replaceAll('&', '&amp;').replaceAll('<', '&lt;
 const safeJson = value => JSON.stringify(value).replaceAll('<', '\\u003c');
 const outDir = process.argv[2] ?? 'dist';
 
-// Picture quick-start strip: the studio in four pictograms, readable without
-// any text. Shared by every blog post right under the CTA button.
-const quickPics = `
-      <section class="quick-pics" aria-label="Use the beat maker in four steps — picture guide">
-        <div class="quick-pic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/><circle cx="9" cy="6" r="2.2"/><circle cx="15" cy="12" r="2.2"/><circle cx="7" cy="18" r="2.2"/></svg><strong>1 · Pick</strong><span>load a template</span></div>
-        <div class="quick-pic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5.5v13l11-6.5z"/></svg><strong>2 · Play</strong><span>hear the beat</span></div>
-        <div class="quick-pic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><path d="M16.5 13.5v6M13.5 16.5h6"/></svg><strong>3 · Tap</strong><span>change any square</span></div>
-        <div class="quick-pic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg><strong>4 · Keep</strong><span>save or export</span></div>
-      </section>`;
+posts.forEach(post => { post.updated = 'December 6, 2026'; post.updatedIso = '2026-12-06'; });
 
 const postHtml = post => {
   const canonical = `https://aibeatmaker.org/blog/${post.slug}/`;
@@ -947,11 +940,12 @@ const postHtml = post => {
     <header class="content-hero">
       <span class="eyebrow">${escapeHtml(post.eyebrow)}</span>
       <h1>${escapeHtml(post.h1Lead)} <em>${escapeHtml(post.h1Em)}</em></h1>
-      <p>${escapeHtml(post.intro)}</p>
       <a class="generate-button content-cta" href="${post.cta.href}">${escapeHtml(post.cta.label)} <span aria-hidden="true">→</span></a>
-      ${quickPics}
+      ${pictureGuide()}
+      <p>${escapeHtml(post.intro)}</p>
     </header>
     <div class="content-body">
+      ${rhythmPicture(post.slug)}
       ${post.body}
       <section class="guide-meta">
         <p><strong>Maintained by Beatmaker Studio</strong> · Updated ${post.updated}</p>
