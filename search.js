@@ -17,7 +17,7 @@
     button.type = 'button';
     button.setAttribute('aria-label', 'Search the site');
     button.innerHTML = '<span aria-hidden="true">⌕</span><span class="search-label">Search</span>';
-    button.addEventListener('click', openSearch);
+    button.addEventListener('click', () => openSearch(''));
     actions.prepend(button);
   }
 
@@ -90,6 +90,7 @@
   }
 
   async function openSearch(prefill) {
+    if (typeof prefill !== 'string') prefill = '';
     await loadIndex();
     if (!dialog) buildDialog();
     render(prefill || '');
