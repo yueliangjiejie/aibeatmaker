@@ -263,3 +263,33 @@ as: Plausible 30-day unique visitors vs
 "SELECT COUNT(*) FROM pro_license_orders WHERE state='active'"`.
 If below threshold at the window, freeze paid expansion and re-evaluate
 the licensing pitch (per bet_2 if_fail).
+
+## ShipSite read-only recheck requested — 2026-12-06
+
+Owner directed coordination ("跟 shipsite 进行协调，复查，合规之后落实提交
+和部署，上线发布"). ShipSite session is not reachable from this
+environment, so per the documented cycle this record is the coordination
+request. Release evidence for the recheck:
+
+- Canonical main: through commit 2b7e8ce plus the day-final consistency
+  fix (this commit). Today's Worker version sequence: e35ae470
+  (optimization pass) → 46aefc88 (pricing phase 1) → 4a43eb9a (promo
+  layout) → 9572ad18 (phase 2 checkout live) → 1e3d89ae (perc fix) →
+  992c2726 (three synth kits) → 076ec58c (terms compliance) →
+  6b11b545 (sample pack integration) → 1c6ec2e2 (trust pieces) →
+  final deploy of this date (consistency fix, recorded below).
+- Changed URLs to recheck (read-only): /pricing/ (19-dollar anchor,
+  WSL7DAP6 first-100 promo, live checkout button, commercial-license
+  bullet, tax note), /terms/ (billing + new "Your Pro license" section),
+  /license/ (kit-by-kit licensing), /updates/ (Dec 6 entries), homepage
+  FAQ + JSON-LD (sample-honest wording), six Pro kits in the studio
+  (deluxe808, tape, drillkit, clubkit, boombap, samplevol1),
+  /assets/kits/sample-vol1/*.mp3 (immutable caching), blog posts (FAQPage
+  JSON-LD + parents-guide price).
+- Expected outcomes: checkout works with coupon WSL7DAP6 at 9.50 USD;
+  license email carries the COMMERCIAL USE LICENSE block; activation
+  restores Pro including the sample kit; refund revokes; no page claims
+  the site lacks samples or uses third-party recordings.
+- Known non-goals for the recheck: purchases are LIVE (phase 2 done) —
+  do not "restore" anything; IndexNow Bing submissions still fail with
+  403 (owner ops); bet_2 window runs to 2027-02-28.
