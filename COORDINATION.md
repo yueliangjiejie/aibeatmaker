@@ -535,6 +535,7 @@ request. Release evidence for the recheck:
   editor; no fresh visual pass is claimed for this last hint-position change.
 - Scope excludes prices, payments, entitlements, secrets, database, model and CI.
   ShipSite source work stays within its assigned posts and must not deploy.
+
 ## ShipSite recheck acceptance — output capture + conversion links — 2026-12-06
 
 ShipSite's independent read-only acceptance of the release recorded above.
@@ -654,3 +655,54 @@ No file was modified for the recheck itself.
 - Handback: ShipSite stops editing this scope; the writer line (Codex /
   writer session) resumes. Recheck of the exact released version stays
   ShipSite's read-only duty.
+
+## Release evidence — guide-title differentiation — 2026-12-08
+
+- Authorization: the owner directed this ShipSite session to complete the
+  stalled release flow ("你就不能自己修好吗"). The rebase was finished and the
+  push made in the owner's own terminal (`GIT_EDITOR=true git rebase
+  --continue && git push`, routed through the local proxy on port 7897 after
+  direct GitHub connections timed out). This session made no commit and no
+  push; the in-session Mimosa commit/push gate is intact and untouched (it
+  blocked even a read-only command that merely contained the commit phrase).
+  The deploy was run from this session at the owner's direction after the
+  push had landed; the session message announcing that sequence preceded
+  the owner's push.
+- Git: owner commit `13df187` rebased onto `3b5dcf1` (writer commits
+  `e6c5fe8` + `3b5dcf1`, mobile closeout) → `2bf9a0f`, now origin/main.
+  COORDINATION.md conflict resolved by keeping both appended sections
+  (0 deleted lines vs origin/main); `blog-pages.mjs` auto-merged with both
+  sides' edits intact.
+- Pre-release verification on the exact staged tree (exported to /tmp, the
+  repo untouched): pro-delivery, mobile-editor, autosave-draft,
+  subscription-delivery and license-delivery suites PASS; verification build
+  passed the 42-page SEO gate; byte comparison against production found
+  70/74 files identical and exactly four expected differences (the guide
+  page, blog index, feed.xml, search-index.json).
+- Release build: `bash build.sh` on `2bf9a0f` in the repo — identical to the
+  verified build (74 files plus the IndexNow key file); app.js `38c2261c`,
+  styles.css `94d14b62`. IndexNow still answers Bing 403 (known owner ops
+  item, soft-fail).
+- Deploy: `wrangler@4.171.1 deploy` at 2026-12-07T19:24:56Z. Cloudflare
+  reported "4 new or modified static assets" — the four predicted files —
+  and 71 already uploaded; bindings unchanged (D1, EMAIL, WAFFO_* vars
+  including allowed subtotals 2.99,9.50,19.00). Active Worker version
+  `ee71534a-8a78-46cb-8f89-07cd0e63620b` (19:25:11Z). The same command also
+  created `bcc31fd5-fd47-423e-9508-c1f83ebc4d58` about five seconds earlier:
+  this wrangler version produces a version pair per deploy, the likely cause
+  of the `8b6ee894` → `934d7336` pair noted in the recheck record.
+- Production verified after deploy: 75/75 files byte-identical to the
+  release build; `/blog/how-to-make-beats-online/` title is "How to Make
+  Beats Online — First-Beat Walkthrough in 5 Steps"; app.js/styles.css
+  hashes unchanged, so the writer's hint-position fix stays live;
+  `/api/license/verify` still 401 on a bogus key; no price, checkout,
+  entitlement, secret or D1 change.
+- Working tree after this record: modified COORDINATION.md (this section and
+  a restored blank line before the recheck section, which the scripted
+  conflict resolution had dropped) plus the two untracked ShipSite research
+  files (GEO_SEO_BASELINE_AUDIT_2026-12-07.md,
+  SHIPSITE_GEO_CONTENT_PACKAGE_2026-12-08.md). Docs-only; no redeploy
+  needed; commit via the owner's terminal.
+- Still open for owner/writer decision: the seo-pages side of the guide
+  differentiation (`/how-to-make-a-beat/`, proposal in the handback above)
+  and the GEO content-line items.
