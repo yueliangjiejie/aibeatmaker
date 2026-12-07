@@ -804,3 +804,34 @@ No file was modified for the recheck itself.
   decisions: outreach pitches (owner-only; drafts in the content package),
   whether to commit the T3-annotated 设计方案 (kept untracked), and the
   GEO re-measure 2027-01-07.
+
+## Release evidence — GEO content batch + teacher page — 2026-12-08
+
+- Git: the owner committed the batch in two steps from the terminal —
+  `dca8467` ("…GEO direct-answer content": seo-pages differentiation +
+  four blog posts) and `7fe9b97` ("…and the teacher lesson plan":
+  teacher post + sitemap entry + these records). origin/main = `7fe9b97`;
+  this session again made no commit and no push.
+- Release build: `bash build.sh` on `7fe9b97` — 43-page SEO gate passed
+  (42 → 43 with the teacher page; sitemap, search index 74 KB and blog
+  listing pick it up automatically); app.js `38c2261c` / styles.css
+  `94d14b62` unchanged (content-only). pro-delivery and mobile-editor
+  suites PASS. 12-point built-output check on the teacher page ALL PASS.
+- Deploy: `wrangler@4.171.1 deploy` at 2026-12-07T19:43:40Z from this
+  session, per the owner-directed flow. Active Worker version
+  `da789e92-490b-4f9e-87ba-5abba662c9e5`; bindings unchanged (D1, EMAIL,
+  WAFFO_* vars incl. allowed subtotals 2.99,9.50,19.00).
+- Production verified: 76/76 files byte-identical to the release build;
+  `/blog/beat-making-lesson-plan-for-teachers/` serves the correct title;
+  `/how-to-make-a-beat/` serves "How to Make a Beat in Three Steps —
+  Free, No Sign-Up"; family posts carry their short-answer sections and
+  the roundup its no-account cluster (covered by the byte comparison);
+  `/api/license/verify` still 401 on a bogus key; no price, checkout,
+  entitlement, secret or D1 change.
+- Correction to the handback above: 设计方案 is a **tracked** file (it was
+  never in the untracked owner-document list); the T3 superseded
+  annotations sit as an uncommitted local modification awaiting the
+  owner's next commit — they are documentation-only and not part of this
+  deploy.
+- Working tree after this record: modified COORDINATION.md + 设计方案
+  (T3 notes); docs-only, no redeploy needed.
