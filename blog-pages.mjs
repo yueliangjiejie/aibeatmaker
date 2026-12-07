@@ -171,6 +171,58 @@ const posts = [
     ]
   },
   {
+    slug: 'beat-making-lesson-plan-for-teachers',
+    title: 'Beat Making Lesson Plan for Teachers — One 45-Minute Class, No Sign-Up',
+    description: 'A 45-minute elementary music lesson plan: steady-beat warm-up, two-bar drum patterns on a free browser grid, pair work, and MIDI export — no accounts, no installs, no ads.',
+    eyebrow: 'LESSON PLAN · ELEMENTARY MUSIC',
+    h1Lead: 'A beat making lesson plan for teachers:',
+    h1Em: 'one class period, zero setup',
+    intro: 'This is a complete beat-making lesson you can run tomorrow morning: one projector or a few shared devices, one free browser tool, and no accounts for you or your students — nothing to install, nothing IT has to approve. It fills one 45-minute period and lands on the most durable skill in elementary music: feeling a steady beat and hearing what happens when you change it.',
+    cta: { href: '/#studio', label: 'Open the classroom studio' },
+    updated: 'December 8, 2026', updatedIso: '2026-12-08',
+    crumb: 'Beat making lesson plan for teachers',
+    body: `
+      <section>
+        <h2>What you need (and what you do not)</h2>
+        <p>One teacher laptop with a projector runs the whole lesson; a few shared devices make the middle section richer but are optional. The tool is a browser drum-grid studio: it plays a real two-bar groove the moment you press Play, students edit it by tapping squares, and it is free with no sign-up — no accounts to create for minors, no ads around the tool, no chat. Sounds are synthesized locally in the browser, so nothing downloads and school filters have nothing to block. Every feature this lesson uses is the free tier.</p>
+      </section>
+      <section>
+        <h2>Before the bell — five minutes of prep</h2>
+        <p>Open the <a href="/#studio">studio</a> on the projector machine and load a template: <strong>Four on the Floor</strong> (124 BPM) for grades 3–5, or <strong>Rain Window</strong> (76 BPM) for younger classes — slower grooves make the steady beat easier to feel. Press Play once to set the room volume, and open the <strong>? How to edit</strong> button once so you know where it lives. That is the entire preparation.</p>
+      </section>
+      <section>
+        <h2>Minutes 0–10 · Warm-up: find the beat</h2>
+        <p>Press Play and have the class clap or pat the steady beat together — not the rhythm, just the even pulse. While the loop runs, point at the grid columns lighting up in time, and count 1-2-3-4 out loud with the class. Then play an ear game: "which sound is the lowest? Which one snaps?" By the end of the warm-up the class should be able to name kick and snare by ear and keep the pulse with their bodies — that is the curriculum anchor everything else hangs on.</p>
+      </section>
+      <section>
+        <h2>Minutes 10–25 · Guided pattern edit</h2>
+        <p>Show the grid as a map: 32 squares, two bars, bright square means the sound plays, dark square means silence. Then make one edit at a time and listen after each — move a kick, add a snare, make one hit louder (Shift-click). Let the class direct you: "where should the drum land?" is the question of the section. Undo fixes anything, which is the sentence to say out loud — it licenses brave choices. This mirrors the one-edit-at-a-time habit from the <a href="/how-to-make-a-beat/">three-step beat method</a>, scaled to a whole room.</p>
+      </section>
+      <section>
+        <h2>Minutes 25–40 · Pair work on shared devices</h2>
+        <p>In pairs — at shared devices if you have them, or taking turns at the projector — one student picks a template and the other makes exactly three changes, then swap. The number keys 1 to 8 play the eight drum sounds, so two kids can share one keyboard as performance pads while they argue happily about the grid. Each pair prepares one sentence about a choice they made: "we moved the snare later so it sounded lazier." The sentence matters more than the beat; it is the analysis standard in disguise.</p>
+      </section>
+      <section>
+        <h2>Minutes 40–45 · Share and keep</h2>
+        <p>Each pair plays its two bars and says its sentence; the class answers with what changed. Then keep the work: <strong>Save a copy</strong> leaves the beat in that browser for next week, <strong>Copy share link</strong> packs it into a URL you can post to the class page, and <strong>MIDI export</strong> gives you a .mid file per pair — an archive of the period that also opens in any DAW when an older student wants to go further.</p>
+      </section>
+      <section>
+        <h2>Adapting by grade</h2>
+        <p><strong>K–2:</strong> stay on templates and the number-key pads, 76–90 BPM, no grid reading required — call it "the tapping game" and let the steady-beat warm-up run longer. <strong>Grades 3–5:</strong> full grid editing, accents, one controlled swing experiment ("listen what happens when the beat tilts"), and the tempo field doubles as live math — BPM is literally beats per minute. <strong>Middle school:</strong> rotate small groups through the genre pattern guides — <a href="/blog/four-on-the-floor-beat/">four on the floor</a>, <a href="/blog/boom-bap-drum-pattern/">boom bap</a>, <a href="/blog/dembow-rhythm-explained/">dembow</a> — as listening-and-editing stations.</p>
+      </section>
+      <section class="guide-note">
+        <h2>What this lesson assumes</h2>
+        <p>One browser, one projector or a handful of shared devices, and 45 minutes. Everything described — fifteen templates with their BPMs, number-key pads, the 32-step grid, accents, undo, saving, share links, MIDI/WAV export, and the absence of accounts, ads or chat — was checked against the shipped tool; the <a href="/privacy/">privacy policy</a> states exactly what is and is not collected. The optional Pro upgrade is an adult purchase a teacher would make deliberately — nothing in the classroom flow depends on it. Curriculum framing here is general practice, not a claim of standards alignment; map it to your own district's language. The <a href="/blog/beat-making-for-parents/">family co-play guide</a> is the take-home version of this lesson.</p>
+      </section>`,
+    metaNote: 'Method and sources: every capability cited (fifteen templates and their BPM values, number-key pads 1–8, the 32-step two-bar grid, accents, undo, browser-local saves, share links, MIDI/WAV export, no accounts or ads or chat, local synthesis) was verified against the shipped browser tool and its privacy policy. The pedagogy structure (steady-beat warm-up, guided edit, pair work, share) is general music-education practice; no specific curriculum-standards claims are made.',
+    faq: [
+      ['Do I need a device for every student?', 'No. One teacher laptop and a projector run the entire lesson as a class-directed activity; shared devices in pairs only enrich the middle section.'],
+      ['Is it really free with no student data collected?', 'Yes — the tool has no accounts, so there is nothing to sign up and no student information to collect; saved beats stay in the browser of the device that made them. The privacy policy spells out the details.'],
+      ['What if the school network blocks audio sites?', 'The tool is a single small site with no third-party media — sounds are synthesized locally in the browser. If the page loads, the sound works.'],
+      ['Does this fit my music standards?', 'It targets the steady-beat and pattern-variation skills elementary music curricula share, plus responding and describing in the share-out. We make no claim of alignment to any specific standards document — map it locally.']
+    ]
+  },
+  {
     slug: 'how-to-make-beats-online',
     title: 'How to Make Beats Online — First-Beat Walkthrough in 5 Steps',
     description: 'Make your first beat online with this 5-step walkthrough: pick a style, set BPM and swing, edit the 32-step grid, then export MIDI or WAV — free, no sign-up.',

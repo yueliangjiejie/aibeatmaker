@@ -725,6 +725,19 @@ No file was modified for the recheck itself.
   "No samples" self-description vs the shipped Pro Sample Pack Vol.1;
   comparison dating November → December 2026). No app.js/index.html/
   styles.css/pricing/CI/secrets/D1/payment changes; sitemap untouched.
+- Scope extension, same day, owner directive ("还有哪些遗漏的 你来补全"):
+  (C) GEO item 3 executed — new teacher lesson-plan post
+  `beat-making-lesson-plan-for-teachers` in `blog-pages.mjs` plus its
+  `sitemap.xml` entry (lastmod 2026-12-08); the proposal in the content
+  package was thereby approved and delivered in one step. (D) T3 catalog
+  unification executed — the three stale pricing passages in the
+  owner-maintained `设计方案` document (pricing-page blueprint, /pricing/
+  role entry, inner-screen prompt) now carry "T3 superseded 2026-12-08"
+  annotations stating the live model (Pro $19 one-time, WSL7DAP6 first-100
+  half-price, Waffo checkout, six Pro kits, subscription + per-month
+  certificates deferred to phase two). `设计方案` remains untracked and
+  uncommitted per the standing constraint; the edit stays local until the
+  owner decides to commit it.
 - Base SHA: `1c6deda` (= origin/main, tree clean apart from owner untracked
   documents). Branch: main. Writer: ShipSite editing line (this session).
   Release owner: the owner — one terminal commit/push at the end; deploy
@@ -765,17 +778,29 @@ No file was modified for the recheck itself.
   adding in-house rendered samples (was "No samples", contradicting the
   license page since Vol.1 shipped), and the comparison dating moved to
   December 2026 with the untested four marked as roundup-sourced.
-- Working tree: `seo-pages.mjs`, `blog-pages.mjs`, `COORDINATION.md`
-  modified; owner untracked documents untouched; dist/ rebuilt locally,
-  not deployed.
+- Delivered in the same-day extension ("还有哪些遗漏的 你来补全"):
+  the teacher lesson-plan page `beat-making-lesson-plan-for-teachers`
+  (45-minute plan: needs → prep → steady-beat warm-up → guided edit →
+  pair work → share/export → grade adaptations; FAQ includes the
+  no-devices, no-data and no-standards-claims answers; sitemap entry
+  added), and the T3 superseded annotations in `设计方案` (three
+  passages). A writer-line proposal is recorded here: the restore bubble's
+  Restore button (styles.css `#draft-hint button`, 10px font, 62×23px) is
+  a small touch target versus the large-controls family direction —
+  ShipSite cannot touch styles.css under its current scope.
+- Working tree: `seo-pages.mjs`, `blog-pages.mjs`, `sitemap.xml`,
+  `COORDINATION.md` modified, plus the untracked `设计方案` edit (kept
+  uncommitted per constraint); owner untracked documents otherwise
+  untouched; dist/ rebuilt locally, not deployed.
 - Owner terminal commands (one commit, proxy-routed push):
   - cd "/Users/yguyg/ObsidianVaults/编程出海知识库/05.我的产品/虚拟产品/产品制作/aibeatmaker"
-  - git add blog-pages.mjs seo-pages.mjs COORDINATION.md
-  - git commit -m "Differentiate the three-step guide and add GEO direct-answer content"
+  - git add blog-pages.mjs seo-pages.mjs sitemap.xml COORDINATION.md
+  - git commit -m "Differentiate the three-step guide, add GEO content and the teacher lesson plan"
   - git -c http.proxy=http://127.0.0.1:7897 push origin main
 - Deploy: per the flow the owner directed for the previous release, this
   session deploys after the push lands and records the Worker version and
   recheck evidence here.
 - Handback: ShipSite stops editing this scope. Still pending owner
-  decisions: teacher lesson-plan page (proposal in the content package),
-  outreach pitches (owner-only), GEO re-measure 2027-01-07.
+  decisions: outreach pitches (owner-only; drafts in the content package),
+  whether to commit the T3-annotated 设计方案 (kept untracked), and the
+  GEO re-measure 2027-01-07.
