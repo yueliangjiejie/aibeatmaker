@@ -706,3 +706,76 @@ No file was modified for the recheck itself.
 - Still open for owner/writer decision: the seo-pages side of the guide
   differentiation (`/how-to-make-a-beat/`, proposal in the handback above)
   and the GEO content-line items.
+
+## Ownership transfer record — ShipSite GEO content batch — 2026-12-08
+
+- Owner directive ("两件可以合成一批做，最后只需要提交一次。请现在开始"):
+  one combined batch covering (A) the seo-pages side of the guide-title
+  differentiation (proposal already recorded in the 2026-12-06 handback)
+  and (B) GEO content-line items 1, 2 and 4 from
+  SHIPSITE_GEO_CONTENT_PACKAGE_2026-12-08.md. Item 3 (teacher lesson-plan
+  page) stays a proposal; outreach pitches stay owner-only.
+- Scope: content only. `seo-pages.mjs` — the `how-to-make-a-beat` entry
+  (title, description, lead append, one cross-link sentence in step 1).
+  `blog-pages.mjs` — four posts: direct-answer opening sections in
+  beat-making-for-parents / -tips-for-new-dads / -for-grandparents;
+  DAW-neutral how-to sentences merged into 808-slide-tutorial section 1;
+  best-free-online-beat-makers honest-comparison expansion (no-account
+  tool cluster from the GEO audit) plus two honesty fixes (the outdated
+  "No samples" self-description vs the shipped Pro Sample Pack Vol.1;
+  comparison dating November → December 2026). No app.js/index.html/
+  styles.css/pricing/CI/secrets/D1/payment changes; sitemap untouched.
+- Base SHA: `1c6deda` (= origin/main, tree clean apart from owner untracked
+  documents). Branch: main. Writer: ShipSite editing line (this session).
+  Release owner: the owner — one terminal commit/push at the end; deploy
+  from this session after the push lands, per the flow the owner directed
+  for the previous release.
+- Tests: `node tests/pro-delivery.mjs`, `node tests/mobile-editor.mjs`,
+  `bash build.sh` (42-page SEO gate), then a built-output check of the six
+  affected pages plus search-index/feed regeneration.
+
+## Handback — ShipSite GEO content batch — 2026-12-08
+
+- Gates: pro-delivery PASS, mobile-editor PASS, `bash build.sh` exit 0
+  (42-page SEO validation passed; app.js `38c2261c` / styles.css `94d14b62`
+  unchanged — content-only release). 26-point built-output check ALL PASS
+  across the six affected pages; search-index regenerated (72 KB), feed and
+  blog listing pick up the new copy. IndexNow Bing 403 unchanged (known
+  owner ops item, soft-fail).
+- Delivered (seo-pages.mjs, `how-to-make-a-beat` only): title "How to Make
+  a Beat in Three Steps — Free, No Sign-Up"; description now leads with
+  "The three-step method"; lead gains "The method is small enough to run in
+  the spare minutes of a day."; step 1 opens with the routing sentence
+  linking the /blog/how-to-make-beats-online/ walkthrough ("run it once,
+  keep this page as the repeat routine"). SERP separation with the
+  walkthrough post is now two-sided (walkthrough ↔ three-step method), and
+  the read-next guidance is mutual — acceptance criteria ① and ② of the
+  original 2026-12-06 task are now fully met.
+- Delivered (blog-pages.mjs, four posts): direct-answer opening sections
+  ("The short answer…") in the parents, new-dads and grandparents posts —
+  tool-agnostic answers written to be extractable by AI overviews; the
+  808-slide post's section 1 gains a DAW-neutral paragraph (glide/
+  portamento setting vs FL Studio slide notes, plus what makes a slide
+  musical) with no new numeric claims; the roundup gains the no-account
+  cluster the GEO audit found AI engines citing (Chrome Music Lab,
+  Incredibox, BeepBox, drumbit, Musicca, Onemotion, VirtualDrumging,
+  ButtonBass, DinoLoop, Make-a-Beat) in three grouped sections, a
+  kids/classroom lane in the quick picks, and two honesty fixes: the
+  self-description now states the free tier is synthesized-only with Pro
+  adding in-house rendered samples (was "No samples", contradicting the
+  license page since Vol.1 shipped), and the comparison dating moved to
+  December 2026 with the untested four marked as roundup-sourced.
+- Working tree: `seo-pages.mjs`, `blog-pages.mjs`, `COORDINATION.md`
+  modified; owner untracked documents untouched; dist/ rebuilt locally,
+  not deployed.
+- Owner terminal commands (one commit, proxy-routed push):
+  - cd "/Users/yguyg/ObsidianVaults/编程出海知识库/05.我的产品/虚拟产品/产品制作/aibeatmaker"
+  - git add blog-pages.mjs seo-pages.mjs COORDINATION.md
+  - git commit -m "Differentiate the three-step guide and add GEO direct-answer content"
+  - git -c http.proxy=http://127.0.0.1:7897 push origin main
+- Deploy: per the flow the owner directed for the previous release, this
+  session deploys after the push lands and records the Worker version and
+  recheck evidence here.
+- Handback: ShipSite stops editing this scope. Still pending owner
+  decisions: teacher lesson-plan page (proposal in the content package),
+  outreach pitches (owner-only), GEO re-measure 2027-01-07.

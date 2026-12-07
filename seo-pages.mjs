@@ -143,11 +143,11 @@ const pages = [
     h1Suffix: 'free guide, no sign-up', ctaLabel: 'Open the beat maker', ctaHref: '/#studio',
     eyebrow: 'FREE GUIDE · NO SIGN-UP',
     heroVideo: '/assets/demo.webm?v=', heroVideoMp4: '/assets/demo.mp4?v=', heroPoster: '/assets/demo-poster.webp?v=', heroImageAlt: 'Short tour of the studio: a starter pattern loads, steps are tapped to reshape it, and the loop keeps playing',
-    title: 'How to Make a Beat — Free Guide, No Sign Up',
-    description: 'How to make a beat in three steps: pick a style, edit the two-bar grid, export MIDI or WAV. A free browser beat maker — no account, no install.',
-    lead: 'Making a beat is three moves: start from a style preset, edit the two-bar grid until it grooves, and export it. Every step below happens in the free online beat maker — no account, no download.',
+    title: 'How to Make a Beat in Three Steps — Free, No Sign-Up',
+    description: 'The three-step method for making a beat: pick a style, edit the two-bar grid, export the file. A free browser beat maker — no account, no install.',
+    lead: 'Making a beat is three moves: start from a style preset, edit the two-bar grid until it grooves, and export it. Every step below happens in the free online beat maker — no account, no download. The method is small enough to run in the spare minutes of a day.',
     sections: [
-      ['Step 1 · Pick a starting style', 'Open the studio and choose one of fifteen named templates, or set a style — Hip-hop, Trap, Drill, Lo-fi, House, Reggaeton, Afrobeat — plus an energy level: Chill, Steady, or High. Each combination loads a real two-bar pattern played by eight synthesized voices. Press Play and listen before changing anything; the preset is your reference point.'],
+      ['Step 1 · Pick a starting style', 'First time here? Run the full <a href="/blog/how-to-make-beats-online/">How to make beats online walkthrough</a> once — it explains every control in order — then keep this page as the repeat routine. The routine itself starts small: open the studio and choose one of fifteen named templates, or set a style — Hip-hop, Trap, Drill, Lo-fi, House, Reggaeton, Afrobeat — plus an energy level: Chill, Steady, or High. Each combination loads a real two-bar pattern played by eight synthesized voices. Press Play and listen before changing anything; the preset is your reference point.'],
       ['Step 2 · Make it yours on the grid', 'The 32-step grid holds two bars. Click or drag to add and remove hits, Shift-click to accent a hit so it plays louder, and swap any track’s voice from its row menu. Set the tempo between 60 and 160 BPM, add swing to loosen the timing, and lean on undo when an edit goes wrong. Save a copy keeps the beat in this browser; Copy share link packs the whole pattern into a URL.'],
       ['Step 3 · Take it with you', 'When the loop feels finished, export MIDI — one track per instrument, ready for your DAW — or download a WAV of the browser-synthesized sound. That file is yours to use in your own songs, wherever they end up.']
     ],

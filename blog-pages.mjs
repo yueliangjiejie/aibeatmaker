@@ -23,6 +23,10 @@ const posts = [
     crumb: 'Beat making for grandparents',
     body: `
       <section>
+        <h2>The short answer for grandparents and grandkids</h2>
+        <p>Making beats together needs no musical training on either side: one person picks a starting rhythm, the other taps the colored squares to change it, and the loop plays back instantly so every edit is heard, not explained. Ten minutes is a full session. The sounds come from the browser itself — nothing to install, no account, no ads aimed at the kids — so the whole activity fits in one visit, on one laptop, even over a video call. The rest of this guide turns that into a step-by-step tradition you can repeat every visit.</p>
+      </section>
+      <section>
         <h2>Why this works across generations</h2>
         <p>Most hobbies pick a side: too slow for the kids, too fast for the grandparents. A drum grid sits in the middle. Press Play and a real groove plays immediately — the grandkid gets instant gratification, and the grandparent gets something structured to join. Many grandparents grew up with rhythm everywhere in popular music; they often have better instincts than they expect. Nobody needs to read music, and nothing needs to be installed: the tool runs in the browser you are already using.</p>
       </section>
@@ -66,6 +70,10 @@ const posts = [
     updated: 'December 6, 2026', updatedIso: '2026-12-06',
     crumb: 'Beat making tips for new dads',
     body: `
+      <section>
+        <h2>The short answer: tips that survive fragmented sleep</h2>
+        <p>Beat making works for exhausted parents for one reason: it is pattern editing, not composition. The tips that matter most, in order — run on templates instead of inspiration, learn the one-hand keyboard pads before the grid, mix on headphones so a 2 AM session never wakes anyone, save a copy at the end of every session no matter how short, and cap each session at three deliberate edits. Everything else — theory, gear, full songs — can wait until sleep returns. Each tip below expands one of these, with the exact buttons that make it a thirty-second habit.</p>
+      </section>
       <section>
         <h2>Tip 1 · Run on templates, not inspiration</h2>
         <p>Sleep-deprived brains cannot cold-start creativity, and they should not have to. Load a ready-made template — <strong>Pocket Drifter</strong> (88 BPM) is relaxed enough to work at 2 AM — and press Play. The starter loop is your reference point; your only job today is to change three steps. Templates turn "I should make music" into "I pressed one button and something is already playing".</p>
@@ -118,6 +126,10 @@ const posts = [
     updated: 'December 6, 2026', updatedIso: '2026-12-06',
     crumb: 'Beat making for parents',
     body: `
+      <section>
+        <h2>The short answer for parents</h2>
+        <p>Yes — parents can absolutely start making beats, and the realistic way is short, template-first sessions: pick a ready-made two-bar pattern instead of a blank page, let your kid change three things in it (a kick move, a louder snare, a faster tempo), and keep every session under fifteen minutes. No instrument, music theory, or software install is required — a browser beat maker on the family laptop covers the whole routine. This guide walks the shared parent-and-kid version step by step; if you want the one-minute summary, it is: choose a style together, tap squares to reshape the loop, save a copy so today's beat survives until tomorrow.</p>
+      </section>
       <section>
         <h2>Why beat making works for kids (and their parents)</h2>
         <p>Learning an instrument asks for patience before it pays back fun. A drum grid is the opposite: press Play and a real groove starts immediately, and every click changes something you can hear. That instant feedback loop is why beat making holds younger attention spans — and why parents get pulled in too. No music theory is needed to start; the theory shows up later, quietly, once the ears are already trained.</p>
@@ -365,6 +377,7 @@ const posts = [
         <h2>Which tool for which job</h2>
         <ul>
           <li><strong>Full songs in the browser:</strong> BandLab or Soundtrap</li>
+          <li><strong>Playing with beats as a kid, family or class:</strong> Chrome Music Lab or Incredibox for pure play; a step-sequencer sketchpad like this site when the goal is rhythm skill</li>
           <li><strong>Sketching drum patterns fast:</strong> a step-sequencer sketchpad like this site</li>
           <li><strong>Building around samples:</strong> a sample-capable grid or, soon, a desktop DAW</li>
           <li><strong>Learning rhythm itself:</strong> the simplest grid you can find — limits teach fastest</li>
@@ -383,8 +396,20 @@ const posts = [
         <p>Splice offers a simple free grid sequencer tied to its sample library. If you already pay for Splice samples, sketching with the actual sounds is a real advantage. As a standalone free tool it is lighter on editing and export — it is a funnel into the sample subscription, which is fine if that is your workflow.</p>
       </section>
       <section>
+        <h2>The no-account lights: Chrome Music Lab and Incredibox</h2>
+        <p>When the user is a child or a classroom, the tools that come up again and again are the ones with nothing to sign. <strong>Chrome Music Lab</strong> (musiclab.chromeexperiments.com) is Google’s set of free music experiments — the Rhythm and Song Maker activities are instant, playful and run on school Chromebooks with no account. <strong>Incredibox</strong> is the drag-sounds-onto-characters game: kids compose by outfitting a cartoon a cappella group, and the basic web version plays immediately. Both trade depth for zero friction — wonderful first touches, and neither is where drum-programming skill gets built. That is the gap the next group fills.</p>
+      </section>
+      <section>
+        <h2>Grid sketchpads: BeepBox, drumbit, Musicca, Onemotion</h2>
+        <p><strong>BeepBox</strong> (beepbox.co) is the cult classic: a melody-and-drums sketch tool where the whole song lives in the URL, so sharing a beat means pasting a link — no account, no upload. <strong>drumbit.app</strong> is a clean simple drum machine with a handful of kits and pattern editing. <strong>Musicca</strong> pairs a drum machine with popular-beat presets, aimed at learners. <strong>Onemotion</strong> runs a fuller free drum machine that its site says exports MIDI and audio. Each is one tab and zero setup; they differ mostly in how much of a full studio they pretend to be.</p>
+      </section>
+      <section>
+        <h2>More one-tab drum machines worth knowing</h2>
+        <p><strong>VirtualDrumming</strong> wraps an interactive kit in a page of preset beats and pattern saving. <strong>ButtonBass</strong> is a drum-pad-plus-sequencer that predates the modern web-audio wave and still loads fast. <strong>DinoLoop</strong> is a sample-based web drum machine with tempo control and export. <strong>Make-a-Beat.com</strong> opens straight into a playable session — its site highlights layering, arranging and collaborating without an account. We have not lab-tested these four; they are the tools that keep appearing in independent roundups, listed so you know the lane exists.</p>
+      </section>
+      <section>
         <h2>aibeatmaker.org (this site — disclosure)</h2>
-        <p>We build this one, so take our word for what it is, not marketing: a free two-bar rhythm sketchpad. Eight synthesized tracks on a 32-step grid, per-track volume, mute and solo, swing, undo, share links, and MIDI or WAV export. No samples, no account, no full-song arrangement. Its strength is the first ten minutes of an idea — and MIDI export means the sketch survives the move into a serious tool.</p>
+        <p>We build this one, so take our word for what it is, not marketing: a free two-bar rhythm sketchpad. Eight synthesized tracks on a 32-step grid, per-track volume, mute and solo, swing, undo, share links, and MIDI or WAV export. The free tier is synthesized sound only; the optional Pro upgrade adds in-house rendered sample one-shots (no third-party recordings) on top. No account, no full-song arrangement. Its strength is the first ten minutes of an idea — and MIDI export means the sketch survives the move into a serious tool.</p>
       </section>
       <section>
         <h2>How to choose without wasting time</h2>
@@ -392,9 +417,9 @@ const posts = [
       </section>
       <section class="guide-note">
         <h2>How we kept this honest</h2>
-        <p>Every tool above is described from its public site and free tier as of November 2026; pricing and limits change often, so verify before you commit work. We listed our own tool last in the quick-picks and labelled it — a roundup that quietly crowns its maker is an ad, not a roundup.</p>
+        <p>Tools are described from their public sites as of December 2026, summarized rather than lab-tested — the "more one-tab drum machines" four are included on the strength of independent roundups, not hands-on review, and say so where it matters. Pricing and limits change often, so verify before you commit work. We listed our own tool last in its group and labelled it — a roundup that quietly crowns its maker is an ad, not a roundup.</p>
       </section>`,
-    metaNote: 'Method and sources: tool descriptions are based on each product’s public website as of November 2026 and are summarized, not reviewed in depth. The aibeatmaker description matches the shipped app. Pricing and feature sets change; verify on the vendors’ sites.',
+    metaNote: 'Method and sources: tool descriptions are based on each product’s public website as of December 2026 and are summarized, not reviewed in depth; the four quick-mention tools are included from their appearance in independent roundups and are marked as untested in the text. The aibeatmaker description matches the shipped app. Pricing and feature sets change; verify on the vendors’ sites.',
     faq: [
       ['Is a free online beat maker good enough to start?', 'Yes — for rhythm and arrangement ideas, browser tools are enough to build real skill. Move to a DAW when you need your own sounds and full songs.'],
       ['Do online beat makers replace a DAW?', 'Not for finished music. They are strong for sketching; a DAW still owns mixing, recording, and working with your own sample library.'],
@@ -817,6 +842,7 @@ const posts = [
       <section>
         <h2>1. What a slide actually is</h2>
         <p>A slide — also called a glide or portamento — is the pitch of a bass note bending continuously from one pitch to the next instead of jumping instantly. A hard cut from C to F# reads as two notes; a slide reads as one gesture that visits both. It is an articulation, not a new note.</p>
+        <p>Every DAW builds it one of two ways. Most monophonic bass instruments have a glide or portamento setting: overlap two notes and the pitch of the first bends into the second. FL Studio instead has a dedicated slide note — draw it, and the previous note's tail slides into the target pitch. What makes a slide musical is the same in both: the arrival note keeps its own length, and the travel stays short enough that the ear hears one gesture, not a siren that outstays its welcome.</p>
       </section>
       <section>
         <h2>2. Why the step grid cannot draw it</h2>
