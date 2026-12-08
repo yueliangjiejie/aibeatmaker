@@ -226,6 +226,14 @@ const pages = [
     lead: 'A short, honest changelog for the free beat maker: what shipped, when, and who it matters for. Features land on this page when they are live on the site — not before.',
     customBody: `
       <section>
+        <h2>December 8, 2026 — A beat-making lesson plan for teachers</h2>
+        <p>New guide: a complete <a href="/blog/beat-making-lesson-plan-for-teachers/">45-minute elementary lesson plan</a> — steady-beat warm-up, guided grid editing, pair work, and MIDI export so each class keeps an archive of its patterns. It runs on one projector plus free classroom devices: no accounts, no installs, no ads, nothing collected from students. Grade adaptations run from K–2 pads-only sessions to middle-school genre stations.</p>
+      </section>
+      <section>
+        <h2>December 8, 2026 — Beginner guides split, honest roundup grown</h2>
+        <p>The two beginner guides now have separate jobs instead of near-identical titles: the <a href="/blog/how-to-make-beats-online/">how-to-make-beats-online walkthrough</a> is the full first-beat tour, and <a href="/how-to-make-a-beat/">how to make a beat</a> is the three-step method for repeat sessions — each now points to the other. The family guides (parents, new dads, grandparents) open with tool-agnostic direct answers, the 808 slide guide explains the glide technique for any DAW, and the <a href="/blog/best-free-online-beat-makers/">free beat-maker roundup</a> now covers the no-account tools teachers and families actually find — Chrome Music Lab, Incredibox, BeepBox and more — with our own tool labelled and listed like everyone else's.</p>
+      </section>
+      <section>
         <h2>December 6, 2026 — Sample Pack Vol.1 joins Pro</h2>
         <p>Pro now includes its first <strong>rendered sample kit</strong>: eight one-shots (kick, snare, clap, hats, perc, ride and a long-gliding 808) rendered offline with layered synthesis, saturation and tuned metallic partials — a noticeably fatter, more "produced" texture than the live synth kits. We render every sample ourselves, so the pack is royalty-free for commercial use under our license. Same price: it lands in the existing Pro at no extra cost.</p>
       </section>
@@ -274,7 +282,7 @@ const pages = [
       ['Will updates affect my saved beats?', 'No. Saved beats live in your browser’s local storage and load the same way after every update. If a future change ever affects that, it will be announced here first.'],
       ['Where do I report a bug or request a feature?', 'Email support@aibeatmaker.org or use the contact page — bug reports that include browser and device details get fixed fastest.']
     ],
-    updated: 'December 6, 2026', updatedIso: '2026-12-06'
+    updated: 'December 8, 2026', updatedIso: '2026-12-08'
   }
 ];
 

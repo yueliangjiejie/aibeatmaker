@@ -835,3 +835,54 @@ No file was modified for the recheck itself.
   deploy.
 - Working tree after this record: modified COORDINATION.md + 设计方案
   (T3 notes); docs-only, no redeploy needed.
+
+## Outreach execution record — 2026-12-08
+
+Owner approved sending the GEO-audit outreach ("现在就发啊 你能发吗？" +
+"现在开始填，加油"). Channel facts discovered while executing:
+
+- Lark mail is unusable for this account: the owner re-authorized the CLI
+  (mail scopes granted), but the Feishu account has no mailbox address
+  provisioned (`user_mailboxes profile` → "mailbox address not found"),
+  so no From address exists. Not a permission problem.
+- Targets researched: Building Beats Toolbox submits via
+  info@buildingbeats.org (official channel, subject "New tool for the
+  Building Beats Toolbox"); A Different Musician → sarah@adifferentmusician
+  .com (direct); Becca's Music Room and MusicFromB2Z expose contact forms
+  only.
+- Delivered to the owner as ready-to-send mailto links (Gmail): the
+  Building Beats submission and the Sarah pitch, both team-voiced,
+  signed "The aibeatmaker.org team / support@aibeatmaker.org", linking
+  the new teacher lesson-plan page. Sending them stays a one-click owner
+  action.
+- Submitted by ShipSite: the MusicFromB2Z contact form (2026-12-08,
+  fields Name "aibeatmaker.org team", Email support@aibeatmaker.org,
+  Phone blank, Message = the elementary-rhythm pitch with the lesson-plan
+  link). The owner previewed the filled form and clicked Send in the
+  browser pane; verified success (contact_posted=true, fields cleared,
+  "Thanks for contacting us" notice).
+- Not delivered: Becca's Music Room — the site is unreachable from this
+  machine on both direct and proxied routes (connection closed; likely
+  regional blocking). Fallback: the owner can submit the same-style
+  message (with the steady-beat personalization) from their own browser
+  when convenient; otherwise skipped.
+- Follow-up: if support@aibeatmaker.org is not routed to the owner's
+  inbox via Cloudflare Email Routing, replies will be lost — worth an
+  owner check (send oneself a test mail). The Nov 28 changelog entry
+  ("A reachable support inbox") indicates routing was configured then.
+
+## Ownership + handback — changelog entries for the Dec 7–8 releases — 2026-12-08
+
+- Owner directive ("还有哪些需要补充的"); ShipSite identified the gap and
+  completed it in one pass. Scope: two changelog entries on /updates/ for
+  the already-live releases (teacher lesson plan; beginner-guide split +
+  GEO direct-answer content + roundup expansion), the updates page's
+  `updated` fields bumped to December 8, and /updates/ sitemap lastmod to
+  2026-12-08. Files: `seo-pages.mjs` (updates entry only),
+  `sitemap.xml`, this record. No other source, price, payment or CI
+  changes. Base: `7da5286` (= origin/main at start; tree clean).
+- Gates: `bash build.sh` exit 0 (43-page SEO validation passed;
+  app.js/styles.css hashes unchanged). Delivered as working-tree changes;
+  one owner commit + one deploy make it live, matching the page's own
+  "features land when live" promise (the entries describe releases that
+  are already in production — version `da789e92`).
