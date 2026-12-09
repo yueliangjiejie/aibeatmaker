@@ -197,6 +197,28 @@ const pages = [
     updated: 'November 29, 2026', updatedIso: '2026-11-29'
   },
   {
+    slug: 'beat-making-tips-for-kids', style: 'hiphop', crumb: 'Beat making tips for kids', name: 'kids',
+    h1Suffix: 'a first beat, together, for free', ctaLabel: 'Open the free beat maker', ctaHref: '/#studio',
+    eyebrow: 'KIDS & FAMILIES · FREE',
+    title: 'Beat Making Tips for Kids — A Free First-Beat Guide for Families',
+    description: 'Beat making tips for kids: pick a slow BPM, keep the drums simple, hold the beat steady, and try it hands-on in the free browser beat maker — no sign-up, no install.',
+    lead: 'Kids learn beats fastest by doing: choose a slow tempo, keep the drum pattern small, keep it steady, and change one thing at a time. Every tip below works in the free browser beat maker — no account, no download, nothing to buy.',
+    sections: [
+      ['Start slow: pick a BPM kids can feel', 'Set the tempo between 70 and 90 BPM before anything else. A slow beat gives young ears time to hear each drum land, and it is easier to clap along. The tempo presets include Laid-back at 72 BPM and Boom bap at 84 BPM; press Play and clap with the loop to check the speed feels right before editing anything.'],
+      ['Keep the drum pattern simple', 'A good first beat needs only two rows: a kick and a snare. Keep the snare on the steady backbeat — beats two and four — and place just two or three kicks per bar. Load a starter like Pocket Drifter (88 BPM) or Four on the Floor (124 BPM) so the pattern is already playable, then change one hit at a time and listen after every change.'],
+      ['Hold the beat steady', 'The secret kids discover quickly: a steady beat sounds better than a busy one. If the pattern starts to feel crowded, remove hits instead of adding them. Leave space around the kick so each hit can be heard, and try moving one hit in the second bar for a small surprise — one change is enough to keep a loop interesting.'],
+      ['Make it hands-on with the free beat maker', 'The fastest way to learn these tips is to try them: open the free browser beat maker and let the kids press the number keys 1 to 8 — each key plays a different drum sound like a video-game pad. Then edit the same rhythm on the grid, tap a square to hear it change, and press Play to hear the whole loop. Everything runs in the browser, so it works on the family laptop or tablet with nothing to install.'],
+      ['Keep the results', 'Save a copy keeps today\u2019s beat in the browser for the next session, and Copy share link turns it into a link the whole family can open. When the beat feels finished, export it as MIDI to keep working on it in another music app later. The sounds are synthesized in the browser, so the beats kids make are theirs to keep and use.']
+    ],
+    tip: 'Cap each session at three edits: move one kick, change the tempo by five BPM, add a little swing — and listen after each change. Small, single edits are how kids learn what a beat is made of.',
+    faq: [
+      ['What age is beat making good for?', 'About six and up. The grid is visual and reading is not required — younger kids love the number-key pads, while older kids can edit the grid, add accents, and experiment with swing.'],
+      ['Is the beat maker free for kids to use?', 'Yes. The studio is free to use in the browser with no account and no install, and saved beats stay on the device. Nothing in the free tool pushes a purchase.'],
+      ['What BPM should a kid\u2019s first beat use?', 'Between 70 and 90 BPM. The Laid-back preset (72 BPM) and the Boom bap preset (84 BPM) are both easy to clap along with and leave room to hear every drum.']
+    ],
+    updated: 'December 10, 2026', updatedIso: '2026-12-10'
+  },
+  {
     slug: 'license', style: 'hiphop', crumb: 'Licenses', name: 'licenses',
     h1Suffix: 'what you can do with your beats', ctaLabel: 'Make a beat now', ctaHref: '/#studio',
     eyebrow: 'USAGE RIGHTS',
