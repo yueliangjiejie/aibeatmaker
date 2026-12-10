@@ -263,6 +263,30 @@ const pages = [
     updated: 'December 10, 2026', updatedIso: '2026-12-10'
   },
   {
+    slug: 'guides/beat-making-tips-for-new-moms', style: 'hiphop', crumb: 'Beat making tips for new moms', name: 'moms',
+    h1Suffix: 'a free guide for naptime-sized sessions', ctaLabel: 'Open the free beat maker', ctaHref: '/#studio',
+    eyebrow: 'FOR NEW MOMS · FREE',
+    title: 'Beat Making Tips for New Moms — A Free Guide for Fragmented Days',
+    description: 'Beat making tips for new moms: template-first sessions that fit a nap, one-hand keyboard pads, three edits per session, and a free browser beat maker — no sign-up, no paywall.',
+    lead: 'New moms rarely get long stretches of time, and beat making fits that reality: a free browser tool with zero setup, templates that start the groove for you, and sessions small enough to finish in one nap. Every tip below runs in the free online beat maker — no account, no install, and nothing behind a paywall.',
+    sections: [
+      ['Start from a template, not a blank page', 'Sleep-deprived brains should not have to cold-start creativity. Open the <a href="/#studio">free beat maker</a>, load a ready-made starter like Pocket Drifter (88 BPM) or Rain Window (76 BPM), and press Play. The starter loop is your reference point; your only job in a short session is to change a step or two. Templates turn “I should make music” into “one tap and something is already playing.”'],
+      ['Build sessions around naps, not evenings', 'Cap each session at three deliberate edits: move one kick, change the tempo by five BPM, add a little swing — and listen after each change. Three small edits compound into a real groove within a week, and a ten-minute session that ends on time is one you actually get to have again tomorrow. The tool needs no setup time, so a nap is enough.'],
+      ['Use the one-hand keyboard pads', 'Number keys 1 to 8 play the eight drum sounds — the whole kit under one hand while the other holds a bottle or a burp cloth. Jam a rhythm with the keys until something feels good, then tap the same rhythm onto the grid when you have both hands. The pads respect each track\u2019s volume, so quiet fader moves keep a sleeping baby sleeping.'],
+      ['Keep it silent with headphones', 'All sounds are synthesized on your device, so nothing plays through speakers unless you route it there. Headphones turn a late-night session into a volume-fader decision instead of a household negotiation — pull the track levels down and the 2 AM 808 stays in your ears only.'],
+      ['Save before you close the tab', 'One click on Save a copy writes the beat into this browser on this device — no account, no upload. Make it the last action of every session, however short. Copy share link packs the whole pattern into a URL you can send to a partner or the family chat; whoever opens it hears exactly what you made.'],
+      ['Take the beat with you later', 'When a loop feels finished, export it: MIDI gives you one track per instrument to open in a DAW like GarageBand or BandLab when the days get longer, and WAV keeps the browser-synthesized sound as it is. Everything you program is your own work, free to use in your own songs.']
+    ],
+    tip: 'Keep the routine honest: one template, three edits, save, close the tab. Small finished sessions beat long unfinished ones — in music and in naptimes.',
+    faq: [
+      ['Is the beat maker really free for new moms to use?', 'Yes. The full studio is free in your browser: every template, all editing controls, saving, sharing, and MIDI/WAV export, with no account and no install. Saved beats stay on your own device. Nothing in the free tool pushes a purchase at you.'],
+      ['Can I make a beat one-handed?', 'Mostly. Number keys 1 to 8 play all eight drum sounds with one hand on the keyboard. Grid editing wants both hands, so save that for the nap shift — the keyboard pads are the one-handed instrument.'],
+      ['How long does a session need to be?', 'Ten minutes is plenty, and five works too. Load a template, make up to three edits with a listen after each, save a copy, and stop. The zero-setup browser studio is the whole advantage over gear or a DAW in the newborn months.'],
+      ['Will it wake the baby?', 'Not through headphones. The sounds are synthesized locally on your device and only play where you route them; lowering the track faders keeps even the 808 bass in your ears alone.']
+    ],
+    updated: 'December 11, 2026', updatedIso: '2026-12-11'
+  },
+  {
     slug: 'license', style: 'hiphop', crumb: 'Licenses', name: 'licenses',
     h1Suffix: 'what you can do with your beats', ctaLabel: 'Make a beat now', ctaHref: '/#studio',
     eyebrow: 'USAGE RIGHTS',
