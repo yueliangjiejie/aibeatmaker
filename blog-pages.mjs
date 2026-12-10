@@ -223,6 +223,54 @@ const posts = [
     ]
   },
   {
+    slug: 'beat-making-tips-for-kids',
+    title: 'Beat Making for Kids — A First Beat in 10 Minutes, Free and No Sign-Up',
+    description: 'Beat making for kids: start a free browser beat maker, load a template, play drum sounds with number keys 1–8, and finish a first beat in about ten minutes — no account, no install, nothing to buy.',
+    eyebrow: 'FOR KIDS',
+    h1Lead: 'Beat making for kids:',
+    h1Em: 'a first beat in about ten minutes',
+    intro: 'Kids do not need an instrument, an app store, or a login to start making beats. A free browser studio loads a ready-made groove, the number keys turn the keyboard into drum pads, and a first beat comes together in about ten minutes — no account, no install, and nothing a kid can accidentally buy.',
+    cta: { href: '/#studio', label: 'Open the beat maker' },
+    updated: 'December 6, 2026', updatedIso: '2026-12-06',
+    crumb: 'Beat making tips for kids',
+    body: `
+      <section>
+        <h2>The short answer for kids</h2>
+        <p>Yes — kids can make beats, and the honest path is short: open the free beat maker, press one template button so a real groove is already playing, tap the number keys 1 to 8 to play drum sounds like video-game pads, then move a few squares on the grid to make the beat yours. Save a copy at the end so tomorrow-you can keep going. The whole thing runs in the browser: no sign-up, no email, no download, and no ads aimed at kids. Ten minutes is a complete first session.</p>
+      </section>
+      <section>
+        <h2>The ten-minute first session</h2>
+        <p>Open the <a href="/#studio">beat maker</a> and load a template — <strong>Four on the Floor</strong> (124 BPM) for something that gallops, or <strong>Rain Window</strong> (76 BPM) for something gentler. Press Play and listen all the way through once; the groove is already a real beat before you touch anything. Then make exactly three changes: move one kick, add one snare, make one hit louder (Shift-click). Listen after each change. Three deliberate edits plus one save is a finished first beat — well inside ten minutes.</p>
+      </section>
+      <section>
+        <h2>Number keys are drum pads</h2>
+        <p>The fastest fun for younger kids is the keyboard row: number keys 1 to 8 each play a different drum sound, from kick to 808 bass, like the pads on a video game. Reading is not required — kids can jam along with the loop using keys alone, and every hit respects that track's volume, so turning a row down tames the pads too. When they are ready for more, the 32-square grid is where the beats get built: a bright square plays, a dark square is silence, and dragging paints a run of hits.</p>
+      </section>
+      <section>
+        <h2>Start from a template, never a blank page</h2>
+        <p>The blank-page problem is real for kids and adults alike, and the tool solves it the same way for both: all fifteen templates are one click away in the template menu, and each is a two-bar groove you can change. Nothing a kid taps can break a session — every change has an undo, and the <strong>? How to edit</strong> button next to Play opens a one-screen map of every control. If a session drifts, load a different template and the fun restarts instantly.</p>
+      </section>
+      <section>
+        <h2>Why no account matters for kids</h2>
+        <p>The studio has no account, no email collection, no chat with strangers, and no ads inside the tool; saved beats stay in the browser storage on the family device, and the sounds are synthesized locally so nothing downloads. The optional Pro upgrade ($19 once) is a purchase a parent would make deliberately on the pricing page — nothing in the free studio nudges a kid toward it. That makes it classroom-safe too, as the <a href="/blog/beat-making-lesson-plan-for-teachers/">teacher lesson plan</a> on this site shows.</p>
+      </section>
+      <section>
+        <h2>Keep it, share it, grow it</h2>
+        <p><strong>Save a copy</strong> keeps the beat in this browser on this device — the free tier keeps 30 of them, enough for weeks of after-school sessions. <strong>Copy share link</strong> packs the whole pattern into a URL a kid can paste to a parent or grandparent, and whoever opens it hears exactly what was made. When the two-bar loop starts feeling small, the rhythm skills transfer directly: export MIDI and open it in GarageBand or any DAW, or hand the session to a grown-up with the <a href="/blog/beat-making-for-parents/">parents guide</a> or the <a href="/blog/beat-making-for-grandparents/">grandparents guide</a> — both walk the same ten-minute session for the whole family.</p>
+      </section>
+      <section class="guide-note">
+        <h2>What this guide assumes</h2>
+        <p>One shared device with a modern browser, ten minutes, and zero budget. Everything described — templates, number-key pads 1–8, the grid, undo, the help dialog, saving, and share links — is part of the free tier and was verified against the shipped tool. No claims about screen time or child development are made here; the fun is the claim.</p>
+      </section>`,
+    metaNote: 'Method and sources: every capability cited (template names and BPMs, number-key pads 1–8, the 32-step grid, Shift-click accents, undo, the help dialog, Save a copy, Copy share link, the 30-save free tier, and the absence of accounts, chat, or ads) was verified against the shipped browser tool and its privacy policy. No child-development or screen-time claims are made.',
+    faq: [
+      ['What age is beat making good for?', 'About six and up. The number-key pads need no reading — keys 1 to 8 each play a drum sound; older kids can edit the grid, add accents, and experiment with swing.'],
+      ['Is it really free with no sign-up?', 'Yes. There is no account, no email, no install, and no ads inside the tool. The free tier includes all fifteen templates, saving, sharing, and export; the optional Pro upgrade is a purchase an adult would make deliberately.'],
+      ['Can a kid use it alone?', 'Yes — the tool is safe for solo play: no chat, no ads, and saved beats stay on the device. The first session goes better with a grown-up alongside, and the parents guide on this site walks that shared version step by step.'],
+      ['Can grandparents play too?', 'Absolutely — the grandparents guide covers the same session from the grandparent side: they bring the patience, the kids bring the button-mashing, and the swap is where the fun happens.']
+    ]
+  },
+  {
     slug: 'how-to-make-beats-online',
     title: 'How to Make Beats Online — First-Beat Walkthrough in 5 Steps',
     description: 'Make your first beat online with this 5-step walkthrough: pick a style, set BPM and swing, edit the 32-step grid, then export MIDI or WAV — free, no sign-up.',
