@@ -219,6 +219,50 @@ const pages = [
     updated: 'December 10, 2026', updatedIso: '2026-12-10'
   },
   {
+    slug: 'how-to-beat-making-for-elementary-students', style: 'hiphop',
+    crumb: 'How to beat making for elementary students',
+    h1Suffix: 'a free classroom guide, no sign-up', ctaLabel: 'Open the free beat maker', ctaHref: '/#studio',
+    eyebrow: 'ELEMENTARY CLASSROOMS · FREE',
+    title: 'How to Beat Making for Elementary Students — Free Classroom Guide',
+    description: 'How to beat making for elementary students: five progressive classroom exercises on a free browser beat maker, from a four-beat drum pattern to a simple bass-line groove — no accounts, no installs.',
+    lead: 'How to beat making for elementary students, step by step: why rhythm comes first, how to start free in the browser, five progressive classroom exercises that build from a four-beat drum pattern to a simple groove, and the tips that keep the session running. Every exercise below runs in the free beat maker on this site — no accounts, no installs, nothing to buy.',
+    customBody: `
+      <section>
+        <h2>Why teach beat making to elementary students</h2>
+        <p>Elementary students already carry a steady beat inside them — they clap, skip, and count along to music without being asked. Beat making turns that instinct into a hands-on lesson: press Play and a real groove plays immediately, and every tap on the grid changes something students can hear right away. In a classroom it anchors a music period without a single instrument; after school it runs as a club activity on any laptop or tablet. Because the grid is visual and the free tool needs no account, students from about grade 2 up can all join the same session — and nothing inside the tool pushes a purchase at them.</p>
+      </section>
+      <section>
+        <h2>Start free with the beat maker on this site</h2>
+        <p>The main tool for this lesson is the <a href="/#studio">free beat maker on this site</a>: a two-bar step grid with eight synthesized sounds, tempo and swing controls, and undo for every edit. It runs entirely in the browser, so one projector or a cart of shared devices is enough — no installs, no accounts for minors, no ads inside the tool, and sounds are synthesized locally so nothing downloads through the school filter. Load a named starter such as Four on the Floor (124 BPM) from the <a href="/">beat maker home page</a> and the class has a playable groove in under a minute. Everything this guide describes sits on the free tier; the optional paid upgrade is an adult decision made deliberately, and the classroom flow never touches it.</p>
+      </section>
+      <section>
+        <h2>Five progressive classroom exercises</h2>
+        <p>Run the five exercises in order across one or several sessions. Each adds exactly one new idea, and each ends with something the class can play out loud.</p>
+        <ol>
+          <li><strong>Exercise 1 · The four-beat drum pattern.</strong> Load Four on the Floor, press Play, and have the class clap the four even kick hits — beats one, two, three, four. This steady-beat anchor is the foundation every later exercise builds on; ten minutes of clapping and counting here is not wasted time.</li>
+          <li><strong>Exercise 2 · Add the backbeat snare.</strong> Point out the snare landing on beats two and four. Remove it, play the loop, and let students describe what went missing — then put it back. “Which beats does the snare live on?” is the question of the day.</li>
+          <li><strong>Exercise 3 · Move the hats.</strong> Show how shifting two or three closed-hat hits onto the offbeats makes the same pattern feel bouncy. Let one student move a hat while the class votes keep-or-revert after a listen. Undo makes every vote safe to lose.</li>
+          <li><strong>Exercise 4 · Make bar two answer bar one.</strong> Change exactly one hit in the second bar — a kick moved a step early, one accented snare — and listen to how the loop stops feeling like a copy of itself. This is arrangement thinking in miniature.</li>
+          <li><strong>Exercise 5 · Add a simple bass line.</strong> Place 808-bass hits on the same steps as some kicks in the <a href="/#studio">free beat maker</a>, then remove one and hear the groove breathe. There is no pitch on the grid — that honesty is the point: students learn placement first, and export the pattern as MIDI when a later DAW lesson adds real notes and melody.</li>
+        </ol>
+      </section>
+      <section class="guide-tip">
+        <h2>Common issues and quick fixes</h2>
+        <p><strong>The pattern feels crowded:</strong> remove hits instead of adding them — the grid rewards subtraction. <strong>Two students, one device:</strong> put one on the number keys 1–8 as live drum pads while the other edits the grid, then swap. <strong>The tempo feels too fast to follow:</strong> drop to 76–90 BPM before changing anything else; slow beats teach faster. <strong>A student deletes everything:</strong> undo restores it in one click — say so out loud early, because it licenses brave edits. For a ready-made structure around these exercises, the <a href="/blog/beat-making-lesson-plan-for-teachers/">45-minute lesson plan for teachers</a> maps them onto a full class period.</p>
+      </section>
+      <section class="guide-note">
+        <h2>What this guide covers — and what it does not</h2>
+        <p>Everything described — templates with their BPMs, the 32-step grid, accents, undo, saving, share links, and MIDI/WAV export — is part of the free tier and was checked against the shipped tool. It teaches rhythm, not melody or full-song arrangement; pitched work continues in a DAW after MIDI export. No accounts are created for students and nothing is collected from them; the <a href="/privacy/">privacy policy</a> spells out exactly what is and is not stored.</p>
+      </section>`,
+    faq: [
+      ['Is the beat maker free for elementary students to use?', 'Yes. The studio is free in the browser with no account and no install, and saved beats stay on the device. Nothing in the free tool pushes a purchase — the optional Pro upgrade is an adult decision made deliberately on the pricing page.'],
+      ['Do students need to read music?', 'No. The grid is visual — a bright square means the sound plays — and the number keys 1 to 8 let younger students play the eight drum sounds without reading anything.'],
+      ['What grade levels does this suit?', 'About grade 2 and up for grid editing; K–2 classes can stay on the number-key pads and the clapping exercises. Slower templates between 76 and 90 BPM work best for younger groups.'],
+      ['Can the class keep what they make?', 'Yes. Save a copy keeps each beat in that browser for the next session, Copy share link turns it into a URL for the class page, and MIDI export archives the notes for a later DAW lesson.']
+    ],
+    updated: 'December 10, 2026', updatedIso: '2026-12-10'
+  },
+  {
     slug: 'license', style: 'hiphop', crumb: 'Licenses', name: 'licenses',
     h1Suffix: 'what you can do with your beats', ctaLabel: 'Make a beat now', ctaHref: '/#studio',
     eyebrow: 'USAGE RIGHTS',
