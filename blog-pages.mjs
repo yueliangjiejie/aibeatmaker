@@ -60,8 +60,8 @@ const posts = [
   },
   {
     slug: 'beat-making-tips-for-new-dads',
-    title: 'Beat Making Tips for New Dads — Sessions That Survive Sleep Deprivation',
-    description: 'Practical beat making tips for new dads: 15-minute nap-time sessions, one-hand keyboard pads, headphone mixing, and saving progress before you fall asleep.',
+    title: 'Beat Making Tips for New Dads (and Expecting Parents)',
+    description: 'Quiet-time beat making tips for new dads and expecting parents — easy steps you can do one-handed while the baby naps.',
     eyebrow: 'FOR NEW DADS',
     h1Lead: 'Beat making tips for new dads:',
     h1Em: 'short sessions that stick',
