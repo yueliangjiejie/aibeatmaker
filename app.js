@@ -93,6 +93,8 @@ let audioContext;
 const audioOutputs = new WeakMap();
 const sessionStartedAt = Date.now();
 let taskStarted = false;
+let toolUseTracked = false;
+let toolResultTracked = false;
 let firstEditTracked = false;
 let firstPlaybackTracked = false;
 let firstGrooveTracked = false;
@@ -761,6 +763,7 @@ async function saveBeat() {
     refreshSavedBeats(); savedBeats.value = beat.id;
     outputCaptured = true;
     trackTaskStart('save_project'); trackEvent('save_project', { method: 'localstorage' }); trackEvent('Save Beat');
+    trackToolResult('save');
     showStatus('Saved in this browser.');
   } catch { showStatus('Could not save this beat in browser storage.'); }
 }
@@ -822,6 +825,7 @@ function downloadMidi() {
   outputCaptured = true;
   trackTaskStart('export');
   trackEvent('task_complete', { bars: '2', bpm: String(tempoInput.value), tracks_used: String(tracks.filter(track => track.pattern.length && trackAudible(track)).length), format: 'midi' });
+  trackToolResult('export_midi');
   trackEvent('Export MIDI');
   showStatus('MIDI downloaded.');
 }
@@ -897,6 +901,7 @@ async function downloadWav({ requirePro = false } = {}) {
     trackTaskStart('export');
     trackEvent('task_complete', { bars: '2', bpm: String(tempoInput.value), tracks_used: String(tracks.filter(track => track.pattern.length && trackAudible(track)).length), format: 'wav' });
     trackEvent('export', { duration_seconds: String(Math.round(duration * 100) / 100), format: 'wav', from: patternEdited ? 'edited' : 'demo' });
+    trackToolResult('export_wav');
     trackEvent('Export WAV');
     showStatus('WAV downloaded.');
   } catch (error) {
@@ -918,7 +923,29 @@ function trackEvent(name, props) {
   else plausible(name);
 }
 
+// Funnel backfill (strat-2026-12-11-fbf21bec): the home-tool funnel never
+// recorded its "use" and "result" steps. "use" fires once on the first
+// deliberate tool interaction (playback, pattern edit, preset, tempo, ...) and
+// "result" fires once when an output actually exists (a save finished or a
+// file downloaded). Both reuse the trackEvent channel with event and reason
+// props; trackEvent already no-ops when analytics are blocked, so neither
+// step can block the tool.
+function trackToolUse(reason) {
+  if (toolUseTracked) return;
+  toolUseTracked = true;
+  trackEvent('use', { event: 'use', reason });
+}
+
+function trackToolResult(reason) {
+  if (toolResultTracked) return;
+  toolResultTracked = true;
+  trackEvent('result', { event: 'result', reason });
+}
+
 function trackTaskStart(source) {
+  // First deliberate interaction is the "use" funnel step; the passive
+  // shared-link state load does not count as the visitor using the tool.
+  if (source !== 'share_link') trackToolUse(source);
   if (!firstPlaybackTracked && source === 'playback') {
     firstPlaybackTracked = true;
     trackEvent('First Playback');
