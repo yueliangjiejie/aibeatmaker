@@ -116,8 +116,8 @@ const posts = [
   },
   {
     slug: 'beat-making-for-parents',
-    title: 'Beat Making Tips for Parents, Families & Grandparents — Free Guide',
-    description: 'How parents, grandparents, and families can start beat making with kids: a free browser studio with no sign-up, number-key drum pads, fifteen templates, and a first beat in ten minutes — classroom-friendly too.',
+    title: 'Beat Making for Parents: Easy Home Tips & Free Beat Maker',
+    description: 'Easy steps to make beats with your kids at home using a free online beat maker. No sign-up needed — first beat in minutes.',
     eyebrow: 'FAMILY GUIDE',
     h1Lead: 'Beat making for parents:',
     h1Em: 'a free family guide — kids & grandparents included',
