@@ -128,7 +128,7 @@ const posts = [
     body: `
       <section>
         <h2>The short answer for parents</h2>
-        <p>Yes — parents can absolutely start making beats, and the realistic way is short, template-first sessions: pick a ready-made two-bar pattern instead of a blank page, let your kid change three things in it (a kick move, a louder snare, a faster tempo), and keep every session under fifteen minutes. No instrument, music theory, or software install is required — a browser beat maker on the family laptop covers the whole routine. This guide walks the shared parent-and-kid version step by step; if you want the one-minute summary, it is: choose a style together, tap squares to reshape the loop, save a copy so today's beat survives until tomorrow.</p>
+        <p>Yes — parents can absolutely start making beats, and the realistic way is short, template-first sessions: pick a ready-made two-bar pattern instead of a blank page, let your kid change three things in it (a kick move, a louder snare, a faster tempo), and keep every session under fifteen minutes. No instrument, music theory, or software install is required — a browser beat maker on the family laptop covers the whole routine. This guide walks the shared parent-and-kid version step by step; if you want the one-minute summary, it is: choose a style together, tap squares to reshape the loop, save a copy so today's beat survives until tomorrow. For a kid-led version of the same session, the <a href="/beat-making-tips-for-kids/">beat making tips for kids</a> walkthrough breaks it into five steps a child can follow on their own.</p>
       </section>
       <section>
         <h2>Why beat making works for kids (and their parents)</h2>
@@ -152,7 +152,7 @@ const posts = [
       </section>
       <section>
         <h2>Grandparents, classrooms, and expecting parents</h2>
-        <p>The same ten-minute session works for the whole extended family. <strong>Grandparents</strong>: no account, no install, and the template buttons do the starting — the <a href="/blog/beat-making-for-grandparents/">grandparents guide</a> walks the grandparent-grandkid version step by step. <strong>Elementary classrooms</strong>: the tool runs from one browser tab on a projector, students take turns on the number keys, and the absence of accounts or chat keeps it classroom-safe. For the full classroom walkthrough, the <a href="/how-to-beat-making-for-elementary-students/">how to beat making for elementary students</a> guide maps the same session onto five progressive exercises. <strong>Expecting parents</strong>: load the Laid-back preset (72 BPM), build a slow two-bar loop, and you have a homemade lullaby ritual — it will not be sleep science, but it will be yours. <strong>Solo dad on fragmented sleep?</strong> The <a href="/blog/beat-making-tips-for-new-dads/">new dads tips guide</a> sizes the sessions for that reality.</p>
+        <p>The same ten-minute session works for the whole extended family. <strong>Grandparents</strong>: no account, no install, and the template buttons do the starting — the <a href="/blog/beat-making-for-grandparents/">beat making tips for grandparents</a> walk the grandparent-grandkid version step by step. <strong>Elementary classrooms</strong>: the tool runs from one browser tab on a projector, students take turns on the number keys, and the absence of accounts or chat keeps it classroom-safe. For the full classroom walkthrough, the <a href="/how-to-beat-making-for-elementary-students/">how to beat making for elementary students</a> guide maps the same session onto five progressive exercises. <strong>Expecting parents</strong>: load the Laid-back preset (72 BPM), build a slow two-bar loop, and you have a homemade lullaby ritual — it will not be sleep science, but it will be yours. <strong>Solo dad on fragmented sleep?</strong> The <a href="/blog/beat-making-tips-for-new-dads/">new dads tips guide</a> sizes the sessions for that reality.</p>
       </section>
       <section class="guide-note">
         <h2>What this guide assumes</h2>
@@ -465,7 +465,7 @@ const posts = [
       </section>
       <section>
         <h2>How to choose without wasting time</h2>
-        <p>Match the tool to the decision you are making. If you want to produce whole songs today, start in BandLab and accept the learning curve. If you want to understand drum programming, use the simplest grid available — our <a href="/online-drum-machine/">online drum machine</a> page explains why limits help. If sound quality of the drums is the point, nothing browser-based beats owning samples in a DAW, and tools like this one are for the rhythm underneath.</p>
+        <p>Match the tool to the decision you are making. If you want to produce whole songs today, start in BandLab and accept the learning curve. If you want to understand drum programming, use the simplest grid available — our <a href="/online-drum-machine/">online drum machine</a> page explains why limits help. If sound quality of the drums is the point, nothing browser-based beats owning samples in a DAW, and tools like this one are for the rhythm underneath. And if you simply want an <a href="/">online music beat maker</a> that opens straight into a playable two-bar grid with no account, the sketchpad on this site is that tab.</p>
       </section>
       <section class="guide-note">
         <h2>How we kept this honest</h2>
@@ -1098,6 +1098,7 @@ const indexHtml = `<!doctype html>
       <span class="eyebrow">BEATMAKER BLOG</span>
       <h1>Beat making guides <em>& tutorials</em></h1>
       <p>Short, honest walkthroughs for making beats in a browser: rhythm placement, style skeletons, tool comparisons, and clear lines between AI tools and hands-on sequencing.</p>
+      <p>Starting with family guides? The <a href="/beat-making-tips-for-kids/">beat making tips for kids</a> walkthrough covers a kid's first session, and the <a href="/blog/beat-making-for-grandparents/">beat making tips for grandparents</a> guide covers the grandparent-and-grandkid version.</p>
       <a class="generate-button content-cta" href="/#studio">Open the beat maker <span aria-hidden="true">→</span></a>
     </header>
     <div class="content-body post-list">
