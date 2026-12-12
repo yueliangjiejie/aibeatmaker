@@ -397,7 +397,7 @@ const posts = [
       </section>
       <section class="guide-note">
         <h2>What this exercise teaches</h2>
-        <p>This browser tool synthesizes its own simple sounds, holds two bars, and does not play melodies. That is deliberate: with those limits, the only thing left to work on is placement, which is the core skill of trap drum programming. Sounds, pitch, and arrangement come later in a DAW.</p>
+        <p>This browser tool synthesizes its own simple sounds, holds two bars, and does not play melodies. That is deliberate: with those limits, the only thing left to work on is placement, which is the core skill of trap drum programming. Sounds, pitch, and arrangement come later in a DAW. And if practice time is scarce — kids around, evenings in fragments — the <a href="/blog/beat-making-for-parents/">beat making tips for parents</a> guide sizes this same grid routine into short family-friendly sessions.</p>
       </section>`,
     metaNote: 'Method and sources: this walkthrough describes widely used trap conventions (tempo range, half-time snare, 808-kick pairing) as production common knowledge, and every button and template referenced was checked against the browser tool. It is a beginner exercise, not a genre history.',
     faq: [
