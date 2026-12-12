@@ -12,8 +12,8 @@ const footerNav = '<nav class="footer-nav" aria-label="Site"><a href="/about/">A
 const posts = [
   {
     slug: 'beat-making-for-grandparents',
-    title: 'Beat Making for Grandparents — A Free Activity to Share with the Kids',
-    description: 'Grandparents can make beats with the grandkids in the browser: load a template, play drum sounds with number keys, save and share the results — free, no account, no install.',
+    title: 'Beat Making Tips for Grandparents — Free, No Sign-Up',
+    description: 'Grandparents can make beats with the grandkids in the browser: load a template, play the pads, save and share — free, no account, no install.',
     eyebrow: 'GRANDPARENTS & KIDS',
     h1Lead: 'Beat making for grandparents:',
     h1Em: 'an activity to share with the kids',
