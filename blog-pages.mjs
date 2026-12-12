@@ -154,6 +154,41 @@ const posts = [
         <h2>Grandparents, classrooms, and expecting parents</h2>
         <p>The same ten-minute session works for the whole extended family. <strong>Grandparents</strong>: no account, no install, and the template buttons do the starting — the <a href="/blog/beat-making-for-grandparents/">grandparents guide</a> walks the grandparent-grandkid version step by step. <strong>Elementary classrooms</strong>: the tool runs from one browser tab on a projector, students take turns on the number keys, and the absence of accounts or chat keeps it classroom-safe. For the full classroom walkthrough, the <a href="/how-to-beat-making-for-elementary-students/">how to beat making for elementary students</a> guide maps the same session onto five progressive exercises. <strong>Expecting parents</strong>: load the Laid-back preset (72 BPM), build a slow two-bar loop, and you have a homemade lullaby ritual — it will not be sleep science, but it will be yours. <strong>Solo dad on fragmented sleep?</strong> The <a href="/blog/beat-making-tips-for-new-dads/">new dads tips guide</a> sizes the sessions for that reality.</p>
       </section>
+      <section>
+        <h2>15-minute time blocks: how busy parents fit beat making in</h2>
+        <p>The core of beat making tips for families is not musical — it is scheduling. A two-bar loop is small enough that fifteen minutes is a complete session, so the trick is to attach one 15-minute block to a moment that already exists: after dinner before screens, during a younger sibling's nap, or Saturday morning before anyone else is up. Keep it short on purpose. Open the <a href="/#studio">beat maker</a>, load a family preset like <strong>Pocket Drifter</strong> (88 BPM) or <strong>Rain Window</strong> (76 BPM), and let the template do the starting — no setup, no account, and the groove is already playing when the block begins. End the block with <strong>Save a copy</strong> so the next session starts from yesterday's beat instead of a blank grid. If you have wondered how to beat making for families without it turning into another chore on the list, this is the honest answer: one template, one timer, one saved copy per session.</p>
+      </section>
+      <section>
+        <h2>Split the roles and make the first family beat together</h2>
+        <p>Two people at one keyboard is the fastest version. In the <a href="/#studio">on-site beat maker</a>, give your kid the number keys 1 to 8 — each key plays a different drum sound, like video-game pads — while you move hits on the 16-steps-per-bar drum grid, then swap after a few minutes. The swap matters more than the pattern: whoever edits the grid finally hears what the other side was doing. Keep every edit audible by listening right away — press Play after each change so the family hears the choice, not a silent debate about it. Three changes, one listen each, and you have a first family beat worth saving. That is the practical version of how to beat making for families: division of labor on the pads and the grid, with the loop playing as referee.</p>
+      </section>
+      <section>
+        <h2>Expecting and newborn households: quiet hours, headphones, and volume</h2>
+        <p>Beat making tips for expecting parents start with one setting: slow. Set the Laid-back tempo preset (72 BPM) in the <a href="/#studio">beat maker</a>, pick a soft template, and build a gentle two-bar loop together — it becomes a homemade lullaby that is yours before the birth. After the baby arrives, the same studio runs silent to the rest of the house: the sounds are synthesized on your device, so headphones make a session inaudible to everyone else, and pulling the track faders down keeps the low end out of the baby monitor. Schedule quiet-hour sessions the same way as the 15-minute blocks above, and save a copy at the end. Nothing installs and nothing downloads, so the family laptop stays exactly as quiet and clean as it was.</p>
+      </section>
+      <section>
+        <h2>Single-parent households: claiming the solo slot</h2>
+        <p>Beat making tips for single parents come down to one protected resource: time alone. You do not have a co-pilot to hand the pads to, so the session is yours — and shorter. Take one 15-minute slot a week that belongs to nobody else, open the <a href="/#studio">beat maker</a>, load a family preset, and make three deliberate edits instead of chasing a finished song. When your kid does join, hand them the number keys and take the grid — the same split-roles routine works with one adult and one child exactly as it does with two. <strong>Save a copy</strong> matters most here: with no partner to remember where you left off, the saved list in this browser is your continuity.</p>
+      </section>
+      <section>
+        <h2>A family loop in the on-site beat maker, step by step</h2>
+        <p>Every step below happens in the <a href="/#studio">on-site beat maker</a> — no downloads, no account:</p>
+        <ol>
+          <li><strong>Open a family preset.</strong> Pick a template — <strong>Four on the Floor</strong> (124 BPM) for energy, <strong>Rain Window</strong> (76 BPM) for quiet time — and press Play so the starting groove is in everyone's ears.</li>
+          <li><strong>Split the controls.</strong> Number keys 1 to 8 play the drum sounds live; meanwhile the other person moves hits on the 16-step drum machine grid (two bars, 32 steps total).</li>
+          <li><strong>Edit one hit and listen on the spot.</strong> Move a kick, add a snare, press Play. One change, one listen — the loop tells you immediately whether it worked.</li>
+          <li><strong>Shape the second bar.</strong> Move one hit in bar two so it answers the first instead of copying it; that single variation is what keeps a loop interesting.</li>
+          <li><strong>Keep it.</strong> <strong>Save a copy</strong> stores the beat in this browser for next session, and <strong>Copy share link</strong> packs the whole pattern into a URL for the family chat.</li>
+        </ol>
+        <p>That is the whole session — five moves, one loop, fifteen minutes. If your family wants the longer path later, the <a href="/how-to-make-a-beat/">three-step how to make a beat guide</a> picks up from here.</p>
+      </section>
+      <section>
+        <h2>Family beat making questions, answered</h2>
+        <p><strong>How to beat making for parents with no music background — where do we start?</strong> Exactly where this page started: open the <a href="/#studio">beat maker</a>, load a family preset, and change three steps while the loop plays. No theory is needed; the template carries the groove while you learn placement by ear.</p>
+        <p><strong>How long should a family session be?</strong> Fifteen minutes. The time-block section above is the scheduling core of every other tip on this page — short sessions that actually happen beat long ones that never do.</p>
+        <p><strong>Can expecting parents and single parents use the same routine?</strong> Yes. Slow the tempo for a pre-birth lullaby, or run the solo-parent version with three edits per session; the tool is the same <a href="/#studio">beat maker</a> either way.</p>
+        <p><strong>What does a session like this cost?</strong> Nothing described here — templates, the drum grid, listening, saving, and sharing are all free in the browser, with no account.</p>
+      </section>
       <section class="guide-note">
         <h2>What this guide assumes</h2>
         <p>One shared family device with a modern browser, ten minutes, and zero budget. Everything described — templates, keyboard pads, saving, sharing, and export — is part of the free tier and was checked against the shipped tool. No claims about screen-time limits or parenting strategy are made here; that part is yours.</p>
