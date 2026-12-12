@@ -175,7 +175,7 @@ const posts = [
     h1Em: 'a free family guide — kids & grandparents included',
     intro: 'Rhythm is the most playable door into music, and beat making is how a lot of families walk through it. This guide shows how a parent and a kid can make a first beat together in about ten minutes — on the family laptop or tablet, with a free tool that needs no account, no install, and nothing to buy by accident.',
     cta: { href: '/#studio', label: 'Open the beat maker' },
-    updated: 'December 6, 2026', updatedIso: '2026-12-06',
+    updated: 'December 12, 2026', updatedIso: '2026-12-12',
     crumb: 'Beat making for parents',
     body: `
       <section>
@@ -368,7 +368,7 @@ const posts = [
     h1Em: 'a beginner walkthrough',
     intro: 'Trap beats sound busy, but the skeleton is small: one half-time snare, a deep kick, an 808 bass that follows it, and hi-hats that carry the motion. This walkthrough builds that skeleton in a browser step sequencer, then shows where to take it next.',
     cta: { href: '/?style=trap#studio', label: 'Open the trap preset' },
-    updated: 'November 19, 2026', updatedIso: '2026-11-19',
+    updated: 'December 12, 2026', updatedIso: '2026-12-12',
     crumb: 'How to make a trap beat',
     body: `
       <section>
