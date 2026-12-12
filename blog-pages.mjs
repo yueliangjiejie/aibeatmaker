@@ -152,7 +152,7 @@ const posts = [
       </section>
       <section>
         <h2>Grandparents, classrooms, and expecting parents</h2>
-        <p>The same ten-minute session works for the whole extended family. <strong>Grandparents</strong>: no account, no install, and the template buttons do the starting — the <a href="/blog/beat-making-for-grandparents/">grandparents guide</a> walks the grandparent-grandkid version step by step. <strong>Elementary classrooms</strong>: the tool runs from one browser tab on a projector, students take turns on the number keys, and the absence of accounts or chat keeps it classroom-safe. <strong>Expecting parents</strong>: load the Laid-back preset (72 BPM), build a slow two-bar loop, and you have a homemade lullaby ritual — it will not be sleep science, but it will be yours. <strong>Solo dad on fragmented sleep?</strong> The <a href="/blog/beat-making-tips-for-new-dads/">new dads tips guide</a> sizes the sessions for that reality.</p>
+        <p>The same ten-minute session works for the whole extended family. <strong>Grandparents</strong>: no account, no install, and the template buttons do the starting — the <a href="/blog/beat-making-for-grandparents/">grandparents guide</a> walks the grandparent-grandkid version step by step. <strong>Elementary classrooms</strong>: the tool runs from one browser tab on a projector, students take turns on the number keys, and the absence of accounts or chat keeps it classroom-safe. For the full classroom walkthrough, the <a href="/how-to-beat-making-for-elementary-students/">how to beat making for elementary students</a> guide maps the same session onto five progressive exercises. <strong>Expecting parents</strong>: load the Laid-back preset (72 BPM), build a slow two-bar loop, and you have a homemade lullaby ritual — it will not be sleep science, but it will be yours. <strong>Solo dad on fragmented sleep?</strong> The <a href="/blog/beat-making-tips-for-new-dads/">new dads tips guide</a> sizes the sessions for that reality.</p>
       </section>
       <section class="guide-note">
         <h2>What this guide assumes</h2>
@@ -574,8 +574,8 @@ const posts = [
   },
   {
     slug: 'hi-hat-rolls-tutorial',
-    title: 'How to Make Hi-Hat Rolls — Trap Hi-Hat Patterns',
-    description: 'Learn how to program hi-hat rolls in a trap beat: which steps to fill, closed versus open hats, swing, and how to edit 16th-note runs on a 32-step grid.',
+    title: 'Hi-Hat Rolls: How to Write Them (+ Free Editable Template)',
+    description: 'Hi-hat rolls explained: roll speeds, triplet feels, where they sit in a trap pattern, plus a free template you can edit in the browser beat maker.',
     eyebrow: 'TRAP DRUM PATTERNS',
     h1Lead: 'How to make hi-hat rolls:',
     h1Em: 'fill the space without the mud',
