@@ -1,0 +1,11 @@
+{
+  "name": "aibeatmaker",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Static beat-maker site built with bash build.sh and deployed as a Cloudflare Worker (see README.md).",
+  "scripts": {
+    "build": "bash build.sh",
+    "preview": "bash build.sh && npx wrangler dev",
+    "deploy": "bash build.sh && npx wrangler deploy"
+  }
+}
