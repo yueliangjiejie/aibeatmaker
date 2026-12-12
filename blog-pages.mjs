@@ -115,6 +115,58 @@ const posts = [
     ]
   },
   {
+    slug: 'beat-making-tips-for-new-moms',
+    title: 'Beat Making Tips for New Moms — Your First Beat in 15 Quiet Minutes',
+    description: 'Beat making tips for new moms: start from a template, play drum sounds with number keys, and save your first two-bar beat in one 15-minute quiet-time session — free, no account.',
+    eyebrow: 'FOR NEW MOMS',
+    h1Lead: 'Beat making tips for new moms:',
+    h1Em: 'a first beat between feeds',
+    intro: 'New moms do not get long stretches of time — they get quiet pockets between feeding, naps, and contact sleep, and those pockets are exactly where a two-bar beat fits. This is a tool-first guide: everything below happens on a free browser drum grid, starting from a template, played with the number keys, and saved before the next cry. No account, no install, and about fifteen minutes for your first beat.',
+    cta: { href: '/#studio', label: 'Open the beat maker' },
+    updated: 'December 12, 2026', updatedIso: '2026-12-12',
+    crumb: 'Beat making tips for new moms',
+    body: `
+      <section>
+        <h2>The short answer for new moms</h2>
+        <p>Yes, you can make a real beat in the cracks of a newborn day — if you start from a template instead of a blank page and let the tool carry the groove while you make three small edits. The whole routine lives on one browser grid: load a ready-made two-bar pattern, tap the number keys to play the drum sounds live, move a few squares until the loop feels like yours, then save a copy so today's fifteen minutes survive until tomorrow. Everything is free and nothing asks for an email. These beat making tips for new moms are built around one honest constraint: the session ends when the baby needs you, so every step is designed to be safe to abandon mid-way.</p>
+      </section>
+      <section>
+        <h2>Quiet-time setup: silent to the whole house</h2>
+        <p>The sounds are synthesized on your own device, so headphones make a session completely silent to everyone else — the baby does not wake, and the 2 AM 808 stays in your ears. Pull the track volume faders down before you start and the low end never fights the baby monitor either. Nothing installs and nothing downloads, so the laptop or tablet you already use is the whole studio. Pick the slowest template you like the sound of; a gentle groove at 72–90 BPM is easier to edit calmly and doubles as a homemade lullaby when the loop is done.</p>
+      </section>
+      <section>
+        <h2>Step 1 · Start from a template</h2>
+        <p>Open the beat maker from the button at the top of this page and press one template button instead of staring at an empty grid. <strong>Rain Window</strong> (76 BPM) is the natural pick for a quiet-time session, <strong>Pocket Drifter</strong> (88 BPM) if you want something with a bit more bounce, and the <strong>Laid-back</strong> tempo preset (72 BPM) if a lullaby loop is the goal. Press Play once and listen all the way through before touching anything — the template gives you a working groove for free, and your entire first session is just reshaping it. Templates also mean there is no blank-canvas problem on a tired brain, and every change is undoable, so there is no way to break it.</p>
+      </section>
+      <section>
+        <h2>Step 2 · Drum with the number keys</h2>
+        <p>Number keys 1 to 8 each play a different drum sound — the whole kit on one row of the keyboard, like video-game pads. This is the one-handed superpower of the tool: while the loop plays, tap keys with your free hand and sketch the beat as a performance before you edit a single square. It needs no reading, no theory, and it is genuinely fun, which matters more than it sounds at 3 AM. The pads respect each track's volume, so the headphone mix stays gentle while you jam.</p>
+      </section>
+      <section>
+        <h2>Step 3 · Shape two bars on the grid</h2>
+        <p>The grid is 32 squares — two bars of sixteen steps — where a bright square means the sound plays and a dark one means silence. Work small: move one kick, add one snare hit, press Play, and let the loop tell you immediately whether the choice worked. One edit, one listen. Then make bar two answer bar one instead of copying it — a single moved hit in the second bar is what keeps a loop interesting. Cap the session at three deliberate changes; three good edits in fifteen minutes is a complete first beat, not a warm-up for a session that never happens.</p>
+      </section>
+      <section>
+        <h2>Step 4 · Save, share, and export before the window closes</h2>
+        <p><strong>Save a copy</strong> writes the beat into this browser on this device — no account, no upload — and it is the single most important habit on this page: the save list is your continuity between fragmented sessions, because nobody remembers a 3 AM groove. <strong>Copy share link</strong> packs the whole pattern into a URL you can send to your partner or the family chat, and whoever opens it hears exactly what you made. When you want to keep going later, export the pattern as MIDI (one track per instrument) or WAV and open it in any DAW on the same machine — the rhythm transfers exactly. All of that is part of the free tier.</p>
+      </section>
+      <section>
+        <h2>Your 15-minute session, minute by minute</h2>
+        <p>Minutes 0–2: open the beat maker, load <strong>Rain Window</strong>, press Play, headphones on, volumes down. Minutes 2–6: tap the number keys along with the loop and find which sounds you like. Minutes 6–12: make three grid edits — a kick move, a snare, one bar-two variation — listening after each. Minutes 12–15: <strong>Save a copy</strong>, grab a share link, close the laptop mid-loop with zero guilt. If the baby wakes at minute four, save anyway; a saved two-bar sketch is a real session, and it will be waiting for the next quiet pocket. When your kid is old enough to join, the <a href="/blog/beat-making-for-parents/">family co-play guide</a> turns this same routine into a shared session.</p>
+      </section>
+      <section class="guide-note">
+        <h2>What this guide assumes</h2>
+        <p>One device with a modern browser, headphones, and unpredictable fragments of time. Everything described — templates, number-key pads, the two-bar grid, saving, share links, and MIDI/WAV export — is free to use with no account and was verified against the shipped browser tool. The <a href="/beat-making-tips-for-kids/">beat making tips for kids</a> page covers playing this together with children, and the <a href="/blog/beat-making-tips-for-new-dads/">new dads tips guide</a> is the solo-fragmented-session version for the other parent.</p>
+      </section>`,
+    metaNote: 'Method and sources: every capability cited (template names and BPM values, number-key pads 1–8, the 32-step two-bar grid, per-track volume, undo, browser-local saves, share links, MIDI/WAV export, and the absence of accounts or installs) was verified against the shipped browser tool. No sleep, health, or parenting claims are made; the scheduling advice is session design, not childcare advice.',
+    faq: [
+      ['Do I need any music experience to make a first beat?', 'No. You start from a ready-made template that is already a working groove, and your job is only to move three squares and listen. The number-key pads need no reading and no theory — they are playable like a game in the first minute.'],
+      ['Will it wake the baby?', 'Not through headphones. The drum sounds are synthesized on your own device and play nowhere except your ears, and lowering the track volumes keeps even the deep 808 tones out of a baby monitor. Nothing installs or downloads, so your device stays exactly as it was.'],
+      ['What if the session gets interrupted halfway?', 'Save a copy at any point and the beat waits in this browser for your next quiet pocket — you can reopen it and continue exactly where you stopped. Every change is also undoable, so nothing an interrupted session leaves behind can break the pattern.'],
+      ['How is this different from the parents guide?', 'The parents guide is about making beats together with your kid. This one is a solo, tool-first routine sized to fifteen quiet minutes between feeds — template start, number-key drumming, one save at the end. When your child is ready to join, the family guide picks up the same session as a two-person game.']
+    ]
+  },
+  {
     slug: 'beat-making-for-parents',
     title: 'Beat Making Tips for Parents & Families: Make Beats Together',
     description: 'Practical beat making tips for busy parents and families: 15-minute sessions, quiet-time setup, and free online tools to make your first beat together today.',
