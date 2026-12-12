@@ -216,7 +216,7 @@ const posts = [
       </section>
       <section>
         <h2>Expecting and newborn households: quiet hours, headphones, and volume</h2>
-        <p>Beat making tips for expecting parents start with one setting: slow. Set the Laid-back tempo preset (72 BPM) in the <a href="/#studio">beat maker</a>, pick a soft template, and build a gentle two-bar loop together — it becomes a homemade lullaby that is yours before the birth. After the baby arrives, the same studio runs silent to the rest of the house: the sounds are synthesized on your device, so headphones make a session inaudible to everyone else, and pulling the track faders down keeps the low end out of the baby monitor. Schedule quiet-hour sessions the same way as the 15-minute blocks above, and save a copy at the end. Nothing installs and nothing downloads, so the family laptop stays exactly as quiet and clean as it was.</p>
+        <p>Beat making tips for expecting parents start with one setting: slow. Set the Laid-back tempo preset (72 BPM) in the <a href="/#studio">beat maker</a>, pick a soft template, and build a gentle two-bar loop together — it becomes a homemade lullaby that is yours before the birth. After the baby arrives, the same studio runs silent to the rest of the house: the sounds are synthesized on your device, so headphones make a session inaudible to everyone else, and pulling the track faders down keeps the low end out of the baby monitor. Schedule quiet-hour sessions the same way as the 15-minute blocks above, and save a copy at the end. Nothing installs and nothing downloads, so the family laptop stays exactly as quiet and clean as it was. And for the mother's own fifteen-minute quiet-time routine, the <a href="/blog/beat-making-tips-for-new-moms/">beat making tips for new moms</a> guide is the solo version of this same session.</p>
       </section>
       <section>
         <h2>Single-parent households: claiming the solo slot</h2>
@@ -1049,8 +1049,6 @@ const posts = [
 const escapeHtml = value => value.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
 const safeJson = value => JSON.stringify(value).replaceAll('<', '\\u003c');
 const outDir = process.argv[2] ?? 'dist';
-
-posts.forEach(post => { post.updated = 'December 6, 2026'; post.updatedIso = '2026-12-06'; });
 
 const postHtml = post => {
   const canonical = `https://aibeatmaker.org/blog/${post.slug}/`;
