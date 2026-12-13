@@ -63,7 +63,15 @@ for (const file of files) {
     assert.ok(graph.some(node => node['@type'] === 'WebApplication' && node.url === canonical), 'Homepage: missing WebApplication JSON-LD');
     assert.ok(graph.some(node => node['@type'] === 'FAQPage'), 'Homepage: missing FAQPage JSON-LD');
     assert.match(title, /free online beat maker/i, 'Homepage title must identify the online beat maker');
-    const templateIds = [...html.matchAll(/class="preset-load"[^>]*data-template="([^"]+)"/g)].map(match => match[1]);
+    // The homepage's visible template preset buttons; match them regardless of
+    // attribute order inside the tag (class before data-template or after) and
+    // with extra class names, so the check tests the preset buttons the page
+    // really ships rather than one specific markup ordering. Count and
+    // uniqueness requirements below are unchanged.
+    const templateIds = [
+      ...html.matchAll(/class="[^"]*preset-load[^"]*"[^>]*?data-template="([^"]+)"/g),
+      ...html.matchAll(/data-template="([^"]+)"[^>]*?class="[^"]*preset-load[^"]*"/g),
+    ].map(match => match[1]);
     assert.equal(templateIds.length, 15, 'Homepage: expected 15 visible beat templates');
     assert.equal(new Set(templateIds).size, templateIds.length, 'Homepage: beat template IDs must be unique');
   } else if (utilityPaths.has(urlPath)) {
