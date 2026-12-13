@@ -152,7 +152,7 @@ const posts = [
       </section>
       <section>
         <h2>Grandparents, classrooms, and expecting parents</h2>
-        <p>The same ten-minute session works for the whole extended family. <strong>Grandparents</strong>: no account, no install, and the template buttons do the starting — the <a href="/blog/beat-making-for-grandparents/">grandparents guide</a> walks the grandparent-grandkid version step by step. <strong>Elementary classrooms</strong>: the tool runs from one browser tab on a projector, students take turns on the number keys, and the absence of accounts or chat keeps it classroom-safe. For the full classroom walkthrough, the <a href="/how-to-beat-making-for-elementary-students/">how to beat making for elementary students</a> guide maps the same session onto five progressive exercises. <strong>Expecting parents</strong>: load the Laid-back preset (72 BPM), build a slow two-bar loop, and you have a homemade lullaby ritual — it will not be sleep science, but it will be yours. <strong>Solo dad on fragmented sleep?</strong> The <a href="/blog/beat-making-tips-for-new-dads/">new dads tips guide</a> sizes the sessions for that reality.</p>
+        <p>The same ten-minute session works for the whole extended family. <strong>Grandparents</strong>: no account, no install, and the template buttons do the starting — the <a href="/blog/beat-making-for-grandparents/">grandparents guide</a> walks the grandparent-grandkid version step by step. <strong>Elementary classrooms</strong>: the tool runs from one browser tab on a projector, students take turns on the number keys, and the absence of accounts or chat keeps it classroom-safe. For the full classroom walkthrough, the <a href="/how-to-beat-making-for-elementary-students/">how to beat making for elementary students</a> guide maps the same session onto five progressive exercises. <strong>Expecting parents</strong>: load the Laid-back preset (72 BPM), build a slow two-bar loop, and you have a homemade lullaby ritual — it will not be sleep science, but it will be yours. <strong>Solo dad on fragmented sleep?</strong> The <a href="/blog/beat-making-tips-for-new-dads/">new dads tips guide</a> sizes the sessions for that reality. Related reads: <a href="/blog/beat-making-for-grandparents/">和祖辈一起做节奏</a> · <a href="/blog/beat-making-tips-for-new-dads/">单亲爸爸做节奏</a>.</p>
       </section>
       <section class="guide-note">
         <h2>What this guide assumes</h2>
@@ -1118,6 +1118,7 @@ const indexHtml = `<!doctype html>
     </header>
     <div class="content-body post-list">
       ${listing}
+      <p>Family guides: <a href="/blog/beat-making-for-grandparents/">和祖辈一起做节奏</a> · <a href="/blog/beat-making-for-parents/">Beat making for parents</a> · <a href="/blog/beat-making-tips-for-new-dads/">Beat making tips for new dads</a></p>
     </div>
     <p class="back-link"><a href="/#studio">← Make a beat online</a></p>
   </main>
