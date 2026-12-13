@@ -69,6 +69,7 @@ const posts = [
     cta: { href: '/#studio', label: 'Open the beat maker' },
     updated: 'December 6, 2026', updatedIso: '2026-12-06',
     crumb: 'Beat making tips for new dads',
+    indexLink: { href: '/blog/beat-making-tips-for-new-dads/', label: 'beat making for single parents' },
     body: `
       <section>
         <h2>The short answer: tips that survive fragmented sleep</h2>
@@ -172,7 +173,7 @@ const posts = [
       </section>
       <section>
         <h2>Grandparents, classrooms, and expecting parents</h2>
-        <p>The same ten-minute session works for the whole extended family. <strong>Grandparents</strong>: no account, no install, and the template buttons do the starting — the <a href="/blog/beat-making-for-grandparents/">grandparents guide</a> walks the grandparent-grandkid version step by step. <strong>Elementary classrooms</strong>: the tool runs from one browser tab on a projector, students take turns on the number keys, and the absence of accounts or chat keeps it classroom-safe. For the full classroom walkthrough, the <a href="/how-to-beat-making-for-elementary-students/">how to beat making for elementary students</a> guide maps the same session onto five progressive exercises. <strong>Expecting parents</strong>: load the Laid-back preset (72 BPM), build a slow two-bar loop, and you have a homemade lullaby ritual — it will not be sleep science, but it will be yours. <strong>Solo dad on fragmented sleep?</strong> The <a href="/blog/beat-making-tips-for-new-dads/">new dads tips guide</a> sizes the sessions for that reality.</p>
+        <p>The same ten-minute session works for the whole extended family. <strong>Grandparents</strong>: no account, no install, and the template buttons do the starting — the <a href="/blog/beat-making-for-grandparents/">grandparents guide</a> walks the grandparent-grandkid version step by step. <strong>Elementary classrooms</strong>: the tool runs from one browser tab on a projector, students take turns on the number keys, and the absence of accounts or chat keeps it classroom-safe. For the full classroom walkthrough, the <a href="/how-to-beat-making-for-elementary-students/">how to beat making for elementary students</a> guide maps the same session onto five progressive exercises. <strong>Expecting parents</strong>: load the Laid-back preset (72 BPM), build a slow two-bar loop, and you have a homemade lullaby ritual — it will not be sleep science, but it will be yours. <strong>Solo dad on fragmented sleep?</strong> The <a href="/blog/beat-making-tips-for-new-dads/">new dads tips guide</a> sizes the sessions for that reality. For the single-parent version — no free time, naptime windows, late-night headphone sessions — see the same guide as our <a href="/blog/beat-making-tips-for-new-dads/">beat making for single parents</a> tips.</p>
       </section>
       <section class="guide-note">
         <h2>What this guide assumes</h2>
@@ -1094,7 +1095,7 @@ const structuredData = { '@context': 'https://schema.org', '@graph': [
   { '@type': 'WebPage', name: 'Beatmaker Blog — Beat Making Guides and Tutorials', description: 'Guides and tutorials on making beats: trap and 808 walkthroughs, lo-fi drum patterns, tool comparisons, and what AI beat makers can actually do.', url: canonical, inLanguage: 'en', isPartOf: { '@type': 'WebSite', name: 'Beatmaker Studio', url: 'https://aibeatmaker.org/' } },
   { '@type': 'BreadcrumbList', itemListElement: breadcrumbs.map((item, index) => ({ '@type': 'ListItem', position: index + 1, name: item.name, item: item.item })) }
 ] };
-const listing = posts.map(post => `<article class="post-item"><span class="post-eyebrow">${escapeHtml(post.eyebrow)}</span><h2><a href="/blog/${post.slug}/">${escapeHtml(post.title)}</a></h2><p>${escapeHtml(post.description)}</p></article>`).join('\n');
+const listing = posts.map(post => `<article class="post-item"><span class="post-eyebrow">${escapeHtml(post.eyebrow)}</span><h2><a href="/blog/${post.slug}/">${escapeHtml(post.title)}</a></h2><p>${escapeHtml(post.description)}</p>${post.indexLink ? `<p class="post-index-link"><a href="${post.indexLink.href}">${escapeHtml(post.indexLink.label)}</a></p>` : ''}</article>`).join('\n');
 const indexHtml = `<!doctype html>
 <html lang="en">
 <head>
