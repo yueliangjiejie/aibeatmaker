@@ -48,7 +48,7 @@ const posts = [
       </section>
       <section class="guide-note">
         <h2>What this guide assumes</h2>
-        <p>One shared device with a modern browser, ten minutes, and zero budget. Everything described — templates, keyboard pads, the help dialog, saving, and share links — is part of the free tier and was verified against the shipped tool. The <a href="/blog/beat-making-for-parents/">parents guide</a> covers the parent-and-kid version of the same session.</p>
+        <p>One shared device with a modern browser, ten minutes, and zero budget. Everything described — templates, keyboard pads, the help dialog, saving, and share links — is part of the free tier and was verified against the shipped tool. The <a href="/blog/beat-making-for-parents/">beat making for parents</a> guide covers the parent-and-kid version of the same session.</p>
       </section>`,
     metaNote: 'Method and sources: every capability cited (template names and BPMs, number-key pads 1–8, the help dialog, Save a copy, Copy share link, free-tier scope, and the absence of accounts or installs) was verified against the shipped browser tool. Intergenerational-learning framing is general observation, not research claims.',
     faq: [
@@ -152,7 +152,7 @@ const posts = [
       </section>
       <section>
         <h2>Grandparents, classrooms, and expecting parents</h2>
-        <p>The same ten-minute session works for the whole extended family. <strong>Grandparents</strong>: no account, no install, and the template buttons do the starting — the <a href="/blog/beat-making-for-grandparents/">grandparents guide</a> walks the grandparent-grandkid version step by step. <strong>Elementary classrooms</strong>: the tool runs from one browser tab on a projector, students take turns on the number keys, and the absence of accounts or chat keeps it classroom-safe. For the full classroom walkthrough, the <a href="/how-to-beat-making-for-elementary-students/">how to beat making for elementary students</a> guide maps the same session onto five progressive exercises. <strong>Expecting parents</strong>: load the Laid-back preset (72 BPM), build a slow two-bar loop, and you have a homemade lullaby ritual — it will not be sleep science, but it will be yours. <strong>Solo dad on fragmented sleep?</strong> The <a href="/blog/beat-making-tips-for-new-dads/">new dads tips guide</a> sizes the sessions for that reality.</p>
+        <p>The same ten-minute session works for the whole extended family. <strong>Grandparents</strong>: no account, no install, and the template buttons do the starting — the <a href="/blog/beat-making-for-grandparents/">beat making for grandparents</a> guide walks the grandparent-grandkid version step by step. <strong>Elementary classrooms</strong>: the tool runs from one browser tab on a projector, students take turns on the number keys, and the absence of accounts or chat keeps it classroom-safe. For the full classroom walkthrough, the <a href="/how-to-beat-making-for-elementary-students/">how to beat making for elementary students</a> guide maps the same session onto five progressive exercises. <strong>Expecting parents</strong>: load the Laid-back preset (72 BPM), build a slow two-bar loop, and you have a homemade lullaby ritual — it will not be sleep science, but it will be yours. <strong>Solo dad on fragmented sleep?</strong> The <a href="/blog/beat-making-tips-for-new-dads/">new dads tips guide</a> sizes the sessions for that reality.</p>
       </section>
       <section class="guide-note">
         <h2>What this guide assumes</h2>
@@ -1102,6 +1102,7 @@ const indexHtml = `<!doctype html>
     </header>
     <div class="content-body post-list">
       ${listing}
+      <p>Family guide: <a href="/blog/beat-making-for-grandparents/">beat making for grandparents</a> — a free activity to share with the kids.</p>
     </div>
     <p class="back-link"><a href="/#studio">← Make a beat online</a></p>
   </main>
