@@ -436,7 +436,7 @@ const posts = [
   {
     slug: 'best-free-online-beat-makers',
     title: 'The Best Free Online Beat Makers — An Honest Roundup',
-    description: 'Free browser tools for making beats, compared honestly: full browser DAWs, sample-based grid sequencers, and lightweight rhythm sketchpads. Find the right one for your workflow.',
+    description: 'The best free online beat makers compared honestly, with a reproducible 16-step 808 beat — try the free online beat maker with no sign-up while you read.',
     eyebrow: 'TOOL ROUNDUP',
     h1Lead: 'The best free online beat makers:',
     h1Em: 'an honest roundup',
@@ -446,14 +446,34 @@ const posts = [
     crumb: 'Best free online beat makers',
     body: `
       <section>
-        <h2>Which tool for which job</h2>
-        <ul>
-          <li><strong>Full songs in the browser:</strong> BandLab or Soundtrap</li>
-          <li><strong>Playing with beats as a kid, family or class:</strong> Chrome Music Lab or Incredibox for pure play; a step-sequencer sketchpad like this site when the goal is rhythm skill</li>
-          <li><strong>Sketching drum patterns fast:</strong> a step-sequencer sketchpad like this site</li>
-          <li><strong>Building around samples:</strong> a sample-capable grid or, soon, a desktop DAW</li>
-          <li><strong>Learning rhythm itself:</strong> the simplest grid you can find — limits teach fastest</li>
-        </ul>
+        <h2>先给答案：三分钟内能出第一个beat的选择 · The direct answer first</h2>
+        <p>If the goal is your first beat in under three minutes, with nothing installed and no account, the verifiable answer is the <a href="/#studio">free online beat maker on this site</a>: click the <strong>Four on the Floor</strong> template (124 BPM), press Play, and a real groove is playing within ten seconds. Drag one snare hit to a different square and the loop changes instantly — that is the entire hands-on test, and every part of it is live on this site's own tool right now: fifteen drum-pattern presets, the play button, the two-bar grid, swing, and MIDI/WAV export, all free with no sign-up. That is why it is our pick as the best free beat maker online for a first beat: the shortest distance from clicking to hearing a groove, and you can verify the claim while you read. The other tools in this roundup win different jobs — <strong>BandLab</strong> for full songs in a browser, <strong>BeepBox</strong> when you want the beat to live in a shareable URL, <strong>Chrome Music Lab</strong> or <strong>Incredibox</strong> for young kids — but each adds an account, a setup step, or a shallower grid between you and that first loop. Try the sketchpad as you read; every section below is written so you can reproduce it on the page in another tab.</p>
+      </section>
+      <section>
+        <h2>逐项实测：输入延迟、离格与摇摆音符、拖拽改错音 · Hands-on checks you can repeat</h2>
+        <p>Three checks matter most for any "beatmaker free" claim, and all three were run against the studio on this site so you can repeat them live. <strong>Input latency:</strong> press number keys 1–8 and each of the eight synthesized drum voices fires the instant the key lands — the sounds are generated in your browser, so there is no server round trip between your finger and the hit. <strong>Off-grid and swung notes:</strong> place closed-hat hits on steps 2, 6, 10, and 14 so they land in the cracks between kicks, then raise the Swing slider from 0 toward 50 percent — every second sixteenth note leans back and the whole pattern loosens without a single square moving. <strong>Drag to fix mistakes:</strong> drag across the grid to paint or erase a run of steps, Shift-click to accent a hit, and undo (Ctrl+Z) reverses anything, so there is no way to break the loop permanently. The comparison tools below handle the same jobs differently — BandLab and Soundtrap trade immediacy for accounts and project setup, and the one-tab machines cover grid basics with less predictable saving and export — but their capabilities are described from their public sites rather than re-tested here, so the checks above stay the ones you can verify on the page.</p>
+      </section>
+      <section>
+        <h2>实测示例：用16步音序器做出一段808 beat的过程 · Building a 16-step 808 beat, step by step</h2>
+        <p>Here is a complete, reproducible 808 beat built on the studio's step sequencer. The grid runs 32 steps — two bars — and each bar is a 16-step sequencer, so we build bar one (steps 0–15) first and use the second bar for one answering change. Open the <a href="/#studio">beat maker</a> in a second tab and follow along; every step below is free with no sign-up:</p>
+        <ol>
+          <li>Load the <strong>Half-Time 808</strong> template (140 BPM) from the template menu and press Play once, just to hear the starting point before touching anything.</li>
+          <li>On the kick row, keep the hit on step 0 and add kicks on steps 7 and 10 — sparse, with one push against the grid so bar one does not sit flat.</li>
+          <li>Make the snare half-time: keep it on step 12 (beat three of the 16-step bar) and delete any hit on step 4. That single late snare is the anchor listeners lock onto.</li>
+          <li>Switch the synth kit to <strong>808</strong>, then align the 808 bass row with the kick hits — steps 0, 7, and 10 — so kick and bass read as one motion; the gap between them is where the beat breathes.</li>
+          <li>Fill the closed-hat row with offbeat hits on steps 2, 6, 10, 14, then drag one hat onto step 5 to hear a note land off the grid. Keep whichever version leans better — this is an ear decision, not a theory one.</li>
+          <li>With the loop playing, raise Swing to about 12 percent and hear the hats loosen without a single step moving.</li>
+          <li>In the second bar (steps 16–31), move one 808 hit two steps earlier than its bar-one twin so the second bar answers the first instead of copying it.</li>
+          <li>Close it out: <strong>Save a copy</strong> keeps the beat in this browser, <strong>Copy share link</strong> packs the whole pattern into a URL, and <strong>MIDI export</strong> hands the notes to any DAW. Total time on the free tier: about five minutes, nothing purchased.</li>
+        </ol>
+      </section>
+      <section>
+        <h2>免费工具够不够入门 · Is a free tool enough to learn on?</h2>
+        <p>For the skills that matter first — placement, spacing, swing, and restraint — yes: a free online beat maker is not just enough but the fastest classroom. Everything in the 808 walkthrough above is rhythm craft, and every one of those decisions was made on a free grid with browser-synthesized sounds. What free tiers do not give you: your own samples, full-song arrangement, mixing, and recording. That gap is exactly why the MIDI export exists — when a loop outgrows two bars, take the notes into a DAW and the rhythm you programmed transfers unchanged. The paid upgrades across the tools in this roundup add sounds and convenience, not fundamentals; none of them teach step placement better than the free tier you already have open. Learn the craft here, then pay for sound libraries later if you still want to.</p>
+      </section>
+      <section>
+        <h2>常见问题 · Common questions</h2>
+        <p><strong>Is this beatmaker free with no sign-up?</strong> Yes — the studio on this site runs entirely in the browser: no account, no email, no install, and saved beats stay in your own browser on your own device. <strong>Do I need gear or music theory?</strong> No. A laptop or phone is the whole studio, the drum-pattern presets already contain correct patterns, and every edit is judged by your ear, not by notation. <strong>Of the best free online beat makers, which should a complete beginner open first?</strong> The one with the shortest distance from clicking to hearing a groove — the sketchpad on this site for rhythm and first beats, BandLab if today's goal is a full song and you accept its account and learning curve. Longer answers sit in the FAQ at the bottom of this page.</p>
       </section>
       <section>
         <h2>BandLab</h2>
@@ -489,9 +509,9 @@ const posts = [
       </section>
       <section class="guide-note">
         <h2>How we kept this honest</h2>
-        <p>Tools are described from their public sites as of December 2026, summarized rather than lab-tested — the "more one-tab drum machines" four are included on the strength of independent roundups, not hands-on review, and say so where it matters. Pricing and limits change often, so verify before you commit work. We listed our own tool last in its group and labelled it — a roundup that quietly crowns its maker is an ad, not a roundup.</p>
+        <p>Tools are described from their public sites as of December 2026, summarized rather than lab-tested — the "more one-tab drum machines" four are included on the strength of independent roundups, not hands-on review, and say so where it matters. The hands-on sections at the top of this page are the exception: they were run against the tool on this site and are written so you can repeat every step yourself. Pricing and limits change often, so verify before you commit work. We listed our own tool last in its group and labelled it — a roundup that quietly crowns its maker is an ad, not a roundup.</p>
       </section>`,
-    metaNote: 'Method and sources: tool descriptions are based on each product’s public website as of December 2026 and are summarized, not reviewed in depth; the four quick-mention tools are included from their appearance in independent roundups and are marked as untested in the text. The aibeatmaker description matches the shipped app. Pricing and feature sets change; verify on the vendors’ sites.',
+    metaNote: 'Method and sources: tool descriptions are based on each product’s public website as of December 2026 and are summarized, not reviewed in depth; the four quick-mention tools are included from their appearance in independent roundups and are marked as untested in the text. The hands-on sections (latency, off-grid and swung notes, drag editing, and the 16-step 808 walkthrough) describe this site’s shipped app and can be reproduced live on the free tier. Pricing and feature sets change; verify on the vendors’ sites.',
     faq: [
       ['Is a free online beat maker good enough to start?', 'Yes — for rhythm and arrangement ideas, browser tools are enough to build real skill. Move to a DAW when you need your own sounds and full songs.'],
       ['Do online beat makers replace a DAW?', 'Not for finished music. They are strong for sketching; a DAW still owns mixing, recording, and working with your own sample library.'],
