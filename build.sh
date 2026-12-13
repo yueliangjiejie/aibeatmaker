@@ -1,5 +1,10 @@
 #!/usr/bin/env bash
-set -euo pipefail
+set -Eeuo pipefail
+# Make the failing step nameable in CI logs: when any step exits non-zero,
+# print the command and line to stderr before the script stops. No step is
+# skipped, retried or weakened — this only guarantees the failing step is
+# visible even when a platform log cuts off before the step's own output.
+trap 'echo "build.sh: FAILED at line $LINENO: $BASH_COMMAND" >&2' ERR
 
 rm -rf dist
 mkdir -p dist
