@@ -574,8 +574,8 @@ const posts = [
   },
   {
     slug: 'hi-hat-rolls-tutorial',
-    title: 'Hi-Hat Rolls: How to Write Them (+ Free Editable Template)',
-    description: 'Hi-hat rolls explained: roll speeds, triplet feels, where they sit in a trap pattern, plus a free template you can edit in the browser beat maker.',
+    title: 'Hi-Hat Rolls: What They Are and How to Make Them',
+    description: 'Hi-hat rolls explained: how fast to go, where they fit in a beat, and how to program them so they push the track forward instead of filling space.',
     eyebrow: 'TRAP DRUM PATTERNS',
     h1Lead: 'How to make hi-hat rolls:',
     h1Em: 'fill the space without the mud',
@@ -613,8 +613,8 @@ const posts = [
   },
   {
     slug: 'what-is-swing-in-music',
-    title: 'What Is Swing in Music? Swing Explained for Beat Makers',
-    description: 'Swing turns straight 16ths into a long-short lilt. Learn what swing does to a drum pattern, how much to use, and how to hear it on a step grid.',
+    title: 'What Is Swing in Music? The Rhythm, Feel & How to Hear It',
+    description: 'Swing in music, explained plainly: what swing rhythm is, how to hear it in a beat, and why a straight grid sounds stiff — try a swung pattern in your browser.',
     eyebrow: 'BEAT MAKER CONCEPTS',
     h1Lead: 'What is swing in music:',
     h1Em: 'a push and pull you can hear, not measure',
@@ -844,7 +844,7 @@ const posts = [
   {
     slug: 'four-on-the-floor-beat',
     title: 'What Is Four on the Floor? The House Beat Explained',
-    description: 'Four on the floor is a kick on every beat. Learn the pattern, where claps and offbeat hats sit in house, and how it anchors the groove.',
+    description: 'The four-on-the-floor definition, plainly: a kick drum on every beat. Learn why it is called that, hear it in disco, house, and pop, and build one on the grid in your browser.',
     eyebrow: 'HOUSE PATTERNS',
     h1Lead: 'What is four on the floor:',
     h1Em: 'a kick on every beat, never anywhere else',
@@ -854,29 +854,39 @@ const posts = [
     crumb: 'Four on the floor beat',
     body: `
       <section>
-        <h2>1. The rule</h2>
-        <p>A kick on every beat — steps 0, 4, 8, and 12 of each 16-step bar — with the swing control parked at zero. The discipline is the point: the kick never syncopates, never plays a fill, never steps out of line. Its steadiness is what lets everything else move.</p>
+        <h2>The four-on-the-floor definition</h2>
+        <p><strong>Four on the floor is a drum pattern with a kick drum on every beat of the bar — one, two, three, four — played straight, with no syncopation.</strong> That sentence is the whole pattern. On a 16-step grid it is kicks on steps 0, 4, 8, and 12 of every bar, with the swing control parked at zero. The discipline is the point: the kick never syncopates, never plays a fill, never steps out of line, and its steadiness is what lets everything else move.</p>
       </section>
       <section>
-        <h2>2. What happens around it</h2>
-        <p>Once the kick is locked, the other lanes earn their space. Hats typically move to the offbeats — steps 2, 6, 10, 14 — so they sit in the kick’s gaps instead of doubling it. Claps land on beats two and four, answering the kick like a second voice. The studio’s House preset follows exactly this map: kicks on every beat, claps on 4 and 12, hats on the offbeats 2, 6, 10, and 14, with the bass on steps 0 and 8.</p>
+        <h2>Why is it called four on the floor?</h2>
+        <p>The name is literal, and it comes from the dance floor, not the drum kit. All four kick hits land on the beat — the "four" — and they keep dancers’ feet on the floor: one even step per beat, no breaks, no gaps in the pulse to jump around. The phrase spread through 1970s disco, when producers tuned entire records to that steady, floor-filling pulse, and it has named the pattern ever since. If the kick skipped a beat, half the room would be mid-air; four on the floor keeps everyone planted.</p>
       </section>
       <section>
-        <h2>3. Why it feels so steady</h2>
-        <p>Steven Pinker called the attraction of a regular beat "boredom on a treadmill" — but in house the tread is the pleasure. Because the kick carries no information besides I-am-here, your body locks on within a bar, and then any tiny variation — a hat dropout, a clap layer, a bass note on the expected offbeat — reads clearly because the grid is so clean.</p>
+        <h2>Four on the floor in three genres</h2>
+        <p><strong>Disco.</strong> The original blueprint, usually around 110–125 BPM: the kick locks every beat while an open hat on the offbeats and strings on top give it the glide. The kick is the metronome the whole band breathes against.</p>
+        <p><strong>House.</strong> Disco’s direct descendant at 120–128 BPM, and where the pattern is at its strictest. The kick is joined by claps on beats two and four and hats on the offbeats — the studio’s House preset follows exactly this map: kicks on every beat, claps on 4 and 12, hats on the offbeats 2, 6, 10, and 14, with the bass on steps 0 and 8.</p>
+        <p><strong>Pop.</strong> When a pop track wants people to move, it borrows the pattern wholesale, often at a milder 100–120 BPM with softer, layered kicks. Four on the floor signals "danceable" in the first second, which is why it turns up everywhere from synth-pop to modern dance-pop crossovers.</p>
       </section>
       <section>
-        <h2>4. Build it on the grid</h2>
-        <p>Start from the House preset at 124 BPM. Confirm the four kicks land on 0, 4, 8, 12, then look at the hats: move any hat that shares a step with a kick onto the offbeat. Add the clap on 4 and 12 with a click. Play it, then drag the hats one step forward and one step back in turn — both versions will teach you more about groove than an hour of knob twiddling.</p>
+        <h2>What four on the floor is not</h2>
+        <p>It is not just "a beat with a kick drum": if the kick syncopates — landing off the beat, as in hip-hop, boom bap, or trap — that is not four on the floor, however steady it feels. It is not a tempo: 124 BPM house is four on the floor, but so is a 100 BPM pop track and a 140 BPM techno record; the pattern defines it, not the speed. And it is not a swing feel — four on the floor is played straight, so a swung four-on-the-floor kick already drifts toward broken beat territory.</p>
       </section>
       <section>
-        <h2>5. Where four-on-the-floor is not</h2>
-        <p>The same kick pattern becomes something else in other genres: in reggaeton the kicks are joined by syncopated snares; in trap the kick goes sparse and the snare goes half-time; in hip-hop the kick syncopates and the whole grid relaxes with swing. Hearing the same four steps mean four different things is the moment rhythm starts to click.</p>
+        <h2>Build one on the grid, with a swing A/B</h2>
+        <p>Open the <a href="/#studio">Beatmaker drum machine</a> and load the <strong>Four on the Floor</strong> template (124 BPM). Confirm the four kicks land on steps 0, 4, 8, and 12 of each bar, then check the lanes around them: claps on 4 and 12, hats on the offbeats 2, 6, 10, and 14. Press Play and listen once all the way through. Now the A/B: with the loop running, drag the swing slider up to around 15 percent and listen, then back to zero. You will hear the whole pattern lean and loosen at 15 and snap back to mechanical at 0 — that tilt is swing, and it is exactly why house keeps the control at zero while hip-hop and lo-fi live on it. For a last lesson, move one hat onto a kick step and play it again: the groove tightens and dies, which teaches the offbeat’s job better than any explanation.</p>
+      </section>
+      <section>
+        <h2>How it relates to half-time and swing</h2>
+        <p>Three concepts, three different treatments of the same grid. Four on the floor puts the kick on every beat and keeps everything straight. <a href="/blog/half-time-drums-explained/">Half-time</a> keeps the tempo but moves the snare to beat three, so the same BPM feels half as fast — trap and drill are built on it. And <a href="/blog/what-is-swing-in-music/">swing</a> changes neither the notes nor the tempo, only the timing of alternating steps, turning a straight grid into a lilt. Hear all three in one sitting: load Four on the Floor and listen straight; raise the swing slider and hear the swing version; then load the Half-Time 808 template and hear how one moved snare rewrites the feel at a much faster BPM.</p>
       </section>`,
-    metaNote: 'Method and sources: the house preset’s step placements (kicks, claps, offbeat hats, bass) are from the shipped browser tool. Descriptions of the genre’s feel are production common knowledge; no claims about specific records are made.',
+    metaNote: 'Method and sources: the house preset’s step placements (kicks, claps, offbeat hats, bass) and the swing slider’s behaviour (0–50 percent, delaying alternating steps) are from the shipped browser tool. Descriptions of the genres’ feel and naming history are production common knowledge; no claims about specific records are made.',
     faq: [
+      ['What is four on the floor in one sentence?', 'A kick drum on every beat of the bar — one, two, three, four — played straight, with no syncopation.'],
+      ['Why is it called four on the floor?', 'Because all four kick hits land on the beat and keep dancers’ feet flat on the floor: one even step per beat, no breaks in the pulse. The name comes from the 1970s disco dance floor, not the drum kit.'],
       ['Does four on the floor mean the kick always sounds the same?', 'The pattern is fixed, the sound is not. Producers layer and EQ different kicks, and vary the tail or velocity around the loop, but the placement — every beat, straight — is what makes it four on the floor.'],
-      ['Can four on the floor have swing?', 'Rarely in house itself. A swung four-on-the-floor is close to broken beat or hip-hop territory. If you want house’s hypnosis, keep swing at zero and let the offbeat hats do the moving.']
+      ['Can four on the floor have swing?', 'Rarely in house itself. A swung four-on-the-floor is close to broken beat or hip-hop territory. If you want house’s hypnosis, keep swing at zero and let the offbeat hats do the moving — the swing guide on this site explains what the slider actually does.'],
+      ['Is four on the floor only house music?', 'No. Disco used it first, pop borrows it constantly, and techno pushes it hardest. House is where the pattern is at its strictest, which is why the two are so associated.'],
+      ['What tempo should four on the floor be at?', 'Anywhere the style needs: disco around 110–125 BPM, house at 120–128, pop often 100–120. The pattern defines four on the floor, not the BPM — try the same grid at two tempos and trust your ears.']
     ]
   },
   {
