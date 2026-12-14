@@ -1064,7 +1064,149 @@ const structuredData = { '@context': 'https://schema.org', '@graph': [
   { '@type': 'WebPage', name: 'Beatmaker Blog — Beat Making Guides and Tutorials', description: 'Guides and tutorials on making beats: trap and 808 walkthroughs, lo-fi drum patterns, tool comparisons, and what AI beat makers can actually do.', url: canonical, inLanguage: 'en', isPartOf: { '@type': 'WebSite', name: 'Beatmaker Studio', url: 'https://aibeatmaker.org/' } },
   { '@type': 'BreadcrumbList', itemListElement: breadcrumbs.map((item, index) => ({ '@type': 'ListItem', position: index + 1, name: item.name, item: item.item })) }
 ] };
-const listing = posts.map(post => `<article class="post-item"><span class="post-eyebrow">${escapeHtml(post.eyebrow)}</span><h2><a href="/blog/${post.slug}/">${escapeHtml(post.title)}</a></h2><p>${escapeHtml(post.description)}</p></article>`).join('\n');
+// Blog index: cards grouped by reader intent (family / technique / style /
+// tools). Each card leads with a hook question unique to that article, so no
+// heading repeats the homepage's tool-section copy. Every group intro and the
+// closing CTA point back to the in-browser beat studio; the index carries no
+// paywall or pricing of its own.
+const cardCopy = {
+  'beat-making-for-parents': {
+    group: 'family',
+    hook: 'Can you and your kid really make a first beat together in ten minutes?',
+    tease: 'Yes — one shared laptop, one free browser tool, and a role split that keeps both of you playing.'
+  },
+  'beat-making-for-grandparents': {
+    group: 'family',
+    hook: 'What is an activity a grandparent and a six-year-old can both enjoy from the same couch?',
+    tease: 'Beat making: the grandkid mashes the pads, the grandparent shapes the grid, and a groove comes out.'
+  },
+  'beat-making-tips-for-new-dads': {
+    group: 'family',
+    hook: 'How do you keep making music when your only free time is a nap shift?',
+    tease: 'Fifteen-minute sessions, one-hand pads, headphones, and a save-everything habit that survives fragmented sleep.'
+  },
+  'beat-making-lesson-plan-for-teachers': {
+    group: 'family',
+    hook: 'Can you run a full 45-minute music lesson tomorrow with one laptop and no sign-ups?',
+    tease: 'A complete elementary plan: steady-beat warm-up, guided grid editing, pair work, and MIDI export to keep the work.'
+  },
+  'how-to-make-beats-online': {
+    group: 'technique',
+    hook: 'How do you go from an empty browser tab to a finished two-bar beat?',
+    tease: 'A five-step first-beat walkthrough — style, tempo, grid edits, then MIDI or WAV export — with no account anywhere in it.'
+  },
+  'what-bpm-should-your-beat-be': {
+    group: 'technique',
+    hook: 'Why does the same pattern feel tired at one tempo and inevitable at another?',
+    tease: 'The tempo ranges per style — hip-hop, trap, drill, house and more — and the by-ear test that beats any chart.'
+  },
+  'make-a-beat-bounce': {
+    group: 'technique',
+    hook: 'Your loop plays perfectly in time — so why does it still not groove?',
+    tease: 'Bounce comes from placement, not plugins: five pattern moves that wake up almost any two-bar loop.'
+  },
+  'what-is-swing-in-music': {
+    group: 'technique',
+    hook: 'What is the swing slider actually moving while the loop plays?',
+    tease: 'Swing explained plainly: how to hear it, how much is musical, and why a straight grid sounds stiff.'
+  },
+  'half-time-drums-explained': {
+    group: 'technique',
+    hook: 'How can a 140 BPM beat feel slower than a 70 BPM one without touching the tempo?',
+    tease: 'Half-time is one move — the snare lands on beat three — and this guide shows exactly what that move does.'
+  },
+  'hi-hat-rolls-tutorial': {
+    group: 'technique',
+    hook: 'Where does a hi-hat roll go so it pushes a beat forward instead of filling space?',
+    tease: 'How fast to roll, which hat to use, and the second-bar placement that makes a roll read as an event.'
+  },
+  'snare-rolls-tutorial': {
+    group: 'technique',
+    hook: 'How do you program a snare roll that builds toward the downbeat instead of dissolving into noise?',
+    tease: 'Classic placements, ghost notes underneath, and the restraint check that keeps a roll a statement.'
+  },
+  '808-slide-tutorial': {
+    group: 'technique',
+    hook: 'The 808 slide is one note gliding into the next — so why can a step grid not draw it?',
+    tease: 'What a slide really is, where to place the 808 so a glide will read, and how to add it after MIDI export.'
+  },
+  '808-patterns-for-beginners': {
+    group: 'technique',
+    hook: 'Before you touch 808 pitch or glide, can three placement drills fix most of your bassline?',
+    tease: 'Follow the kick, call and response, and the held-back hit — rhythm decisions that decide the groove first.'
+  },
+  'how-to-make-a-trap-beat': {
+    group: 'technique',
+    hook: 'What is the smallest skeleton a trap beat actually needs?',
+    tease: 'Half-time snare, sparse kick, 808 shadowing the kick, hats carrying the motion — built step by step in the browser.'
+  },
+  'how-to-make-lofi-drums': {
+    group: 'technique',
+    hook: 'Why do relaxed lo-fi drums come from removing hits rather than adding them?',
+    tease: 'Space, swing, and a soft touch: the four small choices that make a loop feel laid-back.'
+  },
+  'boom-bap-drum-pattern': {
+    group: 'style',
+    hook: 'What made golden-era hip-hop drums swing without ever leaving the grid?',
+    tease: 'A loud straight backbeat, sparse late kicks, and lightly swung hats — the classic head-nod mapped step by step.'
+  },
+  'dembow-rhythm-explained': {
+    group: 'style',
+    hook: 'Which two-bar loop sits under almost every reggaeton hit of the last two decades?',
+    tease: 'The dembow shell in steps: a steady kick, a deliberately syncopated snare, and percussion in the cracks.'
+  },
+  'four-on-the-floor-beat': {
+    group: 'style',
+    hook: 'Why does one kick on every beat power disco, house, and half the pop charts?',
+    tease: 'The four-on-the-floor definition, why the name comes from the dance floor, and a build-it exercise with a swing A/B.'
+  },
+  'afrobeat-percussion-patterns': {
+    group: 'style',
+    hook: 'What if the percussion row is not decoration but the engine of the whole groove?',
+    tease: 'How syncopated accents carry afrobeat, with two templates to mute-and-compare on the grid.'
+  },
+  'best-free-online-beat-makers': {
+    group: 'tools',
+    hook: 'Which free browser beat maker fits your job — and what does each one trade away?',
+    tease: 'An honest roundup of browser DAWs, sample grids, and sketchpads, with our own tool labelled and listed last.'
+  },
+  'ai-beat-makers-what-they-can-do': {
+    group: 'tools',
+    hook: 'What does "AI beat maker" actually mean in 2026 — and which kind can never teach you rhythm?',
+    tease: 'Full-song generators, DAW assists, and preset tools with AI branding — an honest map of what each can and cannot do.'
+  }
+};
+const groupMeta = {
+  family: {
+    heading: 'Making beats with kids, parents & classrooms',
+    intro: `Every session in this group runs in the same <a href="/#studio">free browser beat maker</a> — open it once, and each guide maps straight onto the grid.`
+  },
+  technique: {
+    heading: 'Beat making technique: placement, tempo & feel',
+    intro: `These guides describe edits you can hear in seconds — <a href="/#studio">load the beat studio</a> beside the page and try each move as you read.`
+  },
+  style: {
+    heading: 'Classic patterns by style',
+    intro: `Every style skeleton below ships as a preset in the <a href="/#studio">beat studio</a> — load one, then make the moves the guide walks through.`
+  },
+  tools: {
+    heading: 'Choosing your tools honestly',
+    intro: `However these comparisons shake out, you can test the reasoning yourself in the <a href="/#studio">beat studio on this site</a> — free, in your browser.`
+  }
+};
+const groupOrder = ['family', 'technique', 'style', 'tools'];
+const groupHtml = groupOrder.map(key => {
+  const meta = groupMeta[key];
+  const cards = posts
+    .filter(post => cardCopy[post.slug] && cardCopy[post.slug].group === key)
+    .map(post => {
+      const copy = cardCopy[post.slug];
+      return `<article class="post-item"><h3><a href="/blog/${post.slug}/">${escapeHtml(copy.hook)}</a></h3><p>${escapeHtml(copy.tease)}</p><p class="post-item-link"><a href="/blog/${post.slug}/">${escapeHtml(post.crumb)} →</a></p></article>`;
+    })
+    .join('\n');
+  return `<section class="post-group"><h2>${escapeHtml(meta.heading)}</h2><p class="post-group-intro">${meta.intro}</p>\n${cards}\n</section>`;
+}).join('\n');
+const studioEntry = `<section class="post-cta"><h2>Skip ahead: make a beat right now</h2><p>Every guide on this page describes the same two-bar grid in the <a href="/#studio">beat studio</a>. Load a template, tap a square, hear it instantly — free, no account, no install.</p><a class="generate-button content-cta" href="/#studio">Open the beat studio <span aria-hidden="true">→</span></a></section>`;
 const indexHtml = `<!doctype html>
 <html lang="en">
 <head>
@@ -1111,7 +1253,8 @@ const indexHtml = `<!doctype html>
       <a class="generate-button content-cta" href="/#studio">Open the beat maker <span aria-hidden="true">→</span></a>
     </header>
     <div class="content-body post-list">
-      ${listing}
+      ${groupHtml}
+      ${studioEntry}
     </div>
     <p class="back-link"><a href="/#studio">← Make a beat online</a></p>
   </main>
