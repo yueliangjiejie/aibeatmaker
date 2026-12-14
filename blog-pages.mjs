@@ -224,10 +224,10 @@ const posts = [
   },
   {
     slug: 'beat-making-tips-for-kids',
-    title: 'Beat Making for Kids — A First Beat in 10 Minutes, Free and No Sign-Up',
-    description: 'Beat making for kids: start a free browser beat maker, load a template, play drum sounds with number keys 1–8, and finish a first beat in about ten minutes — no account, no install, nothing to buy.',
+    title: 'Beat Making Tips for Kids — A First Beat in 10 Minutes, Free and No Sign-Up',
+    description: 'Beat making tips for kids: start a free browser beat maker, load a template, play drum sounds with number keys 1–8, and finish a first beat in about ten minutes — no account, no install, nothing to buy.',
     eyebrow: 'FOR KIDS',
-    h1Lead: 'Beat making for kids:',
+    h1Lead: 'Beat making tips for kids:',
     h1Em: 'a first beat in about ten minutes',
     intro: 'Kids do not need an instrument, an app store, or a login to start making beats. A free browser studio loads a ready-made groove, the number keys turn the keyboard into drum pads, and a first beat comes together in about ten minutes — no account, no install, and nothing a kid can accidentally buy.',
     cta: { href: '/#studio', label: 'Open the beat maker' },
