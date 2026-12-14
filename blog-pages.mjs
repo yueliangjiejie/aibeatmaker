@@ -620,7 +620,7 @@ const posts = [
     h1Em: 'a push and pull you can hear, not measure',
     intro: 'Swing is the oldest timing trick in drumming: play two alternating notes slightly uneven and the whole pattern starts to breathe. On a drum machine it is usually a single slider. This page explains what the slider is actually doing, how much to use, and how to hear it on a grid without music theory.',
     cta: { href: '/#studio', label: 'Open the beat maker' },
-    updated: 'November 20, 2026', updatedIso: '2026-11-20',
+    updated: 'December 14, 2026', updatedIso: '2026-12-14',
     crumb: 'What is swing in music',
     body: `
       <section>
@@ -850,7 +850,7 @@ const posts = [
     h1Em: 'a kick on every beat, never anywhere else',
     intro: '"Four on the floor" means a kick drum hit on every beat of a 4/4 bar — beats one, two, three, and four, every bar, nothing syncopated. It powered disco, house inherited it, and pop still reaches for it whenever a song wants people to move. This page defines the pattern, explains the name, maps the genres, and walks you through building it in the free browser drum machine.',
     cta: { href: '/house-beat-maker/', label: 'Open the house beat maker' },
-    updated: 'November 20, 2026', updatedIso: '2026-11-20',
+    updated: 'December 14, 2026', updatedIso: '2026-12-14',
     crumb: 'Four on the floor beat',
     body: `
       <section>
