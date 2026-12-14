@@ -625,7 +625,7 @@ const posts = [
     body: `
       <section>
         <h2>1. Straight versus swung sixteenths</h2>
-        <p>In straight timing, six notes... the two sixteenth notes inside a beat take equal time: one, two, three, four as evenly as the grid allows. Swing stretches the first of each pair and squeezes the second, so the same four notes become a lilt — da-GUM, da-GUM — closer to a triplet feel. Nothing changes except the timing of alternating steps.</p>
+        <p>In straight timing, sixteenths are even: the two sixteenth notes inside a beat take equal time: one, two, three, four as evenly as the grid allows. Swing stretches the first of each pair and squeezes the second, so the same four notes become a lilt — da-GUM, da-GUM — closer to a triplet feel. Nothing changes except the timing of alternating steps.</p>
       </section>
       <section>
         <h2>2. What the swing slider does on the grid</h2>
@@ -981,8 +981,6 @@ const posts = [
 const escapeHtml = value => value.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
 const safeJson = value => JSON.stringify(value).replaceAll('<', '\\u003c');
 const outDir = process.argv[2] ?? 'dist';
-
-posts.forEach(post => { post.updated = 'December 6, 2026'; post.updatedIso = '2026-12-06'; });
 
 const postHtml = post => {
   const canonical = `https://aibeatmaker.org/blog/${post.slug}/`;
