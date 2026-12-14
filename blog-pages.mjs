@@ -236,7 +236,7 @@ const posts = [
     body: `
       <section>
         <h2>The quick answer: how to make a beat for free</h2>
-        <p>Every step in this guide runs in a free online beat maker, so the short version is this: open the <a href="/#studio">browser studio</a>, pick a style, set a tempo (92 BPM is a safe start), generate a two-bar pattern, click or drag steps until the groove feels right, and export MIDI or WAV. No account, no download, no trial — the browser tab is the studio. What free does not buy you: full songs, melodies, or your own samples. Export the pattern to a DAW when the sketch outgrows two bars.</p>
+        <p>Every step in this guide runs in a free online beat maker, so the short version is this: open the <a href="/#studio">browser studio</a>, pick a style, set a tempo (92 BPM is a safe start), generate a two-bar pattern, click or drag steps until the groove feels right, and export MIDI or WAV. No account, no download, no trial — the browser tab is the studio. Prefer to jump straight in? The <a href="/free-beat-maker/">free beat maker</a> page opens the tool with a template loaded and spells out exactly what the free tier includes. What free does not buy you: full songs, melodies, or your own samples. Export the pattern to a DAW when the sketch outgrows two bars.</p>
         <p>Two beginner guides live on this site, by design. This one is the full walkthrough: every control explained once, in order, for a first session of roughly ten minutes. <a href="/how-to-make-a-beat/">How to make a beat</a> is the short method — the same journey compressed into three moves: pick a style, edit the grid, take the file with you. Read this page the first time; keep the three-step one for every session after.</p>
       </section>
       <section>
