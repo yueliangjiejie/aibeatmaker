@@ -160,6 +160,27 @@ const pages = [
     updated: 'December 6, 2026', updatedIso: '2026-12-06'
   },
   {
+    slug: 'free-beat-maker', style: 'hiphop', crumb: 'Free beat maker', name: 'free beat',
+    h1Suffix: 'free in your browser, no sign-up', ctaLabel: 'Open the free beat maker', ctaHref: '/#studio',
+    eyebrow: 'FREE · NO ACCOUNT · NO INSTALL',
+    title: 'Free Beat Maker — Make Beats Online Free, No Sign-Up',
+    description: 'A free beat maker that runs in your browser: pick a template, tap the grid, shape the sounds, play, then export MIDI or 16-bit WAV. No account, no install.',
+    lead: 'This free beat maker opens straight into a playable two-bar grid: pick one of fifteen rhythm templates, tap squares to change the beat, swap sounds, press play, and export MIDI or a 16-bit WAV — all free, with no sign-up. Save up to 30 beats right in this browser.',
+    sections: [
+      ['Start free, right on this page', 'There is nothing to install and no account to create: the tool runs entirely in your browser. Press <a href="/#studio">Open the free beat maker</a> and a starter pattern is already on the grid — press Play and hear it before changing a single step. Free means the full editing toolkit: fifteen named templates, all eight synthesized voices, tempo, swing, accents, undo, and per-track mixing.'],
+      ['Pick a template, tap the grid', 'Choose a starter such as Pocket Drifter (88 BPM) or Four on the Floor (124 BPM) from the template library, then click or tap cells on the 32-step grid to turn hits on or off. Shift-click accents a hit so it plays louder. If you have never used a step sequencer before, the <a href="/blog/how-to-make-beats-online/">how to make beats online walkthrough</a> explains every control in order, and the <a href="/how-to-make-a-beat/">three-step beat guide</a> condenses it into the repeat routine.'],
+      ['Shape the sound, then play', 'Every row has its own sound menu and volume fader, so you can thin the hats, deepen the kick, or mute a row while you listen. Drag the tempo between 60 and 160 BPM and add swing to loosen the timing. Undo keeps every edit reversible, so experimenting costs nothing.'],
+      ['Export MIDI and 16-bit WAV for free', 'When the loop feels right, download the browser-synthesized sound as a 16-bit WAV or export the note pattern as MIDI with one track per instrument, ready for any DAW. The free version also keeps up to 30 saved beats in this browser, so a sketch can continue tomorrow.'],
+      ['What Pro adds — and what stays free', 'The optional Pro upgrade is a one-time $19 purchase: extra sound kits, 24-bit WAV export, and removal of the 30-beat save cap. Nothing on this page blocks you while you work — the free tier never expires, and a higher WAV bit depth is a file-format option, not a quality upgrade to the sounds. Details are on the <a href="/pricing/">pricing page</a>, and whatever you make stays yours to use under the <a href="/license/">beat license</a>.']
+    ], tip: 'Press Play first, then change exactly one step and listen again. Comparing before and after is the fastest way to hear what each row contributes.',
+    faq: [
+      ['Do I need an account to use this free beat maker?', 'No. It runs in your browser with no sign-up and no install, and saved beats stay on your own device in this browser.'],
+      ['Can I use the beats I make commercially?', 'Yes. Patterns you program are your creative work, free to use in personal and commercial projects with no credit required; the licenses page spells out the details, including the optional Pro kits.'],
+      ['Does it work on a phone?', 'Yes. On phones the editor shows touch-sized step pages with arrow buttons to reach all 32 steps, and instrument groups on shorter screens. Playback needs a browser with Web Audio support.']
+    ],
+    updated: 'December 8, 2026', updatedIso: '2026-12-08'
+  },
+  {
     slug: 'drum-patterns', style: 'hiphop', crumb: 'Drum patterns', name: 'drum patterns',
     h1Suffix: 'free library, load and play', ctaLabel: 'Open the pattern library', ctaHref: '/#beat-templates',
     eyebrow: 'PATTERN LIBRARY · 15 STARTERS',
