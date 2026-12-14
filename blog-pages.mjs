@@ -1054,7 +1054,62 @@ const structuredData = { '@context': 'https://schema.org', '@graph': [
   { '@type': 'WebPage', name: 'Beatmaker Blog — Beat Making Guides and Tutorials', description: 'Guides and tutorials on making beats: trap and 808 walkthroughs, lo-fi drum patterns, tool comparisons, and what AI beat makers can actually do.', url: canonical, inLanguage: 'en', isPartOf: { '@type': 'WebSite', name: 'Beatmaker Studio', url: 'https://aibeatmaker.org/' } },
   { '@type': 'BreadcrumbList', itemListElement: breadcrumbs.map((item, index) => ({ '@type': 'ListItem', position: index + 1, name: item.name, item: item.item })) }
 ] };
-const listing = posts.map(post => `<article class="post-item"><span class="post-eyebrow">${escapeHtml(post.eyebrow)}</span><h2><a href="/blog/${post.slug}/">${escapeHtml(post.title)}</a></h2><p>${escapeHtml(post.description)}</p></article>`).join('\n');
+// Reader-grouped blog index. Each card blurb is a single selling point written
+// fresh for this page — deliberately NOT the article meta description, which is
+// where the old cards duplicated copy shown elsewhere on the homepage.
+const cardGroups = [
+  {
+    heading: 'Beat making guides for families',
+    intro: 'Every session below runs on the free browser beat maker — no account, no install — so open the <a href="/#studio">family beat maker</a> and follow along as you read.',
+    cards: [
+      ['beat-making-for-parents', 'The ten-minute parent-and-kid session, role by role — including why the number keys 1–8 make the perfect first instrument for a six-year-old.'],
+      ['beat-making-for-grandparents', 'Built for grandparent-grandkid visits: an activity that works over a video call, survives button-mashing, and turns into a weekly tradition.'],
+      ['beat-making-tips-for-new-dads', 'Sessions sized for fragmented sleep: one-hand pads, headphone-only mixing, and the save-every-session habit that keeps 2 AM work alive.'],
+      ['beat-making-lesson-plan-for-teachers', 'A complete 45-minute classroom period, minute by minute, with no student accounts and nothing for school IT to approve.']
+    ]
+  },
+  {
+    heading: 'Beat making tutorials: skills & techniques',
+    intro: 'Each of these beat making tutorials drills one skill on the same two-bar grid — keep the <a href="/online-drum-machine/">online drum machine</a> open and try every move while the loop plays.',
+    cards: [
+      ['how-to-make-beats-online', 'The full first-beat walkthrough: every control explained once, in order, so your second session takes five minutes instead of ten.'],
+      ['what-bpm-should-your-beat-be', 'Tempo ranges for seven genres plus the half-time illusion — and the one-minute ear test that beats any BPM chart.'],
+      ['what-is-swing-in-music', 'What the swing slider actually delays, a percentage ladder from subtle nudge to deliberately drunk, and the two-second A/B that teaches the concept.'],
+      ['half-time-drums-explained', 'The one-move rule behind trap and drill\u2019s relaxed feel: same tempo, same kicks, snare relocated to beat three.'],
+      ['make-a-beat-bounce', 'Five placement moves that wake up a flat loop without adding a single new sound — spacing, offbeat hats, one early kick, rest, accents.'],
+      ['808-patterns-for-beginners', 'Three drillable 808 placements — follow the kick, call and response, the held-back hit — before pitch ever enters the picture.'],
+      ['808-slide-tutorial', 'Why a step grid cannot draw a pitch glide, and the exact post-export DAW workflow that adds the slide to the rhythm you placed here.'],
+      ['hi-hat-rolls-tutorial', 'Where a roll belongs (hint: the end of bar two), why closed hats must carry it, and the accent that keeps it from becoming a wall of hats.'],
+      ['snare-rolls-tutorial', 'Rolls and ghost notes as one move: which backbeat steps to borrow, how to duck the in-between hits, and how to land on the loop point.']
+    ]
+  },
+  {
+    heading: 'Beat making guides by style',
+    intro: 'Six genre skeletons, mapped step by step. Load the matching style preset in the <a href="/beat-generator/">beat generator</a>, press play, and reshape the pattern until it sounds like yours.',
+    cards: [
+      ['how-to-make-a-trap-beat', 'Build the trap skeleton — half-time snare, sparse kick, 808 shadow — in six steps starting from a 140 BPM preset.'],
+      ['how-to-make-lofi-drums', 'Lo-fi is subtraction: thin the kick, quiet the snare, swing the hats, and change exactly one thing in the second bar.'],
+      ['boom-bap-drum-pattern', 'The golden-era formula — sacred backbeat, three personality kicks, 18 percent swing — mapped onto the grid hit by hit.'],
+      ['dembow-rhythm-explained', 'The reggaeton shell in steps: why the snare pushes on 3, 6, 11, and 14, and why that syncopated pocket is untouchable.'],
+      ['four-on-the-floor-beat', 'House\u2019s most disciplined pattern — kick on every beat, hats in the cracks — and why that steadiness is the pleasure.'],
+      ['afrobeat-percussion-patterns', 'The percussion lane is the engine: syncopated placement that never asks for the kick\u2019s space twice.']
+    ]
+  },
+  {
+    heading: 'Tools & honest comparisons',
+    intro: 'Before you compare tools, spend ten minutes with the <a href="/#studio">free browser studio</a> so you know what \u201cenough\u201d looks like — then read these roundups with a benchmark in hand.',
+    cards: [
+      ['best-free-online-beat-makers', 'A roundup that names its own tool last and labels it — which browser beat maker fits which job, from full DAWs to one-tab drum machines.'],
+      ['ai-beat-makers-what-they-can-do', 'The three things \u201cAI beat maker\u201d actually means in 2026, what generators genuinely do well, and the output-rights questions to check first.']
+    ]
+  }
+];
+const listing = cardGroups.map(group => `
+  <section class="post-group">
+    <h2>${escapeHtml(group.heading)}</h2>
+    <p class="group-intro">${group.intro}</p>
+    ${group.cards.map(([slug, blurb]) => { const post = posts.find(p => p.slug === slug); return `<article class="post-item"><span class="post-eyebrow">${escapeHtml(post.eyebrow)}</span><h3><a href="/blog/${post.slug}/">${escapeHtml(post.title)}</a></h3><p>${escapeHtml(blurb)}</p></article>`; }).join('\n')}
+  </section>`).join('\n');
 const indexHtml = `<!doctype html>
 <html lang="en">
 <head>
