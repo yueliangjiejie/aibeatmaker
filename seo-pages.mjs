@@ -180,14 +180,14 @@ const pages = [
             <tr><td>Boom bap</td><td>Head-nod backbeat with swung hats</td><td>84–94</td><td><a href="/?style=hiphop#studio">Hip-hop preset</a></td></tr>
             <tr><td>Trap</td><td>Half-time snare, fast rolling hats</td><td>130–150</td><td><a href="/?style=trap#studio">Trap preset</a></td></tr>
             <tr><td>Drill</td><td>Off-kilter kick, one late snare</td><td>138–145</td><td><a href="/?style=drill#studio">Drill preset</a></td></tr>
-            <tr><td>Half-time</td><td>One snare per bar, wide-open space</td><td>70–150</td><td><a href="/#beat-templates">Half-Time 808 template</a></td></tr>
+            <tr><td>Half-time</td><td>One snare per bar, wide-open space</td><td>70–150</td><td><a href="/#studio">Half-Time 808 template</a></td></tr>
             <tr><td>Lo-fi</td><td>Relaxed, swung, deliberately sparse</td><td>70–90</td><td><a href="/?style=lofi#studio">Lo-fi preset</a></td></tr>
             <tr><td>Four-on-the-floor</td><td>Steady kick on every quarter note</td><td>120–128</td><td><a href="/?style=house#studio">House preset</a></td></tr>
             <tr><td>Dembow</td><td>Syncopated reggaeton snare shell</td><td>88–100</td><td><a href="/?style=reggaeton#studio">Reggaeton preset</a></td></tr>
             <tr><td>Afrobeat</td><td>Offbeat kick and percussion accents</td><td>95–115</td><td><a href="/?style=afro#studio">Afrobeat preset</a></td></tr>
           </tbody>
         </table>
-        <p>Beyond these eight, the <a href="/#beat-templates">template library</a> adds fifteen named starters — variants like Minimal Bounce, Late Club and Cross Rhythm, each loadable in one click.</p>
+        <p>Beyond these eight, the <a href="/#studio">template library</a> adds fifteen named starters — variants like Minimal Bounce, Late Club and Cross Rhythm, each loadable in one click.</p>
       </section>
       <section>
         <h2>The two-bar grid for each pattern</h2>
@@ -211,7 +211,7 @@ Hats  X.X.X.X.X.X.X.X. | X.X.X.X.X.X..XX.</pre>
         <pre>Kick  X.....X...X..... | X.....X...X.....
 Snare ............X... | ............X...
 Hats  X...X...X...X... | X...X...X...X...</pre>
-        <p><a href="/#beat-templates">Load the Half-Time 808 template →</a> — <a href="/blog/half-time-drums-explained/">half-time explained</a> breaks down why one snare per bar feels slower.</p>
+        <p><a href="/#studio">Load the Half-Time 808 template →</a> — <a href="/blog/half-time-drums-explained/">half-time explained</a> breaks down why one snare per bar feels slower.</p>
         <h3>Lo-fi · 76 BPM</h3>
         <pre>Kick  X.........X..... | X.........X..X..
 Snare ....X.......X... | ....X.......X...
