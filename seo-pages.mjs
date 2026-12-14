@@ -161,40 +161,104 @@ const pages = [
   },
   {
     slug: 'drum-patterns', style: 'hiphop', crumb: 'Drum patterns', name: 'drum patterns',
-    h1Suffix: 'free library, load and play', ctaLabel: 'Open the pattern library', ctaHref: '/#beat-templates',
-    eyebrow: 'PATTERN LIBRARY · 15 STARTERS',
-    title: 'Drum Patterns — Free Library, Load and Play',
-    description: 'Fifteen free two-bar drum patterns to load and play: hip-hop, trap, drill, lo-fi, house, reggaeton and afrobeat starters, each editable on the 32-step grid.',
-    lead: 'A library of two-bar drum patterns for the free online beat maker: fifteen named starters across seven styles, every one editable on the grid, with breakdowns for the ones worth studying.',
+    h1Suffix: 'beat patterns you can load and play', ctaLabel: 'Open the drum machine', ctaHref: '/#studio',
+    eyebrow: 'BEAT PATTERNS · 8 PLAYABLE STARTERS',
+    title: 'Beat Patterns — 8 Common Drum Patterns, Free and Playable',
+    description: 'Eight common beat patterns with two-bar grid examples: boom bap, trap, drill, half-time, lo-fi, four-on-the-floor, dembow and afrobeat. Load each into the free browser drum machine, edit it, and export MIDI or WAV.',
+    lead: 'A beat pattern is the repeating drum figure a track is built on. This page gives you the one-line definition, a quick table of eight patterns every producer should recognize, a two-bar grid example for each that loads into the browser drum machine, and how to choose between them.',
     customBody: `
       <section>
-        <h2>Load a pattern by style</h2>
-        <p>Every starter below is a two-bar pattern on the 32-step grid. Open the template library, press <strong>Load &amp; play</strong>, and the pattern lands on the grid ready to edit.</p>
-        <ul>
-          <li><strong>Hip-hop:</strong> <a href="/#beat-templates">Pocket Drifter</a> (88 BPM) · <a href="/#beat-templates">Dusty Backbeat</a> (82 BPM) · <a href="/#beat-templates">Late Night Loop</a> (94 BPM) — study it in the <a href="/blog/boom-bap-drum-pattern/">boom bap breakdown</a></li>
-          <li><strong>Trap:</strong> <a href="/#beat-templates">Half-Time 808</a> (140 BPM) · <a href="/#beat-templates">Minimal Bounce</a> (132 BPM) · <a href="/#beat-templates">Hat Roll Study</a> (148 BPM) — pattern guides: <a href="/blog/hi-hat-rolls-tutorial/">hat rolls</a> · <a href="/blog/snare-rolls-tutorial/">snare rolls</a> · <a href="/blog/half-time-drums-explained/">half-time</a></li>
-          <li><strong>Drill:</strong> the <a href="/?style=drill#studio">Drill style preset</a> (142 BPM) carries the off-kilter drill shell</li>
-          <li><strong>Lo-fi:</strong> <a href="/#beat-templates">Rain Window</a> (76 BPM) · <a href="/#beat-templates">Tape Loop</a> (84 BPM) · <a href="/#beat-templates">Soft Crate</a> (90 BPM)</li>
-          <li><strong>House:</strong> <a href="/#beat-templates">Four on the Floor</a> (124 BPM) · <a href="/#beat-templates">Deep Pulse</a> (120 BPM) · <a href="/#beat-templates">Late Club</a> (128 BPM) — study it in <a href="/blog/four-on-the-floor-beat/">four-on-the-floor explained</a></li>
-          <li><strong>Reggaeton:</strong> the <a href="/?style=reggaeton#studio">Reggaeton preset</a> (96 BPM) loads the dembow shell — study it in the <a href="/blog/dembow-rhythm-explained/">dembow breakdown</a></li>
-          <li><strong>Afrobeat:</strong> <a href="/#beat-templates">Cross Rhythm</a> (102 BPM) · <a href="/#beat-templates">Open Pocket</a> (108 BPM) · <a href="/#beat-templates">Soft Bounce</a> (96 BPM) — study them in the <a href="/blog/afrobeat-percussion-patterns/">percussion patterns guide</a></li>
-          <li><strong>808 practice:</strong> <a href="/blog/808-patterns-for-beginners/">three 808 placements to drill</a> · <a href="/blog/808-slide-tutorial/">adding slides in your DAW</a></li>
-        </ul>
+        <h2>What is a beat pattern?</h2>
+        <p><strong>A beat pattern is the repeating drum figure a track is built on: which instrument hits which step of the grid, looped over one or two bars.</strong> Move a few hits and the same eight sounds turn boom bap into drill, or house into dembow. Every pattern on this page is a two-bar loop you can load into the <a href="/#studio">browser drum machine</a>, edit step by step, and export as MIDI or WAV.</p>
       </section>
       <section>
-        <h2>Wake up any pattern</h2>
-        <p>A loaded template is a starting point, not a finished loop. The moves that change the most with the least editing: shift two or three closed-hat hits onto the offbeats, move one kick a step early, accent the hits a real drummer would lean into, and make the second bar answer the first instead of repeating it. The <a href="/blog/make-a-beat-bounce/">bounce guide</a> walks through each move.</p>
+        <h2>8 common beat patterns at a glance</h2>
+        <p>These eight patterns cover most of what you will hear in modern production. Pick one, load its preset, and the two-bar figure lands on the 32-step grid ready to play.</p>
+        <table>
+          <thead><tr><th>Beat pattern</th><th>Feel</th><th>Typical BPM</th><th>Load it</th></tr></thead>
+          <tbody>
+            <tr><td>Boom bap</td><td>Head-nod backbeat with swung hats</td><td>84–94</td><td><a href="/?style=hiphop#studio">Hip-hop preset</a></td></tr>
+            <tr><td>Trap</td><td>Half-time snare, fast rolling hats</td><td>130–150</td><td><a href="/?style=trap#studio">Trap preset</a></td></tr>
+            <tr><td>Drill</td><td>Off-kilter kick, one late snare</td><td>138–145</td><td><a href="/?style=drill#studio">Drill preset</a></td></tr>
+            <tr><td>Half-time</td><td>One snare per bar, wide-open space</td><td>70–150</td><td><a href="/#beat-templates">Half-Time 808 template</a></td></tr>
+            <tr><td>Lo-fi</td><td>Relaxed, swung, deliberately sparse</td><td>70–90</td><td><a href="/?style=lofi#studio">Lo-fi preset</a></td></tr>
+            <tr><td>Four-on-the-floor</td><td>Steady kick on every quarter note</td><td>120–128</td><td><a href="/?style=house#studio">House preset</a></td></tr>
+            <tr><td>Dembow</td><td>Syncopated reggaeton snare shell</td><td>88–100</td><td><a href="/?style=reggaeton#studio">Reggaeton preset</a></td></tr>
+            <tr><td>Afrobeat</td><td>Offbeat kick and percussion accents</td><td>95–115</td><td><a href="/?style=afro#studio">Afrobeat preset</a></td></tr>
+          </tbody>
+        </table>
+        <p>Beyond these eight, the <a href="/#beat-templates">template library</a> adds fifteen named starters — variants like Minimal Bounce, Late Club and Cross Rhythm, each loadable in one click.</p>
+      </section>
+      <section>
+        <h2>The two-bar grid for each pattern</h2>
+        <p>Each example shows one bar of sixteen steps (X = hit, . = rest). The second bar repeats the first with one small move — that single change is what keeps a loop alive. Load a preset and the same figure appears on the grid of the <a href="/#studio">drum machine</a>: press Play to hear it, then edit, save, or export MIDI/WAV.</p>
+        <h3>Boom bap · 88 BPM</h3>
+        <pre>Kick  X......X.X...... | X.....XX.X......
+Snare ....X.......X... | ....X.......X...
+Hats  X.X.X.X.X.X.X.X. | X.X.X.X.X.X.X.X.</pre>
+        <p><a href="/?style=hiphop#studio">Load the Hip-hop preset (88 BPM) →</a> — or study it in the <a href="/blog/boom-bap-drum-pattern/">boom bap breakdown</a>.</p>
+        <h3>Trap · 140 BPM</h3>
+        <pre>Kick  X.....X...X..... | X.....X...X...X.
+Snare ........X....... | ........X.......
+Hats  X.XX.X.X.XX.X.X. | X.XX.X.X.XXX.X.X</pre>
+        <p><a href="/?style=trap#studio">Load the Trap preset (140 BPM) →</a> — pattern guides: <a href="/blog/hi-hat-rolls-tutorial/">hat rolls</a> · <a href="/blog/snare-rolls-tutorial/">snare rolls</a>.</p>
+        <h3>Drill · 142 BPM</h3>
+        <pre>Kick  X......X.X...... | X......X.X...X..
+Snare ........X....... | ........X.......
+Hats  X.X.X.X.X.X.X.X. | X.X.X.X.X.X..XX.</pre>
+        <p><a href="/?style=drill#studio">Load the Drill style →</a> for the off-kilter drill shell at 142 BPM.</p>
+        <h3>Half-time · 140 BPM</h3>
+        <pre>Kick  X.....X...X..... | X.....X...X.....
+Snare ............X... | ............X...
+Hats  X...X...X...X... | X...X...X...X...</pre>
+        <p><a href="/#beat-templates">Load the Half-Time 808 template →</a> — <a href="/blog/half-time-drums-explained/">half-time explained</a> breaks down why one snare per bar feels slower.</p>
+        <h3>Lo-fi · 76 BPM</h3>
+        <pre>Kick  X.........X..... | X.........X..X..
+Snare ....X.......X... | ....X.......X...
+Hats  X...X...X...X... | X...X...X...X...</pre>
+        <p><a href="/?style=lofi#studio">Load the Lo-fi preset (76 BPM) →</a></p>
+        <h3>Four-on-the-floor · 124 BPM</h3>
+        <pre>Kick  X...X...X...X... | X...X...X...X...
+Clap  ....X.......X... | ....X.......X...
+Hats  ..X...X...X...X. | ..X...X...X...X.</pre>
+        <p><a href="/?style=house#studio">Load the House preset (124 BPM) →</a> — or read <a href="/blog/four-on-the-floor-beat/">four-on-the-floor explained</a>.</p>
+        <h3>Dembow · 96 BPM</h3>
+        <pre>Kick  X...X...X...X... | X...X...X...X...
+Snare ...X..X...X..X.. | ...X..X...X..X..
+Hats  ..X...X...X...X. | ..X...X...X...X.</pre>
+        <p><a href="/?style=reggaeton#studio">Load the Reggaeton preset →</a> for the dembow shell — studied in the <a href="/blog/dembow-rhythm-explained/">dembow breakdown</a>.</p>
+        <h3>Afrobeat · 102 BPM</h3>
+        <pre>Kick  X....X..X..X.... | X....X..X..X..X.
+Snare ....X.......X... | ....X.......X...
+Perc  ...X...X...X...X | ...X...X...X...X</pre>
+        <p><a href="/?style=afro#studio">Load the Afrobeat preset (102 BPM) →</a> — more in the <a href="/blog/afrobeat-percussion-patterns/">percussion patterns guide</a>.</p>
+      </section>
+      <section>
+        <h2>How to choose between beat patterns</h2>
+        <p>Three judgments that matter more than genre loyalty:</p>
+        <ol>
+          <li><strong>Match the pattern to your tempo, not the genre's stereotype.</strong> If the idea you are producing already sits at 85 BPM, start from boom bap or lo-fi, not from a trap pattern built for 140. Every preset stays editable: the grid accepts any tempo from 60 to 160 BPM, so you can load a pattern and slow it down by ear.</li>
+          <li><strong>Listen to what the snare is doing.</strong> A steady backbeat on beats two and four (boom bap, lo-fi, four-on-the-floor) reads as drive and forward motion; one late snare per bar (trap, drill, half-time) reads as tension and space. Pick the one your song's mood calls for before touching any other row.</li>
+          <li><strong>Leave the room your other layers need.</strong> Four-on-the-floor and dembow place a hit on almost every beat, so they suit sparse arrangements with a clear vocal or riff; half-time and lo-fi leave gaps that dense melodic content can fill. If the pattern fights your hook, choose a sparser pattern instead of muting your hook.</li>
+        </ol>
+      </section>
+      <section>
+        <h2>From pattern to full beat</h2>
+        <p>A loaded pattern is the skeleton, not the song. The short path from pattern to beat: make the second bar answer the first with one moved hit, follow two or three kick hits with the 808 bass row, add a touch of swing to loosen the timing, and play the loop until the edits disappear into the groove. When it feels right, save a copy in this browser or export it — MIDI keeps the notes for your DAW, WAV keeps the browser sound. The <a href="/blog/make-a-beat-bounce/">bounce guide</a> and the <a href="/how-to-make-a-beat/">three-step method</a> walk through the rest.</p>
       </section>
       <section class="guide-note">
         <h2>Original, synthesized, editable</h2>
-        <p>These patterns are original arrangements played with browser-synthesized voices — no sample packs, no licensing chains. Whatever you program with them is yours to use; the licenses page spells out the details. Loading a template only places hits on the grid, so nothing about it is locked.</p>
+        <p>These patterns are original arrangements played with browser-synthesized voices — no sample packs, no licensing chains. Whatever you program with them is yours to use; the licenses page spells out the details. Loading a preset only places hits on the grid, so nothing about it is locked.</p>
       </section>`,
     faq: [
-      ['Are these drum patterns royalty-free?', 'Yes. The patterns are original arrangements played with synthesized sounds — no sample recordings behind them. Whatever you program with them is yours to use, including commercial work.'],
-      ['Do the patterns work on a phone?', 'Yes. On phones, use the arrow buttons to reach all 32 steps. Every template remains editable. On shorter screens, switch between Drums and Perc + 808; rotate your phone for a wider editing view.'],
-      ['Can I edit a pattern after loading it?', 'Every step of it. Loading a template only places hits on the grid; from that moment it behaves exactly like a pattern you built from scratch.']
+      ['Are these beat patterns royalty-free?', 'Yes. The patterns are original arrangements played with synthesized sounds — no sample recordings behind them. Whatever you program with them is yours to use, including commercial work.'],
+      ['Do the patterns work on a phone?', 'Yes. On phones, use the arrow buttons to reach all 32 steps. Every preset remains editable. On shorter screens, switch between Drums and Perc + 808; rotate your phone for a wider editing view.'],
+      ['Can I edit a pattern after loading it?', 'Every step of it. Loading a preset only places hits on the grid; from that moment it behaves exactly like a pattern you built from scratch.'],
+      ['What is the most common beat pattern?', 'Two dominate: the backbeat — kick on one, snare on beats two and four — which anchors most hip-hop, pop and lo-fi; and four-on-the-floor — kick on every quarter note — which drives most dance music. Both are one click away as presets on this page.'],
+      ['How long is a beat pattern?', 'Two bars is the working standard — 32 steps on this site\u2019s grid, sixteen per bar. That is long enough for a second-bar variation to answer the first, and short enough to loop without losing the listener.'],
+      ['Can I export a pattern I load here?', 'Yes. Once a preset lands on the drum machine grid you can download the note pattern as MIDI (one track per instrument, ready for your DAW) or the browser-synthesized audio as WAV.']
     ],
-    updated: 'November 29, 2026', updatedIso: '2026-11-29'
+    updated: 'December 14, 2026', updatedIso: '2026-12-14'
   },
   {
     slug: 'beat-making-tips-for-kids', style: 'hiphop', crumb: 'Beat making tips for kids', name: 'kids',
@@ -367,8 +431,8 @@ for (const page of pages) {
   const h1Suffix = page.h1Suffix ?? 'start with a pattern';
   const ctaHref = page.ctaHref ?? `/?style=${encodeURIComponent(page.style)}#studio`;
   const ctaLabel = page.ctaLabel ?? `Open the ${page.name} preset`;
-  const pageUpdated = !['license', 'updates'].includes(page.slug) ? 'December 6, 2026' : page.updated ?? updated;
-  const pageUpdatedIso = !['license', 'updates'].includes(page.slug) ? '2026-12-06' : page.updatedIso ?? updatedIso;
+  const pageUpdated = !['license', 'updates', 'drum-patterns'].includes(page.slug) ? 'December 6, 2026' : page.updated ?? updated;
+  const pageUpdatedIso = !['license', 'updates', 'drum-patterns'].includes(page.slug) ? '2026-12-06' : page.updatedIso ?? updatedIso;
   // Section bodies are author-controlled prose: escape everything, then restore
   // the whitelisted inline markup (links, bold, italic) the copy relies on.
   const richBody = value => escapeHtml(value)
