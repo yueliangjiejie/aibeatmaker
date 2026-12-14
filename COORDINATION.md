@@ -886,3 +886,28 @@ Owner approved sending the GEO-audit outreach ("现在就发啊 你能发吗？"
   one owner commit + one deploy make it live, matching the page's own
   "features land when live" promise (the entries describe releases that
   are already in production — version `da789e92`).
+
+## Ownership transfer record — ShipSite free beat maker page — 2026-12-08
+
+- Strategy ID: `strat-2026-12-08-0165888b`. Scope limited to: the new
+  tool-variant landing page `/free-beat-maker/` (role `tool_variant`,
+  keyword "free beat maker"), the inner links pointing to and from it
+  (homepage or related guide posts) and its `sitemap.xml` registration.
+  Suggested path `/free-beat-maker/`, sibling of `/how-to-make-a-beat/`;
+  any route-convention adjustment will be explained in the PR
+  description, not silently expanded.
+- Explicitly out of scope: payments, pricing, entitlements, checkout,
+  secrets, D1, CI and any sitewide replan. The existing live checkout,
+  $19 anchor, WSL7DAP6 coupon and Pro entitlement copy stay untouched.
+- Uniqueness confirmed before starting: `/blog/how-to-make-beats-online/`,
+  `/blog/how-to-make-a-beat/` and `/how-to-make-a-beat/` are guide
+  articles; this page is a distinct tool-variant landing page serving a
+  keyword none of them targets.
+- Writer: ShipSite editing line. Release owner: the owner per the
+  standing terminal commit/push flow; ShipSite deploys after the push
+  lands and records the Worker version here. Base SHA: `8bc82ae`
+  (= origin/main at start; this record made before any source edit).
+- No overlap with other active writers: the mobile closeout and
+  guide-title scopes are handed back/complete; this file records the
+  non-overlap claim and other writers should not edit the same paths
+  until handback.
