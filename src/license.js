@@ -3,6 +3,11 @@ import { matchSubscriptionEvent, handleSubscriptionEvent, verifySubscriptionPayl
 // Waffo's signed order/refund contract: official waffo-com/waffo-pancake-sdk-go,
 // types.go WebhookEventData. Product IDs are not guaranteed in the envelope:
 // match the configured store plus merchant-owned product metadata/name.
+
+// Itemized paid entitlements returned with every valid receipt key so the
+// browser unlocks per item. Keep the ids aligned with PLAN_ENTITLEMENTS.paid
+// in src/subscription.js and PRO_ENTITLEMENTS in app.js.
+const PRO_ENTITLEMENTS = ['pro-kits', 'unlimited-local-saves', 'export-wav-24bit', 'commercial-license'];
 const encoder = new TextEncoder();
 const hex = bytes => [...new Uint8Array(bytes)].map(byte => byte.toString(16).padStart(2, '0')).join('');
 const json = (body, status = 200) => new Response(JSON.stringify(body), { status, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' } });
@@ -68,7 +73,7 @@ export async function handleLicenseVerify(request, env) {
       const state = record ? 'revoked' : 'unknown';
       return json({ valid: false, state, error: 'This license is no longer active.' }, 401);
     }
-    return json({ valid: true, product: payload.product, keyId: payload.keyId, issued: payload.iat, plan: 'pro', kind: 'lifetime', state: record.state ?? 'active' });
+    return json({ valid: true, product: payload.product, keyId: payload.keyId, issued: payload.iat, plan: 'pro', kind: 'lifetime', state: record.state ?? 'active', entitlements: PRO_ENTITLEMENTS });
   } catch {
     console.error('license-verification-storage-failed');
     return json({ valid: false, error: 'License service is temporarily unavailable. Please retry.' }, 503);
