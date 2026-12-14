@@ -973,7 +973,20 @@ const escapeHtml = value => value.replaceAll('&', '&amp;').replaceAll('<', '&lt;
 const safeJson = value => JSON.stringify(value).replaceAll('<', '\\u003c');
 const outDir = process.argv[2] ?? 'dist';
 
-posts.forEach(post => { post.updated = 'December 6, 2026'; post.updatedIso = '2026-12-06'; });
+// Keep every post's visible "Updated" line and JSON-LD dateModified in step
+// with its sitemap lastmod: the posts last touched later carry their own
+// dates; every other post was last touched on December 6.
+const dateOverrides = {
+  'beat-making-lesson-plan-for-teachers': ['December 8, 2026', '2026-12-08'],
+  'hi-hat-rolls-tutorial': ['December 14, 2026', '2026-12-14'],
+  'what-is-swing-in-music': ['December 14, 2026', '2026-12-14'],
+  'four-on-the-floor-beat': ['December 14, 2026', '2026-12-14']
+};
+posts.forEach(post => {
+  const override = dateOverrides[post.slug];
+  post.updated = override ? override[0] : 'December 6, 2026';
+  post.updatedIso = override ? override[1] : '2026-12-06';
+});
 
 const postHtml = post => {
   const canonical = `https://aibeatmaker.org/blog/${post.slug}/`;

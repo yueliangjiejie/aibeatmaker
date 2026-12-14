@@ -78,7 +78,8 @@ for (const file of files) {
   // The friendly 404 page is served for dead links but is not an indexable URL:
   // validate it head/markdown but keep it out of the sitemap-vs-pages reconciliation.
   if (urlPath !== '/404.html') {
-    pages.set(canonical, { path: urlPath, title, description, type: urlPath === '/' ? 'WebSite' : utilityPaths.has(urlPath) ? 'WebPage' : 'Article' });
+    const dateModified = graph.find(node => typeof node.dateModified === 'string' && node.dateModified)?.dateModified;
+    pages.set(canonical, { path: urlPath, title, description, type: urlPath === '/' ? 'WebSite' : utilityPaths.has(urlPath) ? 'WebPage' : 'Article', dateModified: dateModified ?? null });
   }
 }
 
@@ -90,6 +91,17 @@ assert.ok(sitemapUrls.every(url => url), 'Sitemap contains a <url> block without
 for (const entry of sitemapEntries) {
   const loc = entry[1].match(/<loc>([^<]+)<\/loc>/)?.[1];
   assert.match(entry[1], /<lastmod>\d{4}-\d{2}-\d{2}<\/lastmod>/, `Sitemap: ${loc} missing lastmod`);
+}
+// A generated article's own date must agree with the sitemap's lastmod for
+// its URL: the sitemap claims when a page last changed and the page says the
+// same thing to readers and to structured data. Checked for /blog/ articles
+// (the generated posts); indexes and static copies carry no dateModified.
+for (const [url, page] of pages) {
+  if (page.type !== 'Article' || !url.startsWith(`${base}/blog/`) || !page.dateModified) continue;
+  const entry = sitemapEntries.find(entry => entry[1].match(/<loc>([^<]+)<\/loc>/)?.[1] === url);
+  const lastmod = entry?.[1].match(/<lastmod>([^<]+)<\/lastmod>/)?.[1];
+  assert.ok(lastmod, `Sitemap: ${url} missing lastmod`);
+  assert.equal(lastmod, page.dateModified, `${page.path}: sitemap lastmod ${lastmod} must match the page's own dateModified ${page.dateModified}`);
 }
 assert.deepEqual([...sitemapUrls].sort(), [...pages.keys()].sort(), 'Sitemap URLs must exactly match the HTML page inventory');
 console.log(`SEO validation passed: ${pages.size} pages (title, description, canonical, page type, JSON-LD, FAQ schema, og:image, analytics, sitemap lastmod).`);
