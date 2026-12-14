@@ -625,7 +625,7 @@ const posts = [
     body: `
       <section>
         <h2>1. Straight versus swung sixteenths</h2>
-        <p>In straight timing, six notes... the two sixteenth notes inside a beat take equal time: one, two, three, four as evenly as the grid allows. Swing stretches the first of each pair and squeezes the second, so the same four notes become a lilt — da-GUM, da-GUM — closer to a triplet feel. Nothing changes except the timing of alternating steps.</p>
+        <p>In straight timing, sixteenth notes come in pairs — the two inside each beat take equal time: one, two, three, four as evenly as the grid allows. Swing stretches the first of each pair and squeezes the second, so the same four notes become a lilt — da-GUM, da-GUM — closer to a triplet feel. Nothing changes except the timing of alternating steps.</p>
       </section>
       <section>
         <h2>2. What the swing slider does on the grid</h2>
@@ -844,7 +844,7 @@ const posts = [
   {
     slug: 'four-on-the-floor-beat',
     title: 'What Is Four on the Floor? The House Beat Explained',
-    description: 'The four-on-the-floor definition, plainly: a kick drum on every beat. Learn why it is called that, hear it in disco, house, and pop, and build one on the grid in your browser.',
+    description: 'The four-on-the-floor definition, plainly: a kick drum on every beat. Why it is called that, how disco, house and pop use it, and a grid exercise to try.',
     eyebrow: 'HOUSE PATTERNS',
     h1Lead: 'What is four on the floor:',
     h1Em: 'a kick on every beat, never anywhere else',

@@ -164,7 +164,7 @@ const pages = [
     h1Suffix: 'beat patterns you can load and play', ctaLabel: 'Open the drum machine', ctaHref: '/#studio',
     eyebrow: 'BEAT PATTERNS · 8 PLAYABLE STARTERS',
     title: 'Beat Patterns — 8 Common Drum Patterns, Free and Playable',
-    description: 'Eight common beat patterns with two-bar grid examples: boom bap, trap, drill, half-time, lo-fi, four-on-the-floor, dembow and afrobeat. Load each into the free browser drum machine, edit it, and export MIDI or WAV.',
+    description: '8 common beat patterns, each with a two-bar grid example: boom bap, trap, drill, half-time, lo-fi, four-on-the-floor, dembow, afrobeat — free and playable.',
     lead: 'A beat pattern is the repeating drum figure a track is built on. This page gives you the one-line definition, a quick table of eight patterns every producer should recognize, a two-bar grid example for each that loads into the browser drum machine, and how to choose between them.',
     customBody: `
       <section>
