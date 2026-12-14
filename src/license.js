@@ -64,8 +64,11 @@ export async function handleLicenseVerify(request, env) {
     if (orderId) statements.push(env.LICENSE_DB.prepare("UPDATE pro_license_orders SET activated_at=COALESCE(activated_at,?) WHERE order_id=? AND state='active'").bind(now, orderId));
     await env.LICENSE_DB.batch(statements);
     const record = await env.LICENSE_DB.prepare('SELECT k.revoked_at,o.state FROM pro_license_keys k LEFT JOIN pro_license_orders o ON o.order_id=k.order_id WHERE k.key_hash=?').bind(keyHash).first();
-    if (!record || record.revoked_at || record.state === 'refunded') return json({ valid: false, error: 'This license is no longer active.' }, 401);
-    return json({ valid: true, product: payload.product, keyId: payload.keyId, issued: payload.iat });
+    if (!record || record.revoked_at || record.state === 'refunded') {
+      const state = record ? 'revoked' : 'unknown';
+      return json({ valid: false, state, error: 'This license is no longer active.' }, 401);
+    }
+    return json({ valid: true, product: payload.product, keyId: payload.keyId, issued: payload.iat, plan: 'pro', kind: 'lifetime', state: record.state ?? 'active' });
   } catch {
     console.error('license-verification-storage-failed');
     return json({ valid: false, error: 'License service is temporarily unavailable. Please retry.' }, 503);
@@ -130,7 +133,11 @@ export async function handleLicenseWebhook(request, env) {
   let event;
   try { event = JSON.parse(raw); } catch { return json({ ok: false, error: 'Malformed event body.' }, 400); }
   if (!event || typeof event !== 'object' || Array.isArray(event)) return json({ ok: false, error: 'Malformed event body.' }, 400);
-  if (event.mode !== 'prod') return json({ ok: true, skipped: 'test-mode' });
+  // Waffo test-mode checkouts fulfill through the same signed pipeline so
+  // the owner can run a real end-to-end test purchase (order in D1, receipt
+  // key email, online activation); they are tagged checkout_mode='test' so
+  // they never read as revenue. Other modes stay skipped.
+  if (event.mode !== 'prod' && event.mode !== 'test') return json({ ok: true, skipped: 'unhandled-mode' });
   if (!['order.completed', 'refund.succeeded'].includes(event.eventType)) {
     // Subscription lifecycle events ride the same signed webhook; names are
     // configured in subscription.js (placeholders pending ShipSite task T2).
@@ -154,11 +161,13 @@ export async function handleLicenseWebhook(request, env) {
     const eventStatement = db.prepare('INSERT INTO pro_license_events (event_key,order_id,received_at) VALUES (?,?,?) ON CONFLICT(event_key) DO UPDATE SET order_id=CASE WHEN pro_license_events.order_id=excluded.order_id THEN pro_license_events.order_id ELSE NULL END').bind(eventKey, data.orderId, now);
     if (event.eventType === 'refund.succeeded') {
       if (data.refundStatus != null && data.refundStatus !== 'succeeded') return json({ ok: false, error: 'Refund is not successful.' }, 400);
-      await db.batch([
+      const refundStatements = [
         eventStatement,
         db.prepare("INSERT INTO pro_license_orders (order_id,key_id,issued_at,store_id,product_name,state) VALUES (?,?,?,?,?,'refunded') ON CONFLICT(order_id) DO UPDATE SET state='refunded',delivery_token=NULL").bind(data.orderId, newId(), now, event.storeId, data.productName ?? null),
         db.prepare('UPDATE pro_license_keys SET revoked_at=COALESCE(revoked_at,?) WHERE order_id=?').bind(now, data.orderId),
-      ]);
+      ];
+      if (event.mode === 'test') refundStatements.push(db.prepare("UPDATE pro_license_orders SET checkout_mode='test' WHERE order_id=?").bind(data.orderId));
+      await db.batch(refundStatements);
       return json({ ok: true, revoked: true });
     }
     const subtotal = cents(data.listPrice?.subtotal ?? data.subtotal);
@@ -169,11 +178,13 @@ export async function handleLicenseWebhook(request, env) {
     if (email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return json({ ok: false, error: 'Order is missing a usable buyer email.' }, 400);
     if (!env.RESEND_API_KEY) return json({ ok: false, error: 'License email delivery is not configured.' }, 503);
     if (existing && existing.store_id !== 'legacy' && (existing.store_id !== event.storeId || (existing.buyer_email && existing.buyer_email !== email))) return json({ ok: false, error: 'Order identity changed.' }, 409);
-    await db.batch([
+    const purchaseStatements = [
       eventStatement,
       db.prepare("INSERT OR IGNORE INTO pro_license_orders (order_id,key_id,issued_at,store_id,product_name,buyer_email,currency,subtotal_cents,charged_cents,state) VALUES (?,?,?,?,?,?,?,?,?,'active')").bind(data.orderId, newId(), now, event.storeId, data.productName ?? null, email, data.currency, subtotal, charged),
       db.prepare("UPDATE pro_license_orders SET store_id=?,product_name=?,buyer_email=?,currency=?,subtotal_cents=?,charged_cents=? WHERE order_id=? AND store_id='legacy'").bind(event.storeId, data.productName ?? null, email, data.currency, subtotal, charged, data.orderId),
-    ]);
+    ];
+    if (event.mode === 'test') purchaseStatements.push(db.prepare("UPDATE pro_license_orders SET checkout_mode='test' WHERE order_id=?").bind(data.orderId));
+    await db.batch(purchaseStatements);
     const order = await db.prepare('SELECT * FROM pro_license_orders WHERE order_id=?').bind(data.orderId).first();
     if (order.state === 'refunded') return json({ ok: true, skipped: 'refunded-order' });
     if (order.delivered_at) return json({ ok: true, deduplicated: true });

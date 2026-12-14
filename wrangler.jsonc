@@ -20,11 +20,20 @@
       "migrations_dir": "migrations/license"
     }
   ],
+  // Plan catalog vars: read by planCatalog() in src/subscription.js and
+  // served at GET /api/plans. WAFFO_PRODUCT_NAME must stay the exact Waffo
+  // product name (webhook matching falls back to it). Paid tier = one-time
+  // anchor USD 19.00; new-user coupon WSL7DAP6 checks out at 9.50.
   "vars": {
     "WAFFO_STORE_ID": "STO_5K5hEBAM856KvbzUxr7V07",
     "WAFFO_PRODUCT_ID": "PROD_5wIUaT3uSFPgAfwi9f5jnb",
     "WAFFO_PRODUCT_NAME": "Beatmaker Pro — Lifetime",
-    "WAFFO_ALLOWED_SUBTOTALS": "2.99,9.50,19.00"
+    "WAFFO_ALLOWED_SUBTOTALS": "2.99,9.50,19.00",
+    "PLAN_FREE_NAME": "Free",
+    "PLAN_PAID_NAME": "Beatmaker Pro",
+    "PLAN_PAID_PRICE": "19.00",
+    "PLAN_PAID_CURRENCY": "USD",
+    "PLAN_PAID_PERIOD": "one-time"
   },
   "send_email": [
     { "name": "EMAIL" }

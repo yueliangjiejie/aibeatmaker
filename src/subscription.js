@@ -1,9 +1,22 @@
-// Creator monthly subscription: lifecycle handling for the Creator $9/month
-// tier agreed with the owner (single paid tier, monthly only at launch).
-// Shares the webhook trust path with license.js (RSA signature is verified
-// there before an event reaches this module) and the same fails-closed
-// style: an unconfigured or unrecognized subscription event is skipped, a
-// subscriber past their period fails verification.
+// Plan catalog + subscription lifecycle.
+//
+// planCatalog()/handlePlanCatalog() below are the single source of truth
+// for what the site sells: Free + ONE paid tier bound to the configured
+// Waffo one-time product (anchor USD 19.00; the merchant's 50% new-user
+// coupon checks out at 9.50, historical 2.99 subtotals stay accepted).
+// Every value is read from wrangler vars first, so /api/plans, the vars
+// and the provider product cannot quote three different prices; the
+// fallbacks match wrangler.jsonc for local/test environments.
+//
+// The monthly-subscription machinery further down stays for a possible
+// future tier: it is NOT part of the catalog and stays skipped until
+// ShipSite task T2 confirms the Waffo subscription event names and
+// WAFFO_SUB_STORE_ID is configured.
+//
+// It shares the webhook trust path with license.js (RSA signature is
+// verified there before an event reaches this module) and the same
+// fails-closed style: an unconfigured or unrecognized subscription event
+// is skipped, a subscriber past their period fails verification.
 //
 // EVENT NAMES ARE PLACEHOLDERS pending ShipSite task T2 (the authoritative
 // Waffo subscription lifecycle eventType strings). Match here is additive:
@@ -16,6 +29,72 @@ export const SUBSCRIPTION_EVENTS = {
   paymentFailed: ['invoice.payment_failed', 'subscription.payment_failed']
 };
 const CERTIFICATES_PER_MONTH = 30;
+
+// Itemized entitlements per tier. Keep ids stable: the pricing page and
+// clients read them, and Pro gating keys off the same items.
+const PLAN_ENTITLEMENTS = {
+  free: [
+    { id: 'full-studio', label: 'Full studio: 8 voices, 15 templates, 32 steps, swing, per-track mixing' },
+    { id: 'export-midi', label: 'MIDI export' },
+    { id: 'export-wav-16bit', label: '16-bit WAV export' },
+    { id: 'local-saves', label: '30 local browser saves' },
+    { id: 'no-login', label: 'No account or login required' }
+  ],
+  paid: [
+    { id: 'pro-kits', label: 'Premium kits unlocked (808 Deluxe and Tape)' },
+    { id: 'unlimited-local-saves', label: 'Unlimited local saves, within browser capacity' },
+    { id: 'export-wav-24bit', label: '24-bit WAV export' },
+    { id: 'commercial-license', label: 'Commercial-use license, no attribution required' }
+  ]
+};
+
+function planCents(value) {
+  if (typeof value !== 'string' || !/^\d{1,5}(\.\d{1,2})?$/.test(value)) return null;
+  const [whole, fraction = ''] = value.split('.');
+  return Number(whole) * 100 + Number(fraction.padEnd(2, '0'));
+}
+
+// The one plan catalog. Values come from wrangler vars when set so the
+// endpoint, the vars and the provider product stay one price story.
+export function planCatalog(env = {}) {
+  const currency = env.PLAN_PAID_CURRENCY ?? 'USD';
+  const period = env.PLAN_PAID_PERIOD ?? 'one-time';
+  const amount = planCents(env.PLAN_PAID_PRICE) ?? 1900;
+  const acceptedSubtotals = String(env.WAFFO_ALLOWED_SUBTOTALS ?? '').split(',').map(value => value.trim()).filter(value => value.length > 0);
+  return {
+    free: {
+      id: 'free',
+      name: env.PLAN_FREE_NAME ?? 'Free',
+      price: { amount: 0, currency, formatted: '$0.00' },
+      period: null,
+      recurring: false,
+      requiresAccount: false,
+      entitlements: PLAN_ENTITLEMENTS.free
+    },
+    paid: {
+      id: 'pro',
+      name: env.PLAN_PAID_NAME ?? 'Beatmaker Pro',
+      price: { amount, currency, formatted: `${(amount / 100).toFixed(2)}` },
+      period,
+      recurring: period !== 'one-time',
+      requiresAccount: false,
+      entitlements: PLAN_ENTITLEMENTS.paid,
+      refundBehavior: 'Any successful refund automatically revokes the license key.',
+      payment: {
+        provider: 'waffo',
+        storeId: env.WAFFO_STORE_ID ?? null,
+        productId: env.WAFFO_PRODUCT_ID ?? null,
+        productName: env.WAFFO_PRODUCT_NAME ?? null,
+        acceptedSubtotals
+      }
+    }
+  };
+}
+
+export async function handlePlanCatalog(request, env) {
+  if (request.method !== 'GET') return json({ ok: false, error: 'Plan catalog accepts GET only.' }, 405);
+  return json(planCatalog(env));
+}
 
 const encoder = new TextEncoder();
 const hex = bytes => [...new Uint8Array(bytes)].map(byte => byte.toString(16).padStart(2, '0')).join('');
@@ -82,7 +161,7 @@ export async function issueSubscriptionKey(env, subscriptionId, email, iat) {
   const encoded = base64url(JSON.stringify(payload));
   const signature = await signatureFor(env.LICENSE_SECRET, encoded);
   const key = `AIM1.${encoded}.${signature}`;
-  await sendSubscriptionEmail(env, email, 'Your Beatmaker Creator subscription is active', `Thanks for subscribing to Beatmaker Creator ($9/month)!\n\nYour subscription key:\n${key}\n\nCOMMERCIAL USE LICENSE\nYour subscription covers all Pro kits — including every new kit we ship while it is active — in unlimited personal and commercial productions, with no attribution required. Your subscription key is your certificate reference; certificates are issued per release from the license page while the subscription is active.\n\nOpen https://aibeatmaker.org, choose Unlock Pro and paste the complete key. Pro is verified online; saved beats stay on your device.\n\nSupport: https://aibeatmaker.org/contact/`, `beatmaker-subscription/${await digest(subscriptionId)}`);
+  await sendSubscriptionEmail(env, email, 'Your Beatmaker Pro subscription is active', `Thanks for subscribing to Beatmaker Pro!\n\nYour subscription key:\n${key}\n\nCOMMERCIAL USE LICENSE\nYour subscription covers all Pro kits — including every new kit we ship while it is active — in unlimited personal and commercial productions, with no attribution required. Your subscription key is your certificate reference; certificates are issued per release from the license page while the subscription is active.\n\nOpen https://aibeatmaker.org, choose Unlock Pro and paste the complete key. Pro is verified online; saved beats stay on your device.\n\nSupport: https://aibeatmaker.org/contact/`, `beatmaker-subscription/${await digest(subscriptionId)}`);
 }
 async function digest(value) {
   return hex(await crypto.subtle.digest('SHA-256', encoder.encode(value)));
@@ -137,7 +216,7 @@ export async function verifySubscriptionPayload(env, payload) {
   try {
     const row = await env.LICENSE_DB.prepare('SELECT status,current_period_end,cancel_at_period_end FROM pro_subscriptions WHERE subscription_id=?').bind(payload.keyId).first();
     if (!row || row.status === 'canceled' || !(row.current_period_end > new Date().toISOString())) return { valid: false, error: 'This subscription is no longer active.' };
-    return { valid: true, product: payload.product, kind: 'subscription', keyId: payload.keyId, renewsAt: row.current_period_end };
+    return { valid: true, product: payload.product, plan: 'pro', kind: 'subscription', keyId: payload.keyId, renewsAt: row.current_period_end };
   } catch {
     return { valid: false, error: 'License service is temporarily unavailable. Please retry.' };
   }
@@ -172,7 +251,7 @@ export async function handleCertificateIssue(request, env) {
       certificateId,
       orderRef,
       period,
-      certificate: `COMMERCIAL USE LICENSE CERTIFICATE — ${certificateId}\nIssued to Beatmaker Creator subscription ${payload.keyId} (order ref ${orderRef}) for the ${period} billing month. Covers beats produced with Beatmaker Pro kits in unlimited personal and commercial productions, no attribution required. The certificate remains valid after any cancellation.`,
+      certificate: `COMMERCIAL USE LICENSE CERTIFICATE — ${certificateId}\nIssued to Beatmaker Pro subscription ${payload.keyId} (order ref ${orderRef}) for the ${period} billing month. Covers beats produced with Beatmaker Pro kits in unlimited personal and commercial productions, no attribution required. The certificate remains valid after any cancellation.`,
     });
   } catch {
     return json({ ok: false, error: 'Certificate service is temporarily unavailable. Please retry.' }, 503);
