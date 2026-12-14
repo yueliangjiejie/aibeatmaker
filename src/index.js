@@ -1,5 +1,5 @@
 import { handleLicenseVerify, handleLicenseWebhook } from './license.js';
-import { handleCertificateIssue } from './subscription.js';
+import { handleCertificateIssue, handlePlanCatalog } from './subscription.js';
 
 // Static asset passthrough with baseline security headers.
 // CSP allows own-origin assets, the self-hosted Plausible script/beacon,
@@ -12,6 +12,10 @@ import { handleCertificateIssue } from './subscription.js';
 // Pro. Keys look like: AIM1.<base64url(payload)>.<hmac-hex-32>, where the HMAC
 // is computed over the base64url segment with LICENSE_SECRET (see
 // wrangler secret put LICENSE_SECRET). Payload: { v, product, keyId, iat }.
+//
+// Also exposes /api/plans — the single plan catalog (Free + the one paid
+// tier) served from src/subscription.js reading wrangler vars, so the
+// pricing page and clients quote the same price/period the provider uses.
 const securityHeaders = {
   'content-security-policy': "default-src 'none'; script-src 'self' https://plausible.shipsolo.io https://static.cloudflareinsights.com https://www.clarity.ms https://*.clarity.ms 'sha256-G4tXnXw7jQzlstPkjBDwNgdugRiqNbedSz4h69UxTKs='; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://plausible.shipsolo.io https://cloudflareinsights.com https://www.clarity.ms https://*.clarity.ms; base-uri 'none'; form-action 'none'; frame-ancestors 'none'",
   'x-content-type-options': 'nosniff',
@@ -48,7 +52,12 @@ export default {
       const response = await handleLicenseVerify(request, env);
       return withHeaders(response, response.status);
     }
-    // Commercial license certificates for active Creator subscriptions.
+    // Single plan catalog (Free + paid tier); /pricing renders from it.
+    if (url.pathname === '/api/plans') {
+      const response = await handlePlanCatalog(request, env);
+      return withHeaders(response, response.status);
+    }
+    // Commercial license certificates for active Pro subscriptions.
     if (url.pathname === '/api/subscription/certificate') {
       const response = await handleCertificateIssue(request, env);
       return withHeaders(response, response.status);
