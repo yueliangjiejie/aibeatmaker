@@ -43,21 +43,34 @@ const soundKits = {
   bright: ['Tight Kick', 'Bright Snare', 'Wide Clap', 'Tambourine', 'Crash', 'Rim Click', 'Ride Bell', 'Grit Bass'],
   808: ['Deep Kick', 'Dry Snare', 'Wide Clap', 'Closed Hat', 'Open Hat', 'Rim Click', 'Ride Bell', 'Grit Bass']
 };
-const proKits = {
+// Paid kits are exactly the plan's premium-kit entitlement (808 Deluxe, Tape;
+// see PLAN_ENTITLEMENTS.paid in src/subscription.js and /pricing/). The other
+// former Pro kits stay selectable as free extras, so saved and shared beats
+// keep every voice they were made with.
+const paidKits = {
   deluxe808: ['Deluxe Kick', 'Power Snare', 'Arena Clap', 'Deluxe Hat', 'Deluxe Open Hat', 'Deluxe Perc', 'Deluxe Ride', 'Deluxe Sub'],
-  tape: ['Tape Kick', 'Tape Snare', 'Tape Clap', 'Tape Hat', 'Tape Open Hat', 'Tape Perc', 'Tape Ride', 'Tape Bass'],
+  tape: ['Tape Kick', 'Tape Snare', 'Tape Clap', 'Tape Hat', 'Tape Open Hat', 'Tape Perc', 'Tape Ride', 'Tape Bass']
+};
+const freeKits = {
   drillkit: ['Drill Kick', 'Drill Snare', 'Drill Clap', 'Drill Hat', 'Drill Open Hat', 'Drill Perc', 'Drill Ride', 'Drill Sub'],
   clubkit: ['Club Kick', 'Club Snare', 'Club Clap', 'Club Hat', 'Club Open Hat', 'Club Perc', 'Club Ride', 'Club Bass'],
   boombap: ['Boom Kick', 'Boom Snare', 'Boom Clap', 'Boom Hat', 'Boom Open Hat', 'Boom Perc', 'Boom Ride', 'Boom Bass'],
   samplevol1: ['Sample Kick', 'Sample Snare', 'Sample Clap', 'Sample Hat', 'Sample Open Hat', 'Sample Perc', 'Sample Ride', 'Sample 808']
 };
-Object.assign(soundKits, proKits);
-const PRO_KITS = new Set(Object.keys(proKits));
-const PRO_VOICES = new Set(Object.values(proKits).flat());
-tracks.forEach((track, index) => track.sounds.push(...Object.values(proKits).map(voices => voices[index])));
+Object.assign(soundKits, paidKits, freeKits);
+const PRO_KITS = new Set(Object.keys(paidKits));
+const PRO_VOICES = new Set(Object.values(paidKits).flat());
+tracks.forEach((track, index) => track.sounds.push(...Object.values({ ...paidKits, ...freeKits }).map(voices => voices[index])));
 const PRO_KEY = 'aibeatmaker-pro';
 const PRO_LICENSE_KEY = 'aibeatmaker-license';
+// Itemized paid entitlements; ids match the Worker verify response
+// (src/license.js) and PLAN_ENTITLEMENTS.paid in src/subscription.js.
+const PRO_ENTITLEMENTS = ['pro-kits', 'unlimited-local-saves', 'export-wav-24bit'];
+// The cached entitlement flag hydrates the UI; the Worker re-verifies online
+// and the studio falls back to the free tier whenever verification fails.
 let proEnabled = false;
+try { proEnabled = localStorage.getItem(PRO_KEY) === '1' && Boolean(localStorage.getItem(PRO_LICENSE_KEY)); } catch { proEnabled = false; }
+let proEntitlements = new Set(proEnabled ? PRO_ENTITLEMENTS : []);
 const beatTemplates = [
   { id: 'pocket-drifter', genre: 'hiphop', bpm: 88, energy: 'chill', swing: 10, kit: 'dusty', title: 'Pocket Drifter', changes: { kick: { remove: [7, 23], add: [14, 30] }, 'closed-hat': { remove: [6, 14, 22, 30], add: [3, 11, 19, 27] } } },
   { id: 'dusty-backbeat', genre: 'hiphop', bpm: 82, energy: 'chill', swing: 18, kit: 'dusty', title: 'Dusty Backbeat', changes: { kick: { remove: [10, 26], add: [6, 22] }, clap: { remove: [12, 28] }, perc: { add: [3, 19] } } },
@@ -228,9 +241,9 @@ function renderGrid() {
         await audioContext.resume();
       } catch { sound.value = track.sound; showStatus('Audio could not start. Please try again.'); return; }
       if (PRO_VOICES.has(sound.value)) await refreshProAccess();
-      if (PRO_VOICES.has(sound.value) && !isPro()) {
+      if (PRO_VOICES.has(sound.value) && !entitled('pro-kits')) {
         sound.value = track.sound;
-        showStatus('This sound is included in Pro. Explore Pro or restore your receipt key.');
+        showStatus('This voice belongs to a Pro kit. Free kits stay fully open — see /pricing/.');
         openProOffer();
         return;
       }
@@ -412,7 +425,7 @@ function playNoise(context, now, { duration, frequency, gainValue, type = 'highp
 
 function playSound(context, track, now, velocity = 1) {
   // Preserve paid voices in saved/shared projects; Free playback uses its free voice.
-  if (PRO_VOICES.has(track.sound) && !isPro()) track = { ...track, sound: track.sounds[0] };
+  if (PRO_VOICES.has(track.sound) && !entitled('pro-kits')) track = { ...track, sound: track.sounds[0] };
   if (SAMPLE_VOICE_FILES[track.sound]) {
     const buffer = cachedSample(context, track.sound);
     if (!buffer) {
@@ -749,9 +762,9 @@ async function saveBeat() {
   const beat = captureState();
   beat.id = `${Date.now()}`;
   const library = readSavedBeats();
-  const maxSaves = isPro() ? Number.MAX_SAFE_INTEGER : 30;
+  const maxSaves = entitled('unlimited-local-saves') ? Number.MAX_SAFE_INTEGER : 30;
   if (library.length >= maxSaves) {
-    showStatus('30 beats saved. Pro removes this cap; browser storage limits still apply.');
+    showStatus('30 beats saved — that is the free cap. Pro lifts it; see /pricing/.');
     openProOffer('save_cap');
     return;
   }
@@ -870,9 +883,9 @@ async function downloadWav({ requirePro = false } = {}) {
   showStatus('Rendering WAV…');
   try {
     await refreshProAccess();
-    if (requirePro && !isPro()) {
+    if (requirePro && !entitled('export-wav-24bit')) {
       openProOffer('wav24');
-      showStatus('24-bit WAV is included in Pro. Free WAV and MIDI are still available.');
+      showStatus('24-bit WAV is a Pro export. The free 16-bit WAV and MIDI stay open — see /pricing/.');
       return;
     }
     const OfflineContext = window.OfflineAudioContext || window.webkitOfflineAudioContext;
@@ -891,7 +904,7 @@ async function downloadWav({ requirePro = false } = {}) {
       start += baseStep * (step % 2 ? 1 - swing / 100 : 1 + swing / 100);
     }
     const rendered = await context.startRendering();
-    const url = URL.createObjectURL(encodeWav(rendered.getChannelData(0), sampleRate, isPro() ? 24 : 16));
+    const url = URL.createObjectURL(encodeWav(rendered.getChannelData(0), sampleRate, entitled('export-wav-24bit') ? 24 : 16));
     downloadUrl(url, '.wav');
     outputCaptured = true;
     trackTaskStart('export');
@@ -970,10 +983,10 @@ swingInput.addEventListener('input', () => { trackTaskStart('swing'); patternEdi
 document.querySelectorAll('.energy').forEach(button => button.addEventListener('click', () => { trackTaskStart('energy'); patternEdited = true; setEnergyFromButton(button); }));
 kitPreset.addEventListener('change', async () => {
   if (PRO_KITS.has(kitPreset.value)) await refreshProAccess();
-  if (PRO_KITS.has(kitPreset.value) && !isPro()) {
+  if (PRO_KITS.has(kitPreset.value) && !entitled('pro-kits')) {
     const freeMatch = Object.entries(soundKits).find(([name, voices]) => !PRO_KITS.has(name) && tracks.every((track, index) => track.sound === voices[index]));
     kitPreset.value = freeMatch?.[0] || 'custom';
-    showStatus('This kit is included in Pro. Explore Pro or restore your receipt key.');
+    showStatus('This kit is locked — Pro unlocks 808 Deluxe and Tape. See /pricing/.');
     openProOffer();
     return;
   }
@@ -1051,12 +1064,23 @@ const licenseStatus = document.querySelector('#license-status');
 const unlockButton = document.querySelector('#unlock-pro');
 const proChip = document.querySelector('#pro-chip');
 
-function isPro() { return proEnabled; }
-function setPro(value) {
-  proEnabled = value;
-  try { localStorage.setItem(PRO_KEY, value ? '1' : '0'); } catch { /* The current tab still works if storage is unavailable. */ }
+const entitled = id => proEntitlements.has(id);
+const isPro = () => proEntitlements.size > 0;
+// A valid receipt key grants exactly the entitlements the Worker confirmed;
+// an invalid, refunded or unreachable check clears them back to the free tier.
+function setPro(valid, granted = valid ? PRO_ENTITLEMENTS : []) {
+  proEnabled = Boolean(valid);
+  proEntitlements = new Set(valid ? granted.filter(id => PRO_ENTITLEMENTS.includes(id)) : []);
+  try { localStorage.setItem(PRO_KEY, proEnabled ? '1' : '0'); } catch { /* The current tab still works if storage is unavailable. */ }
   updateProUI();
   renderGrid();
+}
+// Paid entitlements come itemized from /api/license/verify. A valid response
+// without an itemized list still means every paid item of the plan.
+function entitlementsFromResult(result) {
+  if (!result || result.valid !== true) return [];
+  if (Array.isArray(result.entitlements) && result.entitlements.length > 0) return PRO_ENTITLEMENTS.filter(id => result.entitlements.includes(id));
+  return [...PRO_ENTITLEMENTS];
 }
 
 function rememberProKind(result) {
@@ -1084,7 +1108,7 @@ async function refreshProAccess() {
     const response = await fetch('/api/license/verify', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ key }), signal: AbortSignal.timeout(8000) });
     const result = await response.json();
     if (key !== localStorage.getItem(PRO_LICENSE_KEY)) return;
-    setPro(response.ok && result.valid === true);
+    setPro(response.ok && result.valid === true, entitlementsFromResult(result));
     rememberProKind(result);
     if (response.status === 401) {
       localStorage.removeItem(PRO_LICENSE_KEY);
@@ -1100,11 +1124,12 @@ async function refreshProAccess() {
 
 function updateProUI() {
   const pro = isPro();
+  const wav24 = entitled('export-wav-24bit');
   unlockButton.hidden = pro;
   proChip.hidden = !pro;
   proChip.textContent = pro ? proChipLabel() : 'PRO · LIFETIME';
-  document.querySelector('#wav-label').textContent = pro ? 'WAV · 24-bit' : 'WAV · Free';
-  document.querySelector('#download-pro-wav').hidden = pro;
+  document.querySelector('#wav-label').textContent = wav24 ? 'WAV · 24-bit' : 'WAV · Free';
+  document.querySelector('#download-pro-wav').hidden = wav24;
 }
 
 async function verifyLicense() {
@@ -1118,7 +1143,7 @@ async function verifyLicense() {
     const result = await response.json().catch(() => null);
     if (response.ok && result && result.valid === true) {
       try { localStorage.setItem(PRO_LICENSE_KEY, key); } catch { /* Re-enter the receipt key next visit if storage is blocked. */ }
-      setPro(true);
+      setPro(true, entitlementsFromResult(result));
       rememberProKind(result);
       licenseKeyInput.value = '';
       licenseStatus.textContent = 'Pro unlocked — commercial use license active. Every Pro kit is cleared for your releases; keep the receipt key to restore Pro elsewhere.';
@@ -1139,6 +1164,19 @@ function openProOffer(source = 'sound_kit') {
   trackEvent('Pro Offer Viewed', { from: source });
   licenseDialog.showModal();
 }
+// Locked premium items point at /pricing/ — buying happens there, so nothing
+// in the tool can read as an already-completed purchase.
+const proPricingLink = document.createElement('a');
+proPricingLink.href = '/pricing/';
+proPricingLink.className = 'utility-button';
+proPricingLink.textContent = 'See free vs Pro at /pricing/';
+const proCheckoutAction = document.querySelector('#pro-checkout');
+if (proCheckoutAction) proCheckoutAction.insertAdjacentElement('beforebegin', proPricingLink);
+else licenseDialog.append(proPricingLink);
+// Visible lock markers on the paid kits in the kit selector.
+[...kitPreset.options].forEach(option => {
+  if (PRO_KITS.has(option.value) && !option.textContent.includes('✦')) option.textContent += ' ✦ Pro';
+});
 unlockButton.addEventListener('click', () => openProOffer('studio'));
 proChip.addEventListener('click', () => licenseDialog.showModal());
 document.querySelector('#verify-license').addEventListener('click', verifyLicense);
