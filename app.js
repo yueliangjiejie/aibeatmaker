@@ -1017,7 +1017,9 @@ document.querySelector('#toggle-mixer').addEventListener('click', event => {
   const expanded = document.querySelector('#beat-editor').classList.toggle('show-mixer');
   event.currentTarget.setAttribute('aria-pressed', String(expanded));
 });
-document.querySelector('#pro-checkout').addEventListener('click', () => trackEvent('Pro Checkout Click', { from: proOfferSource }));
+// #pro-checkout is optional: with the paid tier live, buying happens at
+// /pricing/, so the studio may render no checkout button at all.
+document.querySelector('#pro-checkout')?.addEventListener('click', () => trackEvent('Pro Checkout Click', { from: proOfferSource }));
 // Keep the transport uncluttered after choosing a menu action.
 document.querySelectorAll('.tool-menu-panel button, .tool-menu-panel a').forEach(button => button.addEventListener('click', () => { button.closest('details').open = false; }));
 document.addEventListener('click', event => {
