@@ -65,7 +65,7 @@ const PRO_KEY = 'aibeatmaker-pro';
 const PRO_LICENSE_KEY = 'aibeatmaker-license';
 // Itemized paid entitlements; ids match the Worker verify response
 // (src/license.js) and PLAN_ENTITLEMENTS.paid in src/subscription.js.
-const PRO_ENTITLEMENTS = ['pro-kits', 'unlimited-local-saves', 'export-wav-24bit'];
+const PRO_ENTITLEMENTS = ['pro-kits', 'unlimited-local-saves', 'export-wav-24bit', 'commercial-license'];
 // The cached entitlement flag hydrates the UI; the Worker re-verifies online
 // and the studio falls back to the free tier whenever verification fails.
 let proEnabled = false;
