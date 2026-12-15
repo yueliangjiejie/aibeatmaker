@@ -263,7 +263,7 @@ const pages = [
     updated: 'December 10, 2026', updatedIso: '2026-12-10'
   },
   {
-    slug: 'guides/beat-making-tips-for-new-moms', style: 'hiphop', crumb: 'Beat making tips for new moms', name: 'moms',
+    slug: 'beat-making-tips-for-new-moms', style: 'hiphop', crumb: 'Beat making tips for new moms', name: 'moms',
     h1Suffix: 'a free guide for naptime-sized sessions', ctaLabel: 'Open the free beat maker', ctaHref: '/#studio',
     eyebrow: 'FOR NEW MOMS · FREE',
     title: 'Beat Making Tips for New Moms — A Free Guide for Fragmented Days',
