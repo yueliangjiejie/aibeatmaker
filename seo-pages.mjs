@@ -101,7 +101,7 @@ const pages = [
     faq: [['Is this an AI beat generator?', 'No. It combines local style and energy presets in your browser. No AI model is connected, and no text prompt controls the rhythm.'], ['Is the beat generator free to use?', 'Yes. It is free, runs in your browser, and needs no account. Export MIDI or WAV of what you build.']]
   },
   {
-    slug: 'drill-beat-maker', style: 'drill', crumb: 'Drill beat maker', h1Suffix: 'an off-kilter starting point',
+    slug: 'drill-beat-maker', style: 'drill', name: 'Drill', crumb: 'Drill beat maker', h1Suffix: 'an off-kilter starting point',
     title: 'Drill Beat Maker Online — Sketch an Off-Kilter Groove',
     description: 'Sketch a drill-influenced beat in your browser. Half-time snare, syncopated kick, and an 808 row that shadows it on a two-bar grid. Free, no sign-up.',
     lead: 'Build a drill sketch from a preset that already has the genre’s signatures: one late snare, a kick that lands off the strong beats, and an 808 row locked to it.',
@@ -113,7 +113,7 @@ const pages = [
     faq: [['What BPM is a drill beat?', 'Most drill sits between roughly 138 and 145 BPM. The tempo presets include a Drill option at 142 BPM.'], ['Does this make the sliding 808 sound?', 'No. The 808 row is a single synthesized tone with no pitch glide. Sketch the rhythm here, then export MIDI and use a sliding 808 instrument in your DAW.']]
   },
   {
-    slug: 'reggaeton-beat-maker', style: 'reggaeton', crumb: 'Reggaeton beat maker', h1Suffix: 'start from the dembow shell',
+    slug: 'reggaeton-beat-maker', style: 'reggaeton', name: 'Reggaeton', crumb: 'Reggaeton beat maker', h1Suffix: 'start from the dembow shell',
     title: 'Reggaeton Beat Maker Online — Start From the Dembow Pattern',
     description: 'Make a reggaeton beat in your browser. The preset loads the classic dembow rhythm — steady kick, syncopated snare shell — on a two-bar grid you can edit.',
     lead: 'The dembow rhythm is the backbone of reggaeton: a steady kick with that unmistakable syncopated snare shell. Load it, hear it, then move it around the grid until it is yours.',
