@@ -1,0 +1,14 @@
+{
+  "name": "aibeatmaker",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Static site and Worker for aibeatmaker.org. The build is bash build.sh; deployment is the existing aibeatmaker Worker via wrangler.",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "bash build.sh",
+    "preview": "bash build.sh && npx wrangler dev",
+    "deploy": "bash build.sh && npx wrangler deploy"
+  }
+}
