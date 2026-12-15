@@ -1051,10 +1051,54 @@ for (const post of posts) {
 const canonical = 'https://aibeatmaker.org/blog/';
 const breadcrumbs = [{ name: 'Home', item: 'https://aibeatmaker.org/' }, { name: 'Blog', item: canonical }];
 const structuredData = { '@context': 'https://schema.org', '@graph': [
-  { '@type': 'WebPage', name: 'Beatmaker Blog — Beat Making Guides and Tutorials', description: 'Guides and tutorials on making beats: trap and 808 walkthroughs, lo-fi drum patterns, tool comparisons, and what AI beat makers can actually do.', url: canonical, inLanguage: 'en', isPartOf: { '@type': 'WebSite', name: 'Beatmaker Studio', url: 'https://aibeatmaker.org/' } },
+  { '@type': 'WebPage', name: 'Beatmaker Blog — Beat Making Guides and Tutorials', description: 'Beat making guides, tips, and blog posts organized by task: make your first beat, learn a style, read a drum pattern, or look up a term — with a direct entry to the browser beat-grid tool.', url: canonical, inLanguage: 'en', isPartOf: { '@type': 'WebSite', name: 'Beatmaker Studio', url: 'https://aibeatmaker.org/' } },
   { '@type': 'BreadcrumbList', itemListElement: breadcrumbs.map((item, index) => ({ '@type': 'ListItem', position: index + 1, name: item.name, item: item.item })) }
 ] };
-const listing = posts.map(post => `<article class="post-item"><span class="post-eyebrow">${escapeHtml(post.eyebrow)}</span><h2><a href="/blog/${post.slug}/">${escapeHtml(post.title)}</a></h2><p>${escapeHtml(post.description)}</p></article>`).join('\n');
+// Task-grouped guide index. Each group answers one job the visitor came to do,
+// and every guide carries a one-line note naming the problem it solves.
+const guideLines = {
+  'how-to-make-beats-online': 'Fixes the “where do I even start” problem: an empty grid to an exported MIDI or WAV in one sitting.',
+  'beat-making-for-parents': 'Fixes the “what can we do together” problem: a parent-and-kid first beat in about ten minutes.',
+  'beat-making-for-grandparents': 'Fixes the long-distance-visit problem: one shared activity that works across generations.',
+  'beat-making-tips-for-new-dads': 'Fixes the no-free-evening problem: beat making tips sized for fifteen minutes of fragmented sleep.',
+  'beat-making-lesson-plan-for-teachers': 'Fixes the tomorrow-morning lesson problem: one 45-minute class with no sign-up and no installs.',
+  'best-free-online-beat-makers': 'Fixes the tool-choice problem: which free browser tool fits the job before you invest time.',
+  'ai-beat-makers-what-they-can-do': 'Fixes the hype problem: what AI beat makers actually do, and where hands-on grids win.',
+  'how-to-make-a-trap-beat': 'Fixes the “trap sounds busy” problem: half-time snare, sparse kick, 808, and hats in order.',
+  'how-to-make-lofi-drums': 'Fixes the stiff-loop problem: space, swing, and one small bar-two change.',
+  '808-patterns-for-beginners': 'Fixes the muddy-low-end problem: place 808 rhythm first, pitch later.',
+  '808-slide-tutorial': 'Fixes the static-bass problem: adding 808 slides after MIDI export, since a step grid cannot draw a glide.',
+  'boom-bap-drum-pattern': 'Fixes the “how do I read this groove” problem: where boom bap kick, snare, and swing sit on the grid.',
+  'four-on-the-floor-beat': 'Fixes the house-foundation problem: the four-kick pattern and everything that orbits it.',
+  'dembow-rhythm-explained': 'Fixes the reggaeton-identity problem: the syncopated snare shell every dembow loop is built on.',
+  'afrobeat-percussion-patterns': 'Fixes the flat-percussion problem: the syncopated lane that carries the whole afrobeat groove.',
+  'make-a-beat-bounce': 'Fixes the flat-loop problem: five placement moves that beat adding new sounds.',
+  'hi-hat-rolls-tutorial': 'Fixes the hat-wall problem: rolls that add motion without turning into mud.',
+  'snare-rolls-tutorial': 'Fixes the build problem: a roll into the loop point with ghost notes under it.',
+  'what-is-swing-in-music': 'Fixes the swing-slider mystery: what it does, how much to use, and how to hear it.',
+  'half-time-drums-explained': 'Fixes the tempo illusion: why one snare on beat three makes a fast beat feel slow.',
+  'what-bpm-should-your-beat-be': 'Fixes the guessing problem: tempo ranges per style, then choose by ear.'
+};
+const taskGroups = [
+  { id: 'first-beat', name: '第一次做节拍', label: 'First beat', intro: 'Beat making guides for the first session — start here if the grid is still empty.', slugs: ['how-to-make-beats-online', 'beat-making-for-parents', 'beat-making-for-grandparents', 'beat-making-tips-for-new-dads', 'beat-making-lesson-plan-for-teachers', 'best-free-online-beat-makers', 'ai-beat-makers-what-they-can-do'] },
+  { id: 'learn-styles', name: '学风格', label: 'Learn a style', intro: 'Style skeletons you can load, edit, and make your own, one genre at a time.', slugs: ['how-to-make-a-trap-beat', 'how-to-make-lofi-drums', '808-patterns-for-beginners', '808-slide-tutorial'] },
+  { id: 'read-patterns', name: '看谱型', label: 'Read the patterns', intro: 'Classic drum patterns mapped step by step, so the grid stops being a mystery.', slugs: ['boom-bap-drum-pattern', 'four-on-the-floor-beat', 'dembow-rhythm-explained', 'afrobeat-percussion-patterns', 'make-a-beat-bounce', 'hi-hat-rolls-tutorial', 'snare-rolls-tutorial'] },
+  { id: 'glossary', name: '查术语', label: 'Look up terms', intro: 'Short concept explainers — swing, half-time, tempo — for when a word gets in the way.', slugs: ['what-is-swing-in-music', 'half-time-drums-explained', 'what-bpm-should-your-beat-be'] }
+];
+const postBySlug = new Map(posts.map(post => [post.slug, post]));
+const groupHtml = group => `<section class="post-group" id="${group.id}"><h2>${group.name} <span class="group-label">${group.label}</span></h2><p class="group-intro">${group.intro}</p>${group.slugs.map(slug => { const post = postBySlug.get(slug); return `<article class="post-item"><span class="post-eyebrow">${escapeHtml(post.eyebrow)}</span><h3><a href="/blog/${post.slug}/">${escapeHtml(post.title)}</a></h3><p>${escapeHtml(guideLines[post.slug])}</p></article>`; }).join('\n')}</section>`;
+const listing = taskGroups.map(groupHtml).join('\n');
+
+// Direct entry into the beat-grid tool, and the recent guide update log.
+const toolEntry = `<section class="tool-entry" id="tool-entry"><h2>工具直达入口 <span class="group-label">Go straight to the tool</span></h2><p>Every guide above ends in the same place: the browser beat-grid studio. Pick a style card, tap squares to reshape the rhythm, then save a copy or export audio — no account needed.</p><a class="generate-button content-cta" href="/#studio">Open the beat-grid tool <span aria-hidden="true">→</span></a></section>`;
+const recentUpdates = [
+  { date: 'December 8, 2026', slug: 'beat-making-lesson-plan-for-teachers', note: 'Added grade-by-grade adaptations for K–2, grades 3–5, and middle school.' },
+  { date: 'December 6, 2026', slug: 'beat-making-for-grandparents', note: 'Rewrote the first session around the template buttons and role swapping.' },
+  { date: 'December 6, 2026', slug: 'beat-making-for-parents', note: 'Expanded the family-safety section with the privacy-policy details.' },
+  { date: 'December 6, 2026', slug: '808-slide-tutorial', note: 'New guide: 808 slides, glide times, and MIDI export.' },
+  { date: 'December 6, 2026', slug: 'snare-rolls-tutorial', note: 'New guide: trap snare rolls and ghost notes on the two-bar grid.' }
+];
+const recentUpdatesHtml = `<section class="recent-updates" id="recent-updates"><h2>最新指南更新区 <span class="group-label">Latest guide updates</span></h2><ul>${recentUpdates.map(update => { const post = postBySlug.get(update.slug); return `<li><span class="update-date">${update.date}</span> <a href="/blog/${post.slug}/">${escapeHtml(post.title)}</a> — ${escapeHtml(update.note)}</li>`; }).join('')}</ul></section>`;
 const indexHtml = `<!doctype html>
 <html lang="en">
 <head>
@@ -1064,13 +1108,13 @@ const indexHtml = `<!doctype html>
   <link rel="icon" type="image/png" sizes="64x64" href="/favicon.png">
   <link rel="alternate icon" href="/favicon.ico">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <meta name="description" content="Beat making guides and tutorials: trap and 808 walkthroughs, lo-fi drum patterns, honest free-tool roundups, and what AI beat makers can actually do.">
+  <meta name="description" content="Beat making guides, tips, and blog posts organized by task: make your first beat, learn a style, read a drum pattern, or look up a term — with a direct entry to the browser beat-grid tool.">
   <link rel="canonical" href="${canonical}">
   <link rel="alternate" type="application/rss+xml" title="Beatmaker Blog" href="/feed.xml">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Beatmaker">
   <meta property="og:title" content="Beatmaker Blog — Beat Making Guides and Tutorials">
-  <meta property="og:description" content="Beat making guides and tutorials: trap and 808 walkthroughs, lo-fi drum patterns, honest free-tool roundups, and what AI beat makers can actually do.">
+  <meta property="og:description" content="Beat making guides, tips, and blog posts organized by task: make your first beat, learn a style, read a drum pattern, or look up a term — with a direct entry to the browser beat-grid tool.">
   <meta property="og:url" content="${canonical}">
   <meta property="og:image" content="${ogImage}">
   <meta property="og:image:width" content="1200">
@@ -1097,11 +1141,13 @@ const indexHtml = `<!doctype html>
     <header class="content-hero">
       <span class="eyebrow">BEATMAKER BLOG</span>
       <h1>Beat making guides <em>& tutorials</em></h1>
-      <p>Short, honest walkthroughs for making beats in a browser: rhythm placement, style skeletons, tool comparisons, and clear lines between AI tools and hands-on sequencing.</p>
+      <p>This beat making blog is organized by the job you came to do: make your first beat, learn a style, read a pattern, or look up a term. Each beat making guide below says in one line what it fixes, and every task has one clear path into the tool or the guide — plus beat making tips you can use the same day.</p>
       <a class="generate-button content-cta" href="/#studio">Open the beat maker <span aria-hidden="true">→</span></a>
     </header>
     <div class="content-body post-list">
       ${listing}
+      ${toolEntry}
+      ${recentUpdatesHtml}
     </div>
     <p class="back-link"><a href="/#studio">← Make a beat online</a></p>
   </main>
