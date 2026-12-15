@@ -75,6 +75,17 @@ for (const file of files) {
     // Landing pages (everything outside /blog/) ship a FAQ block with structured data.
     if (!urlPath.startsWith('/blog/')) assert.ok(graph.some(node => node['@type'] === 'FAQPage'), `${urlPath}: missing FAQPage JSON-LD`);
   }
+  // Growth change 2026-12-15: /drum-patterns/ must hand the visitor to the
+  // site's own beat-grid tool, and /blog/ must stay organized by task with a
+  // direct tool entry and a latest-updates log — no paywall in either.
+  if (urlPath === '/drum-patterns/') {
+    assert.ok(html.includes('Open the beat-grid tool'), `${urlPath}: missing the beat-grid tool call to action`);
+  }
+  if (urlPath === '/blog/') {
+    assert.ok(html.includes('class="post-group"'), `${urlPath}: missing the task-grouped guide sections`);
+    assert.ok(html.includes('class="tool-entry"'), `${urlPath}: missing the direct tool entry`);
+    assert.ok(html.includes('class="recent-updates"'), `${urlPath}: missing the latest-updates section`);
+  }
   // The friendly 404 page is served for dead links but is not an indexable URL:
   // validate it head/markdown but keep it out of the sitemap-vs-pages reconciliation.
   if (urlPath !== '/404.html') {
