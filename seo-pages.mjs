@@ -168,8 +168,33 @@ const pages = [
     lead: 'A library of two-bar drum patterns for the free online beat maker: fifteen named starters across seven styles, every one editable on the grid, with breakdowns for the ones worth studying.',
     customBody: `
       <section>
-        <h2>Load a pattern by style</h2>
-        <p>Every starter below is a two-bar pattern on the 32-step grid. Open the template library, press <strong>Load &amp; play</strong>, and the pattern lands on the grid ready to edit.</p>
+        <h2>How to read the 16-step grid: one cell, one beat, one hit</h2>
+        <p>Every pattern in this library lives on the same grid: sixteen steps per bar, thirty-two across the two-bar loop. One cell is one sixteenth note, one row is one instrument, and one lit cell is one hit — that is the whole reading system. Read each bar as four groups of four: steps 1, 5, 9 and 13 are beats one, two, three and four, and the steps between them are offbeats and sixteenths. A bright square means the drum plays on that moment; an empty square means silence. Once you can read one row, all the beat patterns below read the same way.</p>
+      </section>
+      <section>
+        <h2>Four-four time, four on the floor: how to count it, how to play it</h2>
+        <p>The four on the floor pattern is the clearest place to start counting: the kick lands on every quarter note — steps 1, 5, 9 and 13 — and you count “one, two, three, four” with each kick. Load the <a href="/#beat-templates">Four on the Floor</a> starter (124 BPM), count along for one full loop, then notice what the offbeat hats and the clap on beats two and four add on top. The <a href="/blog/four-on-the-floor-beat/">four-on-the-floor guide</a> breaks down why that steady pulse moves a dancefloor.</p>
+      </section>
+      <section>
+        <h2>Boom bap: where the swing comes from</h2>
+        <p>A boom bap drum pattern keeps the same snare backbeat — beats two and four — but relaxes the timing instead of marching. The relaxation is the swing control: it delays every second sixteenth note a little, so the same grid positions land with a head-nod lilt. Load <a href="/#beat-templates">Pocket Drifter</a> (88 BPM), play it at 0% swing, then set about 15% and listen again — nothing moves on the grid, but the groove leans. The <a href="/blog/boom-bap-drum-pattern/">boom bap breakdown</a> walks the placement hit by hit.</p>
+      </section>
+      <section>
+        <h2>Half-time: where the space comes from</h2>
+        <p>A half time drum pattern keeps the tempo and halves the snare: one snare hit per bar instead of two. That single removal is where the calm, heavy feel comes from — the loop breathes because half of the backbeat went silent. Load <a href="/#beat-templates">Half-Time 808</a> (140 BPM) and count the snares across two bars: the tempo is still fast, but the feel is slow. The <a href="/blog/half-time-drums-explained/">half-time guide</a> explains the counting in detail.</p>
+      </section>
+      <section>
+        <h2>Four steps to audition a pattern over the steady loop</h2>
+        <ol>
+          <li><strong>Pick a style card</strong> in the <a href="/#beat-templates">pattern library</a> and press <strong>Load &amp; play</strong> — the pattern drops onto the grid and the steady loop starts, like a metronome that plays the whole groove.</li>
+          <li><strong>Tap grid cells to change the rhythm:</strong> click a square to add or remove a hit, Shift-click to accent one, and change one thing at a time.</li>
+          <li><strong>Listen for two full passes</strong> of the loop before the next edit, so every change is judged against a steady reference instead of a moving one.</li>
+          <li><strong>Keep it:</strong> <em>Save a copy</em> stores the beat in this browser, or export it — WAV for the audio, MIDI for the notes in another app.</li>
+        </ol>
+      </section>
+      <section>
+        <h2>Style template comparison table</h2>
+        <p>Every starter below is a two-bar pattern on the 32-step grid, mapped by style so you can compare tempos and pick a load-and-play point. Open the template library, press <strong>Load &amp; play</strong>, and the pattern lands on the grid ready to edit.</p>
         <ul>
           <li><strong>Hip-hop:</strong> <a href="/#beat-templates">Pocket Drifter</a> (88 BPM) · <a href="/#beat-templates">Dusty Backbeat</a> (82 BPM) · <a href="/#beat-templates">Late Night Loop</a> (94 BPM) — study it in the <a href="/blog/boom-bap-drum-pattern/">boom bap breakdown</a></li>
           <li><strong>Trap:</strong> <a href="/#beat-templates">Half-Time 808</a> (140 BPM) · <a href="/#beat-templates">Minimal Bounce</a> (132 BPM) · <a href="/#beat-templates">Hat Roll Study</a> (148 BPM) — pattern guides: <a href="/blog/hi-hat-rolls-tutorial/">hat rolls</a> · <a href="/blog/snare-rolls-tutorial/">snare rolls</a> · <a href="/blog/half-time-drums-explained/">half-time</a></li>
