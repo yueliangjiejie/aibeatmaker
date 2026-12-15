@@ -41,16 +41,16 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
-      # The package cache is keyed statically per OS: this job builds the
-      # sealed source it downloads, not this checkout, so there is no
-      # lockfile here to hash. Old entries stay reachable via restore-keys.
+      # The package cache is keyed on the committed package-lock.json so a
+      # lockfile change invalidates old entries. Old entries stay reachable
+      # via restore-keys when the hash key misses.
       - name: Restore downloaded packages
         id: npm-cache
         if: ${{ runner.environment == 'github-hosted' }}
         uses: actions/cache/restore@v4
         with:
           path: ~/.npm
-          key: shipsite-npm-${{ runner.os }}-static
+          key: shipsite-npm-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
           restore-keys: shipsite-npm-${{ runner.os }}-
       - name: Restore the checker and its browser
         id: qa-cache
@@ -138,7 +138,7 @@ jobs:
         uses: actions/cache/restore@v4
         with:
           path: ~/.npm
-          key: shipsite-npm-${{ runner.os }}-static
+          key: shipsite-npm-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
           restore-keys: shipsite-npm-${{ runner.os }}-
       - name: Restore the checker and its browser
         id: qa-cache
@@ -229,7 +229,7 @@ jobs:
         uses: actions/cache/restore@v4
         with:
           path: ~/.npm
-          key: shipsite-npm-${{ runner.os }}-static
+          key: shipsite-npm-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
           restore-keys: shipsite-npm-${{ runner.os }}-
       - name: Restore the checker and its browser
         id: qa-cache
