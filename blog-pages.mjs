@@ -48,7 +48,7 @@ const posts = [
       </section>
       <section class="guide-note">
         <h2>What this guide assumes</h2>
-        <p>One shared device with a modern browser, ten minutes, and zero budget. Everything described — templates, keyboard pads, the help dialog, saving, and share links — is part of the free tier and was verified against the shipped tool. The <a href="/blog/beat-making-for-parents/">parents guide</a> covers the parent-and-kid version of the same session.</p>
+        <p>One shared device with a modern browser, ten minutes, and zero budget. Everything described — templates, keyboard pads, the help dialog, saving, and share links — is part of the free tier and was verified against the shipped tool. The <a href="/blog/beat-making-for-parents/">parents guide</a> covers the parent-and-kid version of the same session. For the complete parent-and-kid walkthrough, see the full <a href="/blog/beat-making-for-parents/">beat making for parents</a> guide.</p>
       </section>`,
     metaNote: 'Method and sources: every capability cited (template names and BPMs, number-key pads 1–8, the help dialog, Save a copy, Copy share link, free-tier scope, and the absence of accounts or installs) was verified against the shipped browser tool. Intergenerational-learning framing is general observation, not research claims.',
     faq: [
@@ -156,7 +156,7 @@ const posts = [
       </section>
       <section class="guide-note">
         <h2>What this guide assumes</h2>
-        <p>One shared family device with a modern browser, ten minutes, and zero budget. Everything described — templates, keyboard pads, saving, sharing, and export — is part of the free tier and was checked against the shipped tool. No claims about screen-time limits or parenting strategy are made here; that part is yours.</p>
+        <p>One shared family device with a modern browser, ten minutes, and zero budget. Everything described — templates, keyboard pads, saving, sharing, and export — is part of the free tier and was checked against the shipped tool. No claims about screen-time limits or parenting strategy are made here; that part is yours. The <a href="/blog/beat-making-for-grandparents/">beat making for grandparents</a> guide is the grandparent-grandkid version of the same session.</p>
       </section>`,
     metaNote: 'Method and sources: every capability cited (number-key pads 1–8, fifteen templates, template BPMs, browser-only operation, local saves, share links, MIDI/WAV export, and the absence of accounts or ads) was verified against the shipped browser tool and its privacy policy. The educational framing is general observation, not research claims.',
     faq: [
@@ -1102,6 +1102,7 @@ const indexHtml = `<!doctype html>
     </header>
     <div class="content-body post-list">
       ${listing}
+      <p>Family starting point: <a href="/blog/beat-making-for-grandparents/">beat making for grandparents</a>.</p>
     </div>
     <p class="back-link"><a href="/#studio">← Make a beat online</a></p>
   </main>
