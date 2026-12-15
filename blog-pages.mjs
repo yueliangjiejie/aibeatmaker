@@ -123,7 +123,7 @@ const posts = [
     h1Em: 'a free family guide — kids & grandparents included',
     intro: 'Rhythm is the most playable door into music, and beat making is how a lot of families walk through it. This guide shows how a parent and a kid can make a first beat together in about ten minutes — on the family laptop or tablet, with a free tool that needs no account, no install, and nothing to buy by accident.',
     cta: { href: '/#studio', label: 'Open the beat maker' },
-    updated: 'December 6, 2026', updatedIso: '2026-12-06',
+    updated: 'December 13, 2026', updatedIso: '2026-12-13',
     crumb: 'Beat making for parents',
     body: `
       <section>
@@ -422,7 +422,7 @@ const posts = [
     h1Em: 'an honest roundup',
     intro: 'You do not need to install a DAW to start making beats. These free browser tools cover different jobs — full productions, sample-based sketching, and quick rhythm ideas. We build one of them, and we say so where it appears.',
     cta: { href: '/#studio', label: 'Try the beat sketchpad' },
-    updated: 'November 19, 2026', updatedIso: '2026-11-19',
+    updated: 'December 13, 2026', updatedIso: '2026-12-13',
     crumb: 'Best free online beat makers',
     body: `
       <section>
@@ -978,8 +978,6 @@ const posts = [
 const escapeHtml = value => value.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
 const safeJson = value => JSON.stringify(value).replaceAll('<', '\\u003c');
 const outDir = process.argv[2] ?? 'dist';
-
-posts.forEach(post => { post.updated = 'December 6, 2026'; post.updatedIso = '2026-12-06'; });
 
 const postHtml = post => {
   const canonical = `https://aibeatmaker.org/blog/${post.slug}/`;
