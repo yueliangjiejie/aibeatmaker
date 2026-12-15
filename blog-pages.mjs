@@ -574,8 +574,8 @@ const posts = [
   },
   {
     slug: 'hi-hat-rolls-tutorial',
-    title: 'Hi-Hat Rolls: How to Write Them (+ Free Editable Template)',
-    description: 'Hi-hat rolls explained: roll speeds, triplet feels, where they sit in a trap pattern, plus a free template you can edit in the browser beat maker.',
+    title: 'Hi-Hat Rolls: What They Are and How to Make Them',
+    description: 'Hi-hat rolls explained: how fast to go, where they fit in a beat, and how to program them so they push the track forward instead of filling space.',
     eyebrow: 'TRAP DRUM PATTERNS',
     h1Lead: 'How to make hi-hat rolls:',
     h1Em: 'fill the space without the mud',
