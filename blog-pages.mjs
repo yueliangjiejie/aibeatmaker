@@ -1140,7 +1140,7 @@ const indexHtml = `<!doctype html>
     <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>›</span><span aria-current="page">Blog</span></nav>
     <header class="content-hero">
       <span class="eyebrow">BEATMAKER BLOG</span>
-      <h1>Beat making guides <em>& tutorials</em></h1>
+      <h1>Beat making guides <em>&amp; tutorials</em></h1>
       <p>This beat making blog is organized by the job you came to do: make your first beat, learn a style, read a pattern, or look up a term. Each beat making guide below says in one line what it fixes, and every task has one clear path into the tool or the guide — plus beat making tips you can use the same day.</p>
       <a class="generate-button content-cta" href="/#studio">Open the beat maker <span aria-hidden="true">→</span></a>
     </header>
