@@ -216,7 +216,7 @@ const pages = [
       ['Is the beat maker free for kids to use?', 'Yes. The studio is free to use in the browser with no account and no install, and saved beats stay on the device. Nothing in the free tool pushes a purchase.'],
       ['What BPM should a kid\u2019s first beat use?', 'Between 70 and 90 BPM. The Laid-back preset (72 BPM) and the Boom bap preset (84 BPM) are both easy to clap along with and leave room to hear every drum.']
     ],
-    updated: 'December 10, 2026', updatedIso: '2026-12-10'
+    updated: 'December 12, 2026', updatedIso: '2026-12-12'
   },
   {
     slug: 'how-to-beat-making-for-elementary-students', style: 'hiphop',
