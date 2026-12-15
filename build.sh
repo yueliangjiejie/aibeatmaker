@@ -22,6 +22,8 @@ else
 fi
 echo 'build: copying assets/'
 cp -R assets dist/
+echo 'build: copying trust pages (about/contact/pricing/privacy/terms)'
+cp -R about contact pricing privacy terms dist/
 echo 'build: generating SEO landing pages (seo-pages.mjs)'
 node seo-pages.mjs dist
 echo 'build: generating blog pages (blog-pages.mjs)'
