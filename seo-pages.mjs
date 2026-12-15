@@ -367,8 +367,8 @@ for (const page of pages) {
   const h1Suffix = page.h1Suffix ?? 'start with a pattern';
   const ctaHref = page.ctaHref ?? `/?style=${encodeURIComponent(page.style)}#studio`;
   const ctaLabel = page.ctaLabel ?? `Open the ${page.name} preset`;
-  const pageUpdated = !['license', 'updates'].includes(page.slug) ? 'December 6, 2026' : page.updated ?? updated;
-  const pageUpdatedIso = !['license', 'updates'].includes(page.slug) ? '2026-12-06' : page.updatedIso ?? updatedIso;
+  const pageUpdated = !['license', 'updates', 'beat-making-tips-for-kids'].includes(page.slug) ? 'December 6, 2026' : page.updated ?? updated;
+  const pageUpdatedIso = !['license', 'updates', 'beat-making-tips-for-kids'].includes(page.slug) ? '2026-12-06' : page.updatedIso ?? updatedIso;
   // Section bodies are author-controlled prose: escape everything, then restore
   // the whitelisted inline markup (links, bold, italic) the copy relies on.
   const richBody = value => escapeHtml(value)
