@@ -117,7 +117,7 @@ const posts = [
   {
     slug: 'beat-making-tips-for-new-moms',
     title: 'Beat Making Tips for New Moms — Your First Beat in 15 Quiet Minutes',
-    description: 'Beat making tips for new moms: start from a template, play drum sounds with number keys, and save your first two-bar beat in one 15-minute quiet-time session — free, no account.',
+    description: 'Beat making tips for new moms: start from a template, tap the number keys, and save your first two-bar beat in one 15-minute quiet-time session — free, no account.',
     eyebrow: 'FOR NEW MOMS',
     h1Lead: 'Beat making tips for new moms:',
     h1Em: 'a first beat between feeds',
