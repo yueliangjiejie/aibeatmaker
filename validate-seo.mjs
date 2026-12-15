@@ -20,11 +20,13 @@ async function htmlFiles(directory) {
 const files = await htmlFiles(outDir);
 assert.ok(files.length > 0, 'No HTML pages found in build output');
 const pages = new Map();
+const pageHtml = new Map();
 
 for (const file of files) {
   const html = await readFile(file, 'utf8');
   const rel = relative(outDir, file).split(sep).join('/');
   const urlPath = rel === 'index.html' ? '/' : `/${rel.replace(/index\.html$/, '')}`;
+  pageHtml.set(urlPath, html);
   const canonical = `${base}${urlPath}`;
   const title = html.match(/<title>([^<]+)<\/title>/)?.[1];
   const description = html.match(/<meta\s+name="description"\s+content="([^"]+)"\s*\/?\s*>/i)?.[1];
@@ -82,6 +84,20 @@ for (const file of files) {
   }
 }
 
+// The grandparent-guide cross-links are part of the page contract: each
+// required link must exist with exactly the anchor text the change planned,
+// so a renamed anchor or a dropped backlink fails the build itself.
+const grandparentsGuide = '/blog/beat-making-for-grandparents/';
+const parentsGuide = '/blog/beat-making-for-parents/';
+const guideLinks = (urlPath, href) => {
+  const html = pageHtml.get(urlPath);
+  assert.ok(html !== undefined, `${urlPath}: page missing from build output`);
+  return [...html.matchAll(new RegExp(`<a\\s+href="${href.replace(/\//g, '\\/')}"[^>]*>([^<]*)<\\/a>`, 'g'))].map(match => match[1].trim());
+};
+for (const urlPath of ['/blog/beat-making-for-parents/', '/beat-making-tips-for-kids/', '/blog/']) {
+  assert.ok(guideLinks(urlPath, grandparentsGuide).includes('beat making for grandparents'), `${urlPath}: must link ${grandparentsGuide} with anchor text exactly 'beat making for grandparents'`);
+}
+assert.ok(guideLinks(grandparentsGuide, parentsGuide).includes('beat making for parents'), `${grandparentsGuide}: must link ${parentsGuide} with anchor text exactly 'beat making for parents'`);
 const sitemap = await readFile(join(outDir, 'sitemap.xml'), 'utf8');
 const sitemapEntries = [...sitemap.matchAll(/<url>([\s\S]*?)<\/url>/g)];
 const sitemapUrls = sitemapEntries.map(entry => entry[1].match(/<loc>([^<]+)<\/loc>/)?.[1]);
@@ -92,4 +108,4 @@ for (const entry of sitemapEntries) {
   assert.match(entry[1], /<lastmod>\d{4}-\d{2}-\d{2}<\/lastmod>/, `Sitemap: ${loc} missing lastmod`);
 }
 assert.deepEqual([...sitemapUrls].sort(), [...pages.keys()].sort(), 'Sitemap URLs must exactly match the HTML page inventory');
-console.log(`SEO validation passed: ${pages.size} pages (title, description, canonical, page type, JSON-LD, FAQ schema, og:image, analytics, sitemap lastmod).`);
+console.log(`SEO validation passed: ${pages.size} pages (title, description, canonical, page type, JSON-LD, FAQ schema, og:image, analytics, guide cross-links, sitemap lastmod).`);
