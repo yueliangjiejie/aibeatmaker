@@ -191,6 +191,7 @@ const pages = [
           <li><strong>Listen for two full passes</strong> of the loop before the next edit, so every change is judged against a steady reference instead of a moving one.</li>
           <li><strong>Keep it:</strong> <em>Save a copy</em> stores the beat in this browser, or export it — WAV for the audio, MIDI for the notes in another app.</li>
         </ol>
+        <p><a class="generate-button content-cta" href="/#studio">Open the beat-grid tool</a> — pick a style card, tap the cells to change the rhythm, then save your copy or export the audio. Every step above happens in that one editor, so this is the only link you need to go from reading a pattern to hearing your own version of it.</p>
       </section>
       <section>
         <h2>Style template comparison table</h2>
