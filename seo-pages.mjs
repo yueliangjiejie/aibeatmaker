@@ -380,8 +380,6 @@ const escapeHtml = value => value.replaceAll('&', '&amp;').replaceAll('<', '&lt;
 const safeJson = value => JSON.stringify(value).replaceAll('<', '\\u003c');
 const outDir = process.argv[2] ?? 'dist';
 
-const updated = 'November 20, 2026';
-const updatedIso = '2026-11-20';
 const ogImage = 'https://aibeatmaker.org/og.png';
 const footerNav = '<nav class="footer-nav" aria-label="Site"><a href="/about/">About</a><a href="/blog/">Blog</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/pricing/">Pricing</a><a href="/contact/">Contact</a><a href="mailto:support@aibeatmaker.org">support@aibeatmaker.org</a></nav>';
 
@@ -391,8 +389,10 @@ for (const page of pages) {
   const h1Suffix = page.h1Suffix ?? 'start with a pattern';
   const ctaHref = page.ctaHref ?? `/?style=${encodeURIComponent(page.style)}#studio`;
   const ctaLabel = page.ctaLabel ?? `Open the ${page.name} preset`;
-  const pageUpdated = !['license', 'updates'].includes(page.slug) ? 'December 6, 2026' : page.updated ?? updated;
-  const pageUpdatedIso = !['license', 'updates'].includes(page.slug) ? '2026-12-06' : page.updatedIso ?? updatedIso;
+  // Each guide carries its own last-reviewed date: the sitemap lastmod, the
+  // visible "Updated" line and the Article dateModified must agree on it.
+  const pageUpdated = page.updated ?? 'December 6, 2026';
+  const pageUpdatedIso = page.updatedIso ?? '2026-12-06';
   // Section bodies are author-controlled prose: escape everything, then restore
   // the whitelisted inline markup (links, bold, italic) the copy relies on.
   const richBody = value => escapeHtml(value)
