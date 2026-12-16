@@ -925,14 +925,16 @@ function trackEvent(name, props) {
 }
 
 // Selling-funnel marks: anonymous first-party step events (tool_start,
-// got_a_result, paywall_shown, buy_click). A mark carries only the step name
-// and coarse context — no personal data and no per-visitor id. Marks are
+// got_a_result, paywall_shown, buy_click, checkout_started). A mark carries
+// only the step name and coarse context — no personal data and no per-visitor
+// id. Marks are
 // queued on window.__marks and mirrored to the site's cookie-free Plausible
 // collector through trackEvent so the funnel is actually counted; with the
 // script blocked the queue still records the step locally.
 window.__marks = window.__marks || [];
 // The Pro offer sold in the unlock dialog: the Waffo product in the dialog's
-// checkout link (index.html). Sent as offer_id on paywall and buy marks.
+// checkout link (index.html). Sent as offer_id on paywall and buy marks and as
+// plan_id on checkout_started marks.
 const PRO_OFFER_ID = 'PROD_5wIUaT3uSFPgAfwi9f5jnb';
 function mark(name, props) {
   window.__marks.push({ mark: name, ...props });
@@ -1036,6 +1038,11 @@ document.querySelector('#toggle-mixer').addEventListener('click', event => {
 });
 document.querySelector('#pro-checkout').addEventListener('click', () => {
   mark('buy_click', { moment: proOfferSource, offer_id: PRO_OFFER_ID, variant: 'onetime' });
+  // checkout_started: the last funnel step before Waffo. The mark mirrors to
+  // Plausible (sendBeacon / fetch keepalive) synchronously in this handler, so
+  // the step is counted before the checkout tab opens. The link stays a
+  // new-tab link; no pricing, wording or flow changes.
+  mark('checkout_started', { plan_id: PRO_OFFER_ID, provider: 'waffo' });
   trackEvent('Pro Checkout Click', { from: proOfferSource });
 });
 // Keep the transport uncluttered after choosing a menu action.

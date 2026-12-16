@@ -24,6 +24,44 @@ const securityHeaders = {
 const hashedAsset = /^[0-9a-f]{8}$/;
 const staticFile = /\.(css|js|mjs|woff2?|png|jpe?g|webp|gif|webm|mp4|mp3|ico|svg)$/i;
 
+// Selling-funnel checkout-started mark for the Waffo buy buttons on /pricing/
+// — the same step the studio's unlock dialog records in app.js. Served by the
+// Worker as a same-origin script because pricing/index.html only allows
+// script-src 'self' (no inline script) and no dist asset exists for it. The
+// mark is anonymous: it carries only the step name, plan id and provider — no
+// personal data and no per-visitor id — and is delivered with
+// navigator.sendBeacon (fetch keepalive fallback) before the checkout opens.
+const pricingCheckoutScript = `// Checkout-started selling-funnel mark for the Waffo buy buttons on /pricing/.
+// Anonymous first-party step event, mirroring the studio marks in app.js: it
+// carries only the step name, plan id and provider — no personal data and no
+// per-visitor id. Fired synchronously in the click handler and sent to the
+// site's cookie-free Plausible collector with navigator.sendBeacon (fetch
+// keepalive fallback) so the step is counted before the checkout tab opens.
+(function () {
+  var PLAN_ID = 'PROD_5wIUaT3uSFPgAfwi9f5jnb'; // the Waffo product in the buy links (pricing/index.html)
+  var COLLECTOR = 'https://plausible.shipsolo.io/api/event';
+  window.__marks = window.__marks || [];
+  function checkoutStarted() {
+    window.__marks.push({ mark: 'checkout_started', plan_id: PLAN_ID, provider: 'waffo' });
+    var payload = JSON.stringify({
+      name: 'checkout_started',
+      domain: 'aibeatmaker.org',
+      url: location.href,
+      props: JSON.stringify({ plan_id: PLAN_ID, provider: 'waffo' })
+    });
+    try {
+      if (navigator.sendBeacon) {
+        navigator.sendBeacon(COLLECTOR, payload);
+      } else {
+        fetch(COLLECTOR, { method: 'POST', headers: { 'content-type': 'text/plain' }, body: payload, keepalive: true }).catch(function () {});
+      }
+    } catch { /* best effort: the checkout itself is unaffected */ }
+  }
+  document.querySelectorAll('[data-checkout]').forEach(function (link) {
+    link.addEventListener('click', checkoutStarted);
+  });
+})();`;
+
 function withHeaders(response, status, immutable = false) {
   const headers = new Headers(response.headers);
   for (const [name, value] of Object.entries(securityHeaders)) headers.set(name, value);
@@ -57,6 +95,10 @@ export default {
     if (url.pathname === '/api/license/webhook') {
       const response = await handleLicenseWebhook(request, env);
       return withHeaders(response, response.status);
+    }
+    // Checkout-started beacon script for /pricing/ (see pricingCheckoutScript).
+    if (url.pathname === '/pricing-checkout.js') {
+      return withHeaders(new Response(pricingCheckoutScript, { headers: { 'content-type': 'text/javascript; charset=utf-8', 'cache-control': 'public, max-age=3600' } }), 200);
     }
     let response = await env.ASSETS.fetch(request);
     // Serve the friendly 404 page for HTML navigations instead of a bare error.
