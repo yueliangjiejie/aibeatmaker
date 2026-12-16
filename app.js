@@ -1036,7 +1036,7 @@ document.querySelector('#toggle-mixer').addEventListener('click', event => {
   const expanded = document.querySelector('#beat-editor').classList.toggle('show-mixer');
   event.currentTarget.setAttribute('aria-pressed', String(expanded));
 });
-document.querySelector('#pro-checkout').addEventListener('click', () => {
+document.querySelector('#pro-checkout')?.addEventListener('click', () => {
   mark('buy_click', { moment: proOfferSource, offer_id: PRO_OFFER_ID, variant: 'onetime' });
   // checkout_started: the last funnel step before Waffo. The mark mirrors to
   // Plausible (sendBeacon / fetch keepalive) synchronously in this handler, so
