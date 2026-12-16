@@ -252,7 +252,7 @@ const pages = [
       ['What tempo should my drum pattern use?', 'It depends on the style: boom bap sits around 82 to 94 BPM, house around 120 to 128, trap around 130 to 150. The style table above lists the range for all seven styles, and every template loads at its named tempo — you can retype anything from 60 to 160.'],
       ['How do I check that my pattern has good timing?', 'Run the metronome test above: clap along with the loop, stop it, keep clapping alone, then restart playback mid-clap. If your clap and the snare land together, the timing holds — and if it survives with the hats muted, the skeleton is solid.']
     ],
-    updated: 'November 29, 2026', updatedIso: '2026-11-29'
+    updated: 'December 10, 2026', updatedIso: '2026-12-10'
   },
   {
     slug: 'beat-making-tips-for-kids', style: 'hiphop', crumb: 'Beat making tips for kids', name: 'kids',
@@ -425,8 +425,8 @@ for (const page of pages) {
   const h1Suffix = page.h1Suffix ?? 'start with a pattern';
   const ctaHref = page.ctaHref ?? `/?style=${encodeURIComponent(page.style)}#studio`;
   const ctaLabel = page.ctaLabel ?? `Open the ${page.name} preset`;
-  const pageUpdated = !['license', 'updates'].includes(page.slug) ? 'December 6, 2026' : page.updated ?? updated;
-  const pageUpdatedIso = !['license', 'updates'].includes(page.slug) ? '2026-12-06' : page.updatedIso ?? updatedIso;
+  const pageUpdated = !['license', 'updates', 'drum-patterns'].includes(page.slug) ? 'December 6, 2026' : page.updated ?? updated;
+  const pageUpdatedIso = !['license', 'updates', 'drum-patterns'].includes(page.slug) ? '2026-12-06' : page.updatedIso ?? updatedIso;
   // Section bodies are author-controlled prose: escape everything, then restore
   // the whitelisted inline markup (links, bold, italic) the copy relies on.
   const richBody = value => escapeHtml(value)
