@@ -657,6 +657,7 @@ function setStep(track, stepNumber, enabled) {
   track.pattern = enabled ? [...track.pattern, stepNumber].sort((a, b) => a - b) : track.pattern.filter(step => step !== stepNumber);
   if (!enabled) track.accents = track.accents.filter(step => step !== stepNumber);
   patternEdited = true;
+  markToolStart('grid');
   trackTaskStart('grid');
   const button = sequencer.querySelector(`[data-track="${track.id}"] [data-step="${stepNumber}"]`);
   button.classList.toggle('on', enabled); button.setAttribute('aria-pressed', enabled);
@@ -710,6 +711,7 @@ function handleStepPointer(event) {
     event.preventDefault(); pushHistory(); lastPainted = '';
     if (event.shiftKey && track.pattern.includes(stepNumber)) {
       patternEdited = true;
+      markToolStart('accent');
       track.accents = track.accents.includes(stepNumber) ? track.accents.filter(step => step !== stepNumber) : [...track.accents, stepNumber];
       button.classList.toggle('accented', track.accents.includes(stepNumber));
       button.setAttribute('aria-label', `${track.label}, step ${stepNumber + 1}${track.accents.includes(stepNumber) ? ', accented' : ''}`);
@@ -729,6 +731,7 @@ function handleStepKeyboard(event) {
   pushHistory();
   if (event.shiftKey && track.pattern.includes(stepNumber)) {
     patternEdited = true;
+    markToolStart('accent');
     track.accents = track.accents.includes(stepNumber) ? track.accents.filter(step => step !== stepNumber) : [...track.accents, stepNumber];
     button.classList.toggle('accented', track.accents.includes(stepNumber));
     button.setAttribute('aria-label', `${track.label}, step ${stepNumber + 1}${track.accents.includes(stepNumber) ? ', accented' : ''}`);
@@ -760,6 +763,7 @@ async function saveBeat() {
     localStorage.setItem('aibeatmaker-beats', JSON.stringify(library.slice(0, maxSaves)));
     refreshSavedBeats(); savedBeats.value = beat.id;
     outputCaptured = true;
+    mark('got_a_result', { method: 'save' });
     trackTaskStart('save_project'); trackEvent('save_project', { method: 'localstorage' }); trackEvent('Save Beat');
     showStatus('Saved in this browser.');
   } catch { showStatus('Could not save this beat in browser storage.'); }
@@ -820,6 +824,7 @@ function downloadMidi() {
   const url = URL.createObjectURL(new Blob([file], { type: 'audio/midi' }));
   downloadUrl(url, '.mid');
   outputCaptured = true;
+  mark('got_a_result', { method: 'midi' });
   trackTaskStart('export');
   trackEvent('task_complete', { bars: '2', bpm: String(tempoInput.value), tracks_used: String(tracks.filter(track => track.pattern.length && trackAudible(track)).length), format: 'midi' });
   trackEvent('Export MIDI');
@@ -894,6 +899,7 @@ async function downloadWav({ requirePro = false } = {}) {
     const url = URL.createObjectURL(encodeWav(rendered.getChannelData(0), sampleRate, isPro() ? 24 : 16));
     downloadUrl(url, '.wav');
     outputCaptured = true;
+    mark('got_a_result', { method: 'wav' });
     trackTaskStart('export');
     trackEvent('task_complete', { bars: '2', bpm: String(tempoInput.value), tracks_used: String(tracks.filter(track => track.pattern.length && trackAudible(track)).length), format: 'wav' });
     trackEvent('export', { duration_seconds: String(Math.round(duration * 100) / 100), format: 'wav', from: patternEdited ? 'edited' : 'demo' });
@@ -916,6 +922,30 @@ function trackEvent(name, props) {
   if (typeof plausible !== 'function') return;
   if (props) plausible(name, { props });
   else plausible(name);
+}
+
+// Selling-funnel marks: anonymous first-party step events (tool_start,
+// got_a_result, paywall_shown, buy_click). A mark carries only the step name
+// and coarse context — no personal data and no per-visitor id. Marks are
+// queued on window.__marks and mirrored to the site's cookie-free Plausible
+// collector through trackEvent so the funnel is actually counted; with the
+// script blocked the queue still records the step locally.
+window.__marks = window.__marks || [];
+// The Pro offer sold in the unlock dialog: the Waffo product in the dialog's
+// checkout link (index.html). Sent as offer_id on paywall and buy marks.
+const PRO_OFFER_ID = 'PROD_5wIUaT3uSFPgAfwi9f5jnb';
+function mark(name, props) {
+  window.__marks.push({ mark: name, ...props });
+  trackEvent(name, props);
+}
+
+let toolStartMarked = false;
+// tool-start: the first pattern edit of the session — adding, removing or
+// accenting a grid step. Templates and Generate only pick a starting pattern.
+function markToolStart(source) {
+  if (toolStartMarked) return;
+  toolStartMarked = true;
+  mark('tool_start', { source });
 }
 
 function trackTaskStart(source) {
@@ -1004,7 +1034,10 @@ document.querySelector('#toggle-mixer').addEventListener('click', event => {
   const expanded = document.querySelector('#beat-editor').classList.toggle('show-mixer');
   event.currentTarget.setAttribute('aria-pressed', String(expanded));
 });
-document.querySelector('#pro-checkout').addEventListener('click', () => trackEvent('Pro Checkout Click', { from: proOfferSource }));
+document.querySelector('#pro-checkout').addEventListener('click', () => {
+  mark('buy_click', { moment: proOfferSource, offer_id: PRO_OFFER_ID, variant: 'onetime' });
+  trackEvent('Pro Checkout Click', { from: proOfferSource });
+});
 // Keep the transport uncluttered after choosing a menu action.
 document.querySelectorAll('.tool-menu-panel button, .tool-menu-panel a').forEach(button => button.addEventListener('click', () => { button.closest('details').open = false; }));
 document.addEventListener('click', event => {
@@ -1137,10 +1170,13 @@ let proOfferSource = 'studio';
 function openProOffer(source = 'sound_kit') {
   proOfferSource = source;
   trackEvent('Pro Offer Viewed', { from: source });
+  // moment = what opened the paywall; variant = the dialog's one-time
+  // lifetime offer (type=onetime on the checkout link).
+  mark('paywall_shown', { moment: source, offer_id: PRO_OFFER_ID, variant: 'onetime' });
   licenseDialog.showModal();
 }
 unlockButton.addEventListener('click', () => openProOffer('studio'));
-proChip.addEventListener('click', () => licenseDialog.showModal());
+proChip.addEventListener('click', () => openProOffer('pro_chip'));
 document.querySelector('#verify-license').addEventListener('click', verifyLicense);
 licenseKeyInput.addEventListener('keydown', event => { if (event.key === 'Enter') verifyLicense(); });
 licenseDialog.addEventListener('close', () => { if (!licenseStatus.classList.contains('error')) { licenseStatus.textContent = ''; licenseKeyInput.value = ''; } });
