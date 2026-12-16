@@ -1,0 +1,14 @@
+{
+  "name": "aibeatmaker",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "bash build.sh",
+    "preview": "bash build.sh && npx wrangler dev",
+    "deploy": "npm run build && npx wrangler deploy"
+  }
+}
