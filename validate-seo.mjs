@@ -75,6 +75,17 @@ for (const file of files) {
     // Landing pages (everything outside /blog/) ship a FAQ block with structured data.
     if (!urlPath.startsWith('/blog/')) assert.ok(graph.some(node => node['@type'] === 'FAQPage'), `${urlPath}: missing FAQPage JSON-LD`);
   }
+  // The /drum-patterns library page must carry its seven guide sections and
+  // the internal links they rely on; a regression here must fail the build
+  // with the exact missing piece named.
+  if (urlPath === '/drum-patterns/') {
+    for (const heading of ['Read the 16-step grid', 'Four-on-the-floor, explained', 'Boom bap breakdown', 'Half-time, explained', 'The metronome test: five steps', 'Style template table']) {
+      assert.ok(html.includes(`<h2>${heading}</h2>`), `${urlPath}: missing section "${heading}"`);
+    }
+    assert.ok(html.includes('href="/blog/four-on-the-floor-beat/"'), `${urlPath}: missing four-on-the-floor internal link`);
+    assert.ok(html.includes('href="/blog/boom-bap-drum-pattern/"'), `${urlPath}: missing boom bap internal link`);
+    assert.ok(html.includes('What is a 16-step drum pattern?'), `${urlPath}: missing FAQ entry for the 16-step grid`);
+  }
   // The friendly 404 page is served for dead links but is not an indexable URL:
   // validate it head/markdown but keep it out of the sitemap-vs-pages reconciliation.
   if (urlPath !== '/404.html') {
