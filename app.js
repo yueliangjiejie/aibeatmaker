@@ -520,7 +520,7 @@ async function togglePlayback() {
   playButton.setAttribute('aria-pressed', 'true'); playButton.setAttribute('aria-label', 'Pause beat');
   document.querySelector('#play-label').textContent = 'Pause';
   maybeTrackFirstGroove();
-    document.querySelector('#play-icon').innerHTML = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg>';
+  document.querySelector('#play-icon').innerHTML = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg>';
   showStatus(`Playing ${titleInput.value || 'beat'} at ${tempoInput.value} BPM.`);
   scheduleStep();
   return true;
@@ -927,10 +927,10 @@ function trackEvent(name, props) {
 // Selling-funnel marks: anonymous first-party step events (tool_start,
 // got_a_result, paywall_shown, buy_click, checkout_started). A mark carries
 // only the step name and coarse context — no personal data and no per-visitor
-// id. Marks are
-// queued on window.__marks and mirrored to the site's cookie-free Plausible
-// collector through trackEvent so the funnel is actually counted; with the
-// script blocked the queue still records the step locally.
+// id. Marks are queued on window.__marks and mirrored to the site's
+// cookie-free Plausible collector through trackEvent so the funnel is
+// actually counted; with the script blocked the queue still records the step
+// locally.
 window.__marks = window.__marks || [];
 // The Pro offer sold in the unlock dialog: the Waffo product in the dialog's
 // checkout link (index.html). Sent as offer_id on paywall and buy marks and as
