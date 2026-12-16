@@ -26,9 +26,12 @@ const staticFile = /\.(css|js|mjs|woff2?|png|jpe?g|webp|gif|webm|mp4|mp3|ico|svg
 
 // Selling-funnel checkout-started mark for the Waffo buy buttons on /pricing/
 // — the same step the studio's unlock dialog records in app.js. Served by the
-// Worker as a same-origin script because pricing/index.html only allows
-// script-src 'self' (no inline script) and no dist asset exists for it. The
-// mark is anonymous: it carries only the step name, plan id and provider — no
+// Worker as a same-origin script (the page allows script-src 'self' only, no
+// inline script) and injected into the pricing page's HTML at request time by
+// injectPricingCheckout: the built page must not reference an asset no build
+// step produces, because the SEO build gate (validate-seo.mjs) runs on the
+// dist tree and fails the Workers Build on such a reference. The mark is
+// anonymous: it carries only the step name, plan id and provider — no
 // personal data and no per-visitor id — and is delivered with
 // navigator.sendBeacon (fetch keepalive fallback) before the checkout opens.
 const pricingCheckoutScript = `// Checkout-started selling-funnel mark for the Waffo buy buttons on /pricing/.
@@ -69,6 +72,23 @@ function withHeaders(response, status, immutable = false) {
   return new Response(response.body, { status, statusText: response.statusText, headers });
 }
 
+// Adds the pricing page's checkout-started script tag (see pricingCheckoutScript)
+// at request time instead of shipping the reference in the built HTML: the SEO
+// build gate walks the dist tree, and a page that references an asset no build
+// step emits fails the Workers Build. Only the pricing HTML document is
+// rewritten; the body falls through unchanged (minus stale length/validator
+// headers) if its markup ever loses the </head> anchor.
+async function injectPricingCheckout(response) {
+  const html = await response.text();
+  const headers = new Headers(response.headers);
+  headers.delete('content-length');
+  headers.delete('etag');
+  const body = html.includes('</head>')
+    ? html.replace('</head>', '  <script src="/pricing-checkout.js" defer></script>\n</head>')
+    : html;
+  return new Response(body, { status: response.status, statusText: response.statusText, headers });
+}
+
 export default {
   async fetch(request, env) {
     // Merge the plain-http duplicates Search Console discovered into the https origin.
@@ -101,6 +121,16 @@ export default {
       return withHeaders(new Response(pricingCheckoutScript, { headers: { 'content-type': 'text/javascript; charset=utf-8', 'cache-control': 'public, max-age=3600' } }), 200);
     }
     let response = await env.ASSETS.fetch(request);
+    // The pricing page gets its checkout-started script tag at request time
+    // (see injectPricingCheckout) so the built dist copy carries no reference
+    // to an asset the build does not produce.
+    if (
+      (url.pathname === '/pricing/' || url.pathname === '/pricing' || url.pathname === '/pricing/index.html') &&
+      response.status === 200 &&
+      (response.headers.get('content-type') || '').includes('text/html')
+    ) {
+      response = await injectPricingCheckout(response);
+    }
     // Serve the friendly 404 page for HTML navigations instead of a bare error.
     if (response.status === 404 && (request.headers.get('Accept') || '').includes('text/html')) {
       const page = await env.ASSETS.fetch(new Request(`${url.origin}/404.html`));
