@@ -185,6 +185,61 @@ const pages = [
         <h2>Wake up any pattern</h2>
         <p>A loaded template is a starting point, not a finished loop. The moves that change the most with the least editing: shift two or three closed-hat hits onto the offbeats, move one kick a step early, accent the hits a real drummer would lean into, and make the second bar answer the first instead of repeating it. The <a href="/blog/make-a-beat-bounce/">bounce guide</a> walks through each move.</p>
       </section>
+      <section>
+        <h2>Read the 16-step grid</h2>
+        <p>Every template here is two bars long, and each bar holds sixteen steps — one slot per sixteenth note. Count the steps 1 to 16 and you can name any hit precisely: quarter notes fall on steps 1, 5, 9 and 13, which is where steady kicks and backbeat snares usually land, and the in-between steps are where syncopation and swing live. Here is one bar of the Four on the Floor template mapped out:</p>
+        <table style="width:100%;border-collapse:collapse;font-size:13px">
+          <caption style="text-align:left;padding:6px 0">One bar of the Four on the Floor template, step by step</caption>
+          <thead><tr><th scope="col" style="text-align:left;padding:4px 8px 4px 0">Step</th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th><th scope="col">5</th><th scope="col">6</th><th scope="col">7</th><th scope="col">8</th><th scope="col">9</th><th scope="col">10</th><th scope="col">11</th><th scope="col">12</th><th scope="col">13</th><th scope="col">14</th><th scope="col">15</th><th scope="col">16</th></tr></thead>
+          <tbody>
+            <tr><th scope="row" style="text-align:left;padding:4px 8px 4px 0;white-space:nowrap">Kick</th><td>●</td><td>·</td><td>·</td><td>·</td><td>●</td><td>·</td><td>·</td><td>·</td><td>●</td><td>·</td><td>·</td><td>·</td><td>●</td><td>·</td><td>·</td><td>·</td></tr>
+            <tr><th scope="row" style="text-align:left;padding:4px 8px 4px 0;white-space:nowrap">Clap</th><td>·</td><td>·</td><td>·</td><td>·</td><td>●</td><td>·</td><td>·</td><td>·</td><td>·</td><td>·</td><td>·</td><td>·</td><td>●</td><td>·</td><td>·</td><td>·</td></tr>
+            <tr><th scope="row" style="text-align:left;padding:4px 8px 4px 0;white-space:nowrap">Closed hat</th><td>·</td><td>·</td><td>●</td><td>·</td><td>·</td><td>·</td><td>●</td><td>·</td><td>·</td><td>·</td><td>●</td><td>·</td><td>·</td><td>·</td><td>●</td><td>·</td></tr>
+          </tbody>
+        </table>
+        <p>Load the template and compare this table with the grid on screen — the first sixteen cells of every row are exactly this bar, and the second sixteen are bar two.</p>
+      </section>
+      <section>
+        <h2>Four-on-the-floor, explained</h2>
+        <p>Four-on-the-floor means the kick plays on every quarter note — steps 1, 5, 9 and 13 of each bar — giving dancers one unbroken pulse to move to. It is the engine of house music and much of disco and pop: everything else, from the offbeat hats to the clap on beats two and four, hangs off that steady kick. Load the <a href="/#beat-templates">Four on the Floor template</a> (124 BPM), read why the offbeat hats push the groove forward in the <a href="/blog/four-on-the-floor-beat/">four-on-the-floor guide</a>, then use the <a href="/house-beat-maker/">house beat maker</a> to build a full two-bar loop around the same pulse.</p>
+      </section>
+      <section>
+        <h2>Boom bap breakdown</h2>
+        <p>Boom bap is a swung head-nod: the snare holds a steady backbeat on steps 5 and 13 while the kick walks around the strong beats, usually between 85 and 95 BPM. Start from <a href="/#beat-templates">Pocket Drifter</a> (88 BPM) or <a href="/#beat-templates">Dusty Backbeat</a> (82 BPM), keep the snare untouched, and move one kick hit per listen — that is the whole editing loop. The <a href="/blog/boom-bap-drum-pattern/">boom bap drum pattern breakdown</a> walks bar one and bar two hit by hit, and the <a href="/hip-hop-beat-maker/">hip-hop beat maker guide</a> shows how the same skeleton carries a bass line.</p>
+      </section>
+      <section>
+        <h2>Half-time, explained</h2>
+        <p>Half-time keeps the tempo but halves the feel: the snare lands once per bar instead of on beats two and four, so a 140 BPM trap loop feels as heavy as a 70 BPM one. Load <a href="/#beat-templates">Half-Time 808</a> and compare it with a backbeat template at a similar speed — the click count stays the same while everything slows down emotionally. The <a href="/blog/half-time-drums-explained/">half-time guide</a> shows exactly where the snare falls and why, and the <a href="/trap-beat-maker/">trap beat maker</a> builds its whole feel on this placement.</p>
+      </section>
+      <section>
+        <h2>The metronome test: five steps</h2>
+        <p>A pattern can look right on the grid and still wobble against a steady pulse. Run this quick test on any template you edit:</p>
+        <ol>
+          <li>Load a template at its named BPM and press Play.</li>
+          <li>Clap or tap along until you can predict each snare hit.</li>
+          <li>Stop playback and keep clapping alone for two bars.</li>
+          <li>Press Play again mid-clap — if your clap and the snare land together, the timing holds.</li>
+          <li>Mute the hats and repeat. If the groove survives without them, the skeleton is solid.</li>
+        </ol>
+        <p>If step four drifts, the pattern is fighting the pulse: remove a hit before adding one. The <a href="/blog/what-is-swing-in-music/">swing guide</a> explains why slightly delayed hats can feel right even when the count is straight.</p>
+      </section>
+      <section>
+        <h2>Style template table</h2>
+        <p>Every starter in the library belongs to one of seven styles. This table sums up the tempo ranges and pattern shapes to expect, so you can pick a starting point before you hear it.</p>
+        <table style="width:100%;border-collapse:collapse;font-size:13px">
+          <thead><tr><th scope="col" style="text-align:left;padding:6px 10px 6px 0">Style</th><th scope="col" style="text-align:left;padding:6px 10px 6px 0">Typical tempo</th><th scope="col" style="text-align:left;padding:6px 10px 6px 0">Pattern characteristics</th><th scope="col" style="text-align:left;padding:6px 0">Library starters</th></tr></thead>
+          <tbody>
+            <tr><th scope="row" style="text-align:left;padding:6px 10px 6px 0;white-space:nowrap">Hip-hop / boom bap</th><td>82–94 BPM</td><td>Steady snare backbeat on steps 5 and 13, kick walking around it, light swing</td><td>Pocket Drifter · Dusty Backbeat · Late Night Loop</td></tr>
+            <tr><th scope="row" style="text-align:left;padding:6px 10px 6px 0;white-space:nowrap">Trap</th><td>130–150 BPM</td><td>Half-time snare once per bar, sparse kick, busy hi-hat rolls</td><td>Half-Time 808 · Minimal Bounce · Hat Roll Study</td></tr>
+            <tr><th scope="row" style="text-align:left;padding:6px 10px 6px 0;white-space:nowrap">Drill</th><td>138–145 BPM</td><td>One late snare, off-kilter kick, 808 row shadowing the kick</td><td>Drill style preset (142 BPM)</td></tr>
+            <tr><th scope="row" style="text-align:left;padding:6px 10px 6px 0;white-space:nowrap">House</th><td>120–128 BPM</td><td>Four-on-the-floor kick, offbeat closed hats, clap backbeat</td><td>Four on the Floor · Deep Pulse · Late Club</td></tr>
+            <tr><th scope="row" style="text-align:left;padding:6px 10px 6px 0;white-space:nowrap">Lo-fi</th><td>76–90 BPM</td><td>Restrained kick, soft backbeat, wide gaps that leave room to breathe</td><td>Rain Window · Tape Loop · Soft Crate</td></tr>
+            <tr><th scope="row" style="text-align:left;padding:6px 10px 6px 0;white-space:nowrap">Reggaeton</th><td>88–100 BPM</td><td>Steady kick under the syncopated dembow snare shell</td><td>Reggaeton preset (96 BPM)</td></tr>
+            <tr><th scope="row" style="text-align:left;padding:6px 10px 6px 0;white-space:nowrap">Afrobeat</th><td>95–115 BPM</td><td>Syncopated kick and bass accents, percussion-led, offbeat movement</td><td>Cross Rhythm · Open Pocket · Soft Bounce</td></tr>
+          </tbody>
+        </table>
+        <p>The <a href="/blog/what-bpm-should-your-beat-be/">tempo guide by style</a> explains why each range works.</p>
+      </section>
       <section class="guide-note">
         <h2>Original, synthesized, editable</h2>
         <p>These patterns are original arrangements played with browser-synthesized voices — no sample packs, no licensing chains. Whatever you program with them is yours to use; the licenses page spells out the details. Loading a template only places hits on the grid, so nothing about it is locked.</p>
@@ -192,7 +247,10 @@ const pages = [
     faq: [
       ['Are these drum patterns royalty-free?', 'Yes. The patterns are original arrangements played with synthesized sounds — no sample recordings behind them. Whatever you program with them is yours to use, including commercial work.'],
       ['Do the patterns work on a phone?', 'Yes. On phones, use the arrow buttons to reach all 32 steps. Every template remains editable. On shorter screens, switch between Drums and Perc + 808; rotate your phone for a wider editing view.'],
-      ['Can I edit a pattern after loading it?', 'Every step of it. Loading a template only places hits on the grid; from that moment it behaves exactly like a pattern you built from scratch.']
+      ['Can I edit a pattern after loading it?', 'Every step of it. Loading a template only places hits on the grid; from that moment it behaves exactly like a pattern you built from scratch.'],
+      ['What is a 16-step drum pattern?', 'One bar counted in sixteenth notes: sixteen slots per bar, thirty-two across the two-bar grid. Quarter notes fall on steps 1, 5, 9 and 13, which is where steady kicks and backbeat snares usually land. The 16-step grid section above maps out one full bar.'],
+      ['What tempo should my drum pattern use?', 'It depends on the style: boom bap sits around 82 to 94 BPM, house around 120 to 128, trap around 130 to 150. The style table above lists the range for all seven styles, and every template loads at its named tempo — you can retype anything from 60 to 160.'],
+      ['How do I check that my pattern has good timing?', 'Run the metronome test above: clap along with the loop, stop it, keep clapping alone, then restart playback mid-clap. If your clap and the snare land together, the timing holds — and if it survives with the hats muted, the skeleton is solid.']
     ],
     updated: 'November 29, 2026', updatedIso: '2026-11-29'
   },
