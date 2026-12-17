@@ -1,9 +1,6 @@
-// IndexNow push: after every build, publish all indexed URLs to the
-// IndexNow network (Bing, Yandex, Naver, Seznam, Yep). One POST per deploy
-// (~40 URLs, far under the 10k limit); Bing treats a build-time resubmit as
-// normal refresh traffic. Fails soft: a Bing outage must not break deploys.
-// Verification: <key>.txt is served from the site root; key lives in
-// indexnow.json. See https://www.indexnow.org for the protocol.
+// Naver shares submissions with the IndexNow network. The global endpoint
+// rejected this host with 403 even when its public key file matched.
+// https://www.indexnow.org/faq
 import { readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 
@@ -35,26 +32,19 @@ async function collectSitemapUrls() {
     keyLocation: `https://aibeatmaker.org/${key}.txt`,
     urlList
   };
-  const post = () => fetch('https://api.indexnow.org/IndexNow', {
+  const post = () => fetch('https://searchadvisor.naver.com/indexnow', {
     method: 'POST',
+    signal: AbortSignal.timeout(15000),
     headers: { 'content-type': 'application/json; charset=utf-8' },
     body: JSON.stringify(payload)
   });
   try {
-    let res = await post();
-    // 200 = all accepted, 202 = accepted, partially processed; both fine.
-    // A 403 means an engine (in practice Bing) does not yet associate the key
-    // with this site. Its validation fetch may race the freshly deployed key
-    // file, so retry once after a short wait before reporting failure.
-    if (res.status === 403) {
-      await new Promise(resolve => setTimeout(resolve, 15000));
-      res = await post();
-    }
+    const res = await post();
     if (res.status === 200 || res.status === 202) {
-      console.log(`indexnow: pushed ${urlList.length} URLs (HTTP ${res.status})`);
+      console.log(`indexnow: Naver accepted ${urlList.length} URLs (HTTP ${res.status})`);
     } else {
       const body = (await res.text().catch(() => '')).slice(0, 300);
-      console.warn(`indexnow: HTTP ${res.status} for ${urlList.length} URLs; will retry next deploy${body ? ` — ${body}` : ''}`);
+      console.warn(`indexnow: Naver HTTP ${res.status} for ${urlList.length} URLs; will retry next deploy${body ? ` — ${body}` : ''}`);
     }
   } catch (error) {
     console.warn('indexnow: push failed, will retry next deploy:', error.message);
