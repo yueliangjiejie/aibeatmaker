@@ -84,7 +84,9 @@ for (const file of files) {
     }
     assert.ok(html.includes('href="/blog/four-on-the-floor-beat/"'), `${urlPath}: missing four-on-the-floor internal link`);
     assert.ok(html.includes('href="/blog/boom-bap-drum-pattern/"'), `${urlPath}: missing boom bap internal link`);
+    assert.ok(html.includes('href="/blog/half-time-drums-explained/"'), `${urlPath}: missing half-time internal link`);
     assert.ok(html.includes('What is a 16-step drum pattern?'), `${urlPath}: missing FAQ entry for the 16-step grid`);
+    assert.ok(html.includes('How do I check that my pattern has good timing?'), `${urlPath}: missing FAQ entry for the metronome test`);
   }
   // The friendly 404 page is served for dead links but is not an indexable URL:
   // validate it head/markdown but keep it out of the sitemap-vs-pages reconciliation.
