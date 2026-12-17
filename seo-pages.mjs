@@ -2,6 +2,168 @@ import { pictureGuide, rhythmPicture } from './picture-guide.mjs';
 import { mkdir, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 
+// Drum-pattern quick-look helpers (2026-12-17): render each starter as a
+// 16-step grid and build links that load the exact two-bar pattern onto the
+// on-site studio's 32-step grid. The link payload matches what the studio's
+// own "Copy share link" produces, so everything loads fully editable — play,
+// step-edit, export. No pricing copy: these cards route to the free tool.
+const STEP_VOICES = {
+  kick: 'Studio Kick', snare: 'Dry Snare', clap: 'Studio Clap', 'closed-hat': 'Closed Hat',
+  'open-hat': 'Open Hat', perc: 'Wood Block', ride: 'Ride Bell', bass: 'Sub 808'
+};
+const drumPatternList = [
+  {
+    id: 'four-on-the-floor', title: 'Four on the floor', feel: 'Steady dance pulse', genre: 'house', bpm: 124, swing: 0, energy: 'steady',
+    blurb: 'The kick marks every quarter note — steps 1, 5, 9 and 13 — so the bar is a steady pulse anything can ride on.',
+    rows: { kick: [0, 4, 8, 12], clap: [4, 12], 'closed-hat': [2, 6, 10, 14], bass: [0, 8] }
+  },
+  {
+    id: 'boom-bap', title: 'Boom bap', feel: 'Dusty head-nod', genre: 'hiphop', bpm: 88, swing: 12, energy: 'chill',
+    blurb: 'A relaxed 90s kick tucks in around a steady snare backbeat while swing loosens the closed hats.',
+    rows: { kick: [0, 7, 10], snare: [4, 12], 'closed-hat': [0, 2, 4, 6, 8, 10, 12, 14], bass: [0, 10] }
+  },
+  {
+    id: 'trap', title: 'Trap', feel: 'Rolling hats, sparse kick', genre: 'trap', bpm: 140, swing: 0, energy: 'steady',
+    blurb: 'Bursty closed hats land around a sparse kick, the snare snaps in the backbeat, and a low 808 holds the floor.',
+    rows: { kick: [0, 6, 10], snare: [4, 12], clap: [12], 'closed-hat': [0, 2, 3, 4, 6, 8, 10, 11, 12, 14], bass: [0, 10] }
+  },
+  {
+    id: 'house', title: 'House', feel: 'Offbeat-hat groove', genre: 'house', bpm: 124, swing: 0, energy: 'steady',
+    blurb: 'Four-on-the-floor with shuffling offbeat hats and a clap answering the kick — rounder and deeper than the bare pulse.',
+    rows: { kick: [0, 4, 8, 12], clap: [4, 12], 'closed-hat': [2, 6, 10, 14], 'open-hat': [6, 14], bass: [0, 8, 11] }
+  },
+  {
+    id: 'drill', title: 'Drill', feel: 'Off-kilter, sliding feel', genre: 'drill', bpm: 142, swing: 0, energy: 'steady',
+    blurb: 'One late snare (step 9), an 808 row shadowing an off-kilter kick, and skippy hats that never quite sit straight.',
+    rows: { kick: [0, 7, 10], snare: [8], clap: [8], 'closed-hat': [0, 2, 4, 6, 8, 10, 12, 14], bass: [0, 7, 10] }
+  },
+  {
+    id: 'afrobeat', title: 'Afrobeat', feel: 'Cross-rhythm movement', genre: 'afro', bpm: 102, swing: 8, energy: 'steady',
+    blurb: 'Kick hits land between the strong beats while percussion fills the gaps, so the bar keeps tipping sideways.',
+    rows: { kick: [0, 5, 8, 11], snare: [4, 12], perc: [3, 7, 11, 15], 'closed-hat': [0, 2, 4, 6, 8, 10, 12, 14], bass: [0, 8, 11] }
+  },
+  {
+    id: 'dembow', title: 'Dembow', feel: 'Reggaeton shell', genre: 'reggaeton', bpm: 96, swing: 0, energy: 'steady',
+    blurb: 'A steady kick under the syncopated snare figure on steps 4, 7, 12 and 15 — the rhythm reggaeton is built on.',
+    rows: { kick: [0, 4, 8, 12], snare: [3, 6, 11, 14], clap: [14], 'closed-hat': [2, 6, 10, 14], bass: [0, 3, 8, 11] }
+  },
+  {
+    id: 'half-time', title: 'Half-time', feel: 'Slow feel at fast BPM', genre: 'trap', bpm: 140, swing: 0, energy: 'steady',
+    blurb: 'The snare lands once per bar (step 13), so the loop feels half as fast even at trap tempo — the space is the instrument.',
+    rows: { kick: [0, 10], snare: [12], clap: [12], 'closed-hat': [0, 2, 4, 6, 8, 10, 12, 14], bass: [0, 10] }
+  }
+];
+function beatShareHref(pattern) {
+  const state = {
+    title: pattern.title, tempo: pattern.bpm, swing: pattern.swing, genre: pattern.genre, energy: pattern.energy,
+    tracks: Object.keys(STEP_VOICES).map(id => {
+      const hits = pattern.rows[id] ?? [];
+      return { id, sound: STEP_VOICES[id], pattern: [...hits, ...hits.map(step => step + 16)], accents: [], volume: 80, muted: false, solo: false };
+    })
+  };
+  return `/?beat=${Buffer.from(JSON.stringify(state), 'utf8').toString('base64')}`;
+}
+const GRID_ROW_LABELS = [['kick', 'Kick'], ['snare', 'Snare'], ['clap', 'Clap'], ['closed-hat', 'Hats'], ['open-hat', 'Open hat'], ['perc', 'Perc'], ['bass', '808']];
+function patternGrid(pattern) {
+  return GRID_ROW_LABELS.filter(([id]) => (pattern.rows[id] ?? []).length > 0).map(([id, label]) => {
+    const hits = pattern.rows[id];
+    const cells = Array.from({ length: 16 }, (_, step) => {
+      const on = hits.includes(step);
+      const cellStyle = on ? 'background:#739b39;border-color:#a9ce63' : 'background:#23241f;border-color:#393b33';
+      return `<span aria-hidden="true" style="display:block;height:13px;border-radius:3px;border:1px solid;${cellStyle}"></span>`;
+    }).join('');
+    return `<div style="display:grid;grid-template-columns:56px repeat(16,1fr);gap:3px;align-items:center;margin:3px 0"><span style="font:10px 'DM Mono',monospace;color:#9b9c91">${label}</span>${cells}</div>`;
+  }).join('\n');
+}
+function patternCard(pattern) {
+  return `<article style="border:1px solid #34352e;border-radius:10px;padding:14px;margin:12px 0;background:#191a16">
+        <h3 style="margin:0 0 4px;font-size:17px">${pattern.title} <span style="font:10px 'DM Mono',monospace;color:#9b9c91">· ${pattern.feel} · ${pattern.bpm} BPM</span></h3>
+        <p style="margin:4px 0 10px;color:#b6b8ac;font-size:14px;line-height:1.55">${pattern.blurb}</p>
+        <div style="overflow-x:auto"><div style="min-width:320px">${patternGrid(pattern)}</div></div>
+        <p style="margin:10px 0 0"><a class="generate-button content-cta" style="text-decoration:none;font-size:12px" href="${beatShareHref(pattern)}">Load and play in the beat maker <span aria-hidden="true">→</span></a></p>
+      </article>`;
+}
+function drumPatternSections() {
+  const cards = drumPatternList.map(patternCard).join('\n');
+  const compareRows = drumPatternList.map(pattern => `<tr><td style="padding:7px 10px;border-bottom:1px solid #34352e"><strong>${pattern.title}</strong></td><td style="padding:7px 10px;border-bottom:1px solid #34352e;color:#b6b8ac">${pattern.feel}</td><td style="padding:7px 10px;border-bottom:1px solid #34352e">${pattern.bpm}</td><td style="padding:7px 10px;border-bottom:1px solid #34352e"><a href="${beatShareHref(pattern)}">Load and play →</a></td></tr>`).join('\n');
+  return `
+      <section>
+        <h2>Eight drum patterns at a glance</h2>
+        <p>Each card below is one bar of a two-bar loop shown as a 16-step grid: a filled cell means that drum plays on that step. The button on every card loads the pattern — tempo and swing included — straight onto the free 32-step beat maker on this site, where the loop plays and every step stays editable.</p>
+        ${cards}
+      </section>
+      <section>
+        <h2>What a two-bar pattern is, and how to read a grid</h2>
+        <p>A drum pattern grid reads left to right: sixteen steps, grouped into four beats of four. Steps 1, 5, 9 and 13 are the four beats of the bar, so a kick on step 1 with a snare on step 5 is already a backbeat. Nearly every pattern here lasts two bars: the sixteen steps repeat, and the second bar answers the first with one or two moved hits. On the site's 32-step studio grid, steps 1–16 are bar one and steps 17–32 are bar two — read a grid by finding the steady hits first, then looking for what the second bar changes.</p>
+      </section>
+      <section>
+        <h2>Pick a pattern by style</h2>
+        <ul>
+          <li><strong>Hip-hop:</strong> start with the <a href="${beatShareHref(drumPatternList[1])}">boom bap card at 88 BPM</a> — a steady snare backbeat with a kick that ducks around it; the <a href="/blog/boom-bap-drum-pattern/">boom bap breakdown</a> explains each row.</li>
+          <li><strong>Trap:</strong> the trap card above or the <a href="/?style=trap#studio">Trap preset</a>; <a href="/blog/half-time-drums-explained/">half-time explained</a> covers the slowed feel.</li>
+          <li><strong>Drill:</strong> the drill card above or the <a href="/?style=drill#studio">Drill style preset</a> (142 BPM) carries the off-kilter shell.</li>
+          <li><strong>Lo-fi:</strong> load <a href="/#beat-templates">Rain Window</a> (76 BPM) from the template library, or slow the boom bap card to 76 and add swing.</li>
+          <li><strong>House:</strong> the four-on-the-floor and house cards above; <a href="/blog/four-on-the-floor-beat/">four-on-the-floor explained</a> breaks down why the pulse works.</li>
+          <li><strong>Reggaeton:</strong> the dembow card above is the genre's shell — the <a href="/blog/dembow-rhythm-explained/">dembow breakdown</a> walks it step by step.</li>
+          <li><strong>Afrobeat:</strong> the afrobeat card above, or the <a href="/blog/afrobeat-percussion-patterns/">percussion patterns guide</a> for where the cross-rhythms come from.</li>
+        </ul>
+      </section>
+      <section>
+        <h2>Pick a pattern by BPM</h2>
+        <ul>
+          <li><strong>Slow, 70–90 BPM:</strong> boom bap and lo-fi. Every drum is easy to hear individually, which makes these the best tempos for a first edit.</li>
+          <li><strong>Mid, 90–110 BPM:</strong> dembow at 96 and afrobeat around 100–110. Syncopation reads clearly without feeling rushed.</li>
+          <li><strong>Dance, 120+ BPM:</strong> house at 120–128, trap at 130–150 and drill near 142. Let the steady kick carry the speed and keep the other rows sparse.</li>
+        </ul>
+        <p>Every load link keeps its pattern's tempo; drag the studio's tempo slider afterward to hear the same pattern faster or slower.</p>
+      </section>
+      <section>
+        <h2>Make your first pattern yours in five steps</h2>
+        <ol>
+          <li>Load the <a href="${beatShareHref(drumPatternList[0])}">four-on-the-floor card</a> and press Play.</li>
+          <li>Listen through one full loop before touching anything — the loaded pattern is your reference point.</li>
+          <li>Change exactly one kick hit in the second bar, then listen again.</li>
+          <li>Add swing (10–15% on the swing slider) and hear the loop loosen.</li>
+          <li>Make one more small edit, play it back, then save a copy or export MIDI or WAV.</li>
+        </ol>
+      </section>
+      <section>
+        <h2>Four beginner mistakes to skip</h2>
+        <ol>
+          <li><strong>Filling every step.</strong> Silence is part of the groove — remove hits before adding them.</li>
+          <li><strong>Copying bar one onto bar two exactly.</strong> One changed hit per bar keeps a repeated loop alive.</li>
+          <li><strong>Accenting everything.</strong> Shift-click accents only the hits a drummer would lean into — usually one or two per bar.</li>
+          <li><strong>Editing with playback stopped.</strong> Press Play first; every click on the grid should be judged by ear immediately.</li>
+        </ol>
+      </section>
+      <section>
+        <h2>Listen and compare: load any pattern in one click</h2>
+        <p>Each row loads straight onto the site's 32-step beat maker with the pattern, tempo and swing already set. Press Play to hear it, then edit any step while it loops.</p>
+        <div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:14px;min-width:520px">
+          <tr><th style="text-align:left;padding:7px 10px;border-bottom:2px solid #34352e">Pattern</th><th style="text-align:left;padding:7px 10px;border-bottom:2px solid #34352e">Feel</th><th style="text-align:left;padding:7px 10px;border-bottom:2px solid #34352e">BPM</th><th style="text-align:left;padding:7px 10px;border-bottom:2px solid #34352e">Listen</th></tr>
+          ${compareRows}
+        </table></div>
+      </section>
+      <section>
+        <h2>Load any pattern into the beat maker in three steps</h2>
+        <ol>
+          <li>Open the <a href="/#beat-templates">pattern library</a> — fifteen named starters across seven styles.</li>
+          <li>Press <strong>Load and play</strong>; the pattern, tempo and kit land on the 32-step grid and the loop starts.</li>
+          <li>Edit any step, swap sounds per track, then export MIDI or WAV when it feels right.</li>
+        </ol>
+      </section>
+      <section>
+        <h2>Switching between patterns</h2>
+        <p>Three small moves turn one pattern into another, and each is worth trying on its own:</p>
+        <ul>
+          <li><strong>Add a beat:</strong> move one kick hit onto a step where nothing plays — one new event per bar changes the whole pocket.</li>
+          <li><strong>Move accents:</strong> shift a strong hit one step earlier or later; small moves keep the feel, big moves make a new genre.</li>
+          <li><strong>Add swing:</strong> 10–20% on the swing slider delays every other step — boom bap and lo-fi lean on it, house and drill stay straight.</li>
+        </ul>
+        <p>The <a href="/blog/make-a-beat-bounce/">bounce guide</a> walks through each move with concrete before-and-after edits.</p>
+      </section>`;
+}
+
 const pages = [
   {
     slug: 'trap-beat-maker', style: 'trap', name: 'Trap', title: 'Trap Beat Maker Online — Sketch a Trap Drum Pattern',
@@ -188,11 +350,15 @@ const pages = [
       <section class="guide-note">
         <h2>Original, synthesized, editable</h2>
         <p>These patterns are original arrangements played with browser-synthesized voices — no sample packs, no licensing chains. Whatever you program with them is yours to use; the licenses page spells out the details. Loading a template only places hits on the grid, so nothing about it is locked.</p>
-      </section>`,
+      </section>
+      ${drumPatternSections()}`,
     faq: [
       ['Are these drum patterns royalty-free?', 'Yes. The patterns are original arrangements played with synthesized sounds — no sample recordings behind them. Whatever you program with them is yours to use, including commercial work.'],
       ['Do the patterns work on a phone?', 'Yes. On phones, use the arrow buttons to reach all 32 steps. Every template remains editable. On shorter screens, switch between Drums and Perc + 808; rotate your phone for a wider editing view.'],
-      ['Can I edit a pattern after loading it?', 'Every step of it. Loading a template only places hits on the grid; from that moment it behaves exactly like a pattern you built from scratch.']
+      ['Can I edit a pattern after loading it?', 'Every step of it. Loading a template only places hits on the grid; from that moment it behaves exactly like a pattern you built from scratch.'],
+      ['What is a two-bar drum pattern?', 'A two-bar pattern is two bars of music shown as one loop of 32 steps — sixteen per bar. The first bar states the groove and the second usually answers it with one or two moved hits.'],
+      ['How do I switch a pattern from one style to another?', 'Keep the kick and snare skeleton, then move accents, shift a few hat hits onto the offbeats, and add swing. The switching section above walks through the three moves.'],
+      ['Which drum pattern should a beginner start with?', 'Four on the floor or boom bap. Both repeat steadily enough that you can hear what every edit does, and both load into the free beat maker in one click.']
     ],
     updated: 'November 29, 2026', updatedIso: '2026-11-29'
   },
