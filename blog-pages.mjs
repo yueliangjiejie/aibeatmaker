@@ -1054,7 +1054,76 @@ const structuredData = { '@context': 'https://schema.org', '@graph': [
   { '@type': 'WebPage', name: 'Beatmaker Blog — Beat Making Guides and Tutorials', description: 'Guides and tutorials on making beats: trap and 808 walkthroughs, lo-fi drum patterns, tool comparisons, and what AI beat makers can actually do.', url: canonical, inLanguage: 'en', isPartOf: { '@type': 'WebSite', name: 'Beatmaker Studio', url: 'https://aibeatmaker.org/' } },
   { '@type': 'BreadcrumbList', itemListElement: breadcrumbs.map((item, index) => ({ '@type': 'ListItem', position: index + 1, name: item.name, item: item.item })) }
 ] };
-const listing = posts.map(post => `<article class="post-item"><span class="post-eyebrow">${escapeHtml(post.eyebrow)}</span><h2><a href="/blog/${post.slug}/">${escapeHtml(post.title)}</a></h2><p>${escapeHtml(post.description)}</p></article>`).join('\n');
+// Blog directory: hand-authored entries grouped by reader scenario. Each post
+// gets its own angle line plus a one-line summary, so the index no longer
+// repeats the generic headings the homepage already covers.
+const directory = [
+  {
+    name: 'Getting started',
+    suits: 'For total beginners who want one playable beat today — no theory, no install.',
+    entries: [
+      { slug: 'how-to-make-beats-online', angle: 'The full first-beat walkthrough', summary: 'Every control explained once, in order: pick a style, set tempo and swing, edit the 32-step grid, then export MIDI or WAV.' },
+      { slug: '808-patterns-for-beginners', angle: '808 placement before pitch', summary: 'Three bass-placement drills — follow the kick, call and response, the held-back hit — no samples or DAW needed.' }
+    ]
+  },
+  {
+    name: 'Families, parents & kids',
+    suits: 'For parents, grandparents, and teachers sharing a first beat with kids on one device.',
+    entries: [
+      { slug: 'beat-making-for-parents', angle: 'The ten-minute family co-play session', summary: 'Kid on the number-key pads, parent on the grid, swap halfway — no account, no install, nothing to buy by accident.' },
+      { slug: 'beat-making-for-grandparents', angle: 'An activity both generations actually share', summary: 'Template-first sessions with zero setup, sized for a grandparent\'s patience and a grandkid\'s button-mashing — even over a video call.' },
+      { slug: 'beat-making-tips-for-new-dads', angle: 'Sessions that survive sleep deprivation', summary: 'Fifteen-minute nap-time routines: template first, one-hand pads, headphones, and save a copy before you doze off.' },
+      { slug: 'beat-making-lesson-plan-for-teachers', angle: 'A 45-minute class, ready to run tomorrow', summary: 'Steady-beat warm-up, guided grid edit, pair work, and MIDI export — one projector, no student accounts.' }
+    ]
+  },
+  {
+    name: 'Rhythm concepts & theory',
+    suits: 'For self-taught producers who can build a loop but want to know why some grooves feel better.',
+    entries: [
+      { slug: 'what-is-swing-in-music', angle: 'The one slider that humanizes a loop', summary: 'What swing actually re-times, how much is musical per genre, and the fastest A/B test for hearing it.' },
+      { slug: 'half-time-drums-explained', angle: 'Why 140 BPM can feel like 70', summary: 'The one-move snare change behind trap and drill, built step by step on the grid.' },
+      { slug: 'what-bpm-should-your-beat-be', angle: 'Tempo ranges by style, chosen by ear', summary: 'Common BPM windows for hip-hop, trap, drill, lo-fi, house, reggaeton and afrobeat — plus the five-BPM nudge test.' },
+      { slug: 'make-a-beat-bounce', angle: 'Five placement moves that wake a loop up', summary: 'Kick-snare spacing, offbeat hats, one early kick, deliberate rest, and drummer-style accents — no new plugins.' }
+    ]
+  },
+  {
+    name: 'Drum patterns by style',
+    suits: 'For producers hunting a specific groove skeleton to load, dissect, and edit.',
+    entries: [
+      { slug: 'boom-bap-drum-pattern', angle: 'The golden-era hip-hop skeleton', summary: 'A loud backbeat snare, sparse slightly-late kicks, and swung choked hats, mapped step by step.' },
+      { slug: 'how-to-make-a-trap-beat', angle: 'Trap\'s small skeleton', summary: 'Half-time snare, sparse deep kick, an 808 shadowing the kick, and hats doing the busy work.' },
+      { slug: 'how-to-make-lofi-drums', angle: 'Relaxed by subtraction', summary: 'Low tempo, thin kick, quiet steady snare, swung hats, and one bar-two change — the four moves that matter.' },
+      { slug: 'dembow-rhythm-explained', angle: 'The loop behind reggaeton', summary: 'The syncopated snare shell on steps 3, 6, 11 and 14, why it pushes against the kick, and how to vary it without breaking it.' },
+      { slug: 'four-on-the-floor-beat', angle: 'House\'s disciplined kick', summary: 'Why the never-syncopated four-beat kick anchors everything, and where claps and offbeat hats orbit it.' },
+      { slug: 'afrobeat-percussion-patterns', angle: 'Syncopation as the engine', summary: 'How the percussion lane carries the groove, which accents to move, and when a busy row needs thinning.' },
+      { slug: 'hi-hat-rolls-tutorial', angle: 'Rolls that cut through without mud', summary: 'Where a roll belongs (usually the end of bar two), closed hats to carry it, and accents that give it shape.' },
+      { slug: 'snare-rolls-tutorial', angle: 'The fill that turns the bar', summary: 'Classic roll placements, ghost notes played quieter, and landing the run exactly on the loop point.' },
+      { slug: '808-slide-tutorial', angle: 'Glides the grid can\'t draw', summary: 'What an 808 slide is, why a step sequencer can\'t show it, and how to add one after MIDI export.' }
+    ]
+  },
+  {
+    name: 'Tools, honestly compared',
+    suits: 'For anyone choosing between browser tools — or wondering what “AI beat maker” really buys you.',
+    entries: [
+      { slug: 'best-free-online-beat-makers', angle: 'An honest roundup, our tool listed last', summary: 'Browser DAWs, sample grids, no-account play tools and one-tab sketchpads, matched to the job you are actually doing.' },
+      { slug: 'ai-beat-makers-what-they-can-do', angle: 'What AI can and can\'t do for beats', summary: 'Full-song generators versus preset tools with AI branding, output-rights caveats, and why hands-on grids still teach rhythm.' }
+    ]
+  }
+];
+const dirEntryHtml = entry => {
+  const post = posts.find(p => p.slug === entry.slug);
+  return `<article class="post-item"><span class="post-eyebrow">${escapeHtml(post.eyebrow)}</span><h2><a href="/blog/${post.slug}/">${escapeHtml(post.title)}</a></h2><p><strong>${escapeHtml(entry.angle)}.</strong> ${escapeHtml(entry.summary)}</p></article>`;
+};
+const directoryHtml = directory.map(group => `<section class="post-group"><h2>${escapeHtml(group.name)}</h2><p class="group-suits">${escapeHtml(group.suits)}</p>${group.entries.map(dirEntryHtml).join('\n')}</section>`).join('\n');
+const popularHtml = `<section class="post-group"><h2>Popular guides, straight to the tool</h2><p class="group-suits">Each breakdown pairs with its matching on-site tool page — read the pattern, then load and edit it.</p><ul>\n<li><a href="/blog/how-to-make-a-trap-beat/">Trap beat walkthrough</a> → <a href="/trap-beat-maker/">trap beat maker</a></li>\n<li><a href="/blog/how-to-make-lofi-drums/">Lo-fi drums guide</a> → <a href="/lofi-beat-maker/">lo-fi beat maker</a></li>\n<li><a href="/blog/boom-bap-drum-pattern/">Boom bap pattern</a> → <a href="/hip-hop-beat-maker/">hip-hop beat maker</a></li>\n<li><a href="/blog/dembow-rhythm-explained/">Dembow rhythm</a> → <a href="/reggaeton-beat-maker/">reggaeton beat maker</a></li>\n<li><a href="/blog/four-on-the-floor-beat/">Four on the floor</a> → <a href="/house-beat-maker/">house beat maker</a></li>\n<li><a href="/blog/afrobeat-percussion-patterns/">Afrobeat percussion</a> → <a href="/afrobeat-beat-maker/">afrobeat beat maker</a></li>\n<li><a href="/blog/808-patterns-for-beginners/">808 patterns for beginners</a> → <a href="/808-beat-maker/">808 beat maker</a></li>\n<li><a href="/blog/snare-rolls-tutorial/">Snare rolls</a> → <a href="/drill-beat-maker/">drill beat maker</a></li>\n<li><a href="/blog/what-is-swing-in-music/">Swing explained</a> → <a href="/#studio">beat sketchpad</a></li>\n</ul></section>`;
+const indexFaq = [
+  ['Where should I start if I have never made a beat?', 'With the how-to-make-beats-online walkthrough in the Getting started group: pick a style, press Play, and change three steps. The whole first session fits in about ten minutes.'],
+  ['Is the tool these guides describe free?', 'Yes — the browser beat maker is free with no sign-up, and every guide on this page uses only the free features.'],
+  ['Do I need an account or an install for any of this?', 'No. Every guide runs against the in-browser studio: nothing to install, no account, and saved beats stay on your own device.'],
+  ['Can kids and grandparents follow these guides?', 'Yes — the family group above is written for shared sessions, and the number-key pads work for readers as young as about six.'],
+  ['How do I move a pattern into my own music software?', 'Export the pattern as MIDI (one track per instrument) from the studio and assign your own sounds in your DAW; the pattern guides above map the rhythms worth exporting.']
+];
+const indexFaqHtml = `<section class="faq"><h2>Frequently asked questions</h2>${indexFaq.map(([question, answer]) => `<details><summary>${escapeHtml(question)}</summary><p>${escapeHtml(answer)}</p></details>`).join('\n')}</section>`;
 const indexHtml = `<!doctype html>
 <html lang="en">
 <head>
@@ -1099,9 +1168,12 @@ const indexHtml = `<!doctype html>
       <h1>Beat making guides <em>& tutorials</em></h1>
       <p>Short, honest walkthroughs for making beats in a browser: rhythm placement, style skeletons, tool comparisons, and clear lines between AI tools and hands-on sequencing.</p>
       <a class="generate-button content-cta" href="/#studio">Open the beat maker <span aria-hidden="true">→</span></a>
+      <p class="index-tool-entry">In a hurry? <a href="/#studio">Open the beat sketchpad</a> straight away, or jam the drums on the <a href="/keyboard-drum-machine/">keyboard drum machine</a> — number keys 1–8 play the kit.</p>
     </header>
     <div class="content-body post-list">
-      ${listing}
+      ${directoryHtml}
+      ${popularHtml}
+      ${indexFaqHtml}
     </div>
     <p class="back-link"><a href="/#studio">← Make a beat online</a></p>
   </main>
