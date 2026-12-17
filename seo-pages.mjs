@@ -80,12 +80,12 @@ function patternCard(pattern) {
         <h3 style="margin:0 0 4px;font-size:17px">${pattern.title} <span style="font:10px 'DM Mono',monospace;color:#9b9c91">· ${pattern.feel} · ${pattern.bpm} BPM</span></h3>
         <p style="margin:4px 0 10px;color:#b6b8ac;font-size:14px;line-height:1.55">${pattern.blurb}</p>
         <div style="overflow-x:auto"><div style="min-width:320px">${patternGrid(pattern)}</div></div>
-        <p style="margin:10px 0 0"><a class="generate-button content-cta" style="text-decoration:none;font-size:12px" href="${beatShareHref(pattern)}">Load and play in the beat maker <span aria-hidden="true">→</span></a></p>
+        <p style="margin:10px 0 0"><a class="generate-button content-cta" style="text-decoration:none;font-size:12px" href="${beatShareHref(pattern)}">Load ${pattern.title} and play in the beat maker <span aria-hidden="true">→</span></a></p>
       </article>`;
 }
 function drumPatternSections() {
   const cards = drumPatternList.map(patternCard).join('\n');
-  const compareRows = drumPatternList.map(pattern => `<tr><td style="padding:7px 10px;border-bottom:1px solid #34352e"><strong>${pattern.title}</strong></td><td style="padding:7px 10px;border-bottom:1px solid #34352e;color:#b6b8ac">${pattern.feel}</td><td style="padding:7px 10px;border-bottom:1px solid #34352e">${pattern.bpm}</td><td style="padding:7px 10px;border-bottom:1px solid #34352e"><a href="${beatShareHref(pattern)}">Load and play →</a></td></tr>`).join('\n');
+  const compareRows = drumPatternList.map(pattern => `<tr><td style="padding:7px 10px;border-bottom:1px solid #34352e"><strong>${pattern.title}</strong></td><td style="padding:7px 10px;border-bottom:1px solid #34352e;color:#b6b8ac">${pattern.feel}</td><td style="padding:7px 10px;border-bottom:1px solid #34352e">${pattern.bpm}</td><td style="padding:7px 10px;border-bottom:1px solid #34352e"><a href="${beatShareHref(pattern)}">Listen: ${pattern.title} →</a></td></tr>`).join('\n');
   return `
       <section>
         <h2>Eight drum patterns at a glance</h2>
