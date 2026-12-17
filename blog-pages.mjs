@@ -878,6 +878,29 @@ const posts = [
     crumb: 'Four on the floor beat',
     body: `
       <section>
+        <h2>What is four on the floor? The definition in one line</h2>
+        <p><strong>Four-on-the-floor definition:</strong> a kick drum on every beat — beats 1, 2, 3, and 4 — and the kick never plays anywhere else in the bar. That is the entire four on the floor meaning: steadiness as a pattern, not a sound choice.</p>
+        <blockquote><p><strong>Four on the floor = a kick on 1, 2, 3, and 4.</strong> On a 16-step grid that is steps 0, 4, 8, and 12 — and nothing else in the kick lane.</p></blockquote>
+      </section>
+      <section>
+        <h2>Four-on-the-floor on the 16-step grid: beats at 0, 4, 8, 12</h2>
+        <p>The four-on-the-floor meaning is easiest to verify by counting a grid. Each 16-step bar divides into four beats of four steps, so the "floor" the kick walks on is every fourth step:</p>
+        <table>
+          <thead><tr><th>Grid step</th><th>Beat</th><th>Kick plays?</th><th>Role in the bar</th></tr></thead>
+          <tbody>
+            <tr><td>0</td><td>1</td><td>Yes</td><td>Downbeat — starts the bar</td></tr>
+            <tr><td>4</td><td>2</td><td>Yes</td><td>Second beat — the kick returns</td></tr>
+            <tr><td>8</td><td>3</td><td>Yes</td><td>Midpoint — the kick returns</td></tr>
+            <tr><td>12</td><td>4</td><td>Yes</td><td>Last beat — loops back to step 0</td></tr>
+          </tbody>
+        </table>
+        <p>Hear it rather than trust a table: open the <a href="/#beat-templates">beat grid's Four on the Floor House preset</a> (124 BPM) on this site, press Play, and count along — the kick fires exactly on steps 0, 4, 8, and 12 of every bar. Tap any one of those four squares off and back on while it loops, and you will hear the definition break in real time.</p>
+      </section>
+      <section>
+        <h2>Other names for the same pattern: 4-on-the-floor and 四踩</h2>
+        <p>The pattern travels under several spellings: <strong>4-on-the-floor</strong> (also written four on the floor or 4/4 kick), and in Chinese-speaking production communities <strong>四踩</strong> — literally "four stomps", one on every beat. None of the names differ musically: if the kick hits every beat and only every beat, it is four on the floor.</p>
+      </section>
+      <section>
         <h2>1. The rule</h2>
         <p>A kick on every beat — steps 0, 4, 8, and 12 of each 16-step bar — with the swing control parked at zero. The discipline is the point: the kick never syncopates, never plays a fill, never steps out of line. Its steadiness is what lets everything else move.</p>
       </section>
