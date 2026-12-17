@@ -20,7 +20,7 @@ const pages = [
     description: 'Program kick, snare and hi-hat on a free 16-step drum sequencer. Change BPM, edit the loop as it plays and download one bar as WAV.',
     ctaHref: '/#studio', ctaLabel: 'Start a separate 32-step beat',
     customBody: `<section><h2>Count one bar in sixteenths</h2><p>Count “one e and a” across steps 1–4. Beat two begins at 5, beat three at 9 and beat four at 13. Tap a row name to audition it. On small screens scroll the grid sideways.</p></section>
-    <section><h2>Turn a backbeat into half-time</h2><p>Remove snare hits 5 and 13. Put a single snare on 9 and leave the tempo alone. The snare now marks a wider pulse. Save both versions with Download WAV and compare them.</p><p>Copy these <a href="/blog/16-step-drum-patterns/">16-step patterns</a> or compare a <a href="/blog/drum-machine-vs-sequencer/">drum machine and a sequencer</a>.</p></section>`,
+    <section><h2>Turn a backbeat into half-time</h2><p>Remove snare hits 5 and 13. Put a single snare on 9 and leave the tempo alone. The snare now marks a wider pulse. Save both versions with Download WAV and compare them. For a two-bar variation, choose a starter from the <a href="/drum-patterns/">drum pattern library</a>.</p><p>Copy these <a href="/blog/16-step-drum-patterns/">16-step patterns</a> or compare a <a href="/blog/drum-machine-vs-sequencer/">drum machine and a sequencer</a>.</p></section>`,
     faq: [['How long is the exported loop?', 'One bar of 4/4. At 120 BPM the file lasts two seconds.'], ['Can I save MIDI?', 'This grid downloads WAV. For MIDI start a separate beat in the full studio. Edits here stay on this page.']]
   },
   {
@@ -96,11 +96,11 @@ const pages = [
     faq: [['Does this use real 808 samples?', 'No. The 808 row is a synthesized bass tone generated in your browser, not a sampled 808 instrument. Export the pattern as MIDI and trigger your own 808 samples in a DAW.'], ['What tempo should an 808 beat use?', 'Trap-style 808 sketches often sit between 130 and 150 BPM. The tempo presets include a Trap option at 140 BPM, and you can type any value from 60 to 160.']]
   },
   {
-    slug: 'online-drum-machine', style: 'hiphop', crumb: 'Online drum machine', h1Suffix: 'program it step by step', ctaLabel: 'Open the full drum machine',
-    customBody: `<section><h2>Play the drum sounds</h2><p>Tap Kick, Snare or Hat to hear each voice. Play the loop, then try tapping a snare just before beat four. Turn on step 12 to keep that hit in the loop. Scroll sideways for later steps on mobile.</p></section><section><h2>Record a bar</h2><p>Download WAV saves the programmed hits, excluding live taps. For counting exercises try the <a href="/online-drum-sequencer/">16-step sequencer</a>. The full studio starts a separate two-bar beat with eight tracks, mixing and MIDI export.</p></section>`,
-    title: 'Free Drum Machine Online — Browser Step Sequencer',
+    slug: 'online-drum-machine', style: 'hiphop', crumb: 'Online drum machine', h1Suffix: 'play the pads', ctaLabel: 'Open the full drum machine',
+    customBody: `<section><h2>Play the drum sounds</h2><p>New to drums? Follow the <a href="/blog/drum-machine-for-beginners/">first drum machine exercise</a>. For eight sounds on your computer keys, try the <a href="/keyboard-drum-machine/">keyboard drum pads</a>.</p><p>Tap Kick, Snare or Hat to hear each voice. Play the loop, then try tapping a snare just before beat four. Turn on step 12 to keep that hit in the loop. Scroll sideways for later steps on mobile.</p></section><section><h2>Record a bar</h2><p>Download WAV saves the programmed hits, excluding live taps. For counting exercises try the <a href="/online-drum-sequencer/">16-step sequencer</a>. For different drum kits and mixing, start a separate beat in the <a href="/#studio">eight-track beat maker</a>. See <a href="/blog/drum-machine-midi-export/">how to export drums as MIDI</a>.</p></section>`,
+    title: 'Free Drum Machine Online — Play Live Pads & Loop Beats',
     description: 'Play a free online drum machine. Tap kick, snare and hi-hat pads, program a repeating beat, adjust the tempo and save your loop as WAV.',
-    lead: 'Tap the drum names to play live, or switch on numbered hits to repeat them. No install or sign-up.',
+    lead: 'Play this virtual drum machine by tapping Kick, Snare or Hat. Switch on numbered steps to loop a beat, then download the WAV for free.',
     faq: [['Can I play without a loop?', 'Yes. Tap the three drum names while stopped to play individual sounds.'], ['Can I use it on my phone?', 'Yes. Scroll the grid sideways to reach all 16 steps. Use a browser with Web Audio support.']],
     updated: 'December 6, 2026', updatedIso: '2026-12-06'
   },
@@ -185,19 +185,21 @@ const pages = [
     customBody: `
       <section>
         <h2>Load a pattern by style</h2>
-        <p>Every starter below is a two-bar pattern on the 32-step grid. Open the template library, press <strong>Load &amp; play</strong>, and the pattern lands on the grid ready to edit.</p>
+        <p>Every starter below is a two-bar pattern on the 32-step grid. Choose a named pattern below, press <strong>Play this beat</strong>, and the pattern lands on the grid ready to edit.</p>
         <ul>
-          <li><strong>Hip-hop:</strong> <a href="/#beat-templates">Pocket Drifter</a> (88 BPM) · <a href="/#beat-templates">Dusty Backbeat</a> (82 BPM) · <a href="/#beat-templates">Late Night Loop</a> (94 BPM) — study it in the <a href="/blog/boom-bap-drum-pattern/">boom bap breakdown</a></li>
-          <li><strong>Trap:</strong> <a href="/#beat-templates">Half-Time 808</a> (140 BPM) · <a href="/#beat-templates">Minimal Bounce</a> (132 BPM) · <a href="/#beat-templates">Hat Roll Study</a> (148 BPM) — pattern guides: <a href="/blog/hi-hat-rolls-tutorial/">hat rolls</a> · <a href="/blog/snare-rolls-tutorial/">snare rolls</a> · <a href="/blog/half-time-drums-explained/">half-time</a></li>
+          <li><strong>Hip-hop:</strong> <a href="/#preset-pocket-drifter">Pocket Drifter</a> (88 BPM) · <a href="/#preset-dusty-backbeat">Dusty Backbeat</a> (82 BPM) · <a href="/#preset-late-night-loop">Late Night Loop</a> (94 BPM) — study it in the <a href="/blog/boom-bap-drum-pattern/">boom bap breakdown</a></li>
+          <li><strong>Trap:</strong> <a href="/#preset-half-time-808">Half-Time 808</a> (140 BPM) · <a href="/#preset-minimal-bounce">Minimal Bounce</a> (132 BPM) · <a href="/#preset-hat-roll-study">Hat Roll Study</a> (148 BPM) — pattern guides: <a href="/blog/hi-hat-rolls-tutorial/">hat rolls</a> · <a href="/blog/snare-rolls-tutorial/">snare rolls</a> · <a href="/blog/half-time-drums-explained/">half-time</a></li>
           <li><strong>Drill:</strong> the <a href="/?style=drill#studio">Drill style preset</a> (142 BPM) carries the off-kilter drill shell</li>
-          <li><strong>Lo-fi:</strong> <a href="/#beat-templates">Rain Window</a> (76 BPM) · <a href="/#beat-templates">Tape Loop</a> (84 BPM) · <a href="/#beat-templates">Soft Crate</a> (90 BPM)</li>
-          <li><strong>House:</strong> <a href="/#beat-templates">Four on the Floor</a> (124 BPM) · <a href="/#beat-templates">Deep Pulse</a> (120 BPM) · <a href="/#beat-templates">Late Club</a> (128 BPM) — study it in <a href="/blog/four-on-the-floor-beat/">four-on-the-floor explained</a></li>
+          <li><strong>Lo-fi:</strong> <a href="/#preset-rain-window">Rain Window</a> (76 BPM) · <a href="/#preset-tape-loop">Tape Loop</a> (84 BPM) · <a href="/#preset-soft-crate">Soft Crate</a> (90 BPM)</li>
+          <li><strong>House:</strong> <a href="/#preset-four-on-floor">Four on the Floor</a> (124 BPM) · <a href="/#preset-deep-pulse">Deep Pulse</a> (120 BPM) · <a href="/#preset-late-club">Late Club</a> (128 BPM) — study it in <a href="/blog/four-on-the-floor-beat/">four-on-the-floor explained</a></li>
           <li><strong>Reggaeton:</strong> the <a href="/?style=reggaeton#studio">Reggaeton preset</a> (96 BPM) loads the dembow shell — study it in the <a href="/blog/dembow-rhythm-explained/">dembow breakdown</a></li>
-          <li><strong>Afrobeat:</strong> <a href="/#beat-templates">Cross Rhythm</a> (102 BPM) · <a href="/#beat-templates">Open Pocket</a> (108 BPM) · <a href="/#beat-templates">Soft Bounce</a> (96 BPM) — study them in the <a href="/blog/afrobeat-percussion-patterns/">percussion patterns guide</a></li>
+          <li><strong>Afrobeat:</strong> <a href="/#preset-cross-rhythm">Cross Rhythm</a> (102 BPM) · <a href="/#preset-open-pocket">Open Pocket</a> (108 BPM) · <a href="/#preset-soft-bounce">Soft Bounce</a> (96 BPM) — study them in the <a href="/blog/afrobeat-percussion-patterns/">percussion patterns guide</a></li>
           <li><strong>808 practice:</strong> <a href="/blog/808-patterns-for-beginners/">three 808 placements to drill</a> · <a href="/blog/808-slide-tutorial/">adding slides in your DAW</a></li>
         </ul>
       </section>
       <section>
+        <h2>Compare two snare patterns</h2>
+        <p><a href="/online-drum-sequencer/">Practice half-time on a 16-step grid</a>. Replace snares 5 and 13 with one hit on 9. Keep the hats unchanged and count four beats in both versions.</p>
         <h2>Wake up any pattern</h2>
         <p>A loaded template is a starting point, not a finished loop. The moves that change the most with the least editing: shift two or three closed-hat hits onto the offbeats, move one kick a step early, accent the hits a real drummer would lean into, and make the second bar answer the first instead of repeating it. The <a href="/blog/make-a-beat-bounce/">bounce guide</a> walks through each move.</p>
       </section>
@@ -391,8 +393,9 @@ for (const page of pages) {
   const h1Suffix = page.h1Suffix ?? 'start with a pattern';
   const ctaHref = page.ctaHref ?? `/?style=${encodeURIComponent(page.style)}#studio`;
   const ctaLabel = page.ctaLabel ?? `Open the ${page.name} preset`;
-  const pageUpdated = instrument || page.slug === '808-beat-maker' ? 'December 17, 2026' : !['license', 'updates'].includes(page.slug) ? 'December 6, 2026' : page.updated ?? updated;
-  const pageUpdatedIso = instrument || page.slug === '808-beat-maker' ? '2026-12-17' : !['license', 'updates'].includes(page.slug) ? '2026-12-06' : page.updatedIso ?? updatedIso;
+  const drumUpdate = drums || page.slug === 'drum-patterns';
+  const pageUpdated = drumUpdate ? 'December 18, 2026' : instrument || page.slug === '808-beat-maker' ? 'December 17, 2026' : !['license', 'updates'].includes(page.slug) ? 'December 6, 2026' : page.updated ?? updated;
+  const pageUpdatedIso = drumUpdate ? '2026-12-18' : instrument || page.slug === '808-beat-maker' ? '2026-12-17' : !['license', 'updates'].includes(page.slug) ? '2026-12-06' : page.updatedIso ?? updatedIso;
   // Section bodies are author-controlled prose: escape everything, then restore
   // the whitelisted inline markup (links, bold, italic) the copy relies on.
   const richBody = value => escapeHtml(value)

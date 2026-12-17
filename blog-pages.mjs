@@ -10,6 +10,38 @@ const ogImage = 'https://aibeatmaker.org/og.png';
 const footerNav = '<nav class="footer-nav" aria-label="Site"><a href="/about/">About</a><a href="/blog/">Blog</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/pricing/">Pricing</a><a href="/contact/">Contact</a><a href="mailto:support@aibeatmaker.org">support@aibeatmaker.org</a></nav>';
 
 const posts = [
+  {
+    slug: 'drum-machine-for-beginners',
+    title: 'Drum Machine for Beginners — Play Your First Backbeat',
+    description: 'Learn what the pads and numbered steps do. Play a kick and snare by hand, program the same rhythm and check it against a steady count.',
+    eyebrow: 'FIRST DRUM LESSON', h1Lead: 'Drum machine for beginners', h1Em: 'your first backbeat',
+    intro: 'Say “boots, cats, boots, cats” in a steady rhythm. Tap Kick on boots and Snare on cats. Now make the machine repeat what you just played.',
+    cta: { href: '/online-drum-machine/', label: 'Play the drum pads' },
+    updated: 'December 18, 2026', updatedIso: '2026-12-18', crumb: 'First drum lesson',
+    body: `
+      <section><h2>1. Hear each sound on its own</h2><p>With playback stopped, tap each row name. Kick gives you a low thump, Snare a short crack and Hat a bright tick. Tap the names in time with your count. These live taps leave the numbered buttons unchanged.</p></section>
+      <section><h2>2. Make four hits repeat</h2><p>Set the tempo to 80 BPM. Starting from the default pattern, turn off kick 7 and all lit hats. Check that only kicks 1 and 9 and snares 5 and 13 are lit. Press Play loop. You should hear four alternating sounds over three seconds.</p></section>
+      <section><h2>3. Put a tick between the words</h2><p>Turn on hats 3, 7, 11 and 15. Say “and” on each hat. If the tick lands on a word instead, check that you started on 3. Download WAV to keep the programmed bar.</p></section>
+      <section><h2>Try it with a class</h2><p>Have one group clap the snare while another counts all four beats. Switch off the snare row’s two hits for one pass. Can the claps keep their place? Continue with the <a href="/blog/beat-making-lesson-plan-for-teachers/">teacher lesson plan</a> or try <a href="/blog/16-step-drum-patterns/">three written patterns</a>.</p></section>`,
+    metaNote: 'This exercise uses the three-pad drum machine. Step numbers start at 1.',
+    faq: [['Why did my taps disappear?', 'Pads play once. Activate the numbered buttons to repeat a sound.'], ['How do I slow the exercise down?', 'Move Tempo to 60 BPM. Each of the four beats now lasts one second.']]
+  },
+  {
+    slug: 'drum-machine-midi-export',
+    title: 'How to Export Drum Beats as MIDI — From Browser to DAW',
+    description: 'Export a two-bar drum pattern as MIDI, keep the tempo and swing timing, and check the kick, snare and bass in your DAW.',
+    eyebrow: 'STUDIO WORKFLOW', h1Lead: 'Export drum beats as MIDI', h1Em: 'from browser to DAW',
+    intro: 'Use MIDI when you want to change the drum sounds or move individual notes later. Save a WAV alongside it if you also want a reference of the original mix.',
+    cta: { href: '/#studio', label: 'Open the eight-track beat maker' },
+    updated: 'December 18, 2026', updatedIso: '2026-12-18', crumb: 'Drums to MIDI',
+    body: `
+      <section><h2>Choose the right grid</h2><p>The <a href="/online-drum-machine/">three-pad drum machine</a> downloads a one-bar WAV. Its hits do not transfer automatically. To recreate that bar in the full studio, copy the lit steps into the first 16 positions, then repeat them 16 steps later. Match the BPM and set swing to zero.</p></section>
+      <section><h2>Check the part you want to keep</h2><p>Press Play and listen through both bars. Turn off Solo and unmute any tracks you need. To hear the difference between bars, add a hat on step 32 only. Select <strong>MIDI file</strong> to download the pattern.</p></section>
+      <section><h2>Import and assign sounds</h2><p>Import the .mid file into a blank project. Use the file tempo if prompted. Assign a drum kit to the percussion parts on channel 10 and a bass instrument to the 808 on channel 1. Check that your final hat appears at the end of bar two.</p></section>
+      <section><h2>When the imported loop sounds different</h2><p>If a snare triggers the wrong sound, check the receiving kit’s note mapping. If the groove feels too straight, undo automatic quantization. The file already includes <a href="/blog/what-is-swing-in-music/">swing timing</a> in the note positions. Adding swing again can delay them twice.</p></section>`,
+    metaNote: 'The studio writes a tempo track and one note track per instrument. Your DAW controls track grouping and playback sounds.',
+    faq: [['Does MIDI contain the browser kit?', 'No. Assign sounds after import or use WAV to keep the browser audio.'], ['Why is a MIDI track empty?', 'Muted tracks and tracks excluded by Solo export without note events. Check the mix and export again.']]
+  },
 {
   "slug": "how-to-slide-808-in-fl-studio",
   "title": "How to Slide an 808 in FL Studio — Piano Roll Slide Notes",
