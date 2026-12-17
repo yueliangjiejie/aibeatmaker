@@ -4,6 +4,26 @@ import { join } from 'node:path';
 
 const pages = [
   {
+    slug: '808-slide-maker', crumb: '808 slide maker', h1Suffix: 'bend the bass',
+    title: '808 Slide Maker Online — Play a Glide and Download WAV',
+    lead: 'Pick two notes. The bass holds the first for 400 ms, slides to the second and fades. Try a short lift or a slow octave drop.',
+    description: 'Make an 808 slide online with two pitches and adjustable glide time. Preview the synthesized bass and download a free 1.5-second WAV without signing in.',
+    ctaHref: '/blog/808-slide-tutorial/', ctaLabel: 'Learn how to slide an 808',
+    customBody: `<section><h2>Hear the difference in one take</h2><p>Start with C2 to G2 at 80 ms. Try 400 ms with the same notes. The first lands quickly enough to emphasize G2. The second spends much more of the note travelling. Reverse the pitches for a fall.</p></section>
+    <section><h2>Fit the slide to your beat</h2><p>At 120 BPM one sixteenth lasts 125 ms. Use that as a starting glide time, then place the beginning of the WAV 400 ms before you want the bend to start. Trim the tail in your DAW if it covers the next kick.</p><p>Try <a href="/blog/808-slide-patterns/">three slide patterns</a>, compare <a href="/blog/808-glide-vs-portamento/">glide and portamento</a> or build a <a href="/808-beat-maker/">kick and bass pattern</a>.</p></section>`,
+    faq: [['Can I slide down?', 'Yes. Set From higher than To. Try C3 to C2 for an octave drop.'], ['What does the WAV include?', 'One synthesized bass sound, mono at 44.1 kHz and 16 bits. It includes the pitch movement and no backing drums.']]
+  },
+  {
+    slug: 'online-drum-sequencer', crumb: 'Online drum sequencer', h1Suffix: 'build a 16-step loop',
+    title: 'Online Drum Sequencer — Free 16-Step Loop Maker with WAV Export',
+    lead: 'Tap a numbered step to add or remove a hit. Play the loop while you edit. Each group of four steps is one beat.',
+    description: 'Program kick, snare and hi-hat on a free 16-step drum sequencer. Change BPM, edit the loop as it plays and download one bar as WAV.',
+    ctaHref: '/#studio', ctaLabel: 'Start a separate 32-step beat',
+    customBody: `<section><h2>Count one bar in sixteenths</h2><p>Count “one e and a” across steps 1–4. Beat two begins at 5, beat three at 9 and beat four at 13. Tap a row name to audition it. On small screens scroll the grid sideways.</p></section>
+    <section><h2>Turn a backbeat into half-time</h2><p>Remove snare hits 5 and 13. Put a single snare on 9 and leave the tempo alone. The snare now marks a wider pulse. Save both versions with Download WAV and compare them.</p><p>Copy these <a href="/blog/16-step-drum-patterns/">16-step patterns</a> or compare a <a href="/blog/drum-machine-vs-sequencer/">drum machine and a sequencer</a>.</p></section>`,
+    faq: [['How long is the exported loop?', 'One bar of 4/4. At 120 BPM the file lasts two seconds.'], ['Can I save MIDI?', 'This grid downloads WAV. For MIDI start a separate beat in the full studio. Edits here stay on this page.']]
+  },
+  {
     slug: 'trap-beat-maker', style: 'trap', name: 'Trap', title: 'Trap Beat Maker Online — Sketch a Trap Drum Pattern',
     description: 'Sketch a trap drum pattern in your browser. Start from a trap preset, edit the kick, snare, hi-hats and 808 bass, then play your two-bar loop.',
     lead: 'Build a trap drum sketch one step at a time. Start with the kick and snare, add an 808 bass pulse, then use the hi-hat row to shape the movement.',
@@ -76,16 +96,12 @@ const pages = [
     faq: [['Does this use real 808 samples?', 'No. The 808 row is a synthesized bass tone generated in your browser, not a sampled 808 instrument. Export the pattern as MIDI and trigger your own 808 samples in a DAW.'], ['What tempo should an 808 beat use?', 'Trap-style 808 sketches often sit between 130 and 150 BPM. The tempo presets include a Trap option at 140 BPM, and you can type any value from 60 to 160.']]
   },
   {
-    slug: 'online-drum-machine', style: 'hiphop', crumb: 'Online drum machine', h1Suffix: 'program it step by step', ctaLabel: 'Open the drum machine',
+    slug: 'online-drum-machine', style: 'hiphop', crumb: 'Online drum machine', h1Suffix: 'program it step by step', ctaLabel: 'Open the full drum machine',
+    customBody: `<section><h2>Play the drum sounds</h2><p>Tap Kick, Snare or Hat to hear each voice. Play the loop, then try tapping a snare just before beat four. Turn on step 12 to keep that hit in the loop. Scroll sideways for later steps on mobile.</p></section><section><h2>Record a bar</h2><p>Download WAV saves the programmed hits, excluding live taps. For counting exercises try the <a href="/online-drum-sequencer/">16-step sequencer</a>. The full studio starts a separate two-bar beat with eight tracks, mixing and MIDI export.</p></section>`,
     title: 'Free Drum Machine Online — Browser Step Sequencer',
-    description: 'A free drum machine online: program kick, snare, clap, hats, percussion and bass on a 32-step sequencer grid in your browser, balance each track, and export MIDI or WAV.',
-    lead: 'Use this browser drum machine like a step sequencer: pick a voice for each track, place hits on the two-bar grid, balance the levels, and play the loop. No install, no sign-up.',
-    sections: [
-      ['Eight tracks, 32 steps', 'The grid holds eight synthesized tracks — kick, snare, clap, closed hat, open hat, percussion, ride and 808 bass — across two bars of sixteen steps each. Click or drag across cells to add or remove hits, and Shift-click to accent a hit so it plays louder.'],
-      ['Mixer controls on every track', 'Each row has a volume fader plus mute and solo buttons, so you can hear how any pair of tracks sits together before you build the rest. Swap a track voice from its row menu and audition it with a click; four preset kits change every track at once.'],
-      ['From the grid to your DAW', 'Export the pattern as MIDI with one track per instrument, or download the browser-synthesized loop as WAV. Patterns save in this browser, and a share link carries the full pattern, tempo and swing so someone else can open your groove and edit it.']
-    ], tip: 'Try soloing only the kick and closed hat, then adding one snare hit. Hearing the pattern in layers makes it obvious which row is crowding the groove.',
-    faq: [['Is this online drum machine free?', 'Yes. It runs in your browser with no sign-up and no install. Saved beats stay in this browser on your device.'], ['Can I use a drum machine online on my phone?', 'Yes. The studio shows touch-sized step pages on phones. Use the arrow buttons to reach all 32 steps, and choose Drums or Perc + 808 on shorter screens. Rotate your phone for a wider editing view. Playback needs a browser with Web Audio support.']],
+    description: 'Play a free online drum machine. Tap kick, snare and hi-hat pads, program a repeating beat, adjust the tempo and save your loop as WAV.',
+    lead: 'Tap the drum names to play live, or switch on numbered hits to repeat them. No install or sign-up.',
+    faq: [['Can I play without a loop?', 'Yes. Tap the three drum names while stopped to play individual sounds.'], ['Can I use it on my phone?', 'Yes. Scroll the grid sideways to reach all 16 steps. Use a browser with Web Audio support.']],
     updated: 'December 6, 2026', updatedIso: '2026-12-06'
   },
   {
@@ -362,13 +378,21 @@ const ogImage = 'https://aibeatmaker.org/og.png';
 const footerNav = '<nav class="footer-nav" aria-label="Site"><a href="/about/">About</a><a href="/blog/">Blog</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/pricing/">Pricing</a><a href="/contact/">Contact</a><a href="mailto:support@aibeatmaker.org">support@aibeatmaker.org</a></nav>';
 
 for (const page of pages) {
+  const slide = page.slug === '808-slide-maker';
+  const drums = ['online-drum-machine', 'online-drum-sequencer'].includes(page.slug);
+  const instrument = slide || drums ? `<div class="instrument" data-mode="${slide ? 'slide' : 'drums'}">
+    ${slide ? '<label>From <select id="from"></select></label> → <label>To <select id="to"></select></label>' : '<div id="pads"></div>'}
+    <label>${slide ? 'Glide' : 'Tempo'} <output id="amount">${slide ? 120 : 100}</output> ${slide ? 'ms' : 'BPM'}
+    <input id="speed" type="range" ${slide ? 'min="10" max="800" step="10" value="120"' : 'min="60" max="180" value="100"'}></label>
+    <button id="listen">${slide ? 'Play slide' : 'Play loop'}</button><button id="save-wave">Download WAV</button>
+    </div><script defer src="/wav.js"></script><script defer src="/instruments.js"></script>` : '';
   const canonical = `https://aibeatmaker.org/${page.slug}/`;
   const crumb = page.crumb ?? `${page.name} beat maker`;
   const h1Suffix = page.h1Suffix ?? 'start with a pattern';
   const ctaHref = page.ctaHref ?? `/?style=${encodeURIComponent(page.style)}#studio`;
   const ctaLabel = page.ctaLabel ?? `Open the ${page.name} preset`;
-  const pageUpdated = !['license', 'updates'].includes(page.slug) ? 'December 6, 2026' : page.updated ?? updated;
-  const pageUpdatedIso = !['license', 'updates'].includes(page.slug) ? '2026-12-06' : page.updatedIso ?? updatedIso;
+  const pageUpdated = instrument || page.slug === '808-beat-maker' ? 'December 17, 2026' : !['license', 'updates'].includes(page.slug) ? 'December 6, 2026' : page.updated ?? updated;
+  const pageUpdatedIso = instrument || page.slug === '808-beat-maker' ? '2026-12-17' : !['license', 'updates'].includes(page.slug) ? '2026-12-06' : page.updatedIso ?? updatedIso;
   // Section bodies are author-controlled prose: escape everything, then restore
   // the whitelisted inline markup (links, bold, italic) the copy relies on.
   const richBody = value => escapeHtml(value)
@@ -427,9 +451,10 @@ for (const page of pages) {
   <header class="topbar"><a class="brand" href="/" aria-label="Beatmaker home"><span class="brand-mark">a</span><span>beat<span class="brand-light">maker</span></span></a><nav><a href="/">Studio</a><a class="nav-active" href="#guide">${escapeHtml(crumb)}</a></nav><div class="top-actions"><span class="beta-label"><i></i> BROWSER PREVIEW</span></div></header>
   <main class="content-main" id="guide">
     ${breadcrumbNav}
-    <header class="content-hero"><span class="eyebrow">${escapeHtml(page.eyebrow ?? 'BEAT MAKER GUIDE')}</span><h1>${escapeHtml(crumb)}: <em>${escapeHtml(h1Suffix)}</em></h1><p>${escapeHtml(page.lead)}</p><a class="generate-button content-cta" href="${ctaHref}">${escapeHtml(ctaLabel)} <span aria-hidden="true">→</span></a>${page.heroVideo ? `<figure class="hero-demo"><video poster="${page.heroPoster}" autoplay loop muted playsinline width="880" height="430" aria-label="${escapeHtml(page.heroImageAlt ?? 'Studio demo')}"><source src="${page.heroVideo}" type="video/webm"><source src="${page.heroVideoMp4}" type="video/mp4"></video></figure>` : page.heroImage ? `<figure class="hero-demo"><img src="${page.heroImage}" alt="${escapeHtml(page.heroImageAlt ?? 'Studio demo')}" width="880" height="431"></figure>` : ''}</header>
+    <header class="content-hero"><span class="eyebrow">${escapeHtml(page.eyebrow ?? 'BEAT MAKER GUIDE')}</span><h1>${escapeHtml(crumb)}: <em>${escapeHtml(h1Suffix)}</em></h1><p>${escapeHtml(page.lead)}</p>${instrument}<a class="generate-button content-cta" href="${ctaHref}">${escapeHtml(ctaLabel)} <span aria-hidden="true">→</span></a>${page.heroVideo ? `<figure class="hero-demo"><video poster="${page.heroPoster}" autoplay loop muted playsinline width="880" height="430" aria-label="${escapeHtml(page.heroImageAlt ?? 'Studio demo')}"><source src="${page.heroVideo}" type="video/webm"><source src="${page.heroVideoMp4}" type="video/mp4"></video></figure>` : page.heroImage ? `<figure class="hero-demo"><img src="${page.heroImage}" alt="${escapeHtml(page.heroImageAlt ?? 'Studio demo')}" width="880" height="431"></figure>` : ''}</header>
     <div class="content-body">
-      ${!['license', 'updates'].includes(page.slug) ? pictureGuide() + rhythmPicture(page.slug) : ''}
+      ${!instrument && !['license', 'updates'].includes(page.slug) ? pictureGuide() + rhythmPicture(page.slug) : ''}
+      ${page.slug === '808-beat-maker' ? '<section><h2>Need a pitch bend?</h2><p>Use the <a href="/808-slide-maker/">808 slide maker</a> to render a separate bass glide as WAV.</p></section>' : ''}
       ${page.customBody ?? standardBody}
       <section class="guide-meta"><p><strong>Maintained by Beatmaker Studio</strong> · Updated ${pageUpdated}</p><p>This guide describes the controls and locally generated patterns in the browser tool. Genre presets are starting points, not comprehensive definitions of a musical tradition.</p><p>Related guides: ${pages.filter(item => item.slug !== page.slug).map(item => `<a href="/${item.slug}/">${escapeHtml(item.crumb ?? `${item.name} beat maker`)}</a>`).join(' · ')} · <a href="/blog/">All guides and tutorials</a></p></section>
       <section class="faq"><h2>Frequently asked questions</h2>${faq}</section>
