@@ -11,6 +11,178 @@ const footerNav = '<nav class="footer-nav" aria-label="Site"><a href="/about/">A
 
 const posts = [
   {
+    slug: 'drum-machine-for-beginners',
+    title: 'Drum Machine for Beginners — Play Your First Backbeat',
+    description: 'Learn what the pads and numbered steps do. Play a kick and snare by hand, program the same rhythm and check it against a steady count.',
+    eyebrow: 'FIRST DRUM LESSON', h1Lead: 'Drum machine for beginners', h1Em: 'your first backbeat',
+    intro: 'Say “boots, cats, boots, cats” in a steady rhythm. Tap Kick on boots and Snare on cats. Now make the machine repeat what you just played.',
+    cta: { href: '/online-drum-machine/', label: 'Play the drum pads' },
+    updated: 'December 18, 2026', updatedIso: '2026-12-18', crumb: 'First drum lesson',
+    body: `
+      <section><h2>1. Hear each sound on its own</h2><p>With playback stopped, tap each row name. Kick gives you a low thump, Snare a short crack and Hat a bright tick. Tap the names in time with your count. These live taps leave the numbered buttons unchanged.</p></section>
+      <section><h2>2. Make four hits repeat</h2><p>Set the tempo to 80 BPM. Starting from the default pattern, turn off kick 7 and all lit hats. Check that only kicks 1 and 9 and snares 5 and 13 are lit. Press Play loop. You should hear four alternating sounds over three seconds.</p></section>
+      <section><h2>3. Put a tick between the words</h2><p>Turn on hats 3, 7, 11 and 15. Say “and” on each hat. If the tick lands on a word instead, check that you started on 3. Download WAV to keep the programmed bar.</p></section>
+      <section><h2>Try it with a class</h2><p>Have one group clap the snare while another counts all four beats. Switch off the snare row’s two hits for one pass. Can the claps keep their place? Continue with the <a href="/blog/beat-making-lesson-plan-for-teachers/">teacher lesson plan</a> or try <a href="/blog/16-step-drum-patterns/">three written patterns</a>.</p></section>`,
+    metaNote: 'This exercise uses the three-pad drum machine. Step numbers start at 1.',
+    faq: [['Why did my taps disappear?', 'Pads play once. Activate the numbered buttons to repeat a sound.'], ['How do I slow the exercise down?', 'Move Tempo to 60 BPM. Each of the four beats now lasts one second.']]
+  },
+  {
+    slug: 'drum-machine-midi-export',
+    title: 'How to Export Drum Beats as MIDI — From Browser to DAW',
+    description: 'Export a two-bar drum pattern as MIDI, keep the tempo and swing timing, and check the kick, snare and bass in your DAW.',
+    eyebrow: 'STUDIO WORKFLOW', h1Lead: 'Export drum beats as MIDI', h1Em: 'from browser to DAW',
+    intro: 'Use MIDI when you want to change the drum sounds or move individual notes later. Save a WAV alongside it if you also want a reference of the original mix.',
+    cta: { href: '/#studio', label: 'Open the eight-track beat maker' },
+    updated: 'December 18, 2026', updatedIso: '2026-12-18', crumb: 'Drums to MIDI',
+    body: `
+      <section><h2>Choose the right grid</h2><p>The <a href="/online-drum-machine/">three-pad drum machine</a> downloads a one-bar WAV. Its hits do not transfer automatically. To recreate that bar in the full studio, copy the lit steps into the first 16 positions, then repeat them 16 steps later. Match the BPM and set swing to zero.</p></section>
+      <section><h2>Check the part you want to keep</h2><p>Press Play and listen through both bars. Turn off Solo and unmute any tracks you need. To hear the difference between bars, add a hat on step 32 only. Select <strong>MIDI file</strong> to download the pattern.</p></section>
+      <section><h2>Import and assign sounds</h2><p>Import the .mid file into a blank project. Use the file tempo if prompted. Assign a drum kit to the percussion parts on channel 10 and a bass instrument to the 808 on channel 1. Check that your final hat appears at the end of bar two.</p></section>
+      <section><h2>When the imported loop sounds different</h2><p>If a snare triggers the wrong sound, check the receiving kit’s note mapping. If the groove feels too straight, undo automatic quantization. The file already includes <a href="/blog/what-is-swing-in-music/">swing timing</a> in the note positions. Adding swing again can delay them twice.</p></section>`,
+    metaNote: 'The studio writes a tempo track and one note track per instrument. Your DAW controls track grouping and playback sounds.',
+    faq: [['Does MIDI contain the browser kit?', 'No. Assign sounds after import or use WAV to keep the browser audio.'], ['Why is a MIDI track empty?', 'Muted tracks and tracks excluded by Solo export without note events. Check the mix and export again.']]
+  },
+{
+  "slug": "how-to-slide-808-in-fl-studio",
+  "title": "How to Slide an 808 in FL Studio — Piano Roll Slide Notes",
+  "description": "Make a rising 808 in FL Studio with a sustained note and a shorter slide note. Learn what to check when the bend stays silent.",
+  "eyebrow": "808 WORKSHOP",
+  "h1Lead": "How to slide an 808 in FL Studio",
+  "h1Em": "Piano Roll Slide Notes",
+  "intro": "Make a rising 808 in FL Studio with a sustained note and a shorter slide note. Learn what to check when the bend stays silent.",
+  "cta": {
+    "href": "/808-slide-maker/",
+    "label": "Try the slide maker"
+  },
+  "updated": "December 17, 2026",
+  "updatedIso": "2026-12-17",
+  "crumb": "How to slide an 808 in FL Studio",
+  "body": "<section><h2>1. Start with a held note</h2><p>Load an 808 sample in the native FL Sampler. In Piano roll, draw a C for two beats. Play it alone. If it fades before beat two, use a longer sample or check its volume envelope first.</p></section><section><h2>2. Draw the destination</h2><p>Switch on Slide in Piano roll. Draw a G above the C starting on beat two, half a beat long. Use the same note color. Switch Slide off before drawing normal notes again. The sounding C should rise to G while the two notes overlap.</p></section><section><h2>3. Control the arrival</h2><p>At 120 BPM half a beat takes 250 ms. Shorten the slide to a quarter beat for a 125 ms lift. Compare with the same interval in the browser. The browser begins bending after 400 ms, so compare the bend duration rather than the attack.</p></section><section><h2>If nothing bends</h2><p>A slide note needs a sounding note beneath it. For third-party VSTs use the instrument’s own glide or pitch automation. See the <a href=\"https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/pianoroll.htm\">Image-Line Piano roll manual</a> and the <a href=\"/blog/808-glide-vs-portamento/\">portamento guide</a>.</p></section>",
+  "metaNote": "Pitch names in the browser use C4 for middle C. Some DAWs label octaves differently.",
+  "faq": [
+    [
+      "Does a slide note trigger a sample?",
+      "It changes a playing note. Draw a regular note first."
+    ],
+    [
+      "Can I import the browser sound?",
+      "Drag the downloaded WAV into the Playlist. Its slide is already recorded."
+    ]
+  ]
+},
+{
+  "slug": "808-glide-vs-portamento",
+  "title": "808 Glide vs Portamento — Timing and Legato",
+  "description": "Compare a fixed-time bass slide with a rate-based glide, then try overlapping two notes to hear what legato changes.",
+  "eyebrow": "808 WORKSHOP",
+  "h1Lead": "808 glide vs portamento",
+  "h1Em": "Timing and Legato",
+  "intro": "Compare a fixed-time bass slide with a rate-based glide, then try overlapping two notes to hear what legato changes.",
+  "cta": {
+    "href": "/808-slide-maker/",
+    "label": "Try the slide maker"
+  },
+  "updated": "December 17, 2026",
+  "updatedIso": "2026-12-17",
+  "crumb": "808 glide vs portamento",
+  "body": "<section><h2>What the knob controls</h2><p>Glide and portamento often label the same pitch transition. A more useful question is whether the knob sets time or speed. Try C2 to D2 and C2 to C3 with the same setting.</p></section><section><h2>Listen for the landing</h2><p>The browser instrument uses fixed time. At 200 ms both intervals arrive 200 ms after the bend begins. A constant-rate synth takes longer to cover the octave because it crosses more semitones.</p></section><section><h2>Test the trigger</h2><p>In a mono synth, play two notes with a gap. Repeat with the first note held slightly past the second attack. If only the overlap bends, the synth is using a legato trigger. If both bend, look for an always-on glide mode.</p></section><section><h2>Place it in a phrase</h2><p>Try a <a href=\"/blog/808-slide-patterns/\">descending octave</a> before a rest. Shorten the glide until you can hear the low destination settle before the next kick.</p></section>",
+  "metaNote": "Pitch names in the browser use C4 for middle C. Some DAWs label octaves differently.",
+  "faq": [
+    [
+      "Does legato set glide time?",
+      "It can decide when glide engages. Duration is usually a separate parameter."
+    ],
+    [
+      "Does the browser require overlapping MIDI notes?",
+      "No. Choose two pitches and a duration directly."
+    ]
+  ]
+},
+{
+  "slug": "808-slide-patterns",
+  "title": "808 Slide Patterns — Three Two-Note Exercises",
+  "description": "Try a quick fifth, a falling octave and a semitone pickup. Each recipe gives you two pitches, a glide time and a listening cue.",
+  "eyebrow": "808 WORKSHOP",
+  "h1Lead": "808 slide patterns",
+  "h1Em": "Three Two-Note Exercises",
+  "intro": "Try a quick fifth, a falling octave and a semitone pickup. Each recipe gives you two pitches, a glide time and a listening cue.",
+  "cta": {
+    "href": "/808-slide-maker/",
+    "label": "Try the slide maker"
+  },
+  "updated": "December 17, 2026",
+  "updatedIso": "2026-12-17",
+  "crumb": "808 slide patterns",
+  "body": "<section><h2>Quick fifth · C2 to G2 · 60 ms</h2><p>Place the bend just ahead of a snare. The upper pitch should settle before the snare hits. If the attack gets lost, try leaving the preceding kick out.</p></section><section><h2>Octave fall · C3 to C2 · 300 ms</h2><p>Let the upper note ring in an empty beat. Listen for the low C after the fall. Leave a rest after it so the next bass attack has space.</p></section><section><h2>Semitone pickup · B1 to C2 · 125 ms</h2><p>At 120 BPM this bend lasts one sixteenth. Line up the end of the bend with beat one. Start the WAV 525 ms before the downbeat to include the 400 ms hold.</p></section><section><h2>Build a backing bar</h2><p>Download a loop from the <a href=\"/online-drum-sequencer/\">drum sequencer</a>. Layer the WAVs in your DAW. For editable slides use the <a href=\"/blog/808-slide-tutorial/\">MIDI workflow</a>.</p></section>",
+  "metaNote": "Pitch names in the browser use C4 for middle C. Some DAWs label octaves differently.",
+  "faq": [
+    [
+      "Can I change key?",
+      "Move both notes by the same number of semitones to preserve the interval."
+    ],
+    [
+      "Why is B1 quiet on a phone?",
+      "Small speakers may reproduce little low bass. Compare an octave higher."
+    ]
+  ]
+},
+{
+  "slug": "drum-machine-vs-sequencer",
+  "title": "Drum Machine vs Sequencer — Pads or a Grid?",
+  "description": "Play a sound by hand, then repeat it on a grid. See how drum voices and step timing work together when you make a loop.",
+  "eyebrow": "DRUM PROGRAMMING",
+  "h1Lead": "Drum machine vs sequencer",
+  "h1Em": "Pads or a Grid?",
+  "intro": "Play a sound by hand, then repeat it on a grid. See how drum voices and step timing work together when you make a loop.",
+  "cta": {
+    "href": "/online-drum-sequencer/",
+    "label": "Open the sequencer"
+  },
+  "updated": "December 17, 2026",
+  "updatedIso": "2026-12-17",
+  "crumb": "Drum machine vs sequencer",
+  "body": "<section><h2>Play the sound</h2><p>Open the <a href=\"/online-drum-machine/\">drum machine</a> and tap Kick twice. The instrument produces the tone. Your fingers decide exactly when it starts. The taps are not recorded.</p></section><section><h2>Program the timing</h2><p>In the sequencer, leave kicks on 1 and 9 only. Press Play. Raise tempo from 90 to 120 BPM. The two attacks now arrive closer together while the kick itself stays the same.</p></section><section><h2>Choose a workflow</h2><p>For a live count-in, use the pads. For a repeating practice backing, enter <a href=\"/blog/16-step-drum-patterns/\">a written pattern</a>. Many drum machines combine both functions, including the pads and grid on this site.</p></section>",
+  "metaNote": "Examples use one-based step numbers in 4/4.",
+  "faq": [
+    [
+      "Does a sequencer need its own sounds?",
+      "No. It can also trigger another instrument over MIDI. This browser grid has built-in voices."
+    ],
+    [
+      "Which control changes the exported beat?",
+      "The numbered steps and tempo determine the WAV. Pad taps are for auditioning."
+    ]
+  ]
+},
+{
+  "slug": "16-step-drum-patterns",
+  "title": "16-Step Drum Patterns — Three Beats to Program",
+  "description": "Copy these kick, snare and hat numbers into a one-bar sequencer. Compare house, a syncopated backbeat and half-time at the same tempo.",
+  "eyebrow": "DRUM PROGRAMMING",
+  "h1Lead": "16-step drum patterns",
+  "h1Em": "Three Beats to Program",
+  "intro": "Copy these kick, snare and hat numbers into a one-bar sequencer. Compare house, a syncopated backbeat and half-time at the same tempo.",
+  "cta": {
+    "href": "/online-drum-sequencer/",
+    "label": "Open the sequencer"
+  },
+  "updated": "December 17, 2026",
+  "updatedIso": "2026-12-17",
+  "crumb": "16-step drum patterns",
+  "body": "<section><h2>Read the grid</h2><p>Count from 1 to 16. Keep only the listed hits on each row. Start at 100 BPM for all three examples so you can hear the effect of placement.</p></section><section><h2>Four on the floor</h2><p>Kick 1, 5, 9, 13. Snare 5, 13. Hat 3, 7, 11, 15. Listen for the hat halfway between consecutive kicks. Then try <a href=\"/blog/four-on-the-floor-beat/\">the house exercise</a>.</p></section><section><h2>A kick before beat three</h2><p>Kick 1, 7, 9. Snare 5, 13. Hat 1, 3, 5, 7, 9, 11, 13, 15. Remove kick 7 for one pass, then restore it. That extra hit pulls you toward beat three.</p></section><section><h2>Half-time</h2><p>Kick 1, 7, 12. Snare 9. Hat 1, 3, 5, 7, 9, 11, 13, 15, 16. The final pair pushes back into step 1. Download each bar separately to compare.</p></section>",
+  "metaNote": "Examples use one-based step numbers in 4/4.",
+  "faq": [
+    [
+      "Where is beat three?",
+      "Step 9. Each quarter note takes four grid cells."
+    ],
+    [
+      "How long is one step?",
+      "Divide 15 seconds by BPM. At 100 BPM each step lasts 150 ms."
+    ]
+  ]
+},
+  {
     slug: 'beat-making-for-grandparents',
     title: 'Beat Making for Grandparents — A Free Activity to Share with the Kids',
     description: 'Grandparents can make beats with the grandkids in the browser: load a template, play drum sounds with number keys, save and share the results — free, no account, no install.',
@@ -929,23 +1101,23 @@ const posts = [
   {
     slug: '808-slide-tutorial',
     title: 'How to Slide an 808 — 808 Slide Basics, Glide Times, and MIDI',
-    description: 'An 808 slide is a pitch glide between bass notes. Learn how the 808 slide technique works, why a step grid cannot draw it, and how to add slides after MIDI export.',
+    description: 'Learn how to slide an 808 with a playable two-note example. Compare glide times, download the bend as WAV or add slides in your DAW after MIDI export.',
     eyebrow: '808 BASS TECHNIQUE',
     h1Lead: 'How to slide an 808:',
-    h1Em: 'pitch glides, from paper to DAW',
-    intro: 'The slide is the 808’s personality: the bass note does not just start, it glides into the next one. You hear it on almost every modern trap and R&B record and feel it as a siren-like pull between chords. This page explains what a slide is, why a step grid cannot show it, and how to add it to your beats with MIDI export.',
-    cta: { href: '/808-beat-maker/', label: 'Open the 808 beat maker' },
-    updated: 'November 28, 2026', updatedIso: '2026-11-28',
+    h1Em: 'hear a two-note glide',
+    intro: 'Choose C2 as the starting note and G2 as the destination. Set glide to 120 ms and play. Try 40 ms next, then 400 ms. Listen for the point where the bend starts to sound like a separate musical gesture.',
+    cta: { href: '/808-slide-maker/', label: 'Play an 808 slide' },
+    updated: 'December 17, 2026', updatedIso: '2026-12-17',
     crumb: '808 slide tutorial',
     body: `
       <section>
         <h2>1. What a slide actually is</h2>
         <p>A slide — also called a glide or portamento — is the pitch of a bass note bending continuously from one pitch to the next instead of jumping instantly. A hard cut from C to F# reads as two notes; a slide reads as one gesture that visits both. It is an articulation, not a new note.</p>
-        <p>Every DAW builds it one of two ways. Most monophonic bass instruments have a glide or portamento setting: overlap two notes and the pitch of the first bends into the second. FL Studio instead has a dedicated slide note — draw it, and the previous note's tail slides into the target pitch. What makes a slide musical is the same in both: the arrival note keeps its own length, and the travel stays short enough that the ear hears one gesture, not a siren that outstays its welcome.</p>
+        <p>Two common methods work in many DAWs. Most monophonic bass instruments have a glide or portamento setting: overlap two notes and the pitch of the first bends into the second. FL Studio instead has a dedicated slide note — draw it, and the previous note's tail slides into the target pitch. What makes a slide musical is the same in both: the arrival note keeps its own length, and the travel stays short enough that the ear hears one gesture, not a siren that outstays its welcome.</p>
       </section>
       <section>
-        <h2>2. Why the step grid cannot draw it</h2>
-        <p>A 32-step sequencer stores on/off per step plus maybe an accent — there is no column for "bend over the next 60 milliseconds". The studio’s grid, like all step sequencers, is about rhythm placement: which steps the 808 plays, how long, and how loud. Pitch motion lives a layer up, in the instrument. That is why the honest workflow is: place the rhythm in the browser, slide it in the DAW.</p>
+        <h2>2. Choose audio or editable notes</h2>
+        <p>The <a href="/808-slide-maker/">slide maker</a> renders the bend into a WAV. For an editable bass line, program the rhythm in the <a href="/808-beat-maker/">full studio</a> and add pitch changes after MIDI export. Try the <a href="/blog/how-to-slide-808-in-fl-studio/">FL Studio walkthrough</a> or compare <a href="/blog/808-slide-patterns/">three pitch patterns</a>.</p>
       </section>
       <section>
         <h2>3. Place the 808 where the slide starts</h2>
@@ -959,9 +1131,9 @@ const posts = [
         <h2>5. Slide taste</h2>
         <p>Three habits separate tasteful slides from soup: slide into the note that matters, not every note; keep the glide shorter than the space between notes; and let the kick land exactly on the beat while the bass slides around it. The rhythm you placed in the browser is the chassis — the slide is just the upholstery.</p>
       </section>`,
-    metaNote: 'Method and sources: the tool’s grid and MIDI export behaviour were verified against the browser app (rhythm placement and velocity are exported; pitch data is not). The slide techniques described are production common knowledge.',
+    metaNote: 'The slide examples use the dedicated browser instrument. DAW controls depend on the instrument you load.',
     faq: [
-      ['Can I make an 808 slide inside the browser tool?', 'Not as a pitch bend — the grid has no pitch column. What you can do in the browser is place the 808 rhythm perfectly (lengths, accents, and kick alignment), then export MIDI and add the glide in your DAW.'],
+      ['Can I make an 808 slide in the browser?', 'Yes. The slide maker exports a pitched WAV. The main studio grid exports a fixed bass note and does not encode the bend in MIDI.'],
       ['What glide time should I start with?', 'For trap, start around 50 ms and adjust by ear. For R&B and slower feels, 120 to 200 ms reads better. Whatever you choose, if you can still hear the two notes as separate events, the slide is too short; if it sounds like a siren at a funeral, it is too long.']
     ]
   },
