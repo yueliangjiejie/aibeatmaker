@@ -1057,6 +1057,7 @@ const posts = [
       <section>
         <h2>Four-on-the-floor on the 16-step grid: beats at 0, 4, 8, 12</h2>
         <p>The four-on-the-floor meaning is easiest to verify by counting a grid. Each 16-step bar divides into four beats of four steps, so the "floor" the kick walks on is every fourth step:</p>
+        <div class="rhythm-picture-scroll" tabindex="0" role="region" aria-label="Four-on-the-floor grid positions table; swipe the table sideways on a small screen">
         <table>
           <thead><tr><th>Grid step</th><th>Beat</th><th>Kick plays?</th><th>Role in the bar</th></tr></thead>
           <tbody>
@@ -1066,6 +1067,7 @@ const posts = [
             <tr><td>12</td><td>4</td><td>Yes</td><td>Last beat — loops back to step 0</td></tr>
           </tbody>
         </table>
+        </div>
         <p>Hear it rather than trust a table: open the <a href="/#beat-templates">beat grid's Four on the Floor House preset</a> (124 BPM) on this site, press Play, and count along — the kick fires exactly on steps 0, 4, 8, and 12 of every bar. Tap any one of those four squares off and back on while it loops, and you will hear the definition break in real time.</p>
       </section>
       <section>
