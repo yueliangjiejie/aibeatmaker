@@ -1182,8 +1182,6 @@ const escapeHtml = value => value.replaceAll('&', '&amp;').replaceAll('<', '&lt;
 const safeJson = value => JSON.stringify(value).replaceAll('<', '\\u003c');
 const outDir = process.argv[2] ?? 'dist';
 
-posts.forEach(post => { post.updated = 'December 6, 2026'; post.updatedIso = '2026-12-06'; });
-
 const postHtml = post => {
   const canonical = `https://aibeatmaker.org/blog/${post.slug}/`;
   const breadcrumbs = [
