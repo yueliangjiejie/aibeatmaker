@@ -97,11 +97,47 @@ const pages = [
   },
   {
     slug: 'online-drum-machine', style: 'hiphop', crumb: 'Online drum machine', h1Suffix: 'play the pads', ctaLabel: 'Open the full drum machine',
-    customBody: `<section><h2>Play the drum sounds</h2><p>New to drums? Follow the <a href="/blog/drum-machine-for-beginners/">first drum machine exercise</a>. For eight sounds on your computer keys, try the <a href="/keyboard-drum-machine/">keyboard drum pads</a>.</p><p>Tap Kick, Snare or Hat to hear each voice. Play the loop, then try tapping a snare just before beat four. Turn on step 12 to keep that hit in the loop. Scroll sideways for later steps on mobile.</p></section><section><h2>Record a bar</h2><p>Download WAV saves the programmed hits, excluding live taps. For counting exercises try the <a href="/online-drum-sequencer/">16-step sequencer</a>. For different drum kits and mixing, start a separate beat in the <a href="/#studio">eight-track beat maker</a>. See <a href="/blog/drum-machine-midi-export/">how to export drums as MIDI</a>.</p></section>`,
+    customBody: `
+      <section>
+        <h2>What is an online drum machine?</h2>
+        <p>An online drum machine is a drum instrument that runs entirely in your browser: it plays kick, snare and hi-hat sounds, arranges them into a repeating pattern on a step grid, and starts making sound in seconds — no download, no install, no account. You tap pads and grid cells instead of striking physical drums, and the machine repeats whatever you program until you change it.</p>
+        <p>This drum machine online works exactly that way. The grid above loads with a playable hip-hop pattern already in place, so the fastest answer to “what does a drum machine do?” is to press <strong>Play loop</strong> and listen. Every sound is synthesized locally on your device: the page stays light, works on phones as well as desktops, and your pattern never leaves the browser unless you download it.</p>
+      </section>
+      <section>
+        <h2>Make your first drum beat in three steps</h2>
+        <p>You do not need to read music or program from a blank grid. The on-site drum machine grid takes you from opening the page to hearing your own beat in under a minute:</p>
+        <ol>
+          <li><strong>Start from the preset.</strong> The grid opens with a ready-made hip-hop pattern — kick and snare on a steady backbeat, hats keeping time. Listen once before changing anything; it is your reference point. For a different feel, load a named starter such as Pocket Drifter or Four on the Floor from the <a href="/drum-patterns/">drum pattern library</a>.</li>
+          <li><strong>Tap cells to arrange the beat.</strong> Each column of the grid is one sixteenth of a bar. Click a cell to switch that hit on, click again to remove it. Move a single kick or snare hit and the groove changes immediately.</li>
+          <li><strong>Play and adjust in real time.</strong> Press <strong>Play loop</strong> and the pattern repeats while you keep editing — every tap is heard on the next pass. Slow the tempo while you learn the grid, then speed up, and add a touch of swing so the timing feels played rather than mechanical.</li>
+        </ol>
+        <p>All of it runs without registration: no sign-up screen, no email, nothing to install. When the loop feels right, <strong>Download WAV</strong> saves the programmed pattern as an audio file.</p>
+      </section>
+      <section>
+        <h2>Drum patterns you can copy right now</h2>
+        <p>Step numbers make patterns easy to share. On the 16-step grid, steps 1, 5, 9 and 13 are the four beats of the bar, so a whole groove fits in one line of text.</p>
+        <p><strong>A basic backbeat:</strong> kick on 1 and 9, snare on 5 and 13, closed hat on every even step (2, 4, 6 and so on). It is plain and steady — perfectly usable, and the right skeleton to start from.</p>
+        <p><strong>Before and after — the same bar with a bounce:</strong> keep the snare where it is, move the kick from 9 to 8, add one on 11, and drop the hat hit on 8. The before version is metronome-straight; the after version pushes and pulls around the snare, which is what makes a hip-hop loop feel human. Hear the difference by playing the first version, then editing to the second without stopping the loop — the live comparison teaches more than any description.</p>
+        <p>One more swap worth trying: remove the snare on 13 and place a single snare on 9 instead. The backbeat turns into half-time, the move behind most trap and drill grooves. Practice it in isolation on the 16-step <a href="/online-drum-sequencer/">drum sequencer online</a>, or copy full two-bar starters from the <a href="/drum-patterns/">pattern library</a>.</p>
+      </section>
+      <section>
+        <h2>Swing and playing off the 16-step grid</h2>
+        <p>Straight grids are easy to program and just as easy to recognize. Real drummers rarely land every hit exactly on the sixteenth — they lean into some beats and drag through others. Two tools bring that feel to this online beat machine:</p>
+        <p><strong>Swing</strong> delays every second sixteenth slightly, so alternating steps land long-short instead of even. A small amount — barely visible on the grid — is often the difference between a loop that sounds like a spreadsheet and one that sounds like a drummer. Start small, listen, and add more until the groove sits where you want it. The <a href="/blog/what-is-swing-in-music/">swing guide</a> explains the timing in depth.</p>
+        <p><strong>Off-grid placement</strong> is the manual version: deliberately set a hit one step early or late. A snare just before beat four reads as a fill leaning into the next bar; a kick arriving just after the downbeat sounds relaxed instead of rigid. Because the loop keeps playing while you edit, you can audition these moves one at a time and keep only the ones that groove — the same idea behind the <a href="/blog/make-a-beat-bounce/">bounce guide</a>.</p>
+      </section>
+      <!--faq-->
+      <section>
+        <h2>From drum machine to a full beat</h2>
+        <p>A drum loop is the engine of a beat, and a drum machine online free of sign-ups, downloads and limits is the fastest way to build one. When you are ready for more, every next step stays on this site:</p>
+        <p>Load a two-bar starter with more movement from the <a href="/drum-patterns/">drum pattern library</a>, practice counting and half-time moves on the <a href="/online-drum-sequencer/">16-step sequencer</a>, or play the eight sounds live with your number keys on the <a href="/keyboard-drum-machine/">keyboard drum pads</a>. Once the rhythm is solid, open the <a href="/#studio">eight-track beat maker</a> — the full drum beat maker online — to add an 808 bass line, per-track mixing and MIDI export, then follow the <a href="/how-to-make-a-beat/">three-step guide</a> to turn the loop into a finished beat. The grid you just learned is step one of all of them.</p>
+      </section>
+      <section><h2>Play the drum sounds</h2><p>New to drums? Follow the <a href="/blog/drum-machine-for-beginners/">first drum machine exercise</a>. For eight sounds on your computer keys, try the <a href="/keyboard-drum-machine/">keyboard drum pads</a>.</p><p>Tap Kick, Snare or Hat to hear each voice. Play the loop, then try tapping a snare just before beat four. Turn on step 12 to keep that hit in the loop. Scroll sideways for later steps on mobile.</p></section>
+      <section><h2>Record a bar</h2><p>Download WAV saves the programmed hits, excluding live taps. For counting exercises try the <a href="/online-drum-sequencer/">16-step sequencer</a>. For different drum kits and mixing, start a separate beat in the <a href="/#studio">eight-track beat maker</a>. See <a href="/blog/drum-machine-midi-export/">how to export drums as MIDI</a>.</p></section>`,
     title: 'Free Drum Machine Online — Play Live Pads & Loop Beats',
     description: 'Play a free online drum machine. Tap kick, snare and hi-hat pads, program a repeating beat, adjust the tempo and save your loop as WAV.',
     lead: 'Play this virtual drum machine by tapping Kick, Snare or Hat. Switch on numbered steps to loop a beat, then download the WAV for free.',
-    faq: [['Can I play without a loop?', 'Yes. Tap the three drum names while stopped to play individual sounds.'], ['Can I use it on my phone?', 'Yes. Scroll the grid sideways to reach all 16 steps. Use a browser with Web Audio support.']],
+    faq: [['Is the online drum machine free?', 'Yes. It is a free online drum machine: the pads, the full 16-step grid, real-time playback and WAV download all work without payment, and there is nothing to install.'], ['Do I need to log in or create an account?', 'No. The drum machine opens and plays straight in your browser — no sign-up, no email, no profile. Your pattern stays on the page until you download it.'], ['Can I export the beat I make?', 'Yes. Download WAV saves the programmed loop as a standard audio file you can drop into any editor or DAW. For MIDI export and multi-track arrangement, continue in the full beat maker.'], ['Can I play without a loop?', 'Yes. Tap the three drum names while stopped to play individual sounds.'], ['Can I use it on my phone?', 'Yes. Scroll the grid sideways to reach all 16 steps. Use a browser with Web Audio support.']],
     updated: 'December 6, 2026', updatedIso: '2026-12-06'
   },
   {
@@ -408,6 +444,7 @@ for (const page of pages) {
     `<section class="guide-note"><h2>Prototype limits</h2><p>This is a browser-based pattern sketch, not an AI audio generator. The beat name does not determine the rhythm. Sounds are synthesized locally or, for Pro kits, rendered in-house; MIDI and WAV export are available. The editor loads no third-party sample recordings, does not generate chords, and does not compose a complete song.</p></section>`
   ].join('\n') : '';
   const faq = page.faq.map(([question, answer]) => `<details><summary>${escapeHtml(question)}</summary><p>${escapeHtml(answer)}</p></details>`).join('\n');
+  const faqSection = `<section class="faq"><h2>Frequently asked questions</h2>${faq}</section>`;
   const breadcrumbs = [{ name: 'Home', item: 'https://aibeatmaker.org/' }, { name: crumb, item: canonical }];
   const structuredData = { '@context': 'https://schema.org', '@graph': [
     { '@type': 'Article', headline: page.title, description: page.description, mainEntityOfPage: canonical, author: { '@type': 'Organization', name: 'Beatmaker Studio', url: 'https://aibeatmaker.org/' }, publisher: { '@type': 'Organization', name: 'Beatmaker Studio', url: 'https://aibeatmaker.org/' }, dateModified: pageUpdatedIso, inLanguage: 'en' },
@@ -458,9 +495,9 @@ for (const page of pages) {
     <div class="content-body">
       ${!instrument && !['license', 'updates'].includes(page.slug) ? pictureGuide() + rhythmPicture(page.slug) : ''}
       ${page.slug === '808-beat-maker' ? '<section><h2>Need a pitch bend?</h2><p>Use the <a href="/808-slide-maker/">808 slide maker</a> to render a separate bass glide as WAV.</p></section>' : ''}
-      ${page.customBody ?? standardBody}
+      ${page.slug === 'online-drum-machine' ? page.customBody.replace('<!--faq-->', faqSection) : page.customBody ?? standardBody}
       <section class="guide-meta"><p><strong>Maintained by Beatmaker Studio</strong> · Updated ${pageUpdated}</p><p>This guide describes the controls and locally generated patterns in the browser tool. Genre presets are starting points, not comprehensive definitions of a musical tradition.</p><p>Related guides: ${pages.filter(item => item.slug !== page.slug).map(item => `<a href="/${item.slug}/">${escapeHtml(item.crumb ?? `${item.name} beat maker`)}</a>`).join(' · ')} · <a href="/blog/">All guides and tutorials</a></p></section>
-      <section class="faq"><h2>Frequently asked questions</h2>${faq}</section>
+      ${page.slug === 'online-drum-machine' ? '' : faqSection}
     </div>
     <p class="back-link"><a href="/">← Back to the beat maker studio</a></p>
   </main>
