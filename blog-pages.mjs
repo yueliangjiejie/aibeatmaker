@@ -500,9 +500,10 @@ const posts = [
     h1Em: 'placement first, pitch later',
     intro: 'An 808 line is mostly a rhythm decision. Before worrying about which notes to play, practice where the notes land. Here are three simple placements you can drill on a two-bar grid — no samples, no DAW, just steps.',
     cta: { href: '/?style=trap#studio', label: 'Open the 808-ready grid' },
-    updated: 'November 19, 2026', updatedIso: '2026-11-19',
+    updated: 'December 20, 2026', updatedIso: '2026-12-20',
     crumb: '808 patterns for beginners',
     body: `
+      <section><h2>Compare two 808 patterns at one tempo</h2><p>Open the <a href="/808-beat-maker/">808 beat maker</a>. In bar one, place bass on 1 and 9. In bar two, use 17 and 27. Keep the kick on 1, 9, 17 and 25 so you can hear how delaying the last bass hit changes the groove.</p></section>
       <section>
         <h2>Why placement comes first</h2>
         <p>Producers obsess over 808 pitch, glide, and distortion, but none of that saves a line that lands in the wrong places. The groove of an 808 pattern — where it hits, where it stops, how it answers the kick — is decided entirely by step placement. That is something you can practice with a single synthesized bass tone, which is exactly what the <a href="/808-beat-maker/">808 beat maker</a> gives you.</p>
@@ -594,9 +595,10 @@ const posts = [
     h1Em: 'an honest roundup',
     intro: 'You do not need to install a DAW to start making beats. These free browser tools cover different jobs — full productions, sample-based sketching, and quick rhythm ideas. We build one of them, and we say so where it appears.',
     cta: { href: '/#studio', label: 'Try the beat sketchpad' },
-    updated: 'November 19, 2026', updatedIso: '2026-11-19',
+    updated: 'December 20, 2026', updatedIso: '2026-12-20',
     crumb: 'Best free online beat makers',
     body: `
+      <section><h2>Free BandLab alternatives for short beats</h2><p>If you need a quick drum loop before recording vocals, start in the <a href="/#studio">free online beat maker</a> and export MIDI. For finger drumming, <a href="/beat-pad-online/">record a pad loop</a> and keep the WAV. Stay with a full DAW for vocal takes and multitrack arrangements.</p></section>
       <section>
         <h2>Which tool for which job</h2>
         <ul>
@@ -702,9 +704,10 @@ const posts = [
     h1Em: 'a guide by style',
     intro: 'Tempo is the first arrangement decision you make, and most styles only work inside a range. Here are the common ranges per genre, why they differ, and how to stop guessing — including the quick presets built into this tool.',
     cta: { href: '/#studio', label: 'Try a tempo on the grid' },
-    updated: 'November 20, 2026', updatedIso: '2026-11-20',
+    updated: 'December 20, 2026', updatedIso: '2026-12-20',
     crumb: 'What BPM should your beat be',
     body: `
+      <section><h2>What’s a good tempo for a trap song?</h2><p>Try 140 BPM with one snare on step 9 in each bar. Count along at 70 BPM while the hats run at double that pulse. If your last words feel rushed, drop to 134 and repeat the same line in the <a href="/trap-beat-maker/">trap beat maker</a>.</p></section>
       <section>
         <h2>Why ranges, not exact numbers</h2>
         <p>Ask five producers what BPM trap is and you will get five answers around the same neighbourhood. Genres live in tempo ranges because the feel of a pattern depends on how fast its details repeat. A hi-hat roll at 130 BPM and the same roll at 150 BPM are different musical statements. Pick from the range, then adjust by ear.</p>
@@ -753,9 +756,10 @@ const posts = [
     h1Em: 'fill the space without the mud',
     intro: 'Hi-hat rolls are the busiest lane in a trap pattern, and the easiest place to overdo it. A roll is not sixteenth notes played everywhere — it is a short burst of consecutive hat hits placed where the pattern has been sitting still. This tutorial shows where the roll goes, which hat to use, and how to edit it on a two-bar grid.',
     cta: { href: '/trap-beat-maker/', label: 'Open the trap beat maker' },
-    updated: 'November 20, 2026', updatedIso: '2026-11-20',
+    updated: 'December 20, 2026', updatedIso: '2026-12-20',
     crumb: 'Hi-hat rolls tutorial',
     body: `
+      <section><h2>Practice hi hat rolls with your fingers</h2><p>Set the <a href="/beat-pad-online/">drum pads</a> to 70 BPM and play A on each click. Before the fourth click, fit four even taps between clicks three and four. Record and inspect the closed hat row in the studio.</p></section>
       <section>
         <h2>1. What a hi-hat roll is</h2>
         <p>A hi-hat roll is a run of consecutive hat hits on neighbouring steps — usually four to eight sixteenth notes — played inside a pattern that is otherwise sparse. In the studio’s Trap preset the hats run fairly straight, and the roll is the contrast: a quick fill of motion that makes the next bar feel like a release.</p>
@@ -792,9 +796,10 @@ const posts = [
     h1Em: 'a push and pull you can hear, not measure',
     intro: 'Swing is the oldest timing trick in drumming: play two alternating notes slightly uneven and the whole pattern starts to breathe. On a drum machine it is usually a single slider. This page explains what the slider is actually doing, how much to use, and how to hear it on a grid without music theory.',
     cta: { href: '/#studio', label: 'Open the beat maker' },
-    updated: 'November 20, 2026', updatedIso: '2026-11-20',
+    updated: 'December 20, 2026', updatedIso: '2026-12-20',
     crumb: 'What is swing in music',
     body: `
+      <section><h2>What is swing rhythm and how does swing work?</h2><p>Swing gives a pair of equal subdivisions a long–short feel by delaying the second hit. In the <a href="/#studio">beat maker</a>, fill the first eight hat steps. Raise Swing from zero and listen to steps 2, 4, 6 and 8 move while the odd steps stay put.</p></section>
       <section>
         <h2>1. Straight versus swung sixteenths</h2>
         <p>In straight timing, six notes... the two sixteenth notes inside a beat take equal time: one, two, three, four as evenly as the grid allows. Swing stretches the first of each pair and squeezes the second, so the same four notes become a lilt — da-GUM, da-GUM — closer to a triplet feel. Nothing changes except the timing of alternating steps.</p>
@@ -1022,9 +1027,10 @@ const posts = [
     h1Em: 'a kick on every beat, never anywhere else',
     intro: 'Four on the floor is the most disciplined rhythm in popular music: a kick drum on beats one, two, three, and four, with everything else orbiting it. It powers house, it powered disco before it, and it is the first pattern every producer should be able to build without thinking. This page maps it on a grid.',
     cta: { href: '/house-beat-maker/', label: 'Open the house beat maker' },
-    updated: 'November 20, 2026', updatedIso: '2026-11-20',
+    updated: 'December 20, 2026', updatedIso: '2026-12-20',
     crumb: 'Four on the floor beat',
     body: `
+      <section><h2>What does four on the floor mean?</h2><p>The kick marks every quarter note in a bar of 4/4. Draw a 4 on the floor drum pattern in the <a href="/online-drum-sequencer/">16-step sequencer</a> with kicks on 1, 5, 9 and 13. Add hats on 3, 7, 11 and 15 to hear the spaces between kicks.</p></section>
       <section>
         <h2>1. The rule</h2>
         <p>A kick on every beat — steps 0, 4, 8, and 12 of each 16-step bar — with the swing control parked at zero. The discipline is the point: the kick never syncopates, never plays a fill, never steps out of line. Its steadiness is what lets everything else move.</p>

@@ -23,7 +23,7 @@ async function* walk(dir) {
   }
 }
 
-const targets = ['wav.js', 'instruments.js', 'app.js', 'styles.css', 'content.css', 'search.js'];
+const targets = ['wav.js', 'beat-pad.js', 'instruments.js', 'app.js', 'styles.css', 'content.css', 'search.js'];
 
 (async () => {
   const hashes = {};
@@ -61,7 +61,7 @@ const targets = ['wav.js', 'instruments.js', 'app.js', 'styles.css', 'content.cs
   for await (const file of walk(outDir)) {
     let html = await readFile(file, 'utf8');
     const before = html;
-    for (const name of ['wav.js', 'instruments.js']) html = html.replace(`src="/${name}"`, `src="/${name}?v=${hashes[name]}"`);
+    for (const name of ['wav.js', 'beat-pad.js', 'instruments.js']) html = html.replace(`src="/${name}"`, `src="/${name}?v=${hashes[name]}"`);
     html = html.replace(/app\.js(?:\?v=[0-9a-f]+)?"/g, `app.js?v=${hashes['app.js']}"`);
     html = html.replace(/styles\.css(?:\?v=[0-9a-zA-Z-]+)?"/g, `styles.css?v=${hashes['styles.css']}"`);
     html = html.replace(/\/content\.css(?:\?v=[0-9a-f]+)?"/g, `/content.css?v=${hashes['content.css']}"`);

@@ -6,12 +6,12 @@
   <meta name="theme-color" content="#11120f">
   <link rel="icon" type="image/png" sizes="64x64" href="/favicon.png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <meta name="description" content="Make a beat online with 15 editable patterns. Mix eight tracks, adjust tempo and swing on a 32-step grid, then download MIDI or WAV for free. No sign-up.">
+  <meta name="description" content="Make beats online for free with 15 editable patterns. Mix eight tracks, adjust tempo and swing on a 32-step grid, then download MIDI or WAV for free. No sign-up.">
   <link rel="canonical" href="https://aibeatmaker.org/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Beatmaker">
-  <meta property="og:title" content="Free Online Beat Maker – Drum Machine &amp; Step Sequencer">
-  <meta property="og:description" content="Make a beat online with 15 editable patterns. Mix eight tracks, adjust tempo and swing on a 32-step grid, then download MIDI or WAV for free. No sign-up.">
+  <meta property="og:title" content="Free Online Beat Maker – Make Beats &amp; Export WAV or MIDI">
+  <meta property="og:description" content="Make beats online for free with 15 editable patterns. Mix eight tracks, adjust tempo and swing on a 32-step grid, then download MIDI or WAV for free. No sign-up.">
   <meta property="og:url" content="https://aibeatmaker.org/">
   <meta property="og:image" content="https://aibeatmaker.org/og.png">
   <meta property="og:image:width" content="1200">
@@ -19,7 +19,7 @@
   <meta property="og:image:alt" content="aibeatmaker.org — free online beat maker with a two-bar step sequencer">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://aibeatmaker.org/og.png">
-  <title>Free Online Beat Maker – Drum Machine &amp; Step Sequencer</title>
+  <title>Free Online Beat Maker – Make Beats &amp; Export WAV or MIDI</title>
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"Beatmaker Studio","url":"https://aibeatmaker.org/","inLanguage":"en"},{"@type":"WebApplication","name":"Free Online Beat Maker","applicationCategory":"MultimediaApplication","operatingSystem":"Any","url":"https://aibeatmaker.org/","description":"Create editable two-bar drum patterns from 15 local rhythm templates, adjust tempo and swing, and export MIDI or browser-synthesized WAV.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"browserRequirements":"A modern browser with Web Audio API support."},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is this an easy beat maker for beginners?","acceptedAnswer":{"@type":"Answer","text":"Yes. Pick one of the 15 templates, click steps on the two-bar grid to change them, and export MIDI or WAV. No music theory, no account, no install — the browser is the studio."}},{"@type":"Question","name":"Is this a free beat maker online with no sign-up?","acceptedAnswer":{"@type":"Answer","text":"Yes. This beatmaker is free to use in your browser without creating an account. Saved beats stay in this browser on this device."}},{"@type":"Question","name":"Can I use this as a DJ beat maker online for free with no sign-up?","acceptedAnswer":{"@type":"Answer","text":"You can create drum beats for free without signing up. This is an online beat maker and beat generator for patterns, not a DJ mixing deck."}},{"@type":"Question","name":"Is this an AI beat generator?","acceptedAnswer":{"@type":"Answer","text":"No. The Generate button uses a local pattern preset based on the selected style and energy. The beat name is only a label and does not control the rhythm."}},{"@type":"Question","name":"Is this an AI beat maker?","acceptedAnswer":{"@type":"Answer","text":"Despite the domain name, no. This is a hands-on beat sketchpad: it loads local rhythm presets and synthesizes the free sounds in your browser — Pro kits add our own rendered sample one-shots. No AI model is connected. Our guide to AI beat makers explains what AI tools can and cannot do."}},{"@type":"Question","name":"Can I play drums with my computer keyboard?","acceptedAnswer":{"@type":"Answer","text":"Yes. Press number keys 1 to 8 to play the eight voices live, from kick to 808 bass — no clicking needed. The keys follow the track order in the grid, and each hit respects that track's volume and mute settings."}},{"@type":"Question","name":"Can I download the beat?","acceptedAnswer":{"@type":"Answer","text":"Download the pattern as MIDI or the rendered audio as WAV. The free studio synthesizes every sound in your browser; Pro adds our own rendered sample kits, royalty-free for commercial use under our license."}},{"@type":"Question","name":"Does the MIDI file include the browser sounds?","acceptedAnswer":{"@type":"Answer","text":"No. MIDI stores the notes, tempo, swing timing, and track names. Use the WAV export if you want to hear the rendered sounds of this preview in another app."}},{"@type":"Question","name":"How do I make a beat in the step sequencer?","acceptedAnswer":{"@type":"Answer","text":"Choose one of the 15 beat templates or select a style and energy to build a starting pattern. Click or drag across the grid to add or remove hits; Shift-click a hit to accent it. Use Play beat to listen, Save a copy to keep it in this browser, or export MIDI or WAV."}}]}]}</script>
   <link rel="alternate icon" href="/favicon.ico">
   <link rel="preconnect" href="https://www.clarity.ms">
@@ -91,7 +91,7 @@
       </div>
 
       </details>
-      <div class="generate-row"><p><span class="pulse-dot"></span> Choose a style, then replace the current pattern.</p><button id="generate" class="generate-button"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 4v5M12 15v5M4 12h5M15 12h5M6.3 6.3l3 3M14.7 14.7l3 3M17.7 6.3l-3 3M9.3 14.7l-3 3"/></svg> Make a beat <kbd>↵</kbd></button></div>
+      <div class="generate-row"><p><span class="pulse-dot"></span> Replace pattern · Undo in •••</p><button id="randomize" class="generate-button">Randomize</button><button id="generate" class="generate-button"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 4v5M12 15v5M4 12h5M15 12h5M6.3 6.3l3 3M14.7 14.7l3 3M17.7 6.3l-3 3M9.3 14.7l-3 3"/></svg> Make a beat <kbd>↵</kbd></button></div>
     </section>
 
     <section class="preset-library" id="beat-templates" aria-labelledby="templates-title">
@@ -123,6 +123,7 @@
     <section class="beat-guides" id="beat-guides" aria-labelledby="guides-title">
       <div class="guide-heading"><span class="eyebrow">BUILD A GROOVE</span><h2 id="guides-title">Beat making tools and style guides</h2><p>Tap a drum pad, sequence one bar or start a two-bar beat from a style preset.</p></div>
       <div class="guide-links">
+        <a href="/beat-pad-online/"><strong>Beat pad online</strong><span>Play 16 pads, record two bars and edit the rhythm here.</span><i>Play pads →</i></a>
         <a href="/online-drum-machine/"><strong>Online drum machine</strong><span>Play kick, snare and hi-hat pads live or loop 16 steps.</span><i>Play drums →</i></a>
         <a href="/online-drum-sequencer/"><strong>Online drum sequencer</strong><span>Build a one-bar loop with 16 steps and three drum voices.</span><i>Sequence drums →</i></a>
         <a href="/808-slide-maker/"><strong>808 slide maker</strong><span>Choose two notes, hear the glide and download the bass as WAV.</span><i>Make a slide →</i></a>
@@ -135,7 +136,7 @@
         <a href="/drill-beat-maker/"><strong>Drill beat maker</strong><span>Sketch an off-kilter drill groove with a sliding-feel 808 row.</span><i>Open guide →</i></a>
         <a href="/reggaeton-beat-maker/"><strong>Reggaeton beat maker</strong><span>Start from the classic dembow shell and edit it on the grid.</span><i>Open guide →</i></a>
         <a href="/keyboard-drum-machine/"><strong>Keyboard drum machine</strong><span>Play all eight voices live with number keys 1–8.</span><i>Open guide →</i></a>
-        <a href="/beat-generator/"><strong>Beat generator</strong><span>Generate an editable starter beat from a style and energy preset.</span><i>Open guide →</i></a>
+        <a href="/beat-generator/"><strong>Beat generator</strong><span>Try a random beat variation or a fixed style preset.</span><i>Open guide →</i></a>
         <a href="/how-to-make-a-beat/"><strong>How to make a beat</strong><span>A three-step free guide: pick a style, edit the grid, export.</span><i>Read guide →</i></a>
         <a href="/drum-patterns/"><strong>Drum patterns</strong><span>Fifteen load-and-play starters with pattern breakdowns.</span><i>Browse library →</i></a>
         <a href="/blog/drum-machine-midi-export/"><strong>Drums to MIDI</strong><span>Move a two-bar beat into your DAW and assign your own sounds.</span><i>See export steps →</i></a>

@@ -2,7 +2,30 @@ import { pictureGuide, rhythmPicture } from './picture-guide.mjs';
 import { mkdir, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 
+const padPanel = `<div class="beat-pad">
+  <div class="controls">
+    <select id="pad-kit" aria-label="Drum kit"><option value="1">Studio</option><option value="0.78">Deep</option><option value="1.32">Bright</option></select>
+    <label><input type="range" id="pad-bpm" min="60" max="160" value="100"> <output id="tempo-value">100</output> BPM</label>
+    <label><input id="click-track" type="checkbox" checked> Click</label>
+  </div>
+  <progress id="position" max="32" value="0" aria-label="Loop position"></progress>
+  <div class="bank">${Array.from({length:16}, (_,i)=>`<button type="button" data-pad="${i}"></button>`).join('')}</div>
+  <div class="controls"><button id="record">Record</button><button id="play-loop">Loop</button><button id="clear">Clear</button><button id="wave">Save WAV</button><button id="edit">Edit in studio →</button></div>
+  <span id="pad-message" role="status"></span>
+</div><script defer src="/wav.js"></script><script defer src="/beat-pad.js"></script>`;
+
 const pages = [
+  {
+    slug: 'beat-pad-online', crumb: 'Beat pad online', h1Suffix: 'play 16 drum pads',
+    eyebrow: 'FINGER DRUMMING', title: 'Beat Pad Online — Play & Record 16 Drum Pads Free',
+    description: 'Play 16 drum pads online with your keyboard or touchscreen. Layer two bars, change kits, download a WAV or edit your rhythm in the beat maker.',
+    lead: 'Tap two pads together or use the keys shown. Record a two-bar loop and add a layer on each pass.',
+    ctaHref: '/online-drum-sequencer/', ctaLabel: 'Prefer to draw steps? Try the sequencer',
+    customBody: `<section><h2>Your first finger drumming exercise</h2><p>Set 80 BPM and turn Click on. Press Record and listen for eight clicks. On the next pass, play Z on counts one and three, C on two and four. Repeat for the second bar. Add A on every click, then try it halfway between clicks. Press End take, then Loop to hear it back.</p></section>
+    <section><h2>Keep the sound or edit the timing</h2><p>Save WAV keeps the pad sounds without the click. Edit in studio sends the rhythm and tempo to the <a href="/#studio">eight-track beat maker</a>. Related pads share a row there, so Kick and Deep kick on the same step become a single kick. Save your WAV first if you need both voices.</p></section>
+    <section><h2>Practice with fewer sounds</h2><p>Try the <a href="/online-drum-machine/">three-voice drum machine</a> for a short repeating groove or learn the <a href="/keyboard-drum-machine/">number-key layout</a> for the studio.</p></section>`,
+    faq: [['Can I play this drum pad online on a phone?', 'Yes. Tap the colored pads with one or more fingers. No account or microphone is needed.'], ['How does recording work?', 'Hits snap to the nearest sixteenth note in two bars. Repeat passes add layers. Clear erases the whole loop. Download before leaving the page.']]
+  },
   {
     slug: '808-slide-maker', crumb: '808 slide maker', h1Suffix: 'bend the bass',
     title: '808 Slide Maker Online — Play a Glide and Download WAV',
@@ -105,12 +128,12 @@ const pages = [
     updated: 'December 6, 2026', updatedIso: '2026-12-06'
   },
   {
-    slug: 'beat-generator', crumb: 'Beat generator', h1Suffix: 'a preset, then your edits', ctaLabel: 'Open the beat generator', ctaHref: '/#studio',
-    title: 'Beat Generator — Build Editable Beats from Style Presets',
-    description: 'Generate a starter beat from five style presets, then edit every step. A free template-based beat generator in your browser — no AI model, no sign-up.',
+    slug: 'beat-generator', crumb: 'Beat generator', h1Suffix: 'roll a variation', ctaLabel: 'Open the random beat generator', ctaHref: '/?random=1#studio',
+    title: 'Random Beat Generator — Make an Editable Two-Bar Loop',
+    description: 'Generate a random beat from a style preset, then edit every step. A free template-based beat generator in your browser — no AI model, no sign-up.',
     lead: 'This beat generator builds a two-bar starter pattern from a style and energy preset, then hands you the grid: change any step, swap sounds, set swing, and export when it fits.',
     sections: [
-      ['Pick a style and an energy', 'Choose Hip-hop, Trap, Lo-fi, House or Afrobeat, then set the energy to Chill, Steady or High. Each combination loads a different local two-bar rhythm preset. If you prefer named starting points, the beat template library offers fifteen ready patterns you can load and hear instantly.'],
+      ['Pick a style and an energy', 'Choose a style such as Hip-hop, Trap or House, then set the energy to Chill, Steady or High. Each combination loads a different local two-bar rhythm preset. If you prefer named starting points, the beat template library offers fifteen ready patterns you can load and hear instantly.'],
       ['Edit the generated pattern', 'Nothing is locked after generation. Click or drag across the 32-step grid to add or remove hits, Shift-click for accents, drag the tempo between 60 and 160 BPM, and add swing to delay alternating steps. Undo and redo keep every edit reversible.'],
       ['What this generator is — and is not', 'This is a template-based beat generator: it selects local rhythm presets by style and energy. It does not run an AI model, does not generate melodies or full songs, and the beat name is only a label. When the sketch is right, export MIDI to continue in a DAW or WAV to keep the browser sound.']
     ], tip: 'Generate a pattern, then change exactly one thing — one kick step, five BPM, a little swing — and play it again. Small, single edits teach you more about groove than rewriting the whole grid.',
@@ -379,10 +402,20 @@ const updatedIso = '2026-11-20';
 const ogImage = 'https://aibeatmaker.org/og.png';
 const footerNav = '<nav class="footer-nav" aria-label="Site"><a href="/about/">About</a><a href="/blog/">Blog</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/pricing/">Pricing</a><a href="/contact/">Contact</a><a href="mailto:support@aibeatmaker.org">support@aibeatmaker.org</a></nav>';
 
+const exercises = {
+  'beat-generator': `<section><h2>How the random beat generator works</h2><p>Use Randomize to vary kick, hat and percussion hits while keeping the snare in place. Compare two takes with Undo. Make a beat restores a fixed style pattern. For live timing, play the <a href="/beat-pad-online/">16 drum pads</a>.</p></section>`,
+  'online-drum-machine': `<section><h2>Play a drum machine online at your own pace</h2><p>Tap Kick and Hat together, then alternate Snare and Hat. To repeat it, switch on kicks at 1 and 9 and snares at 5 and 13. For two bars of recorded finger drumming, open the <a href="/beat-pad-online/">beat pad</a>.</p></section>`,
+  'keyboard-drum-machine': `<section><h2>Which keys should I learn?</h2><p>Use the number row for the eight studio tracks. For two-handed playing with separate kick and snare variations, use the <a href="/beat-pad-online/">16-pad keyboard layout</a>.</p></section>`,
+  'online-drum-sequencer': `<section><h2>Draw steps or play them live</h2><p>Place a kick on 1 and 9 and a snare on 5 and 13 to check your spacing. If you prefer recording your hands, try the <a href="/beat-pad-online/">live drum pads</a>.</p></section>`,
+  '808-beat-maker': `<section><h2>Build an 808 beat without crowding the kick</h2><p>Start with bass on 1 and 11. Move the second bass hit to 12 while keeping the kick still. Compare the overlap with these <a href="/blog/808-patterns-for-beginners/">808 patterns</a>.</p></section>`,
+  'hip-hop-beat-maker': `<section><h2>Use the rap beat maker for a verse</h2><p>At 90 BPM, rap two lines over the loop. Mute the hats for the second line. Bring back only the hits that support a stressed word. Try the <a href="/blog/boom-bap-drum-pattern/">boom bap exercise</a> for a different pocket.</p></section>`,
+  'drum-patterns': `<section><h2>Use a drum pattern maker to test a variation</h2><p>Choose a starter below. Leave bar one alone and shift the last kick in bar two one step later. For a blank one-bar exercise, draw the hits in the <a href="/online-drum-sequencer/">step sequencer</a>.</p></section>`,
+};
 for (const page of pages) {
+  const revised = page.slug === 'beat-pad-online' || Boolean(exercises[page.slug]);
   const slide = page.slug === '808-slide-maker';
   const drums = ['online-drum-machine', 'online-drum-sequencer'].includes(page.slug);
-  const instrument = slide || drums ? `<div class="instrument" data-mode="${slide ? 'slide' : 'drums'}">
+  const instrument = page.slug === 'beat-pad-online' ? padPanel : slide || drums ? `<div class="instrument" data-mode="${slide ? 'slide' : 'drums'}">
     ${slide ? '<label>From <select id="from"></select></label> → <label>To <select id="to"></select></label>' : '<div id="pads"></div>'}
     <label>${slide ? 'Glide' : 'Tempo'} <output id="amount">${slide ? 120 : 100}</output> ${slide ? 'ms' : 'BPM'}
     <input id="speed" type="range" ${slide ? 'min="10" max="800" step="10" value="120"' : 'min="60" max="180" value="100"'}></label>
@@ -394,8 +427,8 @@ for (const page of pages) {
   const ctaHref = page.ctaHref ?? `/?style=${encodeURIComponent(page.style)}#studio`;
   const ctaLabel = page.ctaLabel ?? `Open the ${page.name} preset`;
   const drumUpdate = drums || page.slug === 'drum-patterns';
-  const pageUpdated = drumUpdate ? 'December 18, 2026' : instrument || page.slug === '808-beat-maker' ? 'December 17, 2026' : !['license', 'updates'].includes(page.slug) ? 'December 6, 2026' : page.updated ?? updated;
-  const pageUpdatedIso = drumUpdate ? '2026-12-18' : instrument || page.slug === '808-beat-maker' ? '2026-12-17' : !['license', 'updates'].includes(page.slug) ? '2026-12-06' : page.updatedIso ?? updatedIso;
+  const pageUpdated = revised ? 'December 20, 2026' : drumUpdate ? 'December 18, 2026' : instrument || page.slug === '808-beat-maker' ? 'December 17, 2026' : !['license', 'updates'].includes(page.slug) ? 'December 6, 2026' : page.updated ?? updated;
+  const pageUpdatedIso = revised ? '2026-12-20' : drumUpdate ? '2026-12-18' : instrument || page.slug === '808-beat-maker' ? '2026-12-17' : !['license', 'updates'].includes(page.slug) ? '2026-12-06' : page.updatedIso ?? updatedIso;
   // Section bodies are author-controlled prose: escape everything, then restore
   // the whitelisted inline markup (links, bold, italic) the copy relies on.
   const richBody = value => escapeHtml(value)
@@ -458,6 +491,7 @@ for (const page of pages) {
     <div class="content-body">
       ${!instrument && !['license', 'updates'].includes(page.slug) ? pictureGuide() + rhythmPicture(page.slug) : ''}
       ${page.slug === '808-beat-maker' ? '<section><h2>Need a pitch bend?</h2><p>Use the <a href="/808-slide-maker/">808 slide maker</a> to render a separate bass glide as WAV.</p></section>' : ''}
+      ${exercises[page.slug] ?? ''}
       ${page.customBody ?? standardBody}
       <section class="guide-meta"><p><strong>Maintained by Beatmaker Studio</strong> · Updated ${pageUpdated}</p><p>This guide describes the controls and locally generated patterns in the browser tool. Genre presets are starting points, not comprehensive definitions of a musical tradition.</p><p>Related guides: ${pages.filter(item => item.slug !== page.slug).map(item => `<a href="/${item.slug}/">${escapeHtml(item.crumb ?? `${item.name} beat maker`)}</a>`).join(' · ')} · <a href="/blog/">All guides and tutorials</a></p></section>
       <section class="faq"><h2>Frequently asked questions</h2>${faq}</section>

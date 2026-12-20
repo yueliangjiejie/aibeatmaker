@@ -117,16 +117,6 @@ const requestedStyle = new URLSearchParams(location.search).get('style');
 if ([...genreInput.options].some(option => option.value === requestedStyle)) genreInput.value = requestedStyle;
 const sharedBeat = new URLSearchParams(location.search).get('beat');
 let sharedBeatLoaded = false;
-if (sharedBeat) {
-  try {
-    const bytes = Uint8Array.from(atob(sharedBeat), char => char.charCodeAt(0));
-    applyState(JSON.parse(new TextDecoder().decode(bytes)));
-    patternEdited = true;
-    sharedBeatLoaded = true;
-    trackTaskStart('share_link');
-  } catch { showStatus('This shared beat link could not be opened.'); }
-}
-
 function captureState() {
   return {
     title: titleInput.value, tempo: Number(tempoInput.value), swing, genre: genreInput.value, energy,
@@ -557,7 +547,7 @@ function clearTemplateSelection() {
   });
 }
 
-function generatePattern({ record = true, announce = true } = {}) {
+function generatePattern({ random = false, record = true, announce = true } = {}) {
   if (record) pushHistory();
   if (announce) clearTemplateSelection();
   const genre = genreInput.value;
@@ -575,6 +565,13 @@ function generatePattern({ record = true, announce = true } = {}) {
     if (track.id === 'kick' && !['house', 'reggaeton'].includes(genre)) secondBar.push(22);
     if (track.id === 'closed-hat' && energy === 'high') secondBar.push(19, 27);
     if (track.id === 'perc' && energy === 'high') secondBar.push(19, 27);
+    if (random && ['kick', 'closed-hat', 'perc'].includes(track.id)) {
+      // Vary the response bar without moving the downbeat or the snare.
+      const choices = track.id === 'closed-hat' ? [18, 22, 26, 30] : [19, 21, 23, 26, 29, 31];
+      const step = choices[Math.floor(Math.random() * choices.length)];
+      if (secondBar.includes(step)) secondBar.splice(secondBar.indexOf(step), 1);
+      else secondBar.push(step);
+    }
     track.pattern = [...firstBar, ...secondBar];
     const accentSteps = {
       kick: [0], snare: [4, 12], clap: [12], 'closed-hat': [0, 8],
@@ -954,6 +951,12 @@ kitPreset.addEventListener('change', async () => {
   applySoundKit(kitPreset.value);
   if (kitPreset.value === 'samplevol1') preloadSampleKit();
 });
+document.querySelector('#randomize').addEventListener('click', () => {
+  trackTaskStart('generator');
+  patternEdited = true;
+  generatePattern({ random: true });
+  trackEvent('Randomize Beat');
+});
 document.querySelector('#generate').addEventListener('click', () => { trackTaskStart('generator'); patternEdited = true; generatePattern(); trackEvent('Generate Beat'); });
 document.querySelectorAll('.preset-load').forEach(button => {
   button.setAttribute('aria-pressed', 'false');
@@ -1123,9 +1126,22 @@ refreshProAccess();
 window.addEventListener('focus', refreshProAccess);
 setInterval(() => { if (document.visibilityState === 'visible') refreshProAccess(); }, 300000);
 
+if (sharedBeat) {
+  try {
+    const bytes = Uint8Array.from(atob(sharedBeat), char => char.charCodeAt(0));
+    applyState(JSON.parse(new TextDecoder().decode(bytes)));
+    patternEdited = true;
+    sharedBeatLoaded = true;
+    trackTaskStart('share_link');
+  } catch { showStatus('This shared beat link could not be opened.'); }
+}
+
 if (!sharedBeatLoaded) {
   const template = beatTemplates.find(item => item.genre === genreInput.value) || beatTemplates[0];
   applyBeatTemplate(template);
+  if (new URLSearchParams(location.search).get('random') === '1') {
+    generatePattern({ random: true, record: false });
+  }
   patternEdited = false;
 }
 refreshSavedBeats(); renderGrid(); updateHistoryButtons();
@@ -1149,7 +1165,7 @@ try {
         hint.hidden = true;
       };
       playButton.addEventListener('click', dismissNudge);
-      document.addEventListener('pointerdown', dismissNudge, true);
+      document.addEventListener('click', dismissNudge, true);
       setTimeout(dismissNudge, 20000);
     }
   }
