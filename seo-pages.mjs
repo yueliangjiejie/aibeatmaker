@@ -119,6 +119,56 @@ const pages = [
     faq: [['Does this use real 808 samples?', 'No. The 808 row is a synthesized bass tone generated in your browser, not a sampled 808 instrument. Export the pattern as MIDI and trigger your own 808 samples in a DAW.'], ['What tempo should an 808 beat use?', 'Trap-style 808 sketches often sit between 130 and 150 BPM. The tempo presets include a Trap option at 140 BPM, and you can type any value from 60 to 160.']]
   },
   {
+    slug: 'online-drums', style: 'hiphop', crumb: 'Online drums', h1Suffix: 'play a beat right now',
+    ctaHref: '/online-drum-machine/', ctaLabel: 'Open the full online drum machine',
+    eyebrow: 'PLAY DRUMS ONLINE · FREE',
+    title: 'Online Drums — Play a Real Beat in Your Browser, Free',
+    description: 'Play drums online with one tap: hit the kick, snare and hi-hat pads, start a ready 16-step beat, then open the free drum maker to edit and export your own.',
+    lead: 'Tap Kick, Snare or Hat to hear each drum, then press Play loop for the ready 16-step beat — online drums with no sign-up and nothing to install.',
+    customBody: `
+      <section>
+        <h2>Yes, these are real drums — play them right now</h2>
+        <p>The panel above is live, not a picture. Tap <strong>Kick</strong>, <strong>Snare</strong> or <strong>Hat</strong> and each sound plays instantly; press <strong>Play loop</strong> and the groove below starts at 100 BPM. Most results for a “drum online” search hide the instrument behind an install or a paywall — this page plays first and asks for nothing, because every sound is synthesized in your browser by the Web Audio API, the same engine behind the site’s drum machine.</p>
+        <p>It stays editable while it plays. Click any numbered cell to switch that hit off or on, drag the tempo anywhere between 60 and 180 BPM, and <strong>Download WAV</strong> saves one bar of exactly what you hear. This is drums online the way it should work: the instrument arrives with the page.</p>
+      </section>
+      <section>
+        <h2>The ready-made 16-step beat, written out</h2>
+        <p>One bar of 4/4 holds sixteen sixteenth notes. Count “one e and a” across each group of four, and the preset above reads like this:</p>
+        <table>
+          <thead><tr><th scope="col">Beat</th><th scope="col">Count</th><th scope="col">Kick</th><th scope="col">Snare</th><th scope="col">Hi-hat</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">1</th><td>1 e &amp; a</td><td>● · · ·</td><td>· · · ·</td><td>● · ● ·</td></tr>
+            <tr><th scope="row">2</th><td>2 e &amp; a</td><td>· · ● ·</td><td>● · · ·</td><td>● · ● ·</td></tr>
+            <tr><th scope="row">3</th><td>3 e &amp; a</td><td>● · · ·</td><td>· · · ·</td><td>● · ● ·</td></tr>
+            <tr><th scope="row">4</th><td>4 e &amp; a</td><td>· · · ·</td><td>● · · ·</td><td>● · ● ·</td></tr>
+          </tbody>
+        </table>
+        <p>In step numbers: kick on 1, 7 and 9; snare on 5 and 13; closed hi-hat on every odd step. That is exactly what Play loop performs, and it is the same pocket as the <a href="/blog/boom-bap-drum-pattern/">boom bap drum pattern</a> — a kick that answers the backbeat instead of stamping on it. When you want more grids to copy, the <a href="/blog/16-step-drum-patterns/">16-step drum patterns</a> collection breaks down sixteen more.</p>
+      </section>
+      <section>
+        <h2>Four grooves to dial in on the same grid</h2>
+        <p>Three voices and sixteen steps are enough to recognize a whole style, because kick and snare placement does most of the talking. Switch the preset hits off, set the tempo, and enter any row:</p>
+        <table>
+          <thead><tr><th scope="col">Style</th><th scope="col">BPM</th><th scope="col">Kick</th><th scope="col">Snare</th><th scope="col">Hi-hat</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Boom bap</th><td>88</td><td>1, 8, 11</td><td>5, 13</td><td>1, 3, 5, 7, 9, 11, 13, 15</td></tr>
+            <tr><th scope="row">Trap</th><td>140</td><td>1, 7, 11, 15</td><td>9</td><td>every step, 1–16</td></tr>
+            <tr><th scope="row">House</th><td>124</td><td>1, 5, 9, 13</td><td>—</td><td>3, 7, 11, 15</td></tr>
+            <tr><th scope="row">Reggaeton</th><td>96</td><td>1, 5, 9, 13</td><td>4, 7, 12, 15</td><td>—</td></tr>
+          </tbody>
+        </table>
+        <p>House lives on those offbeat hats, trap at 140 feels half as fast as it reads, and the reggaeton row is the dembow shell — four snare hits that carry the entire genre. The loop keeps playing while you re-enter a row, so you can hear each style change one voice at a time.</p>
+      </section>
+      <section>
+        <h2>From first beat to finished loop: the drum maker</h2>
+        <p>One bar of three voices is a doorway, not a ceiling. When the groove feels right, open the <a href="/online-drum-machine/">online drum machine</a> for counting and recording guides built around the same loop. Behind it, the studio is the full drum maker: eight tracks, two bars of 32 steps, swing, sound kits, and free MIDI or WAV export — still no sign-up. Prefer your computer keys as triggers? The <a href="/keyboard-drum-machine/">keyboard drum machine</a> maps number keys 1–8 to eight voices, and the <a href="/beat-pad-online/">beat pad</a> records two bars of finger drumming you can send straight back to the studio.</p>
+      </section>`,
+    faq: [
+      ['Can I play drums online here without signing up?', 'Yes. The pads and the 16-step loop work the moment the page loads: tap a drum name to hear it, press Play loop for the preset groove, and click steps to edit while it plays. There is no account, nothing to install, and nothing is uploaded.'],
+      ['How is this different from a full drum maker?', 'This page is the quick answer — one bar, three voices, and a groove that plays immediately. The online drum machine keeps the same loop and adds WAV download, and the eight-track studio behind it is the full drum maker: two bars, swing, sound kits and MIDI export, all free.']
+    ]
+  },
+  {
     slug: 'online-drum-machine', style: 'hiphop', crumb: 'Online drum machine', h1Suffix: 'play the pads', ctaLabel: 'Open the full drum machine',
     customBody: `<section><h2>Play the drum sounds</h2><p>New to drums? Follow the <a href="/blog/drum-machine-for-beginners/">first drum machine exercise</a>. For eight sounds on your computer keys, try the <a href="/keyboard-drum-machine/">keyboard drum pads</a>.</p><p>Tap Kick, Snare or Hat to hear each voice. Play the loop, then try tapping a snare just before beat four. Turn on step 12 to keep that hit in the loop. Scroll sideways for later steps on mobile.</p></section><section><h2>Record a bar</h2><p>Download WAV saves the programmed hits, excluding live taps. For counting exercises try the <a href="/online-drum-sequencer/">16-step sequencer</a>. For different drum kits and mixing, start a separate beat in the <a href="/#studio">eight-track beat maker</a>. See <a href="/blog/drum-machine-midi-export/">how to export drums as MIDI</a>.</p></section>`,
     title: 'Free Drum Machine Online — Play Live Pads & Loop Beats',
@@ -405,6 +455,7 @@ const footerNav = '<nav class="footer-nav" aria-label="Site"><a href="/about/">A
 const exercises = {
   'beat-generator': `<section><h2>How the random beat generator works</h2><p>Use Randomize to vary kick, hat and percussion hits while keeping the snare in place. Compare two takes with Undo. Make a beat restores a fixed style pattern. For live timing, play the <a href="/beat-pad-online/">16 drum pads</a>.</p></section>`,
   'online-drum-machine': `<section><h2>Play a drum machine online at your own pace</h2><p>Tap Kick and Hat together, then alternate Snare and Hat. To repeat it, switch on kicks at 1 and 9 and snares at 5 and 13. For two bars of recorded finger drumming, open the <a href="/beat-pad-online/">beat pad</a>.</p></section>`,
+  'online-drums': `<section><h2>A thirty-second warm-up</h2><p>Press Play loop, count the four beats out loud, and clap on counts two and four — you are clapping with the snare. Then tap Snare yourself, locked to the loop, for two full turns of the bar. When your taps sit inside the groove instead of on top of it, switch off a single hat hit and hear how much one silence changes the feel. That edit instinct is the whole skill, and playing drums online like this costs thirty seconds and nothing else.</p></section>`,
   'keyboard-drum-machine': `<section><h2>Which keys should I learn?</h2><p>Use the number row for the eight studio tracks. For two-handed playing with separate kick and snare variations, use the <a href="/beat-pad-online/">16-pad keyboard layout</a>.</p></section>`,
   'online-drum-sequencer': `<section><h2>Draw steps or play them live</h2><p>Place a kick on 1 and 9 and a snare on 5 and 13 to check your spacing. If you prefer recording your hands, try the <a href="/beat-pad-online/">live drum pads</a>.</p></section>`,
   '808-beat-maker': `<section><h2>Build an 808 beat without crowding the kick</h2><p>Start with bass on 1 and 11. Move the second bass hit to 12 while keeping the kick still. Compare the overlap with these <a href="/blog/808-patterns-for-beginners/">808 patterns</a>.</p></section>`,
@@ -414,7 +465,7 @@ const exercises = {
 for (const page of pages) {
   const revised = page.slug === 'beat-pad-online' || Boolean(exercises[page.slug]);
   const slide = page.slug === '808-slide-maker';
-  const drums = ['online-drum-machine', 'online-drum-sequencer'].includes(page.slug);
+  const drums = ['online-drum-machine', 'online-drum-sequencer', 'online-drums'].includes(page.slug);
   const instrument = page.slug === 'beat-pad-online' ? padPanel : slide || drums ? `<div class="instrument" data-mode="${slide ? 'slide' : 'drums'}">
     ${slide ? '<label>From <select id="from"></select></label> → <label>To <select id="to"></select></label>' : '<div id="pads"></div>'}
     <label>${slide ? 'Glide' : 'Tempo'} <output id="amount">${slide ? 120 : 100}</output> ${slide ? 'ms' : 'BPM'}
