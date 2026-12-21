@@ -67,9 +67,9 @@ const targets = ['wav.js', 'beat-pad.js', 'instruments.js', 'app.js', 'styles.cs
     html = html.replace(/\/content\.css(?:\?v=[0-9a-f]+)?"/g, `/content.css?v=${hashes['content.css']}"`);
     html = html.replace(/\/search\.js(?:\?v=[0-9a-f]+)?"/g, `/search.js?v=${hashes['search.js']}"`);
     html = html.replace(/\/(assets\/[A-Za-z0-9._-]+\.(?:webm|mp4|webp|gif))(?:\?v=[0-9a-f]*)?"/g,
-      (match, path) => `/${path}?v=${versioned[path] ?? match}"`);
+      (match, path) => versioned[path] ? `/${path}?v=${versioned[path]}"` : `/${path}"`);
     html = html.replace(/\/(assets\/fonts\/[A-Za-z0-9._-]+\.woff2)(?:\?v=[0-9a-f]*)?"/g,
-      (match, path) => `/${path}?v=${versioned[path] ?? match}"`);
+      (match, path) => versioned[path] ? `/${path}?v=${versioned[path]}"` : `/${path}"`);
     if (html !== before) await writeFile(file, html);
   }
 
