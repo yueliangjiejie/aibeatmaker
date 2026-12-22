@@ -886,3 +886,6 @@ Owner approved sending the GEO-audit outreach ("现在就发啊 你能发吗？"
   one owner commit + one deploy make it live, matching the page's own
   "features land when live" promise (the entries describe releases that
   are already in production — version `da789e92`).
+
+## 2026-12-22 family search intent
+Codex owns edits and release from ad2e25b. Only the elementary, new dads and parents guides receive family exercises and contextual links, with matching update dates. ShipSite rechecks read-only. Do not publish the legacy preview.

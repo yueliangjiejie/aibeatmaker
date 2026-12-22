@@ -239,7 +239,7 @@ const posts = [
     h1Em: 'short sessions that stick',
     intro: 'New dads do not have evenings anymore — they have naps, contact-sleep shifts, and twenty unpredicted minutes. Beat making actually fits that: a free browser studio means zero setup time, and a two-bar loop is a project small enough to survive on fragmented sleep. These tips assume a laptop, headphones, and maybe one free hand.',
     cta: { href: '/#studio', label: 'Open the beat maker' },
-    updated: 'December 6, 2026', updatedIso: '2026-12-06',
+    updated: 'December 22, 2026', updatedIso: '2026-12-22',
     crumb: 'Beat making tips for new dads',
     body: `
       <section>
@@ -247,6 +247,7 @@ const posts = [
         <p>Beat making works for exhausted parents for one reason: it is pattern editing, not composition. The tips that matter most, in order — run on templates instead of inspiration, learn the one-hand keyboard pads before the grid, mix on headphones so a 2 AM session never wakes anyone, save a copy at the end of every session no matter how short, and cap each session at three deliberate edits. Everything else — theory, gear, full songs — can wait until sleep returns. Each tip below expands one of these, with the exact buttons that make it a thirty-second habit.</p>
       </section>
       <section>
+        <p><strong>Making music with an older child?</strong> Let them choose one drum sound. Play a short rhythm and ask them to answer with that sound. The <a href="/blog/beat-making-for-parents/">beat-making guide for parents</a> shows how to build a loop together.</p>
         <h2>Tip 1 · Run on templates, not inspiration</h2>
         <p>Sleep-deprived brains cannot cold-start creativity, and they should not have to. Load a ready-made template — <strong>Pocket Drifter</strong> (88 BPM) is relaxed enough to work at 2 AM — and press Play. The starter loop is your reference point; your only job today is to change three steps. Templates turn "I should make music" into "I pressed one button and something is already playing".</p>
       </section>
@@ -295,7 +296,7 @@ const posts = [
     h1Em: 'a free family guide — kids & grandparents included',
     intro: 'Rhythm is the most playable door into music, and beat making is how a lot of families walk through it. This guide shows how a parent and a kid can make a first beat together in about ten minutes — on the family laptop or tablet, with a free tool that needs no account, no install, and nothing to buy by accident.',
     cta: { href: '/#studio', label: 'Open the beat maker' },
-    updated: 'December 6, 2026', updatedIso: '2026-12-06',
+    updated: 'December 22, 2026', updatedIso: '2026-12-22',
     crumb: 'Beat making for parents',
     body: `
       <section>
@@ -303,6 +304,7 @@ const posts = [
         <p>Yes — parents can absolutely start making beats, and the realistic way is short, template-first sessions: pick a ready-made two-bar pattern instead of a blank page, let your kid change three things in it (a kick move, a louder snare, a faster tempo), and keep every session under fifteen minutes. No instrument, music theory, or software install is required — a browser beat maker on the family laptop covers the whole routine. This guide walks the shared parent-and-kid version step by step; if you want the one-minute summary, it is: choose a style together, tap squares to reshape the loop, save a copy so today's beat survives until tomorrow.</p>
       </section>
       <section>
+        <p><strong>A two-minute idea for new moms and dads.</strong> With the sound low, start a kick on each beat. Add a clap on every other beat, then mute the kick for one pass. Can you keep counting through the gaps? For short solo sessions, try the <a href="/blog/beat-making-tips-for-new-dads/">one-hand drum pad exercise</a>.</p>
         <h2>Why beat making works for kids (and their parents)</h2>
         <p>Learning an instrument asks for patience before it pays back fun. A drum grid is the opposite: press Play and a real groove starts immediately, and every click changes something you can hear. That instant feedback loop is why beat making holds younger attention spans — and why parents get pulled in too. No music theory is needed to start; the theory shows up later, quietly, once the ears are already trained.</p>
       </section>

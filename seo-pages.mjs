@@ -277,6 +277,7 @@ const pages = [
         <p>The main tool for this lesson is the <a href="/#studio">free beat maker on this site</a>: a two-bar step grid with eight synthesized sounds, tempo and swing controls, and undo for every edit. It runs entirely in the browser, so one projector or a cart of shared devices is enough — no installs, no accounts for minors, no ads inside the tool, and sounds are synthesized locally so nothing downloads through the school filter. Load a named starter such as Four on the Floor (124 BPM) from the <a href="/">beat maker home page</a> and the class has a playable groove in under a minute. Everything this guide describes sits on the free tier; the optional paid upgrade is an adult decision made deliberately, and the classroom flow never touches it.</p>
       </section>
       <section>
+        <p><strong>Try it at home.</strong> Have your child clap four steady beats while you tap a drum on beats two and four. Swap parts after two rounds. For a longer activity, try the <a href="/blog/beat-making-for-parents/">ten-minute family beat session</a>.</p>
         <h2>Five progressive classroom exercises</h2>
         <p>Run the five exercises in order across one or several sessions. Each adds exactly one new idea, and each ends with something the class can play out loud.</p>
         <ol>
@@ -301,7 +302,7 @@ const pages = [
       ['What grade levels does this suit?', 'About grade 2 and up for grid editing; K–2 classes can stay on the number-key pads and the clapping exercises. Slower templates between 76 and 90 BPM work best for younger groups.'],
       ['Can the class keep what they make?', 'Yes. Save a copy keeps each beat in that browser for the next session, Copy share link turns it into a URL for the class page, and MIDI export archives the notes for a later DAW lesson.']
     ],
-    updated: 'December 10, 2026', updatedIso: '2026-12-10'
+    updated: 'December 22, 2026', updatedIso: '2026-12-22'
   },
   {
     slug: 'license', style: 'hiphop', crumb: 'Licenses', name: 'licenses',
