@@ -889,3 +889,19 @@ Owner approved sending the GEO-audit outreach ("现在就发啊 你能发吗？"
 
 ## 2026-12-22 family search intent
 Codex owns edits and release from ad2e25b. Only the elementary, new dads and parents guides receive family exercises and contextual links, with matching update dates. ShipSite rechecks read-only. Do not publish the legacy preview.
+
+## 2026-12-22 · Existing-site funnel audit
+
+Codex owns this change and its release from main at 0a41678 on
+codex/beat-funnel-1222. ShipSite can verify the public result from the
+canonical aibeatmaker.org route. Its generated-site preview is an older
+deployment lineage. Dot reviewed the public creation and Pro paths.
+
+The pricing button now reports the same Pro checkout intent as the editor,
+with pricing as its source. Each editor visit counts its first completed
+export once. Every successful MIDI or WAV export still has an export event.
+The editor and pricing custom events skip automated and privacy-signalling
+browsers. Waffo order settlement and license delivery stay in the existing
+order ledger. Local checks covered repeated exports, a real MIDI file,
+checkout intent, privacy signals, webhook replay and refund handling in an
+isolated runtime.

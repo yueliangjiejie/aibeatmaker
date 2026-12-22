@@ -93,6 +93,7 @@ let audioContext;
 const audioOutputs = new WeakMap();
 const sessionStartedAt = Date.now();
 let taskStarted = false;
+let taskCompleted = false;
 let firstEditTracked = false;
 let firstPlaybackTracked = false;
 let firstGrooveTracked = false;
@@ -818,7 +819,8 @@ function downloadMidi() {
   downloadUrl(url, '.mid');
   outputCaptured = true;
   trackTaskStart('export');
-  trackEvent('task_complete', { bars: '2', bpm: String(tempoInput.value), tracks_used: String(tracks.filter(track => track.pattern.length && trackAudible(track)).length), format: 'midi' });
+  trackFirstExport('midi');
+  trackEvent('export', { format: 'midi', from: patternEdited ? 'edited' : 'demo' });
   trackEvent('Export MIDI');
   showStatus('MIDI downloaded.');
 }
@@ -866,7 +868,7 @@ async function downloadWav({ requirePro = false } = {}) {
     downloadUrl(url, '.wav');
     outputCaptured = true;
     trackTaskStart('export');
-    trackEvent('task_complete', { bars: '2', bpm: String(tempoInput.value), tracks_used: String(tracks.filter(track => track.pattern.length && trackAudible(track)).length), format: 'wav' });
+    trackFirstExport('wav');
     trackEvent('export', { duration_seconds: String(Math.round(duration * 100) / 100), format: 'wav', from: patternEdited ? 'edited' : 'demo' });
     trackEvent('Export WAV');
     showStatus('WAV downloaded.');
@@ -884,7 +886,7 @@ function showStatus(message) {
 
 // Aggregate conversion events (self-hosted Plausible, no cookies). Guarded so the tool still works when the script is blocked.
 function trackEvent(name, props) {
-  if (typeof plausible !== 'function') return;
+  if (navigator.webdriver || navigator.globalPrivacyControl || navigator.doNotTrack === '1' || typeof plausible !== 'function') return;
   if (props) plausible(name, { props });
   else plausible(name);
 }
@@ -901,6 +903,14 @@ function trackTaskStart(source) {
   if (taskStarted) return;
   taskStarted = true;
   trackEvent('task_start', { source });
+}
+
+// One completed task per editor visit, while each successful export has its own event.
+function trackFirstExport(format) {
+  if (taskCompleted) return;
+  taskCompleted = true;
+  const tracksUsed = tracks.filter(track => track.pattern.length && trackAudible(track)).length;
+  trackEvent('task_complete', { bars: '2', bpm: String(tempoInput.value), tracks_used: String(tracksUsed), format });
 }
 
 function maybeTrackFirstGroove() {

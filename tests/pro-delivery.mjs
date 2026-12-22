@@ -93,6 +93,10 @@ context.window.OfflineAudioContext = class {
   async startRendering() { renders++; return { getChannelData: () => new Float32Array(4) }; }
 };
 Object.assign(context, { patternEdited: false, showStatus: message => messages.push(message), trackAudible: () => true, playSound() {}, URL: { createObjectURL: () => 'blob:unit-test' }, encodeWav() { return {}; }, downloadUrl() { exports++; } });
+const exportEvents = [];
+context.trackEvent = name => exportEvents.push(name);
+context.taskCompleted = false;
+vm.runInContext(source.slice(source.indexOf('function trackFirstExport('), source.indexOf('function maybeTrackFirstGroove(')), context);
 vm.runInContext(source.slice(source.indexOf('async function downloadWav('), source.indexOf('function showStatus(')), context);
 const wav = context.downloadWav();
 await context.downloadWav();
@@ -120,6 +124,8 @@ vm.runInContext('proEnabled = true', context);
 await context.downloadWav({ requirePro: true });
 assert.equal(bitDepth, 24, 'Verified Pro receives the advertised bit depth');
 assert.equal(offers, 1, 'Verified Pro should not see an upgrade gate');
+assert.equal(exportEvents.filter(name => name === 'task_complete').length, 1);
+assert.equal(exportEvents.filter(name => name === 'export').length, exports);
 console.log('PASS: explicit 24-bit upgrade gate blocks Free renders; Free 16-bit and verified Pro 24-bit exports work.');
 
 const ids = [...html.matchAll(/\bid="([^"]+)"/g)].map(match => match[1]);
