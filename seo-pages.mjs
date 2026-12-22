@@ -294,6 +294,10 @@ const pages = [
       <section class="guide-note">
         <h2>What this guide covers — and what it does not</h2>
         <p>Everything described — templates with their BPMs, the 32-step grid, accents, undo, saving, share links, and MIDI/WAV export — is part of the free tier and was checked against the shipped tool. It teaches rhythm, not melody or full-song arrangement; pitched work continues in a DAW after MIDI export. No accounts are created for students and nothing is collected from them; the <a href="/privacy/">privacy policy</a> spells out exactly what is and is not stored.</p>
+      </section>
+      <section>
+        <h2>Using this guide at home with the whole family</h2>
+        <p>The same five exercises shrink into a ten-minute home session: sit with your kid, load a slow starter such as Rain Window (76 BPM), and take turns — the parent moves one hit on the grid, the kid presses the number keys 1–8 like drum pads, then swap. Cap it at three edits and one listen each, and the classroom routine becomes a family one with no extra setup. For the full parent-and-kid version of this session, the <a href="/blog/beat-making-for-parents/">beat making for parents and families</a> guide walks it step by step.</p>
       </section>`,
     faq: [
       ['Is the beat maker free for elementary students to use?', 'Yes. The studio is free in the browser with no account and no install, and saved beats stay on the device. Nothing in the free tool pushes a purchase — the optional Pro upgrade is an adult decision made deliberately on the pricing page.'],

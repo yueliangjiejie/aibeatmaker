@@ -274,6 +274,10 @@ const posts = [
         <h2>What to skip in the early months</h2>
         <p>Music theory, gear upgrades, and full-song arrangements all ask for time and attention you do not have. The free studio deliberately does not teach theory or generate melodies — it trains rhythm, which is the part you can practice in fragments. When the sessions get longer, the <a href="/how-to-make-a-beat/">three-step guide</a> and a DAW take you further.</p>
       </section>
+      <section>
+        <h2>Not a new dad? Beat making tips for parents generally</h2>
+        <p>If your kid is past the newborn stage, the solo nap-session routine turns into a shared one: on a weekend morning, load a template together, split the roles — one of you on the number-key pads, the other on the grid — and let your kid make three of the edits before you swap. The same three-edits-per-session cap that keeps late-night sessions short keeps a ten-minute shared session fun. For the full parent-and-kid walkthrough, the <a href="/blog/beat-making-for-parents/">beat making tips for parents generally</a> guide covers it step by step.</p>
+      </section>
       <section class="guide-note">
         <h2>What this guide assumes</h2>
         <p>One laptop or tablet, headphones, and unpredictable fragments of time. Everything described — templates, keyboard pads, saving, share links, headphone-friendly synthesis — is part of the free tier, no account and no install. The <a href="/blog/beat-making-for-parents/">family co-play guide</a> covers making beats together with your kid when they are old enough to join.</p>
@@ -325,6 +329,10 @@ const posts = [
       <section>
         <h2>Grandparents, classrooms, and expecting parents</h2>
         <p>The same ten-minute session works for the whole extended family. <strong>Grandparents</strong>: no account, no install, and the template buttons do the starting — the <a href="/blog/beat-making-for-grandparents/">grandparents guide</a> walks the grandparent-grandkid version step by step. <strong>Elementary classrooms</strong>: the tool runs from one browser tab on a projector, students take turns on the number keys, and the absence of accounts or chat keeps it classroom-safe. For the full classroom walkthrough, the <a href="/how-to-beat-making-for-elementary-students/">how to beat making for elementary students</a> guide maps the same session onto five progressive exercises. <strong>Expecting parents</strong>: load the Laid-back preset (72 BPM), build a slow two-bar loop, and you have a homemade lullaby ritual — it will not be sleep science, but it will be yours. <strong>Solo dad on fragmented sleep?</strong> The <a href="/blog/beat-making-tips-for-new-dads/">new dads tips guide</a> sizes the sessions for that reality.</p>
+      </section>
+      <section>
+        <h2>Beat making tips for new moms</h2>
+        <p>Moms on newborn sleep get the same fragmented-time treatment: one 15-minute session, run on a template. Load a relaxed starter such as Pocket Drifter (88 BPM), keep one hand free on the number-key pads (keys 1–8 each play a drum sound) while the other holds the baby, make three small grid edits, and press <strong>Save a copy</strong> before you doze off so today's loop is waiting tomorrow. That is the whole habit — template first, one-hand pads, save before sleep. The full solo-session playbook, including headphone mixing and the save-every-session rule, lives in the <a href="/blog/beat-making-tips-for-new-dads/">beat making tips for new dads</a> guide.</p>
       </section>
       <section class="guide-note">
         <h2>What this guide assumes</h2>
