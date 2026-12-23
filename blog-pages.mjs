@@ -1,3 +1,4 @@
+import { proOffer } from './pro-offer.mjs';
 import { pictureGuide, rhythmPicture } from './picture-guide.mjs';
 import { mkdir, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
@@ -1078,7 +1079,7 @@ const posts = [
       </section>
       <section>
         <h2>2. Choose audio or editable notes</h2>
-        <p>The <a href="/808-slide-maker/">slide maker</a> renders the bend into a WAV. For an editable bass line, program the rhythm in the <a href="/808-beat-maker/">full studio</a> and add pitch changes after MIDI export. Try the <a href="/blog/how-to-slide-808-in-fl-studio/">FL Studio walkthrough</a> or compare <a href="/blog/808-slide-patterns/">three pitch patterns</a>.</p>
+        <p>The <a href="/808-slide-maker/">slide maker</a> renders the bend into a WAV. For an editable bass line, program the rhythm in the <a href="/808-beat-maker/" data-guide-continue="studio_guide">full studio</a> and add pitch changes after MIDI export. Try the <a href="/blog/how-to-slide-808-in-fl-studio/">FL Studio walkthrough</a> or compare <a href="/blog/808-slide-patterns/">three pitch patterns</a>.</p>
       </section>
       <section>
         <h2>3. Place the 808 where the slide starts</h2>
@@ -1088,6 +1089,7 @@ const posts = [
         <h2>4. Export MIDI and add the slide in your DAW</h2>
         <p>Click Export MIDI and open the file in any DAW. Assign an 808 instrument to the bass track — most samplers and synth basses have a glide or portamento control. Set the glide time short (30 to 80 ms) for trap-style sneers and longer (150 ms or more) for R&B-style siren sweeps. Move the notes to follow your chord roots, as the 808-patterns guide suggests, and nudge note starts a few milliseconds late for a lazier feel.</p>
       </section>
+      ${proOffer('808_slide_tutorial')}
       <section>
         <h2>5. Slide taste</h2>
         <p>Three habits separate tasteful slides from soup: slide into the note that matters, not every note; keep the glide shorter than the space between notes; and let the kick land exactly on the beat while the bass slides around it. The rhythm you placed in the browser is the chassis — the slide is just the upholstery.</p>
@@ -1143,7 +1145,7 @@ const escapeHtml = value => value.replaceAll('&', '&amp;').replaceAll('<', '&lt;
 const safeJson = value => JSON.stringify(value).replaceAll('<', '\\u003c');
 const outDir = process.argv[2] ?? 'dist';
 
-posts.forEach(post => { post.updated = 'December 6, 2026'; post.updatedIso = '2026-12-06'; });
+posts.forEach(post => { post.updated = post.slug === '808-slide-tutorial' ? 'December 23, 2026' : 'December 6, 2026'; post.updatedIso = post.slug === '808-slide-tutorial' ? '2026-12-23' : '2026-12-06'; });
 
 const postHtml = post => {
   const canonical = `https://aibeatmaker.org/blog/${post.slug}/`;
@@ -1192,6 +1194,7 @@ const postHtml = post => {
   <link rel="stylesheet" href="/styles.css">
   <link rel="stylesheet" href="/content.css">
   <script src="/search.js" defer></script>
+  ${post.slug === '808-slide-tutorial' ? '<script src="/guide-conversion.js" defer></script>' : ''}
 </head>
 <body>
   <header class="topbar"><a class="brand" href="/" aria-label="Beatmaker home"><span class="brand-mark">a</span><span>beat<span class="brand-light">maker</span></span></a><nav><a href="/#studio">Beat maker</a><a class="nav-active" href="/blog/">Blog</a></nav><div class="top-actions"><span class="beta-label"><i></i> FREE BROWSER TOOL</span></div></header>
@@ -1200,7 +1203,7 @@ const postHtml = post => {
     <header class="content-hero">
       <span class="eyebrow">${escapeHtml(post.eyebrow)}</span>
       <h1>${escapeHtml(post.h1Lead)} <em>${escapeHtml(post.h1Em)}</em></h1>
-      <a class="generate-button content-cta" href="${post.cta.href}">${escapeHtml(post.cta.label)} <span aria-hidden="true">→</span></a>
+      <a class="generate-button content-cta" href="${post.cta.href}"${post.slug === '808-slide-tutorial' ? ' data-guide-continue="slide_maker"' : ''}>${escapeHtml(post.cta.label)} <span aria-hidden="true">→</span></a>
       ${pictureGuide()}
       <p>${escapeHtml(post.intro)}</p>
     </header>

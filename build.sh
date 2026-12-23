@@ -3,7 +3,7 @@ set -euo pipefail
 
 rm -rf dist
 mkdir -p dist
-cp wav.js beat-pad.js instruments.js index.html styles.css content.css search.js robots.txt sitemap.xml og.png favicon.png favicon.ico apple-touch-icon.png 404.html dist/
+cp guide-conversion.js wav.js beat-pad.js instruments.js index.html styles.css content.css search.js robots.txt sitemap.xml og.png favicon.png favicon.ico apple-touch-icon.png 404.html dist/
 # Minify app.js through esbuild when npx can provide it; otherwise ship the
 # readable source so offline builds stay green. hash-assets.mjs runs later and
 # hashes whichever app.js landed in dist/.

@@ -887,6 +887,8 @@ function showStatus(message) {
 // Aggregate conversion events (self-hosted Plausible, no cookies). Guarded so the tool still works when the script is blocked.
 function trackEvent(name, props) {
   if (navigator.webdriver || navigator.globalPrivacyControl || navigator.doNotTrack === '1' || typeof plausible !== 'function') return;
+  const entry = new URLSearchParams(location.search).get('from');
+  if (['online_drum_machine', '808_slide_tutorial'].includes(entry)) props = { ...props, entry };
   if (props) plausible(name, { props });
   else plausible(name);
 }
