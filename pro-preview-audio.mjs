@@ -29,9 +29,12 @@ function mix(voices, file) {
     const start=Math.round(step*0.15*rate);
     for(let k=0;k<samples.length && start+k<data.length;k++) data[start+k]+=samples[k]*gain[row];
   }));
-  // Prevent clipping; fixed gain shared by both, not separate loudness boosting.
+  // Match RMS loudness for a fair comparison rather than make Pro sound
+  // better by making it louder. Retain headroom on both.
+  let sum=0,peak=0; for(const v of data){sum+=v*v;peak=Math.max(peak,Math.abs(v));}
+  const scale=Math.min(10**(-24/20)/Math.sqrt(sum/data.length),0.85/peak);
   const bytes=Buffer.alloc(data.length*4);
-  for(let i=0;i<data.length;i++){ const tail=Math.min(1,(data.length-i)/220);bytes.writeFloatLE(Math.max(-0.98,Math.min(0.98,data[i]*0.8*tail)),i*4); }
+  for(let i=0;i<data.length;i++){ const tail=Math.min(1,(data.length-i)/220);bytes.writeFloatLE(data[i]*scale*tail,i*4); }
   ffmpeg(['-y','-f','f32le','-ar',String(rate),'-ac','1','-i','-','-c:a','libmp3lame','-b:a','64k',file],bytes);
 }
 mix(free,'assets/pro-preview-free.mp3');mix(pro,'assets/pro-preview-sample.mp3');
