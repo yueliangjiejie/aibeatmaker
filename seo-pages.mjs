@@ -1,3 +1,4 @@
+import { proOffer } from './pro-offer.mjs';
 import { pictureGuide, rhythmPicture } from './picture-guide.mjs';
 import { mkdir, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
@@ -425,11 +426,11 @@ for (const page of pages) {
   const canonical = `https://aibeatmaker.org/${page.slug}/`;
   const crumb = page.crumb ?? `${page.name} beat maker`;
   const h1Suffix = page.h1Suffix ?? 'start with a pattern';
-  const ctaHref = page.ctaHref ?? `/?style=${encodeURIComponent(page.style)}#studio`;
+  const ctaHref = page.slug === 'online-drum-machine' ? `/?style=${encodeURIComponent(page.style)}&amp;from=online_drum_machine#studio` : page.ctaHref ?? `/?style=${encodeURIComponent(page.style)}#studio`;
   const ctaLabel = page.ctaLabel ?? `Open the ${page.name} preset`;
   const drumUpdate = drums || page.slug === 'drum-patterns';
-  const pageUpdated = revised ? 'December 20, 2026' : drumUpdate ? 'December 18, 2026' : instrument || page.slug === '808-beat-maker' ? 'December 17, 2026' : !['license', 'updates'].includes(page.slug) ? 'December 6, 2026' : page.updated ?? updated;
-  const pageUpdatedIso = revised ? '2026-12-20' : drumUpdate ? '2026-12-18' : instrument || page.slug === '808-beat-maker' ? '2026-12-17' : !['license', 'updates'].includes(page.slug) ? '2026-12-06' : page.updatedIso ?? updatedIso;
+  const pageUpdated = page.slug === 'online-drum-machine' ? 'December 23, 2026' : revised ? 'December 20, 2026' : drumUpdate ? 'December 18, 2026' : instrument || page.slug === '808-beat-maker' ? 'December 17, 2026' : !['license', 'updates'].includes(page.slug) ? 'December 6, 2026' : page.updated ?? updated;
+  const pageUpdatedIso = page.slug === 'online-drum-machine' ? '2026-12-23' : revised ? '2026-12-20' : drumUpdate ? '2026-12-18' : instrument || page.slug === '808-beat-maker' ? '2026-12-17' : !['license', 'updates'].includes(page.slug) ? '2026-12-06' : page.updatedIso ?? updatedIso;
   // Section bodies are author-controlled prose: escape everything, then restore
   // the whitelisted inline markup (links, bold, italic) the copy relies on.
   const richBody = value => escapeHtml(value)
@@ -483,12 +484,13 @@ for (const page of pages) {
   <link rel="stylesheet" href="/styles.css">
   <link rel="stylesheet" href="/content.css">
   <script src="/search.js" defer></script>
+  ${page.slug === 'online-drum-machine' ? '<script src="/guide-conversion.js" defer></script>' : ''}
 </head>
 <body>
   <header class="topbar"><a class="brand" href="/" aria-label="Beatmaker home"><span class="brand-mark">a</span><span>beat<span class="brand-light">maker</span></span></a><nav><a href="/">Studio</a><a class="nav-active" href="#guide">${escapeHtml(crumb)}</a></nav><div class="top-actions"><span class="beta-label"><i></i> BROWSER PREVIEW</span></div></header>
   <main class="content-main" id="guide">
     ${breadcrumbNav}
-    <header class="content-hero"><span class="eyebrow">${escapeHtml(page.eyebrow ?? 'BEAT MAKER GUIDE')}</span><h1>${escapeHtml(crumb)}: <em>${escapeHtml(h1Suffix)}</em></h1><p>${escapeHtml(page.lead)}</p>${instrument}<a class="generate-button content-cta" href="${ctaHref}">${escapeHtml(ctaLabel)} <span aria-hidden="true">→</span></a>${page.heroVideo ? `<figure class="hero-demo"><video poster="${page.heroPoster}" autoplay loop muted playsinline width="880" height="430" aria-label="${escapeHtml(page.heroImageAlt ?? 'Studio demo')}"><source src="${page.heroVideo}" type="video/webm"><source src="${page.heroVideoMp4}" type="video/mp4"></video></figure>` : page.heroImage ? `<figure class="hero-demo"><img src="${page.heroImage}" alt="${escapeHtml(page.heroImageAlt ?? 'Studio demo')}" width="880" height="431"></figure>` : ''}</header>
+    <header class="content-hero"><span class="eyebrow">${escapeHtml(page.eyebrow ?? 'BEAT MAKER GUIDE')}</span><h1>${escapeHtml(crumb)}: <em>${escapeHtml(h1Suffix)}</em></h1><p>${escapeHtml(page.lead)}</p>${instrument}<a class="generate-button content-cta" href="${ctaHref}"${page.slug === 'online-drum-machine' ? ' data-guide-continue="studio"' : ''}>${escapeHtml(ctaLabel)} <span aria-hidden="true">→</span></a>${page.slug === 'online-drum-machine' ? proOffer('online_drum_machine') : ''}${page.heroVideo ? `<figure class="hero-demo"><video poster="${page.heroPoster}" autoplay loop muted playsinline width="880" height="430" aria-label="${escapeHtml(page.heroImageAlt ?? 'Studio demo')}"><source src="${page.heroVideo}" type="video/webm"><source src="${page.heroVideoMp4}" type="video/mp4"></video></figure>` : page.heroImage ? `<figure class="hero-demo"><img src="${page.heroImage}" alt="${escapeHtml(page.heroImageAlt ?? 'Studio demo')}" width="880" height="431"></figure>` : ''}</header>
     <div class="content-body">
       ${!instrument && !['license', 'updates'].includes(page.slug) ? pictureGuide() + rhythmPicture(page.slug) : ''}
       ${page.slug === '808-beat-maker' ? '<section><h2>Need a pitch bend?</h2><p>Use the <a href="/808-slide-maker/">808 slide maker</a> to render a separate bass glide as WAV.</p></section>' : ''}

@@ -65,11 +65,12 @@ function sound(samples, loop = false, offset = 0) {
   return node;
 }
 let start;
-play.onclick = () => {
+play.onclick = event => {
   if (source) return stop();
   source = sound(render(), !slide);
   source.onended = stop;
   play.textContent = 'Stop';
+  if (event?.isTrusted) window.beatGuideEvent?.('First Playback');
   start = audio.currentTime;
   function tick() {
     const step = Math.floor((audio.currentTime-start) / source.buffer.duration * 16) % 16;
@@ -94,15 +95,16 @@ if (slide) {
   voices.forEach((name, row) => {
     const pad = document.createElement('button');
     pad.textContent = name;
-    pad.onclick = () => sound(sounds[row]);
+    pad.onclick = event => { sound(sounds[row]); if (event.isTrusted) window.beatGuideEvent?.('First Playback'); };
     control('pads').append(pad);
     for (let n = 1; n <= 16; n++) {
       const cell = document.createElement('button');
       cell.setAttribute('aria-label', name + ' step ' + n);
       cell.setAttribute('aria-pressed', patterns[row].includes(n));
       cell.textContent = n;
-      cell.onclick = () => {
+      cell.onclick = event => {
         cell.setAttribute('aria-pressed', cell.getAttribute('aria-pressed') !== 'true');
+        if (event.isTrusted) window.beatGuideEvent?.('First Edit', { source: 'grid' });
         if (source) {
           const offset = (audio.currentTime - start) % source.buffer.duration;
           source.onended = null;
@@ -118,11 +120,12 @@ if (slide) {
 }
 control('speed').oninput = event => { control('amount').value = event.target.value; };
 control('speed').onchange = refresh;
-control('save-wave').onclick = () => {
+control('save-wave').onclick = event => {
   const link = document.createElement('a');
   link.href = URL.createObjectURL(encodeWav(render(), rate));
   link.download = slide ? '808-slide.wav' : 'drums.wav';
   link.click();
+  if (event.isTrusted) { window.beatGuideEvent?.('Export WAV', { stage: 'download_initiated' }, false); }
   setTimeout(() => URL.revokeObjectURL(link.href), 30000);
 };
 window.addEventListener('pagehide', stop);
